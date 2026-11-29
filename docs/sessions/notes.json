@@ -49,6 +49,28 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/cd099c8b-eee0-43e9-a94b-470e9b9c52df",
   "y": "Breakout"
  },
+ "BRK278": {
+  "d": 45,
+  "ds": "Copilot code review 가 diff 밖 컨텍스트(연결 issue · skills · Dreaming · 다른 repo · MCP)를 읽고, 여러 에이전트로 리뷰한 뒤 verdict 와 승인까지 내는 방법.",
+  "k": "",
+  "l": 300,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "review",
+  "s": [
+   "David Apirian",
+   "Ria Gopu"
+  ],
+  "sb": [
+   "catalog",
+   "video"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK278",
+  "up": "2026-11-29",
+  "v": "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff",
+  "y": "Breakout"
+ },
  "KEY01": {
   "d": 120,
   "ds": "Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.",
