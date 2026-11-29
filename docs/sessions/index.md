@@ -12,33 +12,33 @@ hide:
 
 # 세션 노트
 
-Ignite 2026 세션 1426개 중 **7개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
+세션 노트는 Ignite 2026 세션을 정리한 글입니다. 세션 영상 · 트랜스크립트 · 슬라이드로 확인한 내용만 담았고, 계속 추가하고 있습니다. 아직 노트가 없는 세션은 [세션 카탈로그](../catalog/index.md)에서 찾을 수 있습니다.
 
 </div>
 
 ## Keynote
 
-| Code | Title | Type | 상태 | Updated |
-|---|---|---|:-:|---|
-| `KEY01` | [Microsoft Ignite opening keynote](KEY01-microsoft-ignite-opening-keynote.md) | Keynote | ✅ 완료 | 2026-11-29 |
+<div class="dg-note-list" markdown="0">
+<a class="dg-note-card dg-note-card--done" href="KEY01-microsoft-ignite-opening-keynote/"><span class="dg-note-thumb"><img src="KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>KEY01</code><span>Keynote</span><span>120분</span></span><strong>Microsoft Ignite opening keynote</strong><span class="dg-note-excerpt">Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.</span><span class="dg-note-points"><span>Intelligence ① Microsoft Decision 1.1 — &quot;판단&quot; 만 전문으로 하는 모델</span><span>Intelligence ② Microsoft Foundry — 모델을 고르는 곳에서 &quot;계속 좋아지는&quot; 곳으로</span><span>Intelligence ③ &quot;GitHub is the home for agents&quot; — 에이전트 규모로 다시 짜는 GitHub 과 Azure</span></span><span class="dg-note-foot"><span>Satya Nadella, Judson Althoff</span><span>Security · Frontier Transformation · Agent Platform</span></span></span></a>
+</div>
 
 ## Agent Platform
 
-| Code | Title | Type | 상태 | Updated |
-|---|---|---|:-:|---|
-| `BRK251` | [Agents in production: Observe, evaluate, and optimize with Foundry](BRK251-agents-production-observe-evaluate-optimize-foundry.md) | Breakout | ✅ 완료 | 2026-11-29 |
-| `BRK256` | [Video AI at scale with Microsoft Foundry and fal](BRK256-video-ai-scale-microsoft-foundry-fal.md) | Breakout | ✅ 완료 | 2026-11-29 |
-| `BRK278` | [Inside Copilot code review: From context to approval](BRK278-inside-copilot-code-review-from-context-approval.md) | Breakout | ✅ 완료 | 2026-11-29 |
-| `THR859` | [One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry](THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft.md) | Theater | ✅ 완료 | 2026-11-29 |
+<div class="dg-note-list" markdown="0">
+<a class="dg-note-card dg-note-card--done" href="BRK251-agents-production-observe-evaluate-optimize-foundry/"><span class="dg-note-thumb"><img src="BRK251-agents-production-observe-evaluate-optimize-foundry/everything-new-by-stage.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK251</code><span>Breakout</span><span>45분</span></span><strong>Agents in production: Observe, evaluate, and optimize with Foundry</strong><span class="dg-note-excerpt">운영 중인 에이전트를 &#x27;돌아가는가&#x27; 에서 &#x27;맞게 하는가&#x27; 로 — Foundry Insights GA, 평가 데이터셋·Agent Optimizer·Fleet 비용 Preview, TCS 토큰 66% 절감 사례.</span><span class="dg-note-points"><span>TCS — AKS 진단 에이전트의 토큰 66% 절감</span></span><span class="dg-note-foot"><span>Han Che, Divya Chirasani 외 1명</span><span>Agent Platform</span></span></span></a>
+<a class="dg-note-card dg-note-card--done" href="BRK256-video-ai-scale-microsoft-foundry-fal/"><span class="dg-note-thumb"><img src="BRK256-video-ai-scale-microsoft-foundry-fal/new-video-models-from-fal.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK256</code><span>Breakout</span><span>45분</span></span><strong>Video AI at scale with Microsoft Foundry and fal</strong><span class="dg-note-excerpt">fal 이 서빙하는 Kling Video v3 · MiniMax H3 · LTX-2.5 가 Foundry 에 Public Preview — 품질·속도·제어로 갈리는 세 계열의 차이와 고르는 법, US 호스팅 조건.</span><span class="dg-note-points"><span>세 계열 한눈에</span><span>고르는 기준</span></span><span class="dg-note-foot"><span>Alexander Hughes, Naomi Moneypenny 외 2명</span><span>Agent Platform</span></span></span></a>
+<a class="dg-note-card dg-note-card--done" href="BRK278-inside-copilot-code-review-from-context-approval/"><span class="dg-note-thumb"><img src="BRK278-inside-copilot-code-review-from-context-approval/best-reviewer.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK278</code><span>Breakout</span><span>45분</span></span><strong>Inside Copilot code review: From context to approval</strong><span class="dg-note-excerpt">Copilot code review 가 diff 밖 컨텍스트(연결 issue · skills · Dreaming · 다른 repo · MCP)를 읽고, 여러 에이전트로 리뷰한 뒤 verdict 와 승인까지 내는 방법.</span><span class="dg-note-points"><span>리뷰 컨텍스트 — 가장 좋은 리뷰어가 아는 것</span><span>리뷰가 도는 구조 — 병렬 에이전트와 aggregation</span><span>Secret 탐지</span></span><span class="dg-note-foot"><span>David Apirian, Ria Gopu</span><span>Agent Platform</span></span></span></a>
+<a class="dg-note-card dg-note-card--done" href="THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/"><span class="dg-note-thumb"><img src="THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/toolbox-architecture.png" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>THR859</code><span>Theater</span><span>25분</span></span><strong>One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry</strong><span class="dg-note-excerpt">Foundry toolbox 의 Ignite 업데이트 — skill · A2A · Web IQ 웹 검색 · 브라우저 자동화 GA/Preview, tool search, GitHub Copilot 설치, Azure Policy 도구 거버넌스.</span><span class="dg-note-points"><span>toolbox 에 넣을 수 있는 것 — skill · A2A · Web IQ · 브라우저</span><span>Tool search — 도구가 늘어도 컨텍스트는 그대로</span><span>Foundry 밖에서 쓰기 — GitHub Copilot 에 한 번에 설치 (GA)</span></span><span class="dg-note-foot"><span>Glenn Condron</span><span>Agent Platform</span></span></span></a>
+</div>
 
 ## Cloud & AI
 
-| Code | Title | Type | 상태 | Updated |
-|---|---|---|:-:|---|
-| `BRK542` | [Inside Azure with Mark Russinovich](BRK542-inside-azure-mark-russinovich.md) | Breakout | ✅ 완료 | 2026-11-29 |
+<div class="dg-note-list" markdown="0">
+<a class="dg-note-card dg-note-card--done" href="BRK542-inside-azure-mark-russinovich/"><span class="dg-note-thumb"><img src="BRK542-inside-azure-mark-russinovich/outline.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK542</code><span>Breakout</span><span>45분</span></span><strong>Inside Azure with Mark Russinovich</strong><span class="dg-note-excerpt">Azure 인프라 업데이트 중 개발자가 실제로 쓸 수 있는 것만 — CPU 를 거치지 않는 데이터 경로(RDMA · DACS), 에이전트 샌드박스(ACI), 에이전트 보안(Agent Grid · 정보 흐름 통제).</span><span class="dg-note-points"><span>데이터를 CPU 를 거치지 않고 옮기기 — Guest RDMA · Blob over RDMA</span><span>GPU 노드끼리 모델 가중치 캐시 나누기 — DACS (오픈소스)</span><span>에이전트 실행 환경 — ACI AI sandboxes</span></span><span class="dg-note-foot"><span>Mark Russinovich</span><span>Cloud &amp; AI</span></span></span></a>
+</div>
 
 ## Data
 
-| Code | Title | Type | 상태 | Updated |
-|---|---|---|:-:|---|
-| `BRK361` | [Azure HorizonDB: Deep dive into architecture and internals](BRK361-azure-horizondb-deep-dive-into-architecture-internals.md) | Breakout | ✅ 완료 | 2026-11-29 |
+<div class="dg-note-list" markdown="0">
+<a class="dg-note-card dg-note-card--done" href="BRK361-azure-horizondb-deep-dive-into-architecture-internals/"><span class="dg-note-thumb"><img src="BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-architecture.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK361</code><span>Breakout</span><span>45분</span></span><strong>Azure HorizonDB: Deep dive into architecture and internals</strong><span class="dg-note-excerpt">Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로.</span><span class="dg-note-points"><span>아키텍처 — compute 와 storage 를 완전히 분리</span><span>성능 — 같은 compute 에서 8배</span><span>Flexible Server 와의 차이 · 비용</span></span><span class="dg-note-foot"><span>Sandeep Lingam, Rajesh Setlem 외 1명</span><span>Data</span></span></span></a>
+</div>

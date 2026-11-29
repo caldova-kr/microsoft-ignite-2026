@@ -15,4 +15,6 @@
 - PR 리뷰 기준은 `.github/skills/ignite-note-review/SKILL.md` 에 모았다(Copilot code review 가 repo 의 skill 로 읽음). 지침을 바꾸면 이 체크리스트도 같은 기준으로 맞춘다.
 - 세션 메타데이터는 `catalog/sessions.json` 이 정답이며, 노트는 `python tools/new_session.py <CODE>` 로 만든다.
 - 생성물(`catalog/SESSIONS.md`, `docs/catalog/sessions.json`, `docs/sessions/index.md`, `docs/sessions/notes.json`, `docs/llms.txt`, `docs/llms-full.txt`, `gen:` 블록)은 직접 고치지 않고 `python tools/build_pages.py` 로 갱신한다.
+- 노트를 다 쓰면 홈(`docs/index.md`)의 영역별 "세션에서 나온 이야기" 에 올릴 만한 장면 · 수치가 있는지 한 번 본다. 올리지 않는 것이 기본이고, 올릴 때는 제목 + 한두 문장 + 노트 링크로 노트에 있는 내용만 쓰며 영역마다 3~4개를 넘기지 않는다(넘으면 바꿔 넣는다). 에이전트는 후보를 기여자에게 먼저 보여 준다 (instructions 3장 "홈에 올릴지 검토").
+- 테스트(`tests/`)는 최소로: 문서 · 생성물의 문구 · 마크업을 고정 문자열과 비교하는 테스트는 쓰지 않는다. CI 가 실제 데이터로 잡지 못하는 동작(검증 규칙의 통과 · 거부, 외부 입력 파싱, 분기)에만 두고, 생성물은 실제 데이터에 대한 불변식으로 확인한다 (instructions 8장 "테스트").
 - 끝나면 `python tools/validate.py && python tools/build_pages.py --check && mkdocs build --strict`.
