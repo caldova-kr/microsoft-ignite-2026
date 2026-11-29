@@ -105,11 +105,17 @@ storage 의 세 층은 **기본으로 모두 zone redundant** 이고, 선택하�
 ### 2. 성능 — 같은 compute 에서 8배 {#performance}
 
 <figure markdown="span">
-  ![HammerDB TPROC-C 녹화 데모(애니메이션). 같은 구성의 self-hosted PostgreSQL(primary · standby, 각자 Premium SSD v2)과 Azure HorizonDB(writer · reader, 공유 zone-resilient storage)를 2개 zone 에 두고, warehouse 95,000개(9.1 TB)를 양쪽에 적재해 VS Code 에서 9개 테이블 · 약 476억 행이 같은지 확인한 뒤, 가상 사용자 512로 HammerDB TPROC-C 를 동시에 실행. 마지막 결과는 self-hosted PostgreSQL 52,167 NOPM, Azure HorizonDB 427,770 NOPM 으로 up to 8x faster. 조건: 64-vCore Intel Xeon Platinum 8573C(Azure Edsv6), PostgreSQL 17.11, HA across 2 availability zones, 공식 TPC-C 결과 아님, 시간 압축](BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-tpcc-demo.webp)
-  <figcaption>▶ BRK361 영상 — 녹화 데모: self-hosted PostgreSQL vs Azure HorizonDB (시간 압축)</figcaption>
+  ![HammerDB TPROC-C 테스트 결과 화면. new orders per minute 기준 self-hosted PostgreSQL 52,167 NOPM, Azure HorizonDB 427,770 NOPM. Azure HorizonDB is up to 8x faster than self-hosted PostgreSQL on identical compute & cost-equivalent storage. 조건: 같은 64-vCore Intel Xeon Platinum 8573C(Azure Edsv6), PostgreSQL 17.11, HA across 2 availability zones, warehouse 95,000개(9.1 TB), 가상 사용자 512. 각주: 공식 TPC-C 결과 아님, 15분 ramp-up 뒤 45분 측정, 427,770 ÷ 52,167 ≈ 8.2x](BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-tpcc-result.jpg)
+  <figcaption>▶ BRK361 영상 — 녹화 데모 결과: self-hosted PostgreSQL vs Azure HorizonDB</figcaption>
 </figure>
 
-결과는 new orders per minute 기준 **52,167 vs 427,770 NOPM(약 8.2배)** 입니다. 조건은 같은 64 vCore(Intel Xeon Platinum 8573C, Azure Edsv6), PostgreSQL 17.11, 2개 zone 에 걸친 HA, warehouse 95,000개(9.1 TB), 가상 사용자 512, 15분 ramp-up 뒤 45분 측정입니다. 공식 TPC-C 결과가 아니라 TPC-C 에서 파생한 HammerDB 워크로드입니다.
+??? example "녹화 데모 재생 — 적재 · 검증 · 동시 실행 과정 (애니메이션, 시간 압축)"
+    <figure markdown="span">
+      ![HammerDB TPROC-C 녹화 데모(애니메이션). 같은 구성의 self-hosted PostgreSQL(primary · standby, 각자 Premium SSD v2)과 Azure HorizonDB(writer · reader, 공유 zone-resilient storage)를 2개 zone 에 두고, warehouse 95,000개(9.1 TB)를 양쪽에 적재해 VS Code 에서 9개 테이블 · 약 476억 행이 같은지 확인한 뒤, 가상 사용자 512로 HammerDB TPROC-C 를 동시에 실행. 마지막 결과는 self-hosted PostgreSQL 52,167 NOPM, Azure HorizonDB 427,770 NOPM 으로 up to 8x faster. 조건: 64-vCore Intel Xeon Platinum 8573C(Azure Edsv6), PostgreSQL 17.11, HA across 2 availability zones, 공식 TPC-C 결과 아님, 시간 압축](BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-tpcc-demo.webp)
+      <figcaption>▶ BRK361 영상 — 녹화 데모: self-hosted PostgreSQL vs Azure HorizonDB (시간 압축)</figcaption>
+    </figure>
+
+같은 compute 와 비용이 같은 storage 위에서 **2개 zone HA 구성끼리** 비교한 결과입니다. 공식 TPC-C 결과가 아니라 TPC-C 에서 파생한 HammerDB 워크로드입니다.
 
 !!! supplement "세션 외 보충 · Microsoft Community Hub (2026-11-17)"
     [HorizonDB: PostgreSQL for enterprises, developers, and agents on Azure and Fabric](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) — 같은 8배 벤치마크는 **Korea Central** AZ 1 · 2 에서 돌렸습니다.
@@ -141,9 +147,9 @@ storage 의 세 층은 **기본으로 모두 zone redundant** 이고, 선택하�
 
 | 기능 | 상태 | 설명 |
 |---|---|---|
-| [AI model management](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-model-management) | Public Preview | 클러스터를 만들 때 켜면 Foundry 의 기본 chat · embedding · reranking 모델이 연결되고, 필요한 확장과 AI 함수가 설치됩니다. endpoint 등록이나 key 관리 없이 SQL 에서 바로 모델을 부르고, 쓴 만큼 냅니다. Foundry 모델을 직접 등록해 함께 쓸 수도 있습니다. |
+| [AI model management](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-model-management) | Public Preview | limited public preview 에서 public preview 로 넓어졌습니다. 클러스터를 만들 때 켜면 Foundry 의 기본 chat · embedding · reranking 모델이 연결되고, 필요한 확장과 AI 함수가 설치됩니다. endpoint 등록이나 key 관리 없이 SQL 에서 바로 모델을 부르고, 쓴 만큼 냅니다. Foundry 모델을 직접 등록해 함께 쓸 수도 있습니다. |
 | [AI pipelines](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-pipelines) | 미언급 | 문서를 자르고(chunk) 임베딩해 테이블에 쓰는 과정을 SQL 한 문장으로 정의해 데이터베이스 안에서 돌립니다. 데이터가 바뀔 때 자동으로 돌게 할 수 있고, `pg_durable`(Durable Functions)로 단계마다 checkpoint 를 남겨 모델 호출이 실패해도 재시도합니다. 요청 시점이 아니라 **미리** 맥락을 만들어 두는 방식입니다. |
-| [Vector · full-text · hybrid search](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search-overview) | 미언급 | vector 검색(DiskANN)은 뜻으로, `pg_textsearch` 의 BM25 는 인증서 번호 같은 정확한 용어로 찾습니다. `ai.search()` 함수 하나가 두 결과를 순위 위치로 합치고(Reciprocal Rank Fusion), 옵션 하나로 cross-encoder 재정렬까지 붙입니다. DiskANN 은 spherical quantization 으로 HNSW 보다 throughput 이 1.5~1.7배 높습니다. |
+| [Vector · full-text · hybrid search](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search-overview) | 미언급 | vector 검색(DiskANN)은 뜻으로, `pg_textsearch` 의 BM25 는 인증서 번호 같은 정확한 용어로 찾습니다. `ai.search()` 함수 하나가 두 결과를 순위 위치로 합치고(Reciprocal Rank Fusion), 옵션 하나로 cross-encoder 재정렬까지 붙입니다. DiskANN 은 spherical quantization 으로 vector 를 메모리에 압축해 담아, HNSW 보다 throughput 은 높고 latency 는 낮습니다(Microsoft 자체 측정). |
 | [Knowledge graph (Apache AGE)](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-overview) | 미언급 | 관계를 그래프로 이어 검색만으로는 놓치는 조건을 찾습니다. 예를 들어 공급업체 → 공장 → 점검 결과를 따라가면, 검색으로는 3위였던 공급업체가 공장의 미해결 점검 결과 때문에 후보에서 빠집니다. 그래프를 만드는 primitive 가 새로 들어갔고, AGE 의 merge 가 약 190배 빨라졌습니다(입력 100만 건, distinct vertex 10만 개 ingestion 테스트). |
 
 <figure markdown="span">
@@ -190,9 +196,9 @@ storage 의 세 층은 **기본으로 모두 zone redundant** 이고, 선택하�
 
 | 항목 | 상태 | 설명 |
 |---|---|---|
-| [Azure HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) | GA | compute 와 storage 를 나눈 cloud-native PostgreSQL 입니다. 노드를 늘려도 데이터를 복사하지 않고, storage · 고가용성 · IOPS 를 서비스가 맡습니다. |
-| [Microsoft Fabric HorizonDB](https://techcommunity.microsoft.com/blog/ADforPostgreSQL/introducing-microsoft-fabric-horizondb-serverless-postgresql-for-applications-an/4572455) | Public Preview | 같은 엔진을 Fabric 안의 serverless 데이터베이스로 씁니다 → [아래에서 따로 소개](#fabric) |
-| [AI model management](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-model-management) | Public Preview | limited public preview 에서 public preview 로 넓어졌습니다. 클러스터에 Foundry 모델을 붙여 SQL 에서 바로 부릅니다. |
+| [Azure HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) | GA | → [아키텍처](#architecture) · [성능](#performance) · [Flexible Server 와의 차이](#vs-flexible) |
+| [Microsoft Fabric HorizonDB](https://techcommunity.microsoft.com/blog/ADforPostgreSQL/introducing-microsoft-fabric-horizondb-serverless-postgresql-for-applications-an/4572455) | Public Preview | → [아래에서 따로 소개](#fabric) |
+| [AI model management](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-model-management) | Public Preview | → [AI 기능](#ai) |
 
 !!! supplement "세션 외 보충 · Microsoft Community Hub (2026-11-17)"
     [HorizonDB: PostgreSQL for enterprises, developers, and agents on Azure and Fabric](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498)
