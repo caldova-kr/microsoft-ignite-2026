@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 4 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 929
+진행: ✅ 완료 5 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 928
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -216,7 +216,7 @@
 | · | [BRK358](https://ignite.microsoft.com/en-US/sessions/BRK358) | Get more Spark for less with Microsoft Fabric | Data | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/17bb9cc7-e688-4b52-9277-6ea9ab41be39) [🖼](https://medius.microsoft.com/video/asset/PPT/17bb9cc7-e688-4b52-9277-6ea9ab41be39) 📝 |
 | · | [BRK359](https://ignite.microsoft.com/en-US/sessions/BRK359) | Build intelligent PostgreSQL apps with Microsoft Fabric HorizonDB | Data | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/4d478be7-9c6d-4e4e-b250-feffedbe6030) 📝 |
 | · | [BRK360](https://ignite.microsoft.com/en-US/sessions/BRK360) | The semantic layer for the AI era with Power BI and Microsoft Fabric | Data | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/8c3799fc-0fbd-48fa-ad9a-71dc4cdc6fb0) [🖼](https://medius.microsoft.com/video/asset/PPT/8c3799fc-0fbd-48fa-ad9a-71dc4cdc6fb0) 📝 |
-| · | [BRK361](https://ignite.microsoft.com/en-US/sessions/BRK361) | Azure HorizonDB: Deep dive into architecture and internals | Data | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c) 📝 |
+| ✅ | [BRK361](https://ignite.microsoft.com/en-US/sessions/BRK361) | [Azure HorizonDB: Deep dive into architecture and internals](../docs/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md) | Data | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c) 📝 |
 | · | [BRK362](https://ignite.microsoft.com/en-US/sessions/BRK362) | Data foundations for modern apps, AI, and agents | Data | 200 | Fabric IQ, Migration and modernization | [▶](https://medius.microsoft.com/Embed/video-nc/4a434a09-f2d9-4dbb-a256-9da34250a5ad) [🖼](https://medius.microsoft.com/video/asset/PPT/4a434a09-f2d9-4dbb-a256-9da34250a5ad) 📝 |
 | · | [BRK363](https://ignite.microsoft.com/en-US/sessions/BRK363) | Less hunting, more building: Database agents in a unified estate | Data | 300 | PostgreSQL | [▶](https://medius.microsoft.com/Embed/video-nc/877f1a64-b8e1-42e4-83c1-dd2dc4f36ca1) 📝 |
 | · | [BRK364](https://ignite.microsoft.com/en-US/sessions/BRK364) | Powering AI with Azure Databricks, Foundry, Fabric, and Copilot | Data | 300 | Azure Databricks, Microsoft Fabric, OneLake | [▶](https://medius.microsoft.com/Embed/video-nc/859b1928-cb12-4be2-8c71-f0b442215bb3) [🖼](https://medius.microsoft.com/video/asset/PPT/859b1928-cb12-4be2-8c71-f0b442215bb3) 📝 |

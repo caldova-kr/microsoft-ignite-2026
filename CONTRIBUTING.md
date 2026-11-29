@@ -73,12 +73,12 @@ python tools/capture_frame.py BRK220 18:40 agent-architecture --crop 1200:675:20
 python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 URL> --image <이미지 URL> --name foundry-overview
 ```
 
-세 도구 모두 아래 형식의 스니펫을 출력합니다. 캡션의 출처 표기(`영상 MM:SS` · `슬라이드 #N` · 공식 블로그 링크)는 필수이고 CI 가 검사합니다.
+세 도구 모두 아래 형식의 스니펫을 출력합니다. 캡션의 출처 표기(`▶ 영상` · `슬라이드 #N` · 공식 블로그 링크)는 필수이고 CI 가 검사합니다. 캡처 시점(`MM:SS`)은 캡션에 쓰지 않습니다.
 
 ```markdown
 <figure markdown="span">
   ![무엇을 보여 주는지](BRK220-slug/agent-architecture.jpg)
-  <figcaption>▶ 영상 18:40 — 한 줄 설명</figcaption>
+  <figcaption>▶ 영상 — 한 줄 설명</figcaption>
 </figure>
 ```
 

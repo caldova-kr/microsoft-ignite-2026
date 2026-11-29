@@ -50,5 +50,5 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 ## 지적하지 않는 것
 
 - 발표 항목 표에 `근거` 열이 없는 것 — 의도된 규칙입니다. 링크는 더 알아보기용이고, 공식 링크가 없는 항목에만 `(영상 MM:SS)` 또는 `(슬라이드 #N)` 를 남깁니다. Keynote 는 발화자 근거 열(`Satya Nadella "…"`)을 둘 수 있습니다.
-- bullet 마다 `(영상 MM:SS)` 가 없는 것 — 의도된 규칙입니다.
+- bullet 마다 `(영상 MM:SS)` 가 없는 것, 이미지 캡션이 `▶ 영상 — …` 처럼 시점 없이 출처만 적은 것 — 의도된 규칙입니다.
 - 제품 · 기능 이름을 영어로 둔 것, 합니다체 문체 취향.

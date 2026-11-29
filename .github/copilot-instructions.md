@@ -44,7 +44,7 @@
 
 | 이미지 | 언제 | 만드는 법 | 캡션(필수) |
 |---|---|---|---|
-| **영상 캡처** (T1) | 키 슬라이드, 아키텍처, 데모 화면, 발표 표·수치 | `python tools/capture_frame.py <CODE> MM:SS <name> [--crop w:h:x:y]` | `▶ 영상 MM:SS — 한 줄 설명` |
+| **영상 캡처** (T1) | 키 슬라이드, 아키텍처, 데모 화면, 발표 표·수치 | `python tools/capture_frame.py <CODE> MM:SS <name> [--crop w:h:x:y]` | `▶ 영상 — 한 줄 설명` (여러 세션을 묶은 노트는 `▶ <CODE> 영상 — …`) |
 | **슬라이드 내보내기** (T1) | 공식 슬라이드(.pptx)가 공개된 세션 — 영상 프레임보다 선명하므로 먼저 쓴다 | `python tools/capture_slide.py <CODE> <N> <name> [--crop w:h:x:y]` · 영상이 삽입된 슬라이드는 `--at <초>` 로 그 영상의 한 장면(영상이 여러 개면 `--video N`) | `슬라이드 #N — 슬라이드 제목` |
 | **공식 블로그 이미지** (T3) | 발표(announcement)를 설명하는 공식 다이어그램·스크린샷 | `python tools/fetch_image.py <CODE> --page <포스트 URL> --image <이미지 URL> --name <name>` | `📰 공식 블로그 · [포스트 제목](URL) (YYYY-MM-DD)` |
 
@@ -56,13 +56,13 @@
 
 - `TL;DR` 아래 대표 이미지 1장. `Top highlights`·`Session summary`·`Demo highlights` 는 그 항목을 가장 잘 보여 주는 장면이 있을 때만 1장. `Architecture` 는 아키텍처 슬라이드 캡처를 우선한다.
 - 긴 문단 금지. bullet 한 줄은 두 줄을 넘기지 않는다. 이미지가 말하는 것을 글로 반복하지 않는다.
-- 캡션은 출처만 짧게(`▶ 영상 MM:SS — 슬라이드 제목`). 본문에서 영상 시점을 다시 언급하지 않는다.
+- 캡션은 출처만 짧게(`▶ 영상 — 슬라이드 제목`). 캡처 시점(`MM:SS`)은 캡션에도 본문에도 쓰지 않는다 — 독자에게는 영상 링크와 슬라이드 제목으로 충분하다.
 - 형식 (검증기가 강제):
 
   ```markdown
   <figure markdown="span">
     ![Foundry 에이전트 플레이그라운드에서 음성 세션 시작](BRK243-choose-agent-architecture/voice-playground.jpg)
-    <figcaption>▶ 영상 12:00 — Voice agent 를 플레이그라운드에서 바로 시험</figcaption>
+    <figcaption>▶ 영상 — Voice agent 를 플레이그라운드에서 바로 시험</figcaption>
   </figure>
   ```
 
@@ -230,7 +230,7 @@ Keynote 처럼 여러 제품이 발표되는 세션은 시간순 요약이 아�
 - 마케팅 형용사 금지 (revolutionary, game-changing, seamless, cutting-edge 등 — validate.py 경고).
 - 링크는 실재하는 URL 만: 세션 페이지 `https://ignite.microsoft.com/en-US/sessions/<CODE>`, 카탈로그의 `video`/`slides`/`resources`, Book of News, 세션 화면에 나온 aka.ms 링크가 가리키는 공식 포스트, Ignite 2026 공식 블로그, Microsoft Learn. URL·포스트 제목을 추측해 만들지 않는다.
 - 외부 공개 사이트다: 내부 정보·NDA 내용·발표자 연락처를 넣지 않는다. 고객은 **세션이 공개적으로 소개한 조직명만** 쓴다(예: 무대에서 사례를 발표한 회사). 세션에 나오지 않은 고객명, 개인 고객의 이름, 세션이 밝히지 않은 계약 · 관계 정보는 넣지 않는다.
-- 구조 설명은 직접 그리기보다 **세션 슬라이드 캡처**를 먼저 쓴다. 직접 그린 다이어그램은 세션이 보여준 구조만, 캡션에 근거(`영상 MM:SS` 또는 `슬라이드 #7 · #17 을 바탕으로 다시 그린 흐름`)를 단다.
+- 구조 설명은 직접 그리기보다 **세션 슬라이드 캡처**를 먼저 쓴다. 직접 그린 다이어그램은 세션이 보여준 구조만, 캡션에 근거(`▶ 영상 — …` 또는 `슬라이드 #7 · #17 을 바탕으로 다시 그린 흐름`)를 단다.
   - 노트의 SVG 는 노트 폴더에 두고 `![…](…svg)` 로 넣는다. `<img>` 로 들어가 사이트 CSS 가 적용되지 않으므로, 색 · 글꼴을 SVG 안에 직접 쓰고 흰 배경 rect 를 둔다. 색은 사이트 다이어그램(`ar-*`) 팔레트를 쓴다: 글자 `#182230`, 보조 `#566578`, 강조 `#1759c0`, 영역 `#eef2f7`, 테두리 `#c9d3df`.
   - 노드에는 제품 이름과 GA / Preview 표시만 두고 글자를 최소로 한다. `rsvg-convert -w 1600 -o /tmp/x.png <svg>` 로 렌더해 화살표가 글자 · 상자를 가리지 않는지 확인한다(예: `docs/sessions/BRK251-*/foundry-improvement-flow.svg`).
 
@@ -261,7 +261,7 @@ Keynote 처럼 여러 제품이 발표되는 세션은 시간순 요약이 아�
 - 필수 섹션 누락, 알 수 없는 섹션 헤딩, 섹션 순서 위반, 세션 페이지 링크 누락
 - 카탈로그에 없는 세션 코드 링크
 - `supplement` 블록 밖에서 다른 이벤트 참조 (`build.microsoft.com`, `Build 20xx`, `Ignite 2025` 등)
-- 이미지: `<figure>` 밖 이미지, 핫링크(외부 URL) 이미지, 노트 폴더 밖·없는 파일, alt 텍스트 없음, 캡션 없음, 캡션이 `영상 MM:SS`/`슬라이드 #N` 도 공식 블로그 링크도 아닌 경우 (1 MB 초과·`review`/`done` 인데 이미지 0장은 경고)
+- 이미지: `<figure>` 밖 이미지, 핫링크(외부 URL) 이미지, 노트 폴더 밖·없는 파일, alt 텍스트 없음, 캡션 없음, 캡션이 `▶ 영상`/`슬라이드 #N` 도 공식 블로그 링크도 아닌 경우 (1 MB 초과·`review`/`done` 인데 이미지 0장은 경고)
 - `triage.yml` 의 잘못된 코드·상태
 
 ## 9. Things Copilot should NOT do

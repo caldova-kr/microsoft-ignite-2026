@@ -28,7 +28,7 @@ last_updated: 2026-11-20
   - 이미지는 반드시 아래 형식(출처 캡션 필수). 캡처 전 화면의 테넌트·구독 ID·이메일·토큰은 --crop 으로 잘라낸다.
       <figure markdown="span">
         ![무엇을 보여 주는지](BRK000-slug/agent-architecture.jpg)
-        <figcaption>▶ 영상 18:40 — 한 줄 설명</figcaption>
+        <figcaption>▶ 영상 — 한 줄 설명</figcaption>
       </figure>
       <figcaption>📰 공식 블로그 · [포스트 제목](https://azure.microsoft.com/en-us/blog/...) (2026-11-18)</figcaption>
   - 세션 밖 "글" 정보는 `!!! supplement "세션 외 보충 · <출처>"` 블록 안에만. 공식 블로그 "이미지"는 캡션에 출처를 달면 본문 어디든 가능.
