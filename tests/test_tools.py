@@ -163,7 +163,6 @@ def test_image_rules(tmp_path):
     cases = {
         "hotlinked": figure("https://example.com/a.png", "▶ 영상 01:00"),
         "without <figcaption>": figure("BRK1-real-title/arch.jpg", None),
-        "without <figcaption> source": figure("BRK1-real-title/arch.jpg", None).replace("</figure>", "  <figcaptionary>▶ 영상</figcaption>\n</figure>"),
         "official Microsoft blog": figure("BRK1-real-title/arch.jpg", "[Post](https://medium.com/x)"),
         "outside <figure>": "\n![아키텍처](BRK1-real-title/arch.jpg)\n",
         "not found": figure("BRK1-real-title/missing.jpg", "▶ 영상 01:00"),

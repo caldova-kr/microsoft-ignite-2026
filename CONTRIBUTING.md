@@ -73,7 +73,7 @@ python tools/capture_frame.py BRK220 18:40 agent-architecture --crop 1200:675:20
 python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 또는 Learn 문서 URL> --image <이미지 URL> --name foundry-overview
 ```
 
-세 도구 모두 아래 형식의 스니펫을 출력합니다. 캡션의 출처 표기(`▶ 영상` · `슬라이드 #N` · 공식 블로그 링크)는 필수이고 CI 가 검사합니다. 캡처 시점(`MM:SS`)은 캡션에 쓰지 않습니다.
+세 도구 모두 아래 형식의 스니펫을 출력합니다. 캡션의 출처 표기(`▶ 영상` · `슬라이드 #N` · 공식 블로그 링크 · Learn 문서 링크)는 필수이고 CI 가 검사합니다. Learn 그림은 세션에 구조를 보여 주는 장면이 없을 때 쓰고, 캡션은 `📘 Microsoft Learn · [문서 제목](URL) (확인 YYYY-MM-DD)` 입니다. 링크가 든 캡션은 `<figcaption markdown="span">` 으로 씁니다. 캡처 시점(`MM:SS`)은 캡션에 쓰지 않습니다.
 
 ```markdown
 <figure markdown="span">
@@ -97,7 +97,7 @@ python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 또는 Lea
 | **T1** 세션 원문 | 그 세션의 영상 · 트랜스크립트 · 슬라이드 | 본문 전체 |
 | **T2** 카탈로그 | 제목 · 타입 · 토픽 · 태그 · 발표자 · 초록 · 공식 리소스 링크 | 메타데이터 · Resources |
 | **T3** Ignite 2026 공식 발표 | Book of News 2026, 공식 블로그 | `세션 외 보충` 블록 안 |
-| **T4** 공식 문서 | Microsoft Learn 등 | `세션 외 보충` 블록 안, 확인 일자 포함 |
+| **T4** 공식 문서 | Microsoft Learn 등 | 글: `세션 외 보충` 블록 안, 확인 일자 포함 · 이미지: Learn 문서의 그림만, 캡션에 문서 링크 · 확인 일자 |
 
 - **초록은 "다룰 예정", 말한 내용이 아닙니다.** 카탈로그의 AI 요약은 탐색용입니다.
 - **근거가 아닌 것**: 다른 이벤트(Build 2026, 이전 Ignite), 모델의 사전 지식, 추측, 제3자 블로그.
