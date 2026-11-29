@@ -31,7 +31,7 @@ last_updated: 2026-11-20
         <figcaption>▶ 영상 — 한 줄 설명</figcaption>
       </figure>
       <figcaption markdown="span">📰 공식 블로그 · [포스트 제목](https://azure.microsoft.com/en-us/blog/...) (2026-11-18)</figcaption>
-  - 세션 밖 "글" 정보는 `!!! supplement "세션 외 보충 · <출처>"` 블록 안에만. 공식 블로그 "이미지"는 캡션에 출처를 달면 본문 어디든 가능.
+  - 세션 밖 "글" 정보는 `!!! supplement "세션 외 보충 · <출처>"` 블록 안에만. 공식 블로그 · Microsoft Learn "이미지"는 캡션에 출처(문서 링크, Learn 은 확인 일자)를 달면 본문 어디든 가능.
   - 카탈로그 AI 요약(aiDescription)과 초록은 근거가 아니다.
   섹션 표시: [필수] 항상 / [권장] 내용 있으면 / [해당 시] 성격에 맞을 때만 (아니면 섹션 통째 삭제).
   session_type별 조합은 .github/copilot-instructions.md 참고. 헤딩 이름·순서 변경 금지.

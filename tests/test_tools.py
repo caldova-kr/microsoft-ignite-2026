@@ -264,7 +264,7 @@ def test_llm_text_drops_markup_but_keeps_meaning():
     out = llm_text(body)
     assert out.startswith("## TL;DR")
     assert "(이미지: 세 기둥 슬라이드 — ▶ 영상 2:21 — 세 기둥)" in out
-    assert "(이미지: 구조도 — 📘 Microsoft Learn · " in out and "(확인 2026-11-29))" in out
+    assert "(이미지: 구조도 — 📘 Microsoft Learn · 문서 (확인 2026-11-29))" in out
     assert "**세션 외 보충 · 블로그**\n[포스트](https://example.com)" in out
     assert "<!--" not in out and "{ ." not in out and "내부 메모" not in out
     assert "[버튼](a.md)\n" in out
