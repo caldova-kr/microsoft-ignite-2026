@@ -382,6 +382,7 @@ def test_figure_snippet_escapes_the_slide_title():
 
     snippet = figure_snippet("BRK1-x/a.jpg", 3, "A <b> & </figcaption>", at=11.2)
     assert "A &lt;b&gt; &amp; &lt;/figcaption&gt;" in snippet and snippet.count("</figcaption>") == 1
+    assert "#3" in snippet and "11.2" in snippet  # which slide, and which moment of its video
 
 
 def test_files_not_refreshed_are_reported(tmp_path):

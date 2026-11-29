@@ -1,6 +1,6 @@
 ---
 name: ignite-note-review
-description: Reviews pull requests in the Ignite 2026 session-notes repository against its sourcing and writing rules. Checks session-source evidence, supplement blocks, number interpretation, unsupported claims, GA/Preview status, image captions and leaks, diagram direction, duplication, generated files, and conflicts between authoring guides. Use when reviewing a PR that changes docs/sessions/*.md, note images or SVGs, the home page stories in docs/index.md, .github/copilot-instructions.md, AGENTS.md, .github/skills/**, docs/sessions/_TEMPLATE.md, or tests/**.
+description: Reviews pull requests in the Ignite 2026 session-notes repository against its sourcing and writing rules. Checks session-source evidence, supplement blocks, number interpretation, unsupported claims, GA/Preview status, image captions and leaks, diagram direction, duplication, generated files, and conflicts between authoring guides. Use when reviewing a PR that changes docs/sessions/*.md, note images or SVGs, the home page stories in docs/index.md, .github/copilot-instructions.md, AGENTS.md, .github/skills/**, docs/sessions/_TEMPLATE.md, tools/**, or tests/**.
 ---
 
 # Ignite 노트 PR 리뷰

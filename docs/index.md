@@ -108,8 +108,8 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 <p class="dg-pillar-label">세션에서 나온 이야기</p>
 
-- **대시보드는 초록색인데 답은 틀린 에이전트** 운영의 질문이 "Is it up?" 에서 "Is it right?" 으로 바뀌었습니다. TCS 는 Foundry 로 AKS 진단 에이전트의 토큰을 66% 줄이면서 평가 점수도 올렸습니다. [노트 읽기 →](sessions/BRK251-agents-production-observe-evaluate-optimize-foundry.md)
-- **프롬프트를 고쳤더니 정확도는 오르고 비용은 4배** Alaska Airlines 는 길어진 instruction 을 모델 학습으로 옮겨, 키노트 데모에서 정확도 97% 에 비용 98% 절감을 보여 줬습니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#alaska-airlines-foundry-eval)
+- **대시보드는 초록색인데 답은 틀린 에이전트** 운영의 질문이 "Is it up?" 에서 "Is it right?" 으로 바뀌었습니다. TCS 는 Foundry 로 AKS 진단 에이전트의 토큰을 66% 줄였습니다. [노트 읽기 →](sessions/BRK251-agents-production-observe-evaluate-optimize-foundry.md)
+- **프롬프트를 고쳤더니 정확도는 오르고 비용은 약 4배** Alaska Airlines 는 길어진 instruction 을 모델 학습으로 옮겼습니다. 키노트 데모(synthetic 정비 기록 150건 평가, 호스팅을 뺀 예시 추론 비용)에서 정확도 97%, 비용 98% 절감이 나왔습니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#alaska-airlines-foundry-eval)
 - **도구 1,180개를 붙여도 늘지 않는 컨텍스트** Foundry toolbox 의 tool search 를 켜면 541k tokens 가 15k 로 줄어듭니다. [노트 읽기 →](sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft.md)
 - **diff 밖 파일을 평균 84개 읽는 리뷰어** Copilot code review 는 연결된 issue 와 팀 규칙까지 읽고, 허용한 범위에서는 PR 을 승인합니다. [노트 읽기 →](sessions/BRK278-inside-copilot-code-review-from-context-approval.md)
 
@@ -145,7 +145,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 - **에이전트가 6만 개를 넘으면 생기는 일** AT&T 는 60,000개가 넘는 에이전트를 Agent 365 로 관리합니다. 데모에서 비용이 갑자기 오른 10건 중 3건은 사용량이 아니라 더 비싼 모델로 바뀐 것이 원인이었습니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#att-6-agent-365)
 - **자율 AI 공격 프레임워크로 Defender 환경을 공격해 보니** 한 보안 연구자의 ARTEX 테스트에서 탈취된 계정은 격리되고 디바이스는 고립됐습니다. 방어도 machine speed 여야 한다는 것이 Perception 의 출발점입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#artex-defender)
-- **지원 티켓에 숨은 지시 한 줄** prompt injection 에 속은 에이전트가 다른 고객의 정보까지 꺼냈고, Agent Grid 는 샌드박스 밖 네트워크 정책 규칙 하나로 그 호출을 막았습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md#agent-grid)
+- **지원 티켓에 숨은 지시 한 줄** 데모에서 prompt injection 에 속은 에이전트가 다른 고객의 정보까지 꺼냈고, Agent Grid 는 샌드박스 밖 네트워크 정책 규칙 하나로 그 호출을 막았습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md#agent-grid)
 
 </div>
 
@@ -178,7 +178,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <p class="dg-pillar-label">세션에서 나온 이야기</p>
 
 - **repo 하나에 에이전트 약 5,000개** 에이전트 때문에 push · commit · PR 이 급격히 늘자 GitHub 은 Git 아키텍처부터 다시 짜고 있고, 테스트에서 초당 7,200 writes 를 유지했습니다. 현재 처리량의 180배입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#intelligence-3-github-is-the-home-for-agents-github-azure)
-- **샌드박스 10,000개를 한꺼번에 띄우면** P50 2초가 나왔고 Mark Russinovich 는 "not good enough" 라고 했습니다. 미리 계산해 둔 약 198,000 토큰의 컨텍스트를 RDMA 로 가져와 첫 토큰까지 약 4초에 끊는 데모도 같은 세션에 있습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md)
+- **샌드박스 10,000개를 한꺼번에 띄우면** 데모에서 P50 2초가 나왔고 Mark Russinovich 는 "not good enough" 라고 했습니다. 미리 계산해 둔 약 198,000 토큰의 컨텍스트를 RDMA 로 가져와 첫 토큰까지 약 4초에 끊는 데모도 같은 세션에 있습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md)
 - **엔진은 PostgreSQL 그대로, 구조만 바꿔서 8배** Azure HorizonDB 는 compute 와 storage 를 완전히 나눴고, 같은 구성의 self-hosted PostgreSQL 과 비교한 HammerDB 워크로드에서 최대 8배가 나왔습니다. [노트 읽기 →](sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md)
 
 </div>

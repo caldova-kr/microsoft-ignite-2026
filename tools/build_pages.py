@@ -86,7 +86,8 @@ def inline_text(md: str) -> str:
     """Inline markdown (links, emphasis, attr lists) → plain text."""
     md = re.sub(r"\{\s*[.#:][^}\n]*\}", "", md)
     md = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", md)
-    return re.sub(r"[*_`]+", "", md).strip()
+    md = re.sub(r"[*`]+", "", md)
+    return re.sub(r"(?<!\w)_+|_+(?!\w)", "", md).strip()  # emphasis underscores only: keep snake_case names
 
 
 def note_preview(body: str, limit: int = 160) -> tuple[str, str]:
