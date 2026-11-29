@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 6 · 🔍 검토 중 1 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 926
+진행: ✅ 완료 7 · 🔍 검토 중 1 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 925
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -407,7 +407,7 @@
 | · | [BRK537](https://ignite.microsoft.com/en-US/sessions/BRK537) | From AI Ambition to Value at Scale | Frontier Transformation | 100 | AI, AI Security, Secure AI, AI Transformation | [▶](https://medius.microsoft.com/Embed/video-nc/b42c8ccd-71d7-4e83-8864-ce6f50e4263e) [🖼](https://medius.microsoft.com/video/asset/PPT/b42c8ccd-71d7-4e83-8864-ce6f50e4263e) 📝 |
 | · | [BRK538](https://ignite.microsoft.com/en-US/sessions/BRK538) | The AI Accessibility Flywheel: Ask, Act, Automate | Frontier Transformation, Agent Platform, Cloud & AI, Copilot | 200 | Accessibility, Agents, Copilot Chat, Microsoft Copilot … | [▶](https://medius.microsoft.com/Embed/video-nc/1ce828e7-3eda-4132-9e2a-0f2300a87f53) 📝 |
 | · | [BRK540](https://ignite.microsoft.com/en-US/sessions/BRK540) | Japan Wrap-up Session | Agent Platform, Microsoft IQ | 200 | AI, Security, Agents, Data governance … | [▶](https://medius.microsoft.com/Embed/video-nc/0c8b1616-745b-4596-ae2d-aaadb0b596f9) 📝 |
-| · | [BRK542](https://ignite.microsoft.com/en-US/sessions/BRK542) | Inside Azure with Mark Russinovich | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1) [🖼](https://medius.microsoft.com/video/asset/PPT/9441dc33-9528-43bf-b7de-14356d5a0df1) 📝 |
+| ✅ | [BRK542](https://ignite.microsoft.com/en-US/sessions/BRK542) | [Inside Azure with Mark Russinovich](../docs/sessions/BRK542-inside-azure-mark-russinovich.md) | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1) [🖼](https://medius.microsoft.com/video/asset/PPT/9441dc33-9528-43bf-b7de-14356d5a0df1) 📝 |
 | · | [BRK542O](https://ignite.microsoft.com/en-US/sessions/BRK542O) | Inside Azure with Mark Russinovich (Overflow Viewing) | Cloud & AI | 300 |  |  |
 | · | [BRK543](https://ignite.microsoft.com/en-US/sessions/BRK543) | Scott and Mark learn to... live again | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/85dfc791-fe0b-4818-b657-606473a800b9) 📝 |
 | · | [BRK546](https://ignite.microsoft.com/en-US/sessions/BRK546) | From Market Signals to Trusted Intelligence: LSEG's AI Architecture | Data | 300 | Customer | [▶](https://medius.microsoft.com/Embed/video-nc/4e3c4555-764a-4e70-bbd0-f840e8399bb5) [🖼](https://medius.microsoft.com/video/asset/PPT/4e3c4555-764a-4e70-bbd0-f840e8399bb5) 📝 |

@@ -12,7 +12,7 @@ hide:
 
 # 세션 노트
 
-Ignite 2026 세션 1426개 중 **7개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
+Ignite 2026 세션 1426개 중 **8개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
 
 </div>
 
@@ -35,7 +35,8 @@ Ignite 2026 세션 1426개 중 **7개** 정리됨. 전체 목록과 필터는 [�
 
 | Code | Title | Type | 상태 | Updated |
 |---|---|---|:-:|---|
-| `BRK417` | [Scale operations, not toil, with your AI SRE teammate](BRK417-scale-operations-not-toil-ai-sre-teammate.md) | Breakout | 🔍 검토 중 | 2026-11-29 |
+| `BRK417` | [Scale operations, not toil, with your AI SRE teammate](BRK417-scale-operations-not-toil-ai-sre-teammate.md) | Breakout | 🔍 검토 중 | 2026-11-30 |
+| `BRK542` | [Inside Azure with Mark Russinovich](BRK542-inside-azure-mark-russinovich.md) | Breakout | ✅ 완료 | 2026-11-29 |
 
 ## Data
 
