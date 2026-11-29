@@ -111,6 +111,8 @@ nav:
           - "BRK542 — Inside Azure with Mark Russinovich": sessions/BRK542-inside-azure-mark-russinovich.md
       - "Data":
           - "BRK361 — Azure HorizonDB: Deep dive into architecture and internals": sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md
+      - "Security":
+          - "INV642 — Observability at every layer for every role": sessions/INV642-observability-every-layer-every-role.md
   - 사이트 안내:
       - 사이트 기술: site.md
       - Agent 구조: agent.md

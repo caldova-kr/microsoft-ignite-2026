@@ -12,7 +12,7 @@ hide:
 
 # 세션 노트
 
-Ignite 2026 세션 1426개 중 **7개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
+Ignite 2026 세션 1426개 중 **8개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
 
 </div>
 
@@ -42,3 +42,9 @@ Ignite 2026 세션 1426개 중 **7개** 정리됨. 전체 목록과 필터는 [�
 | Code | Title | Type | 상태 | Updated |
 |---|---|---|:-:|---|
 | `BRK361` | [Azure HorizonDB: Deep dive into architecture and internals](BRK361-azure-horizondb-deep-dive-into-architecture-internals.md) | Breakout | ✅ 완료 | 2026-11-29 |
+
+## Security
+
+| Code | Title | Type | 상태 | Updated |
+|---|---|---|:-:|---|
+| `INV642` | [Observability at every layer for every role](INV642-observability-every-layer-every-role.md) | Innovation Session | 🔍 검토 중 | 2026-11-30 |
