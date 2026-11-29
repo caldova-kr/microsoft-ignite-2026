@@ -11,13 +11,16 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-
 source_basis: ["catalog", "slides", "video"]
 description: "Azure SRE Agent에 반복 장애 조사를 맡기는 세 가지 방식과 운영자 승인·실행 권한의 경계, InEight의 조사 기록 재사용 사례를 정리한다."
 tags: ["azure-sre-agent", "sre", "operations", "agent-365", "multi-cloud", "security", "customer-case"]
-status: "review"
+status: "done"
 last_updated: 2026-11-30
 ---
 
 <!-- 범위: 운영자·아키텍트 관점의 반복 조사 위임, InEight의 지식 재사용, 세 가지 운영 모드와 Ignite 기능, 실행 경계와 감사, Moonshot Fest 예매 대기 기능 복구 / 제외: 전체 기능·고객 성과 나열, 가격, 공격 재현 / 구성: 위임 판단 → 고객 사례 → 운영 모드·발표 기능 → 아키텍처 → 데모 -->
 
 # [BRK417] 장애 대응, AI에게 어디까지 맡길 수 있을까? — Ignite 2026에서 본 Azure SRE Agent
+
+`Breakout` · `L200` · Cloud & AI · 45 min · Speakers: Nir Mashkowski, Sanchit Mehta, Babji Talluri
+{ .dg-factsheet }
 
 ## TL;DR
 
@@ -59,10 +62,11 @@ Microsoft 내부의 동일 유형 인시던트 비교에서 완화 시간 중앙
 
 | 항목 | 상태 | 설명 |
 |---|---|---|
-| 협업 | Teams·A2A: Public Preview<br>Slack: Private Preview | 대화 스레드에서 함께 조사하고, 다른 팀의 확인이 필요하면 A2A로 그 팀 에이전트에 요청한다. |
-| 멀티클라우드 조사 | Public Preview | Azure뿐 아니라 AWS와 Google Cloud(GCP)의 워크로드도 조사할 수 있다. |
-| 관리 | Entra Agent ID·CMK: Public Preview<br>Agent 365: 관리 연계 | 에이전트 ID를 조직 관리와 연결한다. CMK(고객 관리형 키)로 영구 저장되는 고객 데이터를 암호화할 수 있다. |
-| 접근·트리거 | Azure Container Apps·이벤트 트리거: Public Preview<br>Azure Managed Grafana: Public Preview, 발표 당시 이미 제공 | Azure Container Apps 포털과 Grafana 대시보드에서 에이전트에 접근한다. Azure DevOps(ADO), GitHub, Outlook, Teams 이벤트로 대응 절차를 시작할 수 있다. |
+| 협업 · [Teams 및 A2A](https://techcommunity.microsoft.com/blog/appsonazureblog/beyond-the-pilot-scaling-azure-sre-agent-across-your-enterprise/4573349) | Public Preview | Teams 스레드에서 함께 조사하고, 다른 팀의 확인이 필요하면 A2A로 그 팀 에이전트에 요청한다. |
+| 협업 · [Slack](https://techcommunity.microsoft.com/blog/appsonazureblog/beyond-the-pilot-scaling-azure-sre-agent-across-your-enterprise/4573349) | Private Preview | Slack에서 에이전트와 협업한다. |
+| [멀티클라우드 조사](https://techcommunity.microsoft.com/blog/AppsonAzureBlog/azure-sre-agent-now-natively-supports-aws-and-google-cloud/4569556) | Public Preview | Azure뿐 아니라 AWS와 Google Cloud(GCP)의 워크로드도 조사할 수 있다. |
+| 관리 · [Entra Agent ID](https://learn.microsoft.com/en-us/azure/sre-agent/agent-identity)와 CMK | Public Preview | 에이전트 ID를 조직 관리와 연결한다. CMK(고객 관리형 키)로 영구 저장되는 고객 데이터를 암호화할 수 있다. |
+| [접근·트리거](https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607) | Public Preview | Azure Container Apps 포털과 [Azure Managed Grafana](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-integrate-with-sre-agent)에서 에이전트에 접근한다. Grafana 연동은 발표 당시 이미 제공 중이었다. Azure DevOps(ADO), GitHub, Outlook, Teams 이벤트로 대응 절차를 시작할 수 있다. |
 
 !!! supplement "세션 외 보충 · Apps on Azure Blog (확인 2026-11-29)"
     [Ignite 2026 공식 발표 글](https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607)도 Grafana를 Public Preview로 표기한다. 발표 당시 이미 접근할 수 있었다는 설명이 GA를 뜻하지는 않는다.
@@ -107,7 +111,7 @@ Microsoft 내부의 동일 유형 인시던트 비교에서 완화 시간 중앙
 
 ## Caveats & open questions
 
-- **GA 일정**: Azure Managed Grafana 연동을 포함한 Preview 기능의 GA 일정은 미언급이다.
+- **GA 일정**: Azure Managed Grafana 연동을 포함한 Preview 기능의 GA 일정은 아직 공개되지 않음.
 
 ## Resources
 

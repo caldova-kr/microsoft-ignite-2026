@@ -602,7 +602,7 @@ Azure HorizonDB 와 **같은 아키텍처**를 쓰지만, vCore 를 정하고 �
 
 - URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/
 - Session: BRK417 · Breakout · Nir Mashkowski, Sanchit Mehta, Babji Talluri · https://ignite.microsoft.com/en-US/sessions/BRK417
-- Status: review · Sources: catalog, slides, video · Updated: 2026-11-30
+- Status: done · Sources: catalog, slides, video · Updated: 2026-11-30
 
 ## TL;DR
 
@@ -638,10 +638,11 @@ Microsoft 내부의 동일 유형 인시던트 비교에서 완화 시간 중앙
 
 | 항목 | 상태 | 설명 |
 |---|---|---|
-| 협업 | Teams·A2A: Public Preview<br>Slack: Private Preview | 대화 스레드에서 함께 조사하고, 다른 팀의 확인이 필요하면 A2A로 그 팀 에이전트에 요청한다. |
-| 멀티클라우드 조사 | Public Preview | Azure뿐 아니라 AWS와 Google Cloud(GCP)의 워크로드도 조사할 수 있다. |
-| 관리 | Entra Agent ID·CMK: Public Preview<br>Agent 365: 관리 연계 | 에이전트 ID를 조직 관리와 연결한다. CMK(고객 관리형 키)로 영구 저장되는 고객 데이터를 암호화할 수 있다. |
-| 접근·트리거 | Azure Container Apps·이벤트 트리거: Public Preview<br>Azure Managed Grafana: Public Preview, 발표 당시 이미 제공 | Azure Container Apps 포털과 Grafana 대시보드에서 에이전트에 접근한다. Azure DevOps(ADO), GitHub, Outlook, Teams 이벤트로 대응 절차를 시작할 수 있다. |
+| 협업 · [Teams 및 A2A](https://techcommunity.microsoft.com/blog/appsonazureblog/beyond-the-pilot-scaling-azure-sre-agent-across-your-enterprise/4573349) | Public Preview | Teams 스레드에서 함께 조사하고, 다른 팀의 확인이 필요하면 A2A로 그 팀 에이전트에 요청한다. |
+| 협업 · [Slack](https://techcommunity.microsoft.com/blog/appsonazureblog/beyond-the-pilot-scaling-azure-sre-agent-across-your-enterprise/4573349) | Private Preview | Slack에서 에이전트와 협업한다. |
+| [멀티클라우드 조사](https://techcommunity.microsoft.com/blog/AppsonAzureBlog/azure-sre-agent-now-natively-supports-aws-and-google-cloud/4569556) | Public Preview | Azure뿐 아니라 AWS와 Google Cloud(GCP)의 워크로드도 조사할 수 있다. |
+| 관리 · [Entra Agent ID](https://learn.microsoft.com/en-us/azure/sre-agent/agent-identity)와 CMK | Public Preview | 에이전트 ID를 조직 관리와 연결한다. CMK(고객 관리형 키)로 영구 저장되는 고객 데이터를 암호화할 수 있다. |
+| [접근·트리거](https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607) | Public Preview | Azure Container Apps 포털과 [Azure Managed Grafana](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-integrate-with-sre-agent)에서 에이전트에 접근한다. Grafana 연동은 발표 당시 이미 제공 중이었다. Azure DevOps(ADO), GitHub, Outlook, Teams 이벤트로 대응 절차를 시작할 수 있다. |
 
 **세션 외 보충 · Apps on Azure Blog (확인 2026-11-29)**
 [Ignite 2026 공식 발표 글](https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607)도 Grafana를 Public Preview로 표기한다. 발표 당시 이미 접근할 수 있었다는 설명이 GA를 뜻하지는 않는다.
@@ -674,7 +675,7 @@ Microsoft 내부의 동일 유형 인시던트 비교에서 완화 시간 중앙
 
 ## Caveats & open questions
 
-- **GA 일정**: Azure Managed Grafana 연동을 포함한 Preview 기능의 GA 일정은 미언급이다.
+- **GA 일정**: Azure Managed Grafana 연동을 포함한 Preview 기능의 GA 일정은 아직 공개되지 않음.
 
 ## Resources
 
