@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-
 source_basis: ["catalog", "video"]
 description: "Copilot code review 가 diff 밖 컨텍스트(연결 issue · skills · Dreaming · 다른 repo · MCP)를 읽고, 여러 에이전트로 리뷰한 뒤 verdict 와 승인까지 내는 방법."
 tags: ["github-copilot", "code-review", "agents", "governance"]
-status: "review"
+status: "done"
 last_updated: 2026-11-29
 ---
 
