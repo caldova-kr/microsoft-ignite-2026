@@ -45,6 +45,8 @@ gh issue create --label session --title "[BRK220] <카탈로그 제목>" --body 
 
 한 번에 이슈 하나를 진행합니다. 담당자와 열려 있는 PR을 확인하고, 최신 `main`을 기준으로 세션별 브랜치를 만듭니다. 다른 세션의 작업 중 변경은 새 브랜치에 섞지 않습니다.
 
+아래 명령의 `python` 이 없는 환경(macOS 등)에서는 모두 `python3` 로 바꿔 씁니다(`python3 -m pip install -r requirements.txt`, `python3 tools/…`).
+
 ```bash
 git fetch origin main
 git switch -c note/BRK220 origin/main
@@ -81,6 +83,8 @@ python tools/capture_slide.py BRK220 12 agent-architecture                # 슬�
 python tools/capture_slide.py BRK220 30 demo-result --at 11.2             # 영상이 삽입된 슬라이드는 그 영상의 11.2초 장면
 python tools/capture_frame.py BRK220 18:40 agent-architecture             # 영상 18:40 프레임 → 노트 폴더
 python tools/capture_frame.py BRK220 18:40 agent-architecture --crop 1200:675:200:100   # ID 가 보이면 잘라내기
+python tools/capture_frame.py BRK220 --sheet 13:00-20:00                 # 10초 간격 콘택트 시트 → .cache (캡처할 시점 고르기)
+python tools/capture_frame.py BRK220 18:40 demo --slide-area             # 발표자 카메라 옆 슬라이드 영역만 원본 해상도로
 python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 또는 Learn 문서 URL> --image <이미지 URL> --name foundry-overview
 ```
 

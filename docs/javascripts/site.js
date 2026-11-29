@@ -193,7 +193,29 @@
     }
   });
 
+  // Material doesn't switch content tabs for anchors inside a hidden tab (e.g. TOC links), so open that tab first.
+  function revealHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    var block = target && target.closest(".tabbed-block");
+    if (!block) return;
+    var set = block.closest(".tabbed-set");
+    var idx = Array.prototype.indexOf.call(block.parentElement.children, block);
+    var input = set.querySelectorAll(":scope > input")[idx];
+    if (input && !input.checked) {
+      input.checked = true;
+      input.dispatchEvent(new Event("change"));
+    }
+    target.scrollIntoView();
+  }
+  window.addEventListener("hashchange", revealHash);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) setTimeout(revealHash, 0);
+  });
+
   function boot() {
+    revealHash();
     var article = document.querySelector(".md-content__inner");
     if (!article) return;
     if (article.querySelector(".dg-factsheet")) {

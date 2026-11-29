@@ -26,7 +26,7 @@ SOURCE_BASIS = {"catalog", "video", "transcript", "slides", "resources"}
 PRIMARY_BASIS = {"video", "transcript", "slides"}
 OTHER_EVENT = re.compile(r"build\.microsoft\.com|\bBuild 20\d\d\b|\bIgnite 20(?!26)\d\d\b")
 MARKETING = re.compile(r"\b(revolutionary|game[- ]changing|seamless(ly)?|cutting[- ]edge|best[- ]in[- ]class)\b", re.I)
-SUPPLEMENT = re.compile(r'^!!! \w+ "세션 외 보충', re.M)
+SUPPLEMENT = re.compile(r'^( *)!!! \w+ "세션 외 보충', re.M)
 SESSION_LINK = re.compile(r"https://ignite\.microsoft\.com/en-US/sessions/([A-Z0-9-]+)")
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)[^)]*\)")
@@ -75,14 +75,15 @@ def check_images(path: Path, body: str, status: str) -> tuple[list[str], list[st
 
 def strip_supplements(body: str) -> str:
     """Drop `!!! ... "세션 외 보충"` admonitions (header + indented block) before other-event checks."""
-    out, skipping = [], False
+    out, block_indent = [], None
     for line in body.splitlines():
-        if SUPPLEMENT.match(line):
-            skipping = True
+        m = SUPPLEMENT.match(line)
+        if m:
+            block_indent = " " * (len(m.group(1)) + 4)  # also inside content tabs
             continue
-        if skipping and (line.startswith("    ") or not line.strip()):
+        if block_indent is not None and (line.startswith(block_indent) or not line.strip()):
             continue
-        skipping = False
+        block_indent = None
         out.append(line)
     return "\n".join(out)
 

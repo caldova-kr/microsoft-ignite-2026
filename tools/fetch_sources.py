@@ -33,6 +33,7 @@ UA = {"User-Agent": "Mozilla/5.0 (ignite-2026-notes source fetch)"}
 RAW_LINKS = {"video": "onDemand", "transcript": "captionFileLink", "slides": "slideDeck"}
 CUE = re.compile(r"(?:(\d+):)?(\d\d):(\d\d)[.,]\d+[ \t]+-->[ \t]+")
 EVIDENCE = ("transcript.txt", "slides.pptx", "slides.md")
+OLE_MAGIC = bytes.fromhex("d0cf11e0a1b11ae1")  # protected Office files are OLE containers, not zip
 
 
 def get(url: str) -> bytes:
@@ -173,7 +174,12 @@ def main() -> None:
                     write_slides_text(out)
                     got.append("slides.md")
                 except Exception as exc:  # noqa: BLE001
-                    print(f"[{code}] slides.pptx saved, but its text could not be read (no slides.md): {exc}", file=sys.stderr)
+                    if (out / "slides.pptx").read_bytes()[:8] == OLE_MAGIC:
+                        print(f"[{code}] slides.pptx is protected (IRM) — do not unlock it. Ask the contributor for an unprotected "
+                              f"copy and save it as {out.relative_to(CACHE_DIR.parent)}/slides.pptx, or capture slides from the "
+                              f"video with tools/capture_frame.py --slide-area", file=sys.stderr)
+                    else:
+                        print(f"[{code}] slides.pptx saved, but its text could not be read (no slides.md): {exc}", file=sys.stderr)
         print(f"[{code}] {out.relative_to(CACHE_DIR.parent)}: {', '.join(got)}"
               + ("" if link["video"] else "  (no on-demand video yet)"))
         kept = kept_from_earlier_run(out, {label.split()[0] for label in got})

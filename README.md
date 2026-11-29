@@ -35,6 +35,8 @@ Microsoft Ignite 2026(2026-11-17 ~ 20, San Francisco) 세션을 **세션 원문 
 
 ## Quick start
 
+명령의 `python` 은 환경에 따라 `python3` 입니다(macOS 등). 영상 캡처에는 ffmpeg, 슬라이드 내보내기에는 PowerPoint(Windows) 또는 LibreOffice + poppler(`pdftoppm`)가 필요합니다.
+
 ```bash
 pip install -r requirements.txt
 python tools/fetch_catalog.py            # 카탈로그 재수집 (선택 — 매일 자동 갱신됨)
