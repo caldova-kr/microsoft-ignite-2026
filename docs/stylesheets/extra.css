@@ -218,11 +218,13 @@ body {
   line-height: 1.5;
 }
 
-.md-nav--primary .md-nav__link:hover {
+.md-nav--primary .md-nav__link:hover,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:hover {
   color: var(--dg-text);
 }
 
-.md-nav--primary .md-nav__link--active {
+.md-nav--primary .md-nav__link--active,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link--active {
   color: var(--dg-text);
   border-inline-start-color: var(--dg-text);
 }
@@ -318,6 +320,17 @@ body {
 
 .md-typeset a {
   text-underline-offset: 0.2em;
+}
+
+/* links in running text: the link colour is close to the body colour, so keep a light underline */
+.md-typeset :is(p, li, td, figcaption) a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.md-typeset :is(p, li, td, figcaption) a:not([class]):hover {
+  text-decoration-color: currentColor;
 }
 
 .md-typeset a:focus-visible,
