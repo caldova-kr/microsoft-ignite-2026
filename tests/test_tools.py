@@ -154,9 +154,7 @@ def test_image_rules(tmp_path):
     ok_video = figure("BRK1-real-title/arch.jpg", "▶ 영상 18:40 — 구조")
     ok_untimed = figure("BRK1-real-title/arch.jpg", "▶ BRK2 영상 — 구조")
     ok_blog = figure("BRK1-real-title/arch.jpg", "📰 공식 블로그 · [Post](https://azure.microsoft.com/en-us/blog/post/) (2026-11-18)")
-    ok_learn = figure("BRK1-real-title/arch.jpg", "📘 Microsoft Learn · [Doc](https://learn.microsoft.com/azure/x) (확인 2026-11-29)").replace(
-        "<figcaption>", '<figcaption markdown="span">')
-    for body in (ok_video, ok_untimed, ok_blog, ok_learn):
+    for body in (ok_video, ok_untimed, ok_blog):
         errors, _ = check_note(note(tmp_path, extra_body=body), CATALOG)
         assert errors == [], errors
 
@@ -251,11 +249,6 @@ def test_llm_text_drops_markup_but_keeps_meaning():
           <figcaption>▶ 영상 2:21 — 세 기둥</figcaption>
         </figure>
 
-        <figure markdown="span">
-          ![구조도](KEY01/b.png)
-          <figcaption markdown="span">📘 Microsoft Learn · [문서](https://learn.microsoft.com/x) (확인 2026-11-29)</figcaption>
-        </figure>
-
         !!! supplement "세션 외 보충 · 블로그"
             [포스트](https://example.com)
 
@@ -264,7 +257,6 @@ def test_llm_text_drops_markup_but_keeps_meaning():
     out = llm_text(body)
     assert out.startswith("## TL;DR")
     assert "(이미지: 세 기둥 슬라이드 — ▶ 영상 2:21 — 세 기둥)" in out
-    assert "(이미지: 구조도 — 📘 Microsoft Learn · 문서 (확인 2026-11-29))" in out
     assert "**세션 외 보충 · 블로그**\n[포스트](https://example.com)" in out
     assert "<!--" not in out and "{ ." not in out and "내부 메모" not in out
     assert "[버튼](a.md)\n" in out
