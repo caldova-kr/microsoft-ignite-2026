@@ -362,7 +362,7 @@ def llm_text(body: str) -> str:
 
     def figure(m: re.Match) -> str:
         alt = re.search(r"!\[([^\]]*)\]", m.group(0))
-        cap = re.search(r"<figcaption>(.*?)</figcaption>", m.group(0), re.S)
+        cap = re.search(r"<figcaption(?:\s[^>]*)?>(.*?)</figcaption>", m.group(0), re.S)
         bits = [b for b in ((alt.group(1) if alt else ""), (plain(cap.group(1)) if cap else "")) if b]
         return f"(이미지: {' — '.join(bits)})" if bits else ""
 

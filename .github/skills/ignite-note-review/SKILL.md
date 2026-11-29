@@ -10,7 +10,7 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 ## 용어
 
 - **세션 원문**: 그 세션의 영상 · 트랜스크립트 · 슬라이드. 노트 본문의 유일한 근거입니다.
-- **supplement 블록**: `!!! supplement "세션 외 보충 · <출처>"`. Microsoft Learn · 공식 블로그 · 제품 조회에서 온 **글**(사실 · 수치 · 상태)은 이 안에만 둡니다. 공식 블로그 **이미지**는 출처 캡션이 있으면 본문 어디든 둘 수 있습니다.
+- **supplement 블록**: `!!! supplement "세션 외 보충 · <출처>"`. Microsoft Learn · 공식 블로그 · 제품 조회에서 온 **글**(사실 · 수치 · 상태)은 이 안에만 둡니다. 공식 블로그 · Microsoft Learn **이미지**는 출처 캡션(문서 링크, Learn 은 확인 일자)이 있으면 본문 어디든 둘 수 있습니다.
 
 ## 리뷰 workflow
 

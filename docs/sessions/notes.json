@@ -121,5 +121,26 @@
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589",
   "y": "Keynote"
+ },
+ "THR859": {
+  "d": 25,
+  "ds": "Foundry toolbox 의 Ignite 업데이트 — skill · A2A · Web IQ 웹 검색 · 브라우저 자동화 GA/Preview, tool search, GitHub Copilot 설치, Azure Policy 도구 거버넌스.",
+  "k": "",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Glenn Condron"
+  ],
+  "sb": [
+   "catalog",
+   "video"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/THR859",
+  "up": "2026-11-29",
+  "v": "https://medius.microsoft.com/Embed/video-nc/b6a56d3c-069b-411c-994d-247d0e0847f3",
+  "y": "Theater"
  }
 }

@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
-    NOTE_STATUSES, is_official_url, OPTIONAL_SECTIONS_BY_TYPE, REQUIRED_SECTIONS, ROOT, SECTION_ORDER, TRIAGE_STATUSES,
+    NOTE_STATUSES, is_image_source_url, OPTIONAL_SECTIONS_BY_TYPE, REQUIRED_SECTIONS, ROOT, SECTION_ORDER, TRIAGE_STATUSES,
     catalog_index, load_triage, note_code, note_files, parse_note,
 )
 
@@ -31,7 +31,7 @@ SESSION_LINK = re.compile(r"https://ignite\.microsoft\.com/en-US/sessions/([A-Z0
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)[^)]*\)")
 FIGURE = re.compile(r"<figure\b[^>]*>(.*?)</figure>", re.S)
-CAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
+CAPTION = re.compile(r"<figcaption(?:\s[^>]*)?>(.*?)</figcaption>", re.S)
 T1_CAPTION = re.compile(r"▶\s*(?:[A-Z]+\d+\s+)?(영상|video)|(영상|video)\s*\d{1,2}:\d{2}|슬라이드\s*#?\d+|slide\s*#?\d+", re.I)
 LINK = re.compile(r"\]\((https://[^)\s]+)\)|<(https://[^>\s]+)>")
 MAX_IMAGE_KB = 1024
@@ -66,8 +66,8 @@ def check_images(path: Path, body: str, status: str) -> tuple[list[str], list[st
                 errors.append(f"figure without <figcaption> source: {src}")
             elif not T1_CAPTION.search(caption):
                 links = [a or b for a, b in LINK.findall(caption)]
-                if not any(is_official_url(u) for u in links):
-                    errors.append(f"caption must cite '▶ 영상' / '슬라이드 #N' or link an official Microsoft blog post: {src}")
+                if not any(is_image_source_url(u) for u in links):
+                    errors.append(f"caption must cite '▶ 영상' / '슬라이드 #N' or link an official Microsoft blog post / Microsoft Learn doc: {src}")
     if status in ("review", "done") and count == 0:
         warnings.append("no images — export key slides (tools/capture_slide.py), capture frames (tools/capture_frame.py) or use official blog images")
     return errors, warnings

@@ -59,6 +59,22 @@ def is_official_url(url: str) -> bool:
     # www.microsoft.com hosts many things; only its blogs count (e.g. /en-us/security/blog/, /en-us/microsoft-365/blog/).
     return u.hostname != "www.microsoft.com" or "/blog" in u.path
 
+
+# Microsoft Learn product docs — their diagrams may also be reused, with the doc linked in the caption.
+LEARN_DOMAINS = ("learn.microsoft.com",)
+
+
+def is_learn_url(url: str) -> bool:
+    from urllib.parse import urlparse
+
+    u = urlparse(url)
+    return u.scheme == "https" and u.hostname in LEARN_DOMAINS
+
+
+def is_image_source_url(url: str) -> bool:
+    """Pages whose images a note may reuse: official announcement posts or Microsoft Learn docs."""
+    return is_official_url(url) or is_learn_url(url)
+
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 

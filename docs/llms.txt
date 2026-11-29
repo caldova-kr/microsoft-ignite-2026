@@ -11,6 +11,7 @@
 - [BRK278 — Inside Copilot code review: From context to approval](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK278-inside-copilot-code-review-from-context-approval/): Copilot code review 가 diff 밖 컨텍스트(연결 issue · skills · Dreaming · 다른 repo · MCP)를 읽고, 여러 에이전트로 리뷰한 뒤 verdict 와 승인까지 내는 방법. (Breakout · status done · 근거 catalog, video · 2026-11-29)
 - [BRK361 — Azure HorizonDB: Deep dive into architecture and internals](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/): Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로. (Breakout · status done · 근거 catalog, video · 2026-11-29)
 - [KEY01 — Microsoft Ignite opening keynote](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/): Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제. (Keynote · status done · 근거 catalog, transcript, video · 2026-11-29)
+- [THR859 — One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/): Foundry toolbox 의 Ignite 업데이트 — skill · A2A · Web IQ 웹 검색 · 브라우저 자동화 GA/Preview, tool search, GitHub Copilot 설치, Azure Policy 도구 거버넌스. (Theater · status done · 근거 catalog, video · 2026-11-29)
 
 ## Catalog
 

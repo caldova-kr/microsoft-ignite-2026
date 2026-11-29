@@ -136,7 +136,7 @@ Jay Parikh 는 에이전트 플랫폼을 이렇게 정리했습니다: **"GitHub
 
 <figure markdown="span">
   ![HorizonDB 로고 아래 Azure HorizonDB 는 Generally available, Fabric HorizonDB 는 Public preview 로 표시된 배너](KEY01-microsoft-ignite-opening-keynote/horizondb-blog-hero.jpg)
-  <figcaption>📰 공식 블로그 · [HorizonDB: PostgreSQL for enterprises, developers, and agents on Azure and Fabric](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) (2026-11-17)</figcaption>
+  <figcaption markdown="span">📰 공식 블로그 · [HorizonDB: PostgreSQL for enterprises, developers, and agents on Azure and Fabric](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) (2026-11-17)</figcaption>
 </figure>
 
 !!! ga "GA"

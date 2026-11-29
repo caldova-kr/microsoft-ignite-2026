@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 5 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 928
+진행: ✅ 완료 6 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 927
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -526,7 +526,7 @@
 | · | [THR856](https://ignite.microsoft.com/en-US/sessions/THR856) | Mission Forward: Take Another Look at Copilot for U.S. Government | Copilot | 200 | Copilot Chat, Microsoft Copilot, Microsoft 365 | [▶](https://medius.microsoft.com/Embed/video-nc/8682b6dc-e0de-428e-a530-f32bea175888) 📝 |
 | · | [THR857](https://ignite.microsoft.com/en-US/sessions/THR857) | Secure, Govern, and Scale: Protecting AI Agents with Microsoft Agent 365 | Copilot | 200 | AI Security, Agents, Microsoft Agent 365 | [▶](https://medius.microsoft.com/Embed/video-nc/a954f454-555f-40da-8c3f-baa30f2aac27) 📝 |
 | · | [THR858](https://ignite.microsoft.com/en-US/sessions/THR858) | Driving business innovation with Copilot, Work IQ, and Power Platform | Microsoft IQ | 300 |  |  |
-| · | [THR859](https://ignite.microsoft.com/en-US/sessions/THR859) | One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/b6a56d3c-069b-411c-994d-247d0e0847f3) 📝 |
+| ✅ | [THR859](https://ignite.microsoft.com/en-US/sessions/THR859) | [One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry](../docs/sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft.md) | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/b6a56d3c-069b-411c-994d-247d0e0847f3) 📝 |
 | · | [THR860](https://ignite.microsoft.com/en-US/sessions/THR860) | Make every agent better: The continuous optimization loop | Agent Platform | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/7343c029-7538-4f4f-bf3b-7c9176aacc0e) 📝 |
 | · | [THR861](https://ignite.microsoft.com/en-US/sessions/THR861) | Frontier open models, production-ready: Fireworks on Foundry | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/62b2ef8d-486e-4553-aa44-8ab9e3b03f18) 📝 |
 | · | [THR862](https://ignite.microsoft.com/en-US/sessions/THR862) | Prompt caching at scale: Build faster, more efficient AI applications | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/b1fafd95-b763-4660-891f-3e2ceed63c36) 📝 |
