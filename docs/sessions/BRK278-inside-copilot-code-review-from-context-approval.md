@@ -94,8 +94,8 @@ last_updated: 2026-11-29
     AI secret scanning — "the secret scanning that we're launching today is in public preview."
 
 <figure markdown="span">
-  ![It flags possible secrets on the lines you changed 슬라이드. 데모 repo 의 SCOREBOARD_KEY 값이 들어간 줄에 "Possible secret in code" High 코멘트가 달리고, 코멘트 끝에 secret-scanning agent 가 표시됨](BRK278-inside-copilot-code-review-from-context-approval/secret-scanning.jpg)
-  <figcaption>▶ 영상 15:15 — It flags possible secrets on the lines you changed (데모 repo)</figcaption>
+  ![It flags possible secrets on the lines you changed 슬라이드. 데모 repo 의 SCOREBOARD_KEY 값(노트에서 가림)이 들어간 줄에 "Possible secret in code" High 코멘트가 달리고, 코멘트 끝에 secret-scanning agent 가 표시됨](BRK278-inside-copilot-code-review-from-context-approval/secret-scanning.jpg)
+  <figcaption>▶ 영상 15:15 — It flags possible secrets on the lines you changed (데모 repo, 키 값은 가림)</figcaption>
 </figure>
 
 PR 에서 바뀐 줄에 들어간 비밀 정보를 **일반 리뷰 코멘트처럼** 짚어 줍니다. 리뷰 구조 안의 별도 pass 로 돌고, 자체 AI classifier 모델을 씁니다. 필요할 때 켜는 선택 기능이고, 코멘트 끝에 secret-scanning 에이전트가 찾은 것이라고 표시됩니다.
