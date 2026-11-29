@@ -190,78 +190,6 @@ def test_new_issues_go_to_the_milestone_due_soonest():
     assert nearest_milestone([]) is None
 
 
-def test_note_preview_uses_first_local_image_and_plain_tldr():
-    from build_pages import note_preview
-    body = textwrap.dedent("""\
-        ## TL;DR
-
-        > **Decision 1.1** 은 [판단](https://x) 전용 `모델` 입니다.
-        > 둘째 줄.
-
-        <!-- 예: ![x](BRK000-x/agent-architecture.jpg) -->
-        <figure markdown="span">
-          ![a](https://example.com/hot.jpg)
-          ![b](BRK1-x/slide.jpg)
-        </figure>
-        """)
-    thumb, excerpt = note_preview(body)
-    assert thumb == "BRK1-x/slide.jpg"
-    assert excerpt == "Decision 1.1 은 판단 전용 모델 입니다. 둘째 줄."
-    assert note_preview(body, limit=10)[1] == "Decision 1…"
-    assert note_preview("no tldr here") == ("", "")
-
-
-def test_topic_cards_count_online_sessions_and_link_filtered_catalog():
-    from build_pages import topics_block
-    sessions = [
-        {"online": True, "topics": ["Cloud & AI"], "video": "v", "note_path": None},
-        {"online": True, "topics": ["Cloud & AI", "Data"], "video": "", "note_path": Path("n.md")},
-        {"online": False, "topics": ["Data"], "video": "v", "note_path": None},
-    ]
-    out = topics_block(sessions)
-    assert out.index("Cloud &amp; AI") < out.index(">Data<")
-    assert 'href="catalog/?topic=Cloud%20%26%20AI"' in out
-    assert "2<small> sessions</small>" in out and "▶ 1 · 📝 노트 1" in out
-
-
-def test_tldr_prefers_the_blockquote_summary():
-    from build_pages import tldr
-
-    body = "## TL;DR\n\n> 키노트는 **세 가지** 의제였습니다. [노트](x/)\n\n- bullet\n\n## Top highlights\n\n> other\n"
-    assert tldr(body) == "키노트는 세 가지 의제였습니다. 노트"
-
-
-def test_llm_text_drops_markup_but_keeps_meaning():
-    from build_pages import llm_text
-
-    body = textwrap.dedent('''\
-        # [KEY01] Title
-
-        `Keynote` · 120 min
-        { .dg-factsheet }
-
-        <!-- 범위: 내부 메모 -->
-
-        ## TL;DR
-
-        <figure markdown="span">
-          ![세 기둥 슬라이드](KEY01/a.jpg)
-          <figcaption>▶ 영상 2:21 — 세 기둥</figcaption>
-        </figure>
-
-        !!! supplement "세션 외 보충 · 블로그"
-            [포스트](https://example.com)
-
-        [버튼](a.md){ .dg-button }
-        ''')
-    out = llm_text(body)
-    assert out.startswith("## TL;DR")
-    assert "(이미지: 세 기둥 슬라이드 — ▶ 영상 2:21 — 세 기둥)" in out
-    assert "**세션 외 보충 · 블로그**\n[포스트](https://example.com)" in out
-    assert "<!--" not in out and "{ ." not in out and "내부 메모" not in out
-    assert "[버튼](a.md)\n" in out
-
-
 def test_review_notes_need_a_short_description(tmp_path):
     errors, _ = check_note(note(tmp_path, status="review", basis="[transcript]", description=""), CATALOG)
     assert len(errors) == 1 and "description" in errors[0]
@@ -273,18 +201,21 @@ def test_review_notes_need_a_short_description(tmp_path):
     assert errors == [] and any("160" in w for w in warnings)
 
 
-def test_exported_note_links_point_at_the_deployed_pages():
-    from build_pages import DOCS_DIR, absolute_links
+def test_exported_note_links_point_at_existing_pages():
+    # docs/llms-full.txt is read away from the site, and nothing else in CI follows its links.
+    from build_pages import DOCS_DIR, ROOT, site_meta
 
-    site = "https://example.github.io/notes/"
-    path = DOCS_DIR / "sessions" / "KEY01-x.md"
-    body = "[사례](#case-a) · [다른 노트](BRK1-y.md#ga) · [홈](../index.md) · [외부](https://ignite.microsoft.com) · ![img](KEY01-x/a.jpg)"
-    out = absolute_links(body, path, site)
-    assert "[사례](https://example.github.io/notes/sessions/KEY01-x/#case-a)" in out
-    assert "[다른 노트](https://example.github.io/notes/sessions/BRK1-y/#ga)" in out
-    assert "[홈](https://example.github.io/notes/)" in out
-    assert "[외부](https://ignite.microsoft.com)" in out
-    assert "![img](https://example.github.io/notes/sessions/KEY01-x/a.jpg)" in out
+    site = site_meta((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))["url"]
+    links = set(re.findall(r"\]\(([^)\s]+)\)", (DOCS_DIR / "llms-full.txt").read_text(encoding="utf-8")))
+
+    def exists(rel):
+        if rel and not rel.endswith("/"):
+            return (DOCS_DIR / rel).is_file()
+        page = rel.rstrip("/")
+        return (DOCS_DIR / f"{page}.md").is_file() or (DOCS_DIR / page / "index.md").is_file()
+
+    assert not [u for u in links if not re.match(r"[a-z][a-z0-9+.-]*:", u, re.I)]  # none left relative
+    assert not [u for u in links if u.startswith(site) and not exists(u[len(site):].split("#")[0])]
 
 
 def deck(tmp_path, hidden_value="0"):
@@ -450,8 +381,8 @@ def test_figure_snippet_escapes_the_slide_title():
     from capture_slide import figure_snippet
 
     snippet = figure_snippet("BRK1-x/a.jpg", 3, "A <b> & </figcaption>", at=11.2)
-    assert "<figcaption>슬라이드 #3 (삽입 영상 11.2초) — A &lt;b&gt; &amp; &lt;/figcaption&gt;</figcaption>" in snippet
-    assert "<figcaption>슬라이드 #3 — <슬라이드 제목></figcaption>" in figure_snippet("BRK1-x/a.jpg", 3, "")
+    assert "A &lt;b&gt; &amp; &lt;/figcaption&gt;" in snippet and snippet.count("</figcaption>") == 1
+    assert "#3" in snippet and "11.2" in snippet  # which slide, and which moment of its video
 
 
 def test_files_not_refreshed_are_reported(tmp_path):

@@ -163,7 +163,8 @@
 
   function lightbox(article) {
     figures = Array.prototype.filter.call(article.querySelectorAll("figure"), function (f) {
-      return f.querySelector("img") && !f.closest(".dg-lightbox");
+      var img = f.querySelector("img");
+      return img && !img.closest("a") && !f.closest(".dg-lightbox");  // a linked image keeps its link
     });
     figures.forEach(function (f, i) {
       var img = f.querySelector("img");
