@@ -177,7 +177,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 <p class="dg-pillar-label">세션에서 나온 이야기</p>
 
-- **repo 하나에 에이전트 5,000개** 에이전트 때문에 push · commit · PR 이 급격히 늘자 GitHub 은 Git 아키텍처부터 다시 짜고 있고, 테스트에서 초당 7,200 writes 를 유지했습니다. 현재 처리량의 180배입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#intelligence-3-github-is-the-home-for-agents-github-azure)
+- **repo 하나에 에이전트 약 5,000개** 에이전트 때문에 push · commit · PR 이 급격히 늘자 GitHub 은 Git 아키텍처부터 다시 짜고 있고, 테스트에서 초당 7,200 writes 를 유지했습니다. 현재 처리량의 180배입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#intelligence-3-github-is-the-home-for-agents-github-azure)
 - **샌드박스 10,000개를 한꺼번에 띄우면** P50 2초가 나왔고 Mark Russinovich 는 "not good enough" 라고 했습니다. 미리 계산해 둔 약 198,000 토큰의 컨텍스트를 RDMA 로 가져와 첫 토큰까지 약 4초에 끊는 데모도 같은 세션에 있습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md)
 - **엔진은 PostgreSQL 그대로, 구조만 바꿔서 8배** Azure HorizonDB 는 compute 와 storage 를 완전히 나눴고, 같은 구성의 self-hosted PostgreSQL 과 비교한 HammerDB 워크로드에서 최대 8배가 나왔습니다. [노트 읽기 →](sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md)
 
