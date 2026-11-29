@@ -19,6 +19,9 @@ last_updated: 2026-11-30
 
 # [INV642] 에이전트 인벤토리와 역할별 운영 판단
 
+`Innovation Session` · `L200` · Security · 90 min · Speakers: Hayete Gallot, Charles Lamanna
+{ .dg-factsheet }
+
 ## TL;DR
 
 > IT와 보안 관제는 **같은 에이전트 인벤토리**를 보지만 조치는 다르다. IT는 소유자·도구·지출 정책을 관리하고, 보안 관제는 위험을 조사하고 접근을 제한한다. 사업부는 사용량과 비용을 보고 예산을 배분한다.
