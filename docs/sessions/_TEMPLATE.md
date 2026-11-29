@@ -24,13 +24,13 @@ last_updated: 2026-11-20
   - 이 노트는 "이 세션에서 나온 내용"의 정리다. 모든 주장은 이 세션의 영상 / 트랜스크립트 / 슬라이드로 추적 가능해야 한다.
   - 글보다 이미지. 핵심 장면은 영상 캡처로 보여 주고, 글은 이미지 아래 bullet 2~4개로 짧게.
       python tools/capture_frame.py BRK000 18:40 <name> [--crop w:h:x:y]   → 영상 프레임 + figure 스니펫
-      python tools/fetch_image.py BRK000 --page <공식 블로그 URL> --image <이미지 URL> --name <name>
+      python tools/fetch_image.py BRK000 --page <공식 블로그 또는 Learn 문서 URL> --image <이미지 URL> --name <name>
   - 이미지는 반드시 아래 형식(출처 캡션 필수). 캡처 전 화면의 테넌트·구독 ID·이메일·토큰은 --crop 으로 잘라낸다.
       <figure markdown="span">
         ![무엇을 보여 주는지](BRK000-slug/agent-architecture.jpg)
         <figcaption>▶ 영상 — 한 줄 설명</figcaption>
       </figure>
-      <figcaption>📰 공식 블로그 · [포스트 제목](https://azure.microsoft.com/en-us/blog/...) (2026-11-18)</figcaption>
+      <figcaption markdown="span">📰 공식 블로그 · [포스트 제목](https://azure.microsoft.com/en-us/blog/...) (2026-11-18)</figcaption>
   - 세션 밖 "글" 정보는 `!!! supplement "세션 외 보충 · <출처>"` 블록 안에만. 공식 블로그 "이미지"는 캡션에 출처를 달면 본문 어디든 가능.
   - 카탈로그 AI 요약(aiDescription)과 초록은 근거가 아니다.
   섹션 표시: [필수] 항상 / [권장] 내용 있으면 / [해당 시] 성격에 맞을 때만 (아니면 섹션 통째 삭제).
@@ -71,7 +71,7 @@ last_updated: 2026-11-20
 |------|------|------|
 | [항목 이름](공식 발표 글 또는 Microsoft Learn URL) · 둘 다 없으면 항목 이름만 (설명 끝에 원문 위치) | GA / Public Preview / Private Preview / Limited / Roadmap / 미언급 | 어떤 수고를 덜어 주는지 → 어떻게 동작하는지 (합니다체 1~3문장) |
 
-<!-- figure: 📰 공식 블로그 이미지 또는 ▶ 발표 슬라이드 캡처 -->
+<!-- figure: 📰 공식 블로그 · 📘 Learn 이미지 또는 ▶ 발표 슬라이드 캡처 -->
 
 <!-- ════════ 4. Deep dive ════════ -->
 

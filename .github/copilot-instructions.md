@@ -16,7 +16,7 @@
 | **T1 세션 원문** | 해당 세션의 on-demand 영상, 공식 트랜스크립트(.docx), 공식 슬라이드(.pptx) | 본문 전체 | `video` · `transcript` · `slides` |
 | **T2 카탈로그** | `catalog/sessions.json` 의 제목·타입·토픽·태그·레벨·발표자·초록·`resources` | frontmatter, 세션 소개, Resources | `catalog` · `resources` |
 | **T3 Ignite 2026 공식 발표** | [Book of News 2026](https://news.microsoft.com/events/ignite/2026/book-of-news/), 카탈로그 `resources` 또는 Book of News가 링크한 Microsoft 공식 블로그 | 글: `!!! supplement "세션 외 보충 · <출처>"` 블록 안에서만 · 이미지: 출처 캡션과 함께 본문 어디든 | — |
-| **T4 공식 문서 · 제품 조회** | Microsoft Learn 등 제품 공식 문서, 실제 제품을 직접 조회한 결과(조회 조건 명시) — 상태·제약 확인용 | `!!! supplement` 블록 안에서만, **확인 일자 포함** | — |
+| **T4 공식 문서 · 제품 조회** | Microsoft Learn 등 제품 공식 문서, 실제 제품을 직접 조회한 결과(조회 조건 명시) — 상태·제약 확인용 | 글: `!!! supplement` 블록 안에서만, **확인 일자 포함** · 이미지: 출처 캡션과 함께 본문 어디든 | — |
 
 규칙:
 
@@ -28,17 +28,17 @@
 6. **GA / Preview / Roadmap 상태와 날짜**는 세션 또는 T3 가 명시한 경우에만 쓴다. 명시되지 않았으면 `미언급` 으로 두고 `Caveats & open questions` 에 적는다. 추측 금지. 예외: T4 로 확인한 **현재** 제공 상태(GA / Preview, 배포 가능한 모델 · 변형 · 리전)는 `supplement` 블록 안에 확인 일자 · 조회 조건과 함께 적을 수 있다(7장 "세션 중계가 아니라 정리"). Roadmap 과 앞으로의 날짜는 세션 · T3 로만 쓴다.
 7. **수치·벤치마크·고객 사례**는 세션에서 말한 수치 그대로, 조건(비교 대상·환경)과 함께 쓴다. 단위 변환·반올림·재계산 금지.
 8. **확신이 없으면 단정하지 말고** `Caveats & open questions` 에 질문으로 남긴다.
-9. 인용은 짧게, 영어 원문 + 발화자 표기 후 한국어로 설명한다. 트랜스크립트·슬라이드·영상 **원본 파일**은 커밋하지 않는다(`.cache/` 는 git-ignored). 슬라이드 · 영상 **캡처 이미지**와 공식 블로그 **이미지**는 2장 규칙에 따라 커밋한다.
+9. 인용은 짧게, 영어 원문 + 발화자 표기 후 한국어로 설명한다. 트랜스크립트·슬라이드·영상 **원본 파일**은 커밋하지 않는다(`.cache/` 는 git-ignored). 슬라이드 · 영상 **캡처 이미지**와 공식 블로그 · Microsoft Learn **이미지**는 2장 규칙에 따라 커밋한다.
 10. 근거 표기: 근거를 문장마다 나열하지 않는다. 발표 항목의 설명 · 상태는 **세션 원문(T1)으로 확인한 것만** 쓰고(작성자가 원문 위치를 추적할 수 있어야 함), 항목 이름의 링크는 근거가 아니라 **더 알아보기용 참고 자료**다. 세션 원문은 노트의 영상 · 슬라이드 링크(`Resources`)와 슬라이드 캡션으로 독자가 확인할 수 있다. 본문에는 수치·인용처럼 꼭 필요한 곳에만 짧게 두고, bullet 마다 `(transcript: …)`·`(영상 MM:SS)` 를 붙이지 않는다 — 읽는 흐름이 우선이다. 발표 항목 표에는 `슬라이드 #N` 같은 근거 열 대신 **`설명` 열**(무엇인지 → 어떻게 쓰는지, 합니다체 1~3문장)을 두고, 항목 이름에는 링크를 건다 — ① 그 항목을 소개한 Ignite 2026 공식 발표 글, ② 없으면 Microsoft Learn 문서, ③ 둘 다 없으면 참고 링크 대신 **설명 끝에 세션 원문 위치를 짧게** 남긴다(예: `(영상 23:40)` · `(슬라이드 #12)`). URL 은 추측하지 않고, 실제로 열리는지 확인한다. 여러 기능을 한 글에서 함께 소개해 항목별 글이 없으면 Learn 문서로 연결하고, 공통 발표 글은 `Resources` 에 둔다. Keynote 처럼 발화자의 말이 상태의 근거로 의미가 있을 때만 `Satya Nadella "…"` 같은 근거 열을 둘 수 있다.
 
-## 2. 이미지 — 슬라이드 · 영상 캡처 + 공식 블로그 이미지
+## 2. 이미지 — 슬라이드 · 영상 캡처 + 공식 블로그 · Learn 이미지
 
 이미지는 글을 대신하는 핵심 장면(키 슬라이드·발표 수치·데모 화면)에만 쓴다. 모든 항목에 넣을 필요는 없고, **이미지를 글로 설명하지 않는다**("위 화면은…", "화면 요약:" 금지). 더 궁금한 사람을 위해서는 이미지보다 **공식 소개 블로그 링크**를 건다.
 
 ### 왜 가능한가
 
 이 저장소의 기여자는 **모두 Microsoft 직원**이다. 세션 영상·슬라이드·공식 발표 블로그는 Microsoft 가 공개한 자료이므로,
-출처를 밝히는 조건으로 슬라이드 · 영상 캡처와 공식 블로그 이미지를 노트에 넣어 재사용한다. (외부 기여자는 이 규칙을 적용하지 않고 링크만 단다.)
+출처를 밝히는 조건으로 슬라이드 · 영상 캡처와 공식 블로그 · Microsoft Learn 이미지를 노트에 넣어 재사용한다. (외부 기여자는 이 규칙을 적용하지 않고 링크만 단다.)
 
 ### 무엇을 넣나
 
@@ -47,10 +47,12 @@
 | **영상 캡처** (T1) | 키 슬라이드, 아키텍처, 데모 화면, 발표 표·수치 | `python tools/capture_frame.py <CODE> MM:SS <name> [--crop w:h:x:y]` | `▶ 영상 — 한 줄 설명` (여러 세션을 묶은 노트는 `▶ <CODE> 영상 — …`) |
 | **슬라이드 내보내기** (T1) | 공식 슬라이드(.pptx)가 공개된 세션 — 영상 프레임보다 선명하므로 먼저 쓴다 | `python tools/capture_slide.py <CODE> <N> <name> [--crop w:h:x:y]` · 영상이 삽입된 슬라이드는 `--at <초>` 로 그 영상의 한 장면(영상이 여러 개면 `--video N`) | `슬라이드 #N — 슬라이드 제목` |
 | **공식 블로그 이미지** (T3) | 발표(announcement)를 설명하는 공식 다이어그램·스크린샷 | `python tools/fetch_image.py <CODE> --page <포스트 URL> --image <이미지 URL> --name <name>` | `📰 공식 블로그 · [포스트 제목](URL) (YYYY-MM-DD)` |
+| **Microsoft Learn 이미지** (T4) | 세션이 다룬 기능의 구조를 한눈에 보여 주는 Learn 문서의 아키텍처 · 개념 다이어그램 (세션에 맞는 그림이 없을 때) | `python tools/fetch_image.py <CODE> --page <Learn 문서 URL> --image <이미지 URL> --name <name>` | `📘 Microsoft Learn · [문서 제목](URL) (확인 YYYY-MM-DD)` |
 
 - 공식 블로그 = `news.microsoft.com`(Book of News 포함) · `blogs.microsoft.com` · `azure.microsoft.com/…/blog` · `techcommunity.microsoft.com` · `devblogs.microsoft.com` · `github.blog` · `www.microsoft.com/…/blog` (`tools/catalog_lib.py: OFFICIAL_DOMAINS`).
   **Ignite 2026 발표 포스트(2026-11 게시)** 또는 이 세션의 카탈로그 리소스·Book of News 가 링크한 포스트만. 이전 이벤트(Build 2026 등) 포스트의 이미지는 쓰지 않는다.
-- 블로그 **이미지**는 캡션에 출처를 달면 본문 어디든 둘 수 있다. 블로그에서만 나온 **글(사실·수치·상태)**은 여전히 `supplement` 블록 안에만.
+- 링크가 들어가는 캡션은 `<figcaption markdown="span">` 으로 써야 링크로 렌더된다(`fetch_image.py` 스니펫이 그렇게 출력).
+- 블로그 · Learn **이미지**는 캡션에 출처를 달면 본문 어디든 둘 수 있다. 블로그 · Learn 에서만 나온 **글(사실·수치·상태)**은 여전히 `supplement` 블록 안에만. Learn 이미지는 `learn.microsoft.com` 문서에 실린 그림만(`tools/catalog_lib.py: LEARN_DOMAINS`), 캡션에 문서 링크와 확인 일자를 단다.
 
 ### 어떻게 배치하나
 
@@ -261,7 +263,7 @@ Keynote 처럼 여러 제품이 발표되는 세션은 시간순 요약이 아�
 - 필수 섹션 누락, 알 수 없는 섹션 헤딩, 섹션 순서 위반, 세션 페이지 링크 누락
 - 카탈로그에 없는 세션 코드 링크
 - `supplement` 블록 밖에서 다른 이벤트 참조 (`build.microsoft.com`, `Build 20xx`, `Ignite 2025` 등)
-- 이미지: `<figure>` 밖 이미지, 핫링크(외부 URL) 이미지, 노트 폴더 밖·없는 파일, alt 텍스트 없음, 캡션 없음, 캡션이 `▶ 영상`/`슬라이드 #N` 도 공식 블로그 링크도 아닌 경우 (1 MB 초과·`review`/`done` 인데 이미지 0장은 경고)
+- 이미지: `<figure>` 밖 이미지, 핫링크(외부 URL) 이미지, 노트 폴더 밖·없는 파일, alt 텍스트 없음, 캡션 없음, 캡션이 `▶ 영상`/`슬라이드 #N` 도 공식 블로그 · Learn 링크도 아닌 경우 (1 MB 초과·`review`/`done` 인데 이미지 0장은 경고)
 - `triage.yml` 의 잘못된 코드·상태
 
 ## 9. Things Copilot should NOT do

@@ -61,16 +61,16 @@ gh pr create --draft --title "[BRK220] <제목>" --body "Closes #<이슈번호>"
 - 에이전트(Copilot 등)로 쓰면 에이전트가 먼저 **정리 의도**(관점·독자, 중점 발표·사례, 제외 범위, 형식)를 묻습니다. 이슈의 "공유 포인트" 에 미리 적어 두면 그대로 반영됩니다.
 - 영상·트랜스크립트·슬라이드가 아직 없으면 노트를 시작하지 말고 이슈에 그 사실을 남겨 둡니다.
 
-## 이미지 — 슬라이드 · 영상 캡처 + 공식 블로그 이미지
+## 이미지 — 슬라이드 · 영상 캡처 + 공식 블로그 · Learn 이미지
 
-**기여자는 모두 Microsoft 직원**이라 Microsoft 가 공개한 세션 슬라이드 · 영상의 캡처와 공식 발표 블로그 이미지를 출처와 함께 노트에 넣을 수 있습니다. 핵심 장면(키 슬라이드·발표 수치·데모 화면)만 이미지로 보여 주고, 더 궁금한 사람을 위해서는 공식 소개 블로그 링크를 걸어 주세요.
+**기여자는 모두 Microsoft 직원**이라 Microsoft 가 공개한 세션 슬라이드 · 영상의 캡처와 공식 발표 블로그 · Microsoft Learn 문서의 이미지를 출처와 함께 노트에 넣을 수 있습니다. 핵심 장면(키 슬라이드·발표 수치·데모 화면)만 이미지로 보여 주고, 더 궁금한 사람을 위해서는 공식 소개 블로그 링크를 걸어 주세요.
 
 ```bash
 python tools/capture_slide.py BRK220 12 agent-architecture                # 슬라이드 #12 → 노트 폴더 (덱이 공개된 세션은 이쪽이 선명)
 python tools/capture_slide.py BRK220 30 demo-result --at 11.2             # 영상이 삽입된 슬라이드는 그 영상의 11.2초 장면
 python tools/capture_frame.py BRK220 18:40 agent-architecture             # 영상 18:40 프레임 → 노트 폴더
 python tools/capture_frame.py BRK220 18:40 agent-architecture --crop 1200:675:200:100   # ID 가 보이면 잘라내기
-python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 URL> --image <이미지 URL> --name foundry-overview
+python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 또는 Learn 문서 URL> --image <이미지 URL> --name foundry-overview
 ```
 
 세 도구 모두 아래 형식의 스니펫을 출력합니다. 캡션의 출처 표기(`▶ 영상` · `슬라이드 #N` · 공식 블로그 링크)는 필수이고 CI 가 검사합니다. 캡처 시점(`MM:SS`)은 캡션에 쓰지 않습니다.
@@ -104,7 +104,7 @@ python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 URL> --ima
 - GA · Preview 상태와 날짜는 **세션이나 공식 발표가 명시한 경우에만.** 아니면 `Caveats & open questions` 에 질문으로.
 - 카탈로그 유래 frontmatter(제목·타입·토픽·태그·발표자 등)는 수정하지 않습니다 — CI 가 카탈로그와 비교합니다.
 - `review`/`done` 노트는 `source_basis` 에 `video`/`transcript`/`slides` 중 하나 이상이 있어야 합니다 — CI 강제.
-- 트랜스크립트·슬라이드·영상 **원본 파일**은 커밋하지 않습니다 (슬라이드 · 영상에서 캡처한 이미지와 공식 블로그 이미지는 커밋).
+- 트랜스크립트·슬라이드·영상 **원본 파일**은 커밋하지 않습니다 (슬라이드 · 영상에서 캡처한 이미지와 공식 블로그 · Learn 이미지는 커밋).
 
 ## 진행 상태 한눈에
 

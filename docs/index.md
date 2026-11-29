@@ -35,7 +35,7 @@ hide:
 <div class="dg-stat"><strong>10</strong><span>session types</span></div>
 <div class="dg-stat"><strong>831</strong><span>on-demand videos</span></div>
 <div class="dg-stat"><strong>728</strong><span>transcripts</span></div>
-<div class="dg-stat"><strong>5<small>/5</small></strong><span>notes / done</span></div>
+<div class="dg-stat"><strong>6<small>/6</small></strong><span>notes / done</span></div>
 </div>
 <!-- /gen:stats -->
 
@@ -49,6 +49,7 @@ hide:
 
 <!-- gen:recent -->
 <div class="dg-note-grid" markdown="0">
+<a class="dg-note-card dg-note-card--done" href="sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/"><span class="dg-note-thumb"><img src="sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/toolbox-architecture.png" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>THR859</code><span>Theater</span><span>✅ 완료</span></span><strong>One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry</strong><span class="dg-note-excerpt">Foundry toolbox 는 MCP 서버 · OpenAPI · A2A 에이전트 · skill · 기본 제공 도구를 묶어 MCP endpoint 하나로 내주는 기능입니다. Ignite 에서는 그 안에 넣을 수 있는 도구가 늘었고, 공유한 도구를 운영하는 기능이 붙었습니다 — 도구가 많…</span><span class="dg-note-topics">Agent Platform</span></span></a>
 <a class="dg-note-card dg-note-card--done" href="sessions/KEY01-microsoft-ignite-opening-keynote/"><span class="dg-note-thumb"><img src="sessions/KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>KEY01</code><span>Keynote</span><span>✅ 완료</span></span><strong>Microsoft Ignite opening keynote</strong><span class="dg-note-excerpt">Ignite 2026 오프닝 키노트는 Human Ambition · Intelligence · Trust 세 가지 의제로 짜여 있었습니다. Satya Nadella 는 이를 AI 시대의 세 가지 &quot;architectural imperative&quot; 로, Judson Althoff 는 fron…</span><span class="dg-note-topics">Security · Frontier Transformation · Agent Platform</span></span></a>
 <a class="dg-note-card dg-note-card--done" href="sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/"><span class="dg-note-thumb"><img src="sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-architecture.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK361</code><span>Breakout</span><span>✅ 완료</span></span><strong>Azure HorizonDB: Deep dive into architecture and internals</strong><span class="dg-note-excerpt">Azure HorizonDB 가 GA 됐습니다. 핵심은 compute 와 storage 의 완전한 분리입니다. 엔진은 그대로 PostgreSQL 이지만, 모든 compute 가 storage 하나를 공유해 노드를 늘려도 데이터를 복사하지 않고 storage 는 데이터만큼 자동으로 커집니…</span><span class="dg-note-topics">Data</span></span></a>
 <a class="dg-note-card dg-note-card--done" href="sessions/BRK278-inside-copilot-code-review-from-context-approval/"><span class="dg-note-thumb"><img src="sessions/BRK278-inside-copilot-code-review-from-context-approval/best-reviewer.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK278</code><span>Breakout</span><span>✅ 완료</span></span><strong>Inside Copilot code review: From context to approval</strong><span class="dg-note-excerpt">AI 가 코드를 쓰는 속도를 사람의 리뷰가 따라가지 못하면서 리뷰가 병목이 됐습니다. Copilot code review 는 diff 만 보던 리뷰어에서, 팀에서 가장 좋은 리뷰어가 아는 맥락(연결된 issue, 팀 규칙, 과거 리뷰, 다른 repo, repo 밖 시스템)을 읽는 에이전…</span><span class="dg-note-topics">Agent Platform</span></span></a>
@@ -70,7 +71,7 @@ hide:
 <!-- gen:topics -->
 <div class="dg-topic-grid" markdown="0">
 <a class="dg-topic-card" href="catalog/?topic=Cloud%20%26%20AI"><strong>Cloud &amp; AI</strong><span class="dg-topic-count">192<small> sessions</small></span><span class="dg-topic-meta">▶ 175 · 📝 노트 1</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Agent%20Platform"><strong>Agent Platform</strong><span class="dg-topic-count">136<small> sessions</small></span><span class="dg-topic-meta">▶ 118 · 📝 노트 4</span></a>
+<a class="dg-topic-card" href="catalog/?topic=Agent%20Platform"><strong>Agent Platform</strong><span class="dg-topic-count">136<small> sessions</small></span><span class="dg-topic-meta">▶ 118 · 📝 노트 5</span></a>
 <a class="dg-topic-card" href="catalog/?topic=Security"><strong>Security</strong><span class="dg-topic-count">116<small> sessions</small></span><span class="dg-topic-meta">▶ 100 · 📝 노트 1</span></a>
 <a class="dg-topic-card" href="catalog/?topic=Copilot"><strong>Copilot</strong><span class="dg-topic-count">92<small> sessions</small></span><span class="dg-topic-meta">▶ 81 · 📝 노트 1</span></a>
 <a class="dg-topic-card" href="catalog/?topic=Agentic%20Business%20Applications"><strong>Agentic Business Applications</strong><span class="dg-topic-count">87<small> sessions</small></span><span class="dg-topic-meta">▶ 80 · 📝 노트 0</span></a>
