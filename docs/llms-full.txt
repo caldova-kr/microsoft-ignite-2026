@@ -404,7 +404,7 @@ PR 에서 바뀐 줄에 들어간 비밀 정보를 **일반 리뷰 코멘트처�
 - 리뷰당 비용은 GitHub docs 기준 **추정 평균**입니다. 실제 비용은 PR 크기와 effort 수준에 따라 다릅니다.
 - Max 의 2배, address rate 77% 는 GitHub 자체 PR 과 public repo 에서 잰 수치입니다. 우리 repo 에서 같은 결과가 나올지는 직접 확인해야 합니다.
 - 세션은 **승인 기능 · MCP 연결 · Repo insights 의 제공 상태**를 말하지 않았습니다. Dreaming 을 켜는 방법과 적용 범위도 세션에서 다루지 않았습니다.
-- cross-repo context 는 지금 public repo 만 대상이라, private repo 사이의 참조는 repo 별 설정이 나와야 쓸 수 있습니다.
+- cross-repo context 는 지금 public repo 만 읽습니다. 곧 나올 repo 별 참조 대상 설정이 private repo 도 지원할지는 세션에서 확인되지 않았습니다.
 
 ## Resources
 
