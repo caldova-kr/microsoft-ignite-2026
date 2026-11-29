@@ -150,6 +150,7 @@ last_updated: 2026-11-29
 
 - 🎥 Session: https://ignite.microsoft.com/en-US/sessions/BRK542
 - ▶️ Video: https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1
+- 📑 Slides: https://medius.microsoft.com/video/asset/PPT/9441dc33-9528-43bf-b7de-14356d5a0df1
 
 **공식 소개 글 · 문서**
 
