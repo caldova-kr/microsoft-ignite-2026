@@ -35,7 +35,7 @@ hide:
 <div class="dg-stat"><strong>10</strong><span>session types</span></div>
 <div class="dg-stat"><strong>831</strong><span>on-demand videos</span></div>
 <div class="dg-stat"><strong>728</strong><span>transcripts</span></div>
-<div class="dg-stat"><strong>1<small>/0</small></strong><span>notes / done</span></div>
+<div class="dg-stat"><strong>2<small>/0</small></strong><span>notes / done</span></div>
 </div>
 <!-- /gen:stats -->
 
@@ -49,6 +49,7 @@ hide:
 
 <!-- gen:recent -->
 <div class="dg-note-grid" markdown="0">
+<a class="dg-note-card dg-note-card--draft" href="sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/"><span class="dg-note-thumb"><img src="sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/improvement-loop.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK249</code><span>Breakout</span><span>✍️ 작성 중</span></span><strong>From traces to better agents: The Foundry improvement loop</strong><span class="dg-note-excerpt">Microsoft Foundry의 개선 루프는 운영에서 발견한 실패를 다음 버전이 통과해야 할 테스트로 바꿉니다. 업무 전문가가 기대 결과를 정하면, Insights로 반복 실패를 찾고 Agent Optimizer가 같은 기준으로 수정 후보를 비교합니다. 배포할 변경은 사람이 고르고,…</span><span class="dg-note-topics">Agent Platform</span></span></a>
 <a class="dg-note-card dg-note-card--review" href="sessions/KEY01-microsoft-ignite-opening-keynote/"><span class="dg-note-thumb"><img src="sessions/KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>KEY01</code><span>Keynote</span><span>🔍 검토 중</span></span><strong>Microsoft Ignite opening keynote</strong><span class="dg-note-excerpt">Ignite 2026 오프닝 키노트는 Human Ambition · Intelligence · Trust 세 가지 의제로 짜여 있었습니다. Satya Nadella 는 이를 AI 시대의 세 가지 &quot;architectural imperative&quot; 로, Judson Althoff 는 fron…</span><span class="dg-note-topics">Security · Frontier Transformation · Agent Platform</span></span></a>
 </div>
 <!-- /gen:recent -->
@@ -66,7 +67,7 @@ hide:
 <!-- gen:topics -->
 <div class="dg-topic-grid" markdown="0">
 <a class="dg-topic-card" href="catalog/?topic=Cloud%20%26%20AI"><strong>Cloud &amp; AI</strong><span class="dg-topic-count">192<small> sessions</small></span><span class="dg-topic-meta">▶ 175 · 📝 노트 1</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Agent%20Platform"><strong>Agent Platform</strong><span class="dg-topic-count">136<small> sessions</small></span><span class="dg-topic-meta">▶ 118 · 📝 노트 1</span></a>
+<a class="dg-topic-card" href="catalog/?topic=Agent%20Platform"><strong>Agent Platform</strong><span class="dg-topic-count">136<small> sessions</small></span><span class="dg-topic-meta">▶ 118 · 📝 노트 2</span></a>
 <a class="dg-topic-card" href="catalog/?topic=Security"><strong>Security</strong><span class="dg-topic-count">116<small> sessions</small></span><span class="dg-topic-meta">▶ 100 · 📝 노트 1</span></a>
 <a class="dg-topic-card" href="catalog/?topic=Copilot"><strong>Copilot</strong><span class="dg-topic-count">92<small> sessions</small></span><span class="dg-topic-meta">▶ 81 · 📝 노트 1</span></a>
 <a class="dg-topic-card" href="catalog/?topic=Agentic%20Business%20Applications"><strong>Agentic Business Applications</strong><span class="dg-topic-count">87<small> sessions</small></span><span class="dg-topic-meta">▶ 80 · 📝 노트 0</span></a>

@@ -51,10 +51,18 @@ python tools/new_session.py BRK220     # 카탈로그 값이 채워진 docs/sess
 python tools/capture_frame.py BRK220 18:40 <name>   # 핵심 장면 캡처 (아래 "이미지 우선")
 #   … 노트 작성 …
 python tools/build_pages.py            # 인덱스·카탈로그·메뉴 갱신 (생성물도 커밋)
-python tools/validate.py && mkdocs build --strict
-gh pr create --draft --title "[BRK220] <제목>" --body "Closes #<이슈번호>"
+python tools/validate.py
+python tools/build_pages.py --check
+mkdocs build --strict
+mkdocs serve                           # 로컬 브라우저에서 확인 후 Ctrl+C
 ```
 
+다른 세션에도 같은 흐름을 적용합니다. 위의 `BRK220`을 대상 세션 코드로 바꾸고, 세션마다 브랜치와 PR을 분리합니다.
+
+- **원문 확보**: 이슈의 공유 포인트는 범위를 정하는 데만 씁니다. 공식 트랜스크립트 파일을 읽을 수 없으면 온디맨드 영상의 공식 자막이나 발표 슬라이드를 확인합니다. 내려받은 원본은 `.cache/`에만 두고, 노트에는 실제 확인한 근거와 공식 링크를 남깁니다.
+- **상단 구성**: 생성된 제목과 `{ .dg-factsheet }`를 유지하고, `## TL;DR` 바로 아래에 인용문(`>`)으로 핵심 요약을 씁니다. 대표 캡처 한 장을 그 아래에 두면 MkDocs에서 세션 정보 카드와 `KEY TAKEAWAYS`가 표시됩니다.
+- **미리보기**: `mkdocs serve`가 알려 주는 주소에서 세션 정보 카드, 영상·슬라이드 링크, 캡처·캡션을 확인합니다. VS Code Markdown 미리보기에서도 캡처가 이미지로 보이는지 확인합니다. 사이트 테마의 정보 카드는 MkDocs에서만 표시됩니다.
+- **커밋·푸시**: 노트, 해당 캡처, 갱신된 생성물만 확인해 커밋하고 `git push -u origin note/BRK220`으로 작업 브랜치를 올립니다. Draft PR은 저장소 양식에 맞춰 엽니다.
 - PR 본문에 **`Closes #<이슈번호>`** — 머지되면 이슈가 닫히고 노트가 사이트에 게시됩니다.
 - 처음엔 `status: draft`. 원문 근거로 다 쓰면 `review` 로 바꾸고 Ready for review. 리뷰 반영 후 `done`.
 - 에이전트(Copilot 등)로 쓰면 에이전트가 먼저 **정리 의도**(관점·독자, 중점 발표·사례, 제외 범위, 형식)를 묻습니다. 이슈의 "공유 포인트" 에 미리 적어 두면 그대로 반영됩니다.
@@ -70,11 +78,13 @@ python tools/capture_frame.py BRK220 18:40 agent-architecture --crop 1200:675:20
 python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 URL> --image <이미지 URL> --name foundry-overview
 ```
 
-두 도구 모두 아래 형식의 스니펫을 출력합니다. 캡션의 출처 표기는 필수이고 CI 가 검사합니다.
+두 도구가 출력한 스니펫을 붙인 뒤, 이미지 앞뒤에 아래처럼 빈 줄을 둡니다. 일반 Markdown 미리보기도 이미지를 렌더링할 수 있습니다. 캡션의 출처 표기는 필수이며 CI가 검사합니다.
 
 ```markdown
 <figure markdown="span">
+
   ![무엇을 보여 주는지](BRK220-slug/agent-architecture.jpg)
+
   <figcaption>▶ 영상 18:40 — 한 줄 설명</figcaption>
 </figure>
 ```

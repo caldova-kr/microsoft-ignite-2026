@@ -1,4 +1,29 @@
 {
+ "BRK249": {
+  "d": 45,
+  "ds": "Microsoft Foundry에서 운영 트레이스와 전문가 피드백을 평가 기준으로 바꾸고, 수정안을 비교해 다음 버전을 결정하는 과정을 데모와 PMO 사례로 살펴봅니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "draft",
+  "s": [
+   "Avinav Jami",
+   "Charles Kim",
+   "Takashi Okamoto",
+   "Yuji Shono"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK249",
+  "up": "2026-11-29",
+  "v": "https://medius.microsoft.com/Embed/video-nc/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
+  "y": "Breakout"
+ },
  "KEY01": {
   "d": 120,
   "ds": "Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.",

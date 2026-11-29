@@ -6,6 +6,7 @@
 
 ## Notes
 
+- [BRK249 — From traces to better agents: The Foundry improvement loop](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/): Microsoft Foundry에서 운영 트레이스와 전문가 피드백을 평가 기준으로 바꾸고, 수정안을 비교해 다음 버전을 결정하는 과정을 데모와 PMO 사례로 살펴봅니다. (Breakout · status draft · 근거 catalog, video, slides · 2026-11-29)
 - [KEY01 — Microsoft Ignite opening keynote](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/): Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제. (Keynote · status review · 근거 catalog, transcript, video · 2026-11-25)
 
 ## Catalog

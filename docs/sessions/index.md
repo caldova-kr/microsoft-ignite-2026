@@ -12,7 +12,7 @@ hide:
 
 # 세션 노트
 
-Ignite 2026 세션 1426개 중 **1개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
+Ignite 2026 세션 1426개 중 **2개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
 
 </div>
 
@@ -21,3 +21,9 @@ Ignite 2026 세션 1426개 중 **1개** 정리됨. 전체 목록과 필터는 [�
 | Code | Title | Type | 상태 | Updated |
 |---|---|---|:-:|---|
 | `KEY01` | [Microsoft Ignite opening keynote](KEY01-microsoft-ignite-opening-keynote.md) | Keynote | 🔍 검토 중 | 2026-11-25 |
+
+## Agent Platform
+
+| Code | Title | Type | 상태 | Updated |
+|---|---|---|:-:|---|
+| `BRK249` | [From traces to better agents: The Foundry improvement loop](BRK249-from-traces-better-agents-foundry-improvement-loop.md) | Breakout | ✍️ 작성 중 | 2026-11-29 |
