@@ -9,213 +9,139 @@ speakers: ["Nir Mashkowski", "Sanchit Mehta", "Babji Talluri"]
 session_url: "https://ignite.microsoft.com/en-US/sessions/BRK417"
 video_url: "https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-5951587b9382"
 source_basis: ["catalog", "slides", "video"]
+description: "Azure SRE Agent가 멈춘 대기열의 원인을 조사하고, 운영자 승인 후 완화 조치를 실행하는 흐름과 권한 경계를 살펴봅니다."
 tags: ["azure-sre-agent", "sre", "operations", "agent-365", "multi-cloud", "security", "customer-case"]
-status: "draft"
-last_updated: 2026-11-25
+status: "review"
+last_updated: 2026-11-29
 ---
 
-# [BRK417] Scale operations, not toil, with your AI SRE teammate
+<!-- 범위: 운영자·아키텍트 관점의 Moonshot Fest 장애 조사·승인·복구, 실행 경계와 감사, InEight의 지식 재사용, Ignite 기능과 제공 상태 / 제외: 전체 기능·고객 성과 나열, 가격, 공격 재현 / 구성: 반복 조사에서 출발해 한 장애의 대응 흐름을 따르고 기능 4개 그룹으로 마무리 -->
 
-`Breakout` · `L200` · Cloud & AI · 45 min · Speakers: Nir Mashkowski, Sanchit Mehta, Babji Talluri
-{ .dg-factsheet }
+# [BRK417] 장애 대응, AI에게 어디까지 맡길 수 있을까? — Ignite 2026에서 본 Azure SRE Agent
 
 ## TL;DR
 
-> 2026년 3월 GA 된 **Azure SRE Agent** 가 Microsoft 내부 3,384개 팀과 글로벌 엔터프라이즈 고객 환경에서 검증한 운영 수치, 프롬프트가 아니라 **격리된 실행 환경과 네트워크 경계로 안전성을 강제하는 프로덕션 아키텍처**, 그리고 Ignite 2026 신규 기능(Teams·Slack 연동, AWS/GCP 멀티클라우드 조사, Entra Agent ID·Agent 365 거버넌스, A2A 협업)을 다룹니다.
+> 경보와 로그, 설정과 배포 이력을 대조하는 반복 조사는 **Azure SRE Agent**에 맡기고, 서비스에 영향을 줄 수 있는 조치는 운영자가 결정합니다. 가상의 Moonshot Fest 데모에서는 운영자가 조치를 승인한 뒤 대기열이 실제로 다시 움직이는지 확인했습니다.
 
 <figure markdown="span">
-  ![Microsoft 내부 Azure SRE Agent 도입 현황 슬라이드. 3,384개 엔지니어링 팀 사용, 3.73M 인시던트 처리(380,091건 end-to-end 완화, 3.35M건 보강), 에이전트 완화 중앙값 4분 vs 사람 100분(25x)](BRK417-scale-operations-not-toil-ai-sre-teammate/msft-internal-adoption.jpg)
-  <figcaption>▶ 영상 02:35 — Microsoft 내부 Azure SRE Agent 도입 및 인시던트 완화 수치</figcaption>
+  ![Microsoft 내부 Azure SRE Agent 활용과 인시던트 완화 시간을 비교한 슬라이드.](BRK417-scale-operations-not-toil-ai-sre-teammate/msft-internal-adoption.jpg)
+  <figcaption>▶ 영상 02:35 — Adoption across Microsoft</figcaption>
 </figure>
-
-- **검증된 운영 수치**: Microsoft 내부 **3,384개 팀**이 **3.73M 건**의 인시던트를 처리했으며, 동일 유형 인시던트 기준 완화 중앙값을 **100분 → 4분(25x)** 으로 줄였습니다(슬라이드 #6).
-- **엔터프라이즈 실전 ROI(InEight)**: **80K+ Azure 리소스·일 ~2 TB 텔레메트리** 환경에서 21개 에이전트·100+ 서브에이전트를 운영해 인시던트 조사 공수 **60% 절감**, 비용 $1당 추정 효과 **$1.80**(2027년 목표 4x ROI)을 기록했습니다(슬라이드 #22, #25).
-- **보안 경계의 재정의**: 모델에 "삭제하지 마라"고 부탁하는 대신, **Brain(하네스)과 Hands(일회성 microVM, 시크릿 0개)를 분리**하고 외부 Egress Proxy 와 Hyper-V 격리 Governance 계층에서 모든 호출을 검증·토큰 주입·감사합니다(슬라이드 #16, #20).
-
-🎥 **세션 다시 보기**: [On-demand 영상](https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-5951587b9382) · 🖼️ **공식 슬라이드**: [PPTX](https://medius.microsoft.com/video/asset/PPT/63ebe7f8-f6b8-4a42-8bc8-5951587b9382)
 
 ## Why it matters
 
-- **파일럿을 넘어 프로덕션 운영 ROI 제시**: "AI 에이전트가 장애를 볼 수 있는가"가 아니라 실제 엔터프라이즈 환경에서 건당 수십 달러 수준의 실행 비용으로 수 시간짜리 조사를 수 분으로 단축한 구체적 수치(비용 대비 효과 **9.1x ~ 21.0x**)가 공개됐습니다.
-- **프롬프트 의존에서 플랫폼 강제로**: 프로덕션 운영 에이전트에 권한을 줄 때 가장 큰 장벽인 보안·오작동 문제를 프롬프트 튜닝이 아니라 **기본 거부(Default-deny) Egress, 브로커 자격 증명, Entra Agent ID, Agent 365 감사**로 푸는 참조 구조를 보여 줍니다.
-- **멀티클라우드·협업 도구로의 확장**: Azure 포털에 갇히지 않고 Teams/Slack 스레드에서 동료처럼 호출하고, AWS·GCP 리소스와 타 팀 에이전트(A2A)까지 단일 조사 흐름으로 연결할 수 있게 됐습니다.
+장애 경보를 받으면 경보 시각과 로그가 달라진 시점을 맞춰 보고, 그때 설정 변경이나 배포가 있었는지 확인합니다. Azure SRE Agent가 먼저 맡는 일은 이 반복 조사입니다. Microsoft 내부에서 동일 유형의 인시던트를 비교했을 때 완화 시간 중앙값은 **에이전트 4분, 사람 100분**이었습니다(슬라이드 #6).
 
-## Customer scenarios
-
-### Microsoft 내부 도입 (Azure PaaS 운영 팀)
-
-Azure App Service(8.3M apps), Container Apps(1.9M apps), API Management(6.2T requests), Logic Apps(312M workflows), Functions(9M apps)를 소규모(low 3-digit) 엔지니어링 팀이 8자리 수 VM 코어 규모로 운영해야 하는 과제에서 출발했습니다(슬라이드 #3, #4).
-
-| 지표 | 수치 | 비고 (슬라이드 #6 · 영상 02:35) |
-|---|---|---|
-| 도입 팀 수 | **3,384** Microsoft engineering teams | 인시던트 관리에 SRE Agent 사용 |
-| 처리 인시던트 | **3.73M** incidents processed | **380,091건** end-to-end 완화, **3.35M건** 보강(enriched) |
-| 완화 중앙값 (MTTR) | **4 min** (vs 사람 100 min) | 동일 인시던트 클래스 기준 **25x** 단축 |
-
-### 엔터프라이즈 고객 4사 요약
-
-<figure markdown="span">
-  ![Azure SRE Agent 도입 고객 4사 성과 슬라이드. Provation triage 시간 80% 단축(5분 미만), Ecolab RCA·자동화 60% 단축, InEight 인시던트 조사 공수 60% 절감, Zafin triage 수 시간에서 수 분으로 단축](BRK417-scale-operations-not-toil-ai-sre-teammate/customer-impact-summary.jpg)
-  <figcaption>▶ 영상 08:45 — 고객 4사(Provation · Ecolab · InEight · Zafin) 운영 성과 요약</figcaption>
-</figure>
-
-| 고객사 | 발표된 운영 성과 | 근거 |
-|---|---|---|
-| **Provation** | triage 시간 **80% 단축** (5분 미만으로 단축) | 슬라이드 #10 · 영상 08:45 |
-| **Ecolab** | RCA 및 자동화 **60% 고속화** | 슬라이드 #10 · 영상 08:45 |
-| **InEight** | 인시던트 조사 공수 **60% 절감** | 슬라이드 #10, #25 · 영상 08:45 |
-| **Zafin** | 인시던트 triage **수 시간 → 수 분** 단축, 관측성·헬스 모니터링 전반으로 자동화 확장 | 슬라이드 #10 · 영상 08:45 |
-
-### InEight 심층 사례 — 80K+ Azure 리소스 환경의 에이전트 운영과 ROI
-
-건설 프로젝트 관리 SaaS 기업 **InEight**(850+ 고객사, 전 세계 $1T+ 규모 프로젝트)의 Sr DevOps Engineer Babji Talluri 가 직접 발표한 프로덕션 적용 결과입니다(슬라이드 #22–#25).
-
-- **운영 환경 규모**: **80K+ Azure 리소스**, **30+ Azure 리전**, **일 ~2 TB 텔레메트리** (App Service, Azure SQL, Service Bus, Redis, Storage, Monitor)(슬라이드 #22).
-- **도입 타임라인**: 2025년 10월 Think tank → 2026년 4월 Production workshop → 2026년 10월 **21개 에이전트 · 100+ 서브에이전트** 프로덕션 확장(슬라이드 #23).
-- **적용 영역**: 운영(인시던트·성능·보안·빌드/릴리스 triage, 환경·테넌트 헬스), 엔지니어링 속도(Agentic SDLC, 테스트 환경 승인, 성능 랩, 릴리스 검증), 엔지니어링 인텔리전스(SQL/EF/C# 성능 분석, GitHub Copilot 분석, 클라우드 비용 최적화, 통합 운영 대시보드)(슬라이드 #23).
-
-<figure markdown="span">
-  ![InEight 실전 5개 사례 성과 슬라이드. Calculation logic regression 2m58s(12.9x), Browser memory leak 8m10s(9.1x), API performance 264.8s에서 1.26s로 210x 고속화, Queue bottleneck 9m11s(12.8x), CI pipeline failure 15m51s(21.0x)](BRK417-scale-operations-not-toil-ai-sre-teammate/ineight-engineering-impact.jpg)
-  <figcaption>▶ 영상 36:50 — InEight 실전 5개 조사·개선 사례의 소요 시간·비용·효과</figcaption>
-</figure>
-
-| 사례 | 에이전트 소요 시간 / 결과 | 기존 수작업 기준 | 추정 비용 / 프록시 | 비용 대비 효과 |
-|---|---|---|---|---|
-| **Calculation logic regression** | **2m 58s** (요청 → 코드 진단) | 4h manual effort | $23.23 cost estimate | **12.9x** |
-| **Browser memory leak** | **8m 10s** (코드 요청 → 패치 후보) | 4h manual effort | $32.82 cost estimate | **9.1x** |
-| **API performance** | **264.8s → 1.26s** (테스트 평균) | — | — | **210x faster** |
-| **Queue processing bottleneck** | **9m 11s** (요청 → 큐 진단) | 4h manual effort | $23.49 cost proxy | **12.8x** |
-| **CI pipeline failure** | **15m 51s** (예약 리뷰 → 진단) | 4h manual effort | $14.31 cost proxy | **21.0x** |
-
-<figure markdown="span">
-  ![InEight ROI 및 지능 루프 슬라이드. 비용 $1당 추정 효과 $1.80(2027 목표 4x ROI), 인시던트 조사 공수 60% 절감, 8,000+ 스레드, 230k+ 모델 호출, 570k+ 도구 호출, 300+ 버전 관리 아티팩트 기반 Capture-Distill-Reuse-Evaluate 루프](BRK417-scale-operations-not-toil-ai-sre-teammate/ineight-roi-intelligence-loop.jpg)
-  <figcaption>▶ 영상 39:10 — InEight 누적 운영 규모·ROI 및 InEight intelligence loop</figcaption>
-</figure>
-
-- **누적 운영 규모 및 ROI**: **8,000+ 스레드**, **230k+ 모델 호출**, **570k+ 도구 호출**을 운영하며 비용 **$1당 $1.80**의 추정 효과를 달성했고, **2027년 목표는 4x ROI**입니다(슬라이드 #25).
-- **지식 재사용 루프(InEight intelligence loop)**: 조사 결과를 일회성으로 버리지 않고 **300+ 버전 관리 아티팩트**를 기반으로 `Capture → Distill → Memory + Context → Reuse → Evaluate` 순환 구조를 구축했습니다. 지역·역할별 에이전트(US TST+PRD, R&D Specialists, AUE Regional, 차기 CANC)를 연결하고 Identity+Scope, Hooks+Approval, Evidence+Audit 의 심층 방어를 적용했습니다(슬라이드 #25).
-
-## Key announcements
-
-<figure markdown="span">
-  ![What's new in Azure SRE Agent 슬라이드. Public Preview 기준으로 Teams 연동, Slack(Private Preview), 멀티클라우드 조사, Entra Agent ID, A2A, CMK, Azure Container Apps 내장, Grafana 확장, ADO/GitHub/Outlook/Teams 트리거 표시](BRK417-scale-operations-not-toil-ai-sre-teammate/whats-new-ignite-2026.jpg)
-  <figcaption>▶ 영상 10:15 — Ignite 2026 Azure SRE Agent 신규 기능 발표</figcaption>
-</figure>
-
-!!! ga "GA"
-    **Azure SRE Agent** — 2026년 3월 GA (슬라이드 #7: `Generally Available — March 2026`).
-
-| 항목 | 상태 | 근거 | 비고 |
-|---|---|---|---|
-| Azure SRE Agent (코어 플랫폼) | **GA** | 슬라이드 #7 (`Generally Available — March 2026`) | Azure 네이티브, Azure Arc 하이브리드, 커넥터 기반 확장 |
-| Microsoft Teams 연동 | **Public Preview** | 슬라이드 #11 · 영상 10:15 | 스레드에서 `@SRE Agent` 멘션·승인 협업 |
-| Slack 연동 | **Private Preview** | 슬라이드 #11 · 영상 10:15 | — |
-| 멀티클라우드 조사 (AWS · GCP) | **Public Preview** | 슬라이드 #11 · 영상 10:15 | Azure 외 타 클라우드 워크로드까지 단일 조사 |
-| Agent identity (Entra Agent ID) | **Public Preview** | 슬라이드 #11, #15 · 영상 10:15 | Agent 365 레지스트리·거버넌스 연동 |
-| Agent to Agent (A2A) 협업 | **Public Preview** | 슬라이드 #11, #15 · 영상 10:15 | 타 팀 에이전트와 개방형 프로토콜로 협업 |
-| CMK (Customer Managed Keys) | **Public Preview** | 슬라이드 #11, #15 · 영상 10:15 | 모든 영속 고객 데이터 암호화 |
-| Azure Container Apps 내장 | **Public Preview** | 슬라이드 #11 · 영상 10:15 | ACA 포털에서 즉시 디버깅 시작 |
-| Grafana 대시보드 확장 | **Public Preview** | 슬라이드 #11 · 영상 10:15 | 대시보드 내 메트릭 질의·스파이크 추적 |
-| ADO / GitHub / Outlook / Teams 트리거 | **Public Preview** | 슬라이드 #11 · 영상 10:15 | 이슈·워크아이템·메일·메시지에서 워크플로 시작 |
-| 30일 평가판 (always-on 과금 면제) | **제공 중** | 슬라이드 #26 | 신규 고객 대상 30일간 always-on 비용 없음(consumption 과금은 적용) |
-
-!!! supplement "세션 외 보충 · Apps on Azure Blog (2026-11-17)"
-    [What’s new in Azure SRE Agent at Microsoft Ignite 2026](https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607) 에 정리된 세부 사항:
-
-    - **AWS · GCP 커넥터**: Azure Managed Identity 로 페더레이션하므로 별도 액세스 키를 관리하지 않으며, 대상 클라우드의 IAM 정책으로 접근 범위를 제한합니다.
-    - **Azure Container Apps 포털**: `Debug with Azure SRE Agent` 를 누르면 별도 배포 없이 사용자 본인 Azure 권한의 읽기 전용 세션으로 바로 조사합니다.
-    - **Azure CLI (Public Preview)**: 터미널과 스크립트에서 직접 SRE Agent 를 호출할 수 있습니다.
-    - **Agent 365 연동**: Entra Agent ID 로 에이전트 행위가 자체 이름으로 Entra 및 Azure Activity Log 에 기록되며, Defender · Purview 모니터링과 연동됩니다.
+가상의 티켓 예매 서비스 **Moonshot Fest**에서는 대기열이 멈췄습니다. Azure의 Storefront와 Data Platform을 서로 다른 팀이 운영하고, 결제는 AWS에서 처리합니다(슬라이드 #17). 대기열 하나를 조사하는 데도 팀과 클라우드의 경계를 넘어 확인할 일이 생깁니다.
 
 ## Session summary
 
-### 1. 세 가지 운영 모드 — Interactive · Reactive · Proactive
+### Teams 제보와 포털의 조사 근거
 
-Azure SRE Agent 는 단일 챗봇이 아니라 운영 방식에 따라 세 가지 모드로 동작합니다(슬라이드 #8, #9).
-
-- **Interactive (Ask & Collaborate)**: 포털·CLI·GitHub Copilot·Teams 에서 자연어로 질의하고 진단을 실행하며, 이미지·파일·HAR 트레이스를 올려 함께 분석합니다.
-- **Reactive (Alert-Driven Response)**: Azure Monitor 알림, PagerDuty, ServiceNow, 릴리스·HTTP 트리거에 반응해 자동 triage 와 초기 RCA 를 수행하고, 승인 후 완화 조치를 실행합니다.
-- **Proactive (Scheduled & Autonomous)**: `cron` 기반 예약 작업으로 지속적 헬스·컴플라이언스 점검, 이상 탐지, 리소스·비용 최적화를 자율 수행합니다.
-
-### 2. 프로덕션 에이전트의 4대 설계 원칙
+운영자는 **Teams** 스레드에서 대기열이 멈췄다고 알리고 에이전트의 조사 진행을 봅니다. 포털의 **Incident 스레드**에서는 그 판단에 쓰인 기록을 확인합니다. **Communication Hub**는 같은 Teams 대화를 포털에서 이어 볼 수 있게 합니다.
 
 <figure markdown="span">
-  ![Compound around the agent 슬라이드. 1. Give it a computer(Brain/Hands 분리, microVM), 2. Constrain that computer(세션 격리, Default-deny egress, 브로커 자격 증명), 3. Govern & Audit it(Entra Agent ID, Agent 365, Append-only audit, CMK), 4. Make it collaborative(Teams/Slack, A2A, 스레드 내 사람 승인)](BRK417-scale-operations-not-toil-ai-sre-teammate/compound-agent-principles.jpg)
-  <figcaption>▶ 영상 14:20 — 프로덕션 에이전트를 둘러싼 4대 설계 원칙</figcaption>
+  ![Teams에서 운영자가 대기열 정체를 알리자 에이전트가 요청을 받고 작업을 시작합니다.](BRK417-scale-operations-not-toil-ai-sre-teammate/demo-teams-intake.jpg)
+  <figcaption>▶ 영상 17:18 — Teams의 장애 제보와 조사 시작</figcaption>
 </figure>
 
-2025년 5월의 에이전트가 모델·도구·루프 10줄짜리 코드로 매 도구 호출마다 사람에게 허락을 구했다면, 2026년에는 **중요한 시점에만 사람을 부르는 자율 운영**으로 전환됐습니다(슬라이드 #12, #13). 이를 가능하게 한 4대 원칙입니다(슬라이드 #14, #15):
+Azure Monitor 경보는 Teams에서 제보하기 전에 이미 울렸습니다. Storefront Agent는 내장 메모리를 읽고 Log Analytics와 App Service 콘솔 로그를 조회했습니다. 현재 앱 설정을 확인하고, Git 커밋 시각을 실제 배포 시각과 대조했습니다.
 
-1. **Give it a computer**: 코드·파일·도구를 실행할 전용 격리 컴퓨트(microVM)를 제공하고 중단 지점에서 이어서 작업합니다.
-2. **Constrain that computer**: 세션 격리, Default-deny egress, 브로커 자격 증명(샌드박스 내 시크릿 0개)으로 아무도 보지 않을 때도 자격 증명과 데이터를 보호합니다.
-3. **Govern & Audit it**: Agent 365 에 등록된 독립 Entra Agent ID, allow/ask/deny 정책, 모델이 수정할 수 없는 append-only 감사 로그, CMK 암호화를 적용합니다.
-4. **Make it collaborative**: Teams·Slack 스레드에서 팀원과 함께 조사·승인하고, A2A 로 조직 내 다른 팀 에이전트와 협업합니다.
+### 다른 팀 에이전트의 교차 확인
 
-## Architecture
+Storefront Agent는 **A2A**로 Data Platform Agent에 현재 운영 중인 대기열 설정과 오류 기록을 확인해 달라고 요청했습니다. Data Platform Agent는 실제 설정을 점검하고 AWS Lambda와 RDS 지표도 살펴봤습니다. AWS 지표에는 이상이 없었고, 두 에이전트의 조사 결과는 대기열 설정 변경을 가리켰습니다.
 
 <figure markdown="span">
-  ![Now the environment is the boundary 아키텍처 슬라이드. Trusted Brain(Harness, LLM, Append-only Audit log) → Untrusted Hands(ephemeral microVM, Zero secrets) → Default-deny Egress → Trusted Outside the VM(Egress proxy, Hyper-V isolated Governance layer) → Target(ARM, Log Analytics, GitHub, AWS, A2A)](BRK417-scale-operations-not-toil-ai-sre-teammate/security-boundary-architecture.jpg)
-  <figcaption>▶ 영상 30:15 — Now the environment is the boundary (보안 경계 아키텍처)</figcaption>
+  ![인시던트 스레드에 다른 팀 에이전트에 보낸 질문과 실제 대기열 설정을 확인한 결과가 함께 표시됩니다.](BRK417-scale-operations-not-toil-ai-sre-teammate/demo-a2a-evidence.jpg)
+  <figcaption>▶ 영상 22:44 — Data Platform Agent의 교차 확인</figcaption>
 </figure>
 
-핵심 설계 명제는 **"The model isn't a security boundary. The sandbox never holds a real token. Every call is checked and logged."** 입니다(슬라이드 #20). 초기 단일 박스(모델·생성 코드·시크릿이 같은 신뢰 경계 공유) → Brain/Hands 분리 단계를 거쳐 현재의 환경 기반 경계로 진화했습니다(슬라이드 #18–#20).
+배포에서 기존 대기열을 새 대기열로 교체했지만, 이미 기다리던 사용자는 이전 대기열에 리스(lease)가 남아 있어 앞으로 갈 수 없었습니다.
 
-1. **Trusted | Brain (Harness + LLM + Audit log)**: 하네스가 루프를 돌리고 상태를 유지하며 정책을 강제합니다. 자격 증명은 보유하지 않으며, 모든 행위는 모델이 편집할 수 없는 **append-only 감사 로그**에 기록됩니다.
-2. **Untrusted | Hands (Sandbox)**: 일회성(ephemeral) **microVM** 안에서 생성된 코드를 실행합니다. **실제 시크릿이나 토큰은 단 하나도 존재하지 않습니다(Zero secrets)**.
-3. **Default-deny Egress → Egress Proxy (Trusted | Outside the VM)**: 샌드박스 밖으로 나가는 모든 호출의 엔드포인트·HTTP 메서드(verb)·경로(path)를 검사해 쓰기나 시크릿 읽기를 차단하고, 서명된 에이전트 토큰을 붙여 감사합니다.
-4. **Governance Layer (Hyper-V isolated)**: 에이전트 토큰을 검증하고 ARM 호출 등을 엔드포인트·verb·path 단위로 필터링한 뒤 **실제 대상 토큰을 주입**합니다.
-5. **Target**: ARM, Log Analytics, GitHub, AWS/GCP, 타 A2A 에이전트가 에이전트 고유 ID(Agent 365 거버넌스 대상)로 발급된 실제 토큰을 수신합니다.
+### 조치 승인과 실행 권한
 
-## Demo highlights
-
-가상의 티켓팅 서비스 **Moonshot Fest** (Azure Storefront 웹·큐 + Data Platform API/Redis/Cosmos DB + AWS Billing Lambda/RDS)에서 대기열 정체 장애를 조사·복구하는 라이브 데모가 진행됐습니다(슬라이드 #17).
-
-- ⏱️ 16:43–20:00 — Teams 스레드에서 `@SRE Agent` 를 멘션해 대기열 정체 조사를 시작합니다. Storefront Agent 가 로그·배포 이력·앱 설정을 분석하고, A2A 로 Data Platform Agent 와 협업해 최근 배포로 큐 설정이 바뀌며 기존 대기 사용자가 구 큐에 갇힌 원인을 특정합니다.
-- ⏱️ 24:15 — SRE Agent 포털에서 자동 생성된 실시간 리포트(**Waiting Room - Live**)로 `~1,795명 대기`, `HTTP 409 QUEUE_NOT_CONFIGURED (704 failures)` 상태와 복구 감시(Recovery watch)를 확인하고, 사람 승인 후 완화 조치 및 PR 생성을 진행합니다.
+에이전트는 완화 방안을 제안했지만 바로 실행하지 않았습니다. 운영자는 조사 근거를 확인한 뒤 서비스에 영향을 줄 수 있는 조치를 실행하도록 승인했습니다.
 
 <figure markdown="span">
-  ![Azure SRE Agent 포털의 Build Waiting Room Live Report 화면. Monitor Workspace Log Query 실행 결과와 함께 waitingroom-standard 큐가 STUCK 상태이며 약 1,795명 대기, HTTP 409 QUEUE_NOT_CONFIGURED 704건 실패가 표시됨](BRK417-scale-operations-not-toil-ai-sre-teammate/demo-waiting-room-live-report.jpg)
-  <figcaption>▶ 영상 24:15 — SRE Agent 가 생성한 Waiting Room 실시간 장애 리포트</figcaption>
+  ![격리 샌드박스와 외부 호출 정책이 에이전트 실행을 제한하는 구조.](BRK417-scale-operations-not-toil-ai-sre-teammate/security-boundary-architecture.jpg)
+  <figcaption>▶ 영상 30:15 — Now the environment is the boundary</figcaption>
 </figure>
 
-- ⏱️ 27:20 — **Microsoft 365 admin center (Agent 365)** 의 All agents 레지스트리에서 `Moonshot Storefront (SRE Agent)` 의 최근 30일 활동(Active users 12, Sessions 271, Exceptions 0, Agent run-time 3.81 hrs)과 Defender·Purview 감사 추적을 확인합니다.
+승인과 실행 권한은 별개입니다. 생성된 코드는 실제 자격 증명이 없는 일회성 microVM에서 격리해 실행합니다. 외부 호출은 기본 차단되며, 프록시가 허용한 대상과 요청에만 샌드박스 밖에서 자격 증명이 붙습니다. Azure 리소스에서 읽거나 변경할 수 있는 범위는 Azure RBAC 역할로 제한됩니다(슬라이드 #9, #15, #20).
+
+### 복구 기준: 다시 움직이는 대기열
+
+완화 조치가 실행됐다는 기록만으로 복구를 판단하지 않았습니다. Log Analytics 질의로 만든 **Waiting Room - Live** 리포트에서 정체를 확인하고, 대기열이 다시 움직이는지를 복구 기준으로 삼았습니다.
 
 <figure markdown="span">
-  ![Microsoft 365 admin center Agent 365 레지스트리의 Moonshot Storefront SRE Agent 상세 화면. 최근 30일 Active users 12, Sessions 271, Exceptions 0, Agent run-time 3.81 hrs 및 시간대별 세션 추이 그래프 표시](BRK417-scale-operations-not-toil-ai-sre-teammate/demo-agent365-governance.jpg)
-  <figcaption>▶ 영상 27:20 — Agent 365 레지스트리에서 SRE Agent 활동 및 거버넌스 모니터링</figcaption>
+  ![Waiting Room 실시간 리포트에 대기열이 정체 상태로 표시됩니다.](BRK417-scale-operations-not-toil-ai-sre-teammate/demo-waiting-room-live-report.jpg)
+  <figcaption>▶ 영상 24:15 — Waiting Room 실시간 리포트</figcaption>
 </figure>
 
-## Code & samples
-
-세션에서는 "로컬 에이전트에서 자율성은 플래그 하나지만, 프로덕션에서는 그 10줄의 루프를 감싸는 모든 것" 이라며 프로덕션 하네스 구조를 의사코드로 정리했습니다(슬라이드 #21).
+Teams에서 문제가 생기자 발표자는 포털로 옮겼습니다. Communication Hub에는 에이전트가 조치를 실행한 뒤 앱 설정을 검증하는 과정이 남았습니다. 예매 화면에서는 대기열이 다시 움직였고 발표자의 순번도 앞으로 갔습니다.
 
 <figure markdown="span">
-  ![The ten lines are still in there 슬라이드. STARTS ITSELF(on_event, router, queue.turn), REMEMBERS(sessions.resume, Budget, Memory), CONTAINED(MicroVM egress=DENY, Broker, AGENT_ID), ACCOUNTABLE(POLICY, on_behalf_of, approvals, AppendOnlyLog) 구조로 await s.run()을 감싼 의사코드](BRK417-scale-operations-not-toil-ai-sre-teammate/production-agent-harness-code.jpg)
-  <figcaption>▶ 영상 31:20 — 프로덕션 에이전트 하네스 의사코드 (10줄 루프를 감싸는 4개 계층)</figcaption>
+  ![예매 화면에 대기열이 다시 움직인다는 안내와 앞으로 이동한 순번이 표시됩니다.](BRK417-scale-operations-not-toil-ai-sre-teammate/demo-queue-recovery.jpg)
+  <figcaption>▶ 영상 26:20 — 대기열 이동 재개</figcaption>
 </figure>
+
+### 개별 조치 감사와 조직 단위 관리
+
+**Entra Agent ID**의 관측 페이지에서는 에이전트가 한 작업을 추적하고 관련 Teams 메시지까지 따라갈 수 있습니다. **Agent 365**에서는 조직 내 에이전트 목록과 사용 활동을 보고, 관리자가 필요하면 에이전트를 차단할 수 있습니다.
+
+<figure markdown="span">
+  ![Microsoft 365 admin center의 Agent 365에서 에이전트 사용 활동을 보여 줍니다.](BRK417-scale-operations-not-toil-ai-sre-teammate/demo-agent365-governance.jpg)
+  <figcaption>▶ 영상 27:20 — Agent 365의 에이전트 인벤토리와 활동</figcaption>
+</figure>
+
+### InEight의 조사 기록 재사용
+
+Moonshot Fest에서는 에이전트가 조사에 앞서 **이미 저장된 메모리를 읽었습니다**. 건설 프로젝트 관리 소프트웨어 기업 **InEight**는 이와 별도로, 조사 스레드에서 다음 작업에 쓸 자료를 만드는 자체 파이프라인을 구축했습니다. 파이프라인은 스레드 내용을 모아 분석·정리한 뒤 재사용할 지식(knowledge), 스킬(skill), 지침(instruction) 파일을 만듭니다(슬라이드 #25).
+
+<figure markdown="span">
+  ![InEight가 조사 기록을 수집해 정리하고 재사용하는 순환 구조.](BRK417-scale-operations-not-toil-ai-sre-teammate/ineight-roi-intelligence-loop.jpg)
+  <figcaption>▶ 영상 39:10 — Every investigation builds what comes next</figcaption>
+</figure>
+
+### Ignite 2026에서 소개된 기능
+
+발표 슬라이드 #11은 기능을 **Public Preview** 아래 묶고 **Slack은 Private Preview**로 별도 표시했습니다. Azure Managed Grafana 연동은 발표 당시 이미 사용할 수 있었습니다.
+
+<figure markdown="span">
+  ![Azure SRE Agent의 협업, 멀티클라우드 조사, 관리, 접근과 트리거 기능을 정리한 슬라이드.](BRK417-scale-operations-not-toil-ai-sre-teammate/whats-new-ignite-2026.jpg)
+  <figcaption>▶ 영상 10:15 — What’s new in Azure SRE Agent</figcaption>
+</figure>
+
+| 항목 | 상태 | 설명 |
+|---|---|---|
+| 협업 | Teams·A2A: Public Preview<br>Slack: Private Preview | Teams와 Slack에서 에이전트와 협업합니다. 다른 팀의 확인이 필요하면 A2A로 그 팀의 에이전트에 조사를 요청합니다. |
+| 조사 | Public Preview | Azure뿐 아니라 AWS와 Google Cloud(GCP)의 워크로드까지 조사 범위에 넣을 수 있습니다. |
+| 관리 | Entra Agent ID·CMK: Public Preview<br>Agent 365: 관리 연계 | Entra Agent ID로 에이전트의 작업을 추적하고, Agent 365에서 조직 내 에이전트를 관리합니다. CMK(고객 관리형 키)로 영구 저장되는 고객 데이터를 암호화할 수 있습니다. |
+| 접근·트리거 | Azure Container Apps·이벤트 트리거: Public Preview<br>Grafana: Public Preview, 발표 당시 이미 제공 | Azure Container Apps 포털과 Grafana 대시보드에서 에이전트에 접근합니다. Azure DevOps(ADO), GitHub, Outlook, Teams 이벤트로 대응 절차를 시작할 수 있습니다. |
+
+!!! supplement "세션 외 보충 · Apps on Azure Blog (확인 2026-11-29)"
+    [Ignite 2026 공식 발표 글](https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607)도 Grafana를 Public Preview로 표기합니다. 발표 당시 이미 접근할 수 있었다는 설명이 GA를 뜻하지는 않습니다.
 
 ## Caveats & open questions
 
-- **InEight 비용 프록시·ROI 산정 기준**: 슬라이드 #24–#25 의 건당 비용 추정치($14.31~$32.82)와 $1 → $1.80 ROI 의 세부 산정 공식(수작업 단가, 토큰·컴퓨트 포함 범위)은 세션에서 별도로 공개되지 않았습니다.
-- **30일 평가판 과금 범위**: 신규 고객 대상 30일간 always-on 비용 면제가 제공되지만 consumption 과금은 적용됩니다(슬라이드 #26). 실제 월간 비용 추정은 워크로드별 호출량 기준 확인이 필요합니다.
-- **Public / Private Preview GA 일정**: Teams·멀티클라우드·Entra Agent ID·A2A·CMK·ACA·Grafana·트리거(Public Preview) 및 Slack(Private Preview)의 GA 시점은 세션에서 언급되지 않았습니다.
-- **슬라이드 내 InEight 사례 단축 링크**: 슬라이드 #25 에 표기된 `aka.ms/srea/InEight` 는 2026-11-25 확인 시 다른 고객 사례(Ecolab)로 리다이렉트되므로, 공식 InEight 사례 페이지 URL 은 추후 재확인이 필요합니다.
+- **복구 판단 기준**: 대기열이 다시 움직인 것은 이 데모의 완화 확인 기준입니다. 다른 장애의 복구 여부나 소요 시간까지 보장하지는 않습니다.
+- **GA 일정**: Preview 기능의 GA 일정과 Azure Managed Grafana 연동의 GA 여부는 미언급입니다.
 
 ## Resources
 
-- 🎥 Session: https://ignite.microsoft.com/en-US/sessions/BRK417
-- ▶️ Video: https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-5951587b9382
-- 🖼️ Slides: https://medius.microsoft.com/video/asset/PPT/63ebe7f8-f6b8-4a42-8bc8-5951587b9382
-- 📘 30-day Evaluation Guide (Microsoft Learn): https://learn.microsoft.com/en-us/azure/sre-agent/evaluate
-- 📰 What’s new in Azure SRE Agent at Microsoft Ignite 2026 (Apps on Azure Blog): https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607
-- 📰 Beyond the pilot: Scaling Azure SRE Agent across your enterprise: https://techcommunity.microsoft.com/blog/appsonazureblog/beyond-the-pilot-scaling-azure-sre-agent-across-your-enterprise/4573349
-- 📰 AWS & Google Cloud native support: https://techcommunity.microsoft.com/blog/appsonazureblog/azure-sre-agent-now-natively-supports-aws-and-google-cloud/4569556
-- 📰 SRE Agent in Azure Managed Grafana: https://techcommunity.microsoft.com/blog/appsonazureblog/introducing-azure-sre-agent-in-azure-managed-grafana-the-dashboard-as-command-ce/4575039
+- [BRK417 공식 세션 페이지](https://ignite.microsoft.com/en-US/sessions/BRK417)
+- [온디맨드 영상 및 영어 자막](https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-5951587b9382)
+- [공식 슬라이드](https://medius.microsoft.com/video/asset/PPT/63ebe7f8-f6b8-4a42-8bc8-5951587b9382)
+- [What’s new in Azure SRE Agent at Microsoft Ignite 2026 — Apps on Azure Blog](https://techcommunity.microsoft.com/blog/appsonazureblog/what%E2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607)
 
-## Related sessions
-
-- [KEY01 — Microsoft Ignite opening keynote](KEY01-microsoft-ignite-opening-keynote.md)
-- [BRK415 — Put AI agents to work in Azure cloud operations](https://ignite.microsoft.com/en-US/sessions/BRK415)
-- [BRK423 — Build AI-native with Azure's agentic application platform](https://ignite.microsoft.com/en-US/sessions/BRK423)
-- [THRSP1109 — Deploy intelligent SRE for autonomous cloud ops](https://ignite.microsoft.com/en-US/sessions/THRSP1109)
-
+<!--
+T1 근거 위치 — BRK417 영상 영어 자막 및 공식 슬라이드:
+- 반복 조사와 완화 중앙값: 02:35–02:50, 슬라이드 #6. Moonshot Fest 구성: 15:44–16:34, 슬라이드 #17.
+- Teams 제보·진행 공유: 16:51–17:25. Incident 스레드와 경보·메모리·로그·설정·배포 이력: 21:15–22:09.
+- 대기열 교체와 기존 리스: 19:10–19:26. A2A 교차 확인: 22:16–23:41.
+- 승인 요청과 운영자 승인: 20:23–20:31, 23:47–24:00. 샌드박스·egress·Azure RBAC: 07:06–07:40, 29:37–31:05, 슬라이드 #9, #15, #20.
+- 라이브 리포트: 20:47–21:12, 24:01–24:41. Teams 문제·Communication Hub·설정 검증·대기열 복구: 24:43–26:22.
+- Entra Agent ID 작업 추적과 Agent 365 관리: 26:48–27:35.
+- 내장 메모리 읽기: 21:36. InEight의 별도 파이프라인: 38:40–38:48, 39:12–39:28, 슬라이드 #25.
+- 기능과 제공 상태: 09:19–10:49, 슬라이드 #11 및 #15. Grafana의 발표 당시 제공 발언: 10:26–10:30.
+-->

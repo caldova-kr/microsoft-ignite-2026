@@ -94,6 +94,30 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c",
   "y": "Breakout"
  },
+ "BRK417": {
+  "d": 45,
+  "ds": "Azure SRE Agent가 멈춘 대기열의 원인을 조사하고, 운영자 승인 후 완화 조치를 실행하는 흐름과 권한 경계를 살펴봅니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/63ebe7f8-f6b8-4a42-8bc8-5951587b9382",
+  "l": 200,
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "review",
+  "s": [
+   "Nir Mashkowski",
+   "Sanchit Mehta",
+   "Babji Talluri"
+  ],
+  "sb": [
+   "catalog",
+   "slides",
+   "video"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK417",
+  "up": "2026-11-29",
+  "v": "https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-5951587b9382",
+  "y": "Breakout"
+ },
  "KEY01": {
   "d": 120,
   "ds": "Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.",
