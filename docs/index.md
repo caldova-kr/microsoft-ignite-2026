@@ -34,9 +34,10 @@ hide:
 
 <div class="dg-hero-visual" markdown="1">
 
-[![Building the frontier ecosystem 키노트 슬라이드. Human Ambition(Copilot), Intelligence(Your IQ, Microsoft IQ, GitHub, Foundry, Fabric, Azure), Trust(Agent 365, Foundry, Perception, Defender, Entra, Purview) 세 기둥](sessions/KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg)](sessions/KEY01-microsoft-ignite-opening-keynote.md)
-
-<p class="dg-hero-caption" markdown="1">▶ KEY01 영상 — Building the frontier ecosystem · [오프닝 키노트 노트 읽기 →](sessions/KEY01-microsoft-ignite-opening-keynote.md)</p>
+<figure markdown="span">
+  [![Building the frontier ecosystem 키노트 슬라이드. Human Ambition(Copilot), Intelligence(Your IQ, Microsoft IQ, GitHub, Foundry, Fabric, Azure), Trust(Agent 365, Foundry, Perception, Defender, Entra, Purview) 세 기둥](sessions/KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg)](sessions/KEY01-microsoft-ignite-opening-keynote.md)
+  <figcaption markdown="span">▶ KEY01 영상 — Building the frontier ecosystem · [오프닝 키노트 노트 읽기 →](sessions/KEY01-microsoft-ignite-opening-keynote.md)</figcaption>
+</figure>
 
 </div>
 

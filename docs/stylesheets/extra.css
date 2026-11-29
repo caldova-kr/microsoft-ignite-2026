@@ -1483,8 +1483,10 @@ body {
   padding-inline: 0.4rem;
 }
 
-.md-typeset .dg-hero-visual > p:first-child {
+.md-typeset .dg-hero-visual figure {
+  width: 100%;
   margin: 0;
+  text-align: left;
 }
 
 .md-typeset .dg-hero-visual img {
@@ -1500,13 +1502,13 @@ body {
   transform: translateY(-3px);
 }
 
-.md-typeset .dg-hero-caption {
+.md-typeset .dg-hero-visual figcaption {
   margin: 0.7rem 0 0;
   color: var(--dg-muted);
   font-size: 0.62rem;
 }
 
-.md-typeset .dg-hero-caption a {
+.md-typeset .dg-hero-visual figcaption a {
   font-weight: 600;
 }
 
