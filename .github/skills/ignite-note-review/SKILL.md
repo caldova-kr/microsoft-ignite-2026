@@ -19,7 +19,7 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 ```
 노트 PR (docs/sessions/<CODE>-*.md)
 - [ ] 1. 근거: 본문 주장이 세션 원문에서 왔는가 (초록 · aiDescription · 다른 이벤트 · 제3자 출처 아님)   [high]
-- [ ] 2. supplement: 세션 밖 정보가 supplement 블록 안에, 확인 일자와 함께 있는가                       [high]
+- [ ] 2. supplement: 세션 밖 정보가 supplement 블록 안에 있는가. 현재 제공 상태 · 문서 · 제품 조회(T4)는 확인 일자가 있는가 (T3 발표 인용은 게시일 · 링크로 충분) [high]
 - [ ] 3. 수치: 세션 수치 그대로, 조건과 함께 썼는가. 수치가 보여 주는 범위를 넘는 일반화는 없는가        [medium]
 - [ ] 4. 단정: 근거 없는 원인 · 결론이 없는가. 출처끼리 다를 때 한쪽으로 단정하지 않았는가              [medium]
 - [ ] 5. 상태: GA / Preview 가 세션 또는 supplement 로 확인되는가. 상태가 다른 기능을 한 행에 묶지 않았는가 [medium]
