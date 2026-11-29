@@ -12,7 +12,7 @@ hide:
 
 # 세션 노트
 
-Ignite 2026 세션 1426개 중 **6개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
+Ignite 2026 세션 1426개 중 **7개** 정리됨. 전체 목록과 필터는 [세션 카탈로그](../catalog/index.md)에서.
 
 </div>
 
@@ -30,6 +30,12 @@ Ignite 2026 세션 1426개 중 **6개** 정리됨. 전체 목록과 필터는 [�
 | `BRK256` | [Video AI at scale with Microsoft Foundry and fal](BRK256-video-ai-scale-microsoft-foundry-fal.md) | Breakout | ✅ 완료 | 2026-11-29 |
 | `BRK278` | [Inside Copilot code review: From context to approval](BRK278-inside-copilot-code-review-from-context-approval.md) | Breakout | ✅ 완료 | 2026-11-29 |
 | `THR859` | [One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry](THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft.md) | Theater | ✅ 완료 | 2026-11-29 |
+
+## Cloud & AI
+
+| Code | Title | Type | 상태 | Updated |
+|---|---|---|:-:|---|
+| `BRK542` | [Inside Azure with Mark Russinovich](BRK542-inside-azure-mark-russinovich.md) | Breakout | ✅ 완료 | 2026-11-29 |
 
 ## Data
 

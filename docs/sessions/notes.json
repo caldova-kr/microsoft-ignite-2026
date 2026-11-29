@@ -94,6 +94,28 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c",
   "y": "Breakout"
  },
+ "BRK542": {
+  "d": 45,
+  "ds": "Azure 인프라 업데이트 중 개발자가 실제로 쓸 수 있는 것만 — CPU 를 거치지 않는 데이터 경로(RDMA · DACS), 에이전트 샌드박스(ACI), 에이전트 보안(Agent Grid · 정보 흐름 통제).",
+  "k": "https://medius.microsoft.com/video/asset/PPT/9441dc33-9528-43bf-b7de-14356d5a0df1",
+  "l": 300,
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "done",
+  "s": [
+   "Mark Russinovich"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK542",
+  "up": "2026-11-29",
+  "v": "https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1",
+  "y": "Breakout"
+ },
  "KEY01": {
   "d": 120,
   "ds": "Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.",
