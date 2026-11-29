@@ -10,7 +10,7 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 ## 용어
 
 - **세션 원문**: 그 세션의 영상 · 트랜스크립트 · 슬라이드. 노트 본문의 유일한 근거입니다.
-- **supplement 블록**: `!!! supplement "세션 외 보충 · <출처>"`. Microsoft Learn · 공식 블로그 · 제품 조회 결과는 이 안에만 둡니다.
+- **supplement 블록**: `!!! supplement "세션 외 보충 · <출처>"`. Microsoft Learn · 공식 블로그 · 제품 조회에서 온 **글**(사실 · 수치 · 상태)은 이 안에만 둡니다. 공식 블로그 **이미지**는 출처 캡션이 있으면 본문 어디든 둘 수 있습니다.
 
 ## 리뷰 workflow
 
@@ -49,6 +49,6 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 
 ## 지적하지 않는 것
 
-- 발표 항목 표에 `근거` 열이 없는 것 — 의도된 규칙입니다. 링크는 더 알아보기용이고, 공식 링크가 없는 항목에만 `(영상 MM:SS)` 를 남깁니다.
+- 발표 항목 표에 `근거` 열이 없는 것 — 의도된 규칙입니다. 링크는 더 알아보기용이고, 공식 링크가 없는 항목에만 `(영상 MM:SS)` 또는 `(슬라이드 #N)` 를 남깁니다. Keynote 는 발화자 근거 열(`Satya Nadella "…"`)을 둘 수 있습니다.
 - bullet 마다 `(영상 MM:SS)` 가 없는 것 — 의도된 규칙입니다.
 - 제품 · 기능 이름을 영어로 둔 것, 합니다체 문체 취향.
