@@ -86,7 +86,7 @@
 .icn-chat__msg ol { margin: 0.2rem 0 0.4rem; padding-left: 1.1rem; }
 .icn-chat__msg code { font-size: 0.9em; padding: 0 0.2em; border-radius: 0.2rem; background: var(--md-code-bg-color); }
 .icn-chat__msg pre { margin: 0.3rem 0; padding: 0.4rem; overflow-x: auto; background: var(--md-code-bg-color); border-radius: 0.3rem; }
-.icn-chat__msg a { color: var(--dg-accent, var(--md-typeset-a-color)); }
+.icn-chat__msg a { color: var(--dg-accent, var(--md-typeset-a-color)); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; }
 .icn-chat__msg--user {
   align-self: flex-end;
   white-space: pre-wrap;
@@ -145,7 +145,7 @@
 .icn-card__title { font-size: 0.68rem; line-height: 1.35; color: var(--dg-text, inherit); }
 .icn-card__sub { color: var(--dg-muted); }
 .icn-card__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.25rem; }
-.icn-card__links a { color: var(--dg-accent, var(--md-typeset-a-color)); }
+.icn-card__links a { color: var(--dg-accent, var(--md-typeset-a-color)); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; }
 .icn-card__nonote { color: var(--dg-muted); }
 
 .icn-sources { display: flex; flex-direction: column; gap: 0.3rem; }
