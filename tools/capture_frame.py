@@ -37,11 +37,6 @@ def parse_time(value: str) -> str:
     return f"{h:02d}:{m:02d}:{s:02d}"
 
 
-def display_time(hms: str) -> str:
-    h, m, s = hms.split(":")
-    return f"{int(h)}:{m}:{s}" if int(h) else f"{m}:{s}"
-
-
 def video_source(code: str, embed_url: str) -> str:
     if RAW_CACHE.exists():
         for r in json.loads(RAW_CACHE.read_text(encoding="utf-8")):
@@ -85,7 +80,7 @@ def main() -> None:
     rel = f"{notes[0].stem}/{out.name}"
     print(f"wrote {out.relative_to(NOTES_DIR.parent.parent)} ({out.stat().st_size // 1024} KB) — check it for IDs/emails before committing\n")
     print(f'<figure markdown="span">\n  ![<무엇을 보여 주는지>]({rel})\n'
-          f"  <figcaption>▶ 영상 {display_time(hms)} — <한 줄 설명></figcaption>\n</figure>")
+          f"  <figcaption>▶ 영상 — <한 줄 설명></figcaption>\n</figure>")
 
 
 if __name__ == "__main__":

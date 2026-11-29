@@ -71,6 +71,29 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff",
   "y": "Breakout"
  },
+ "BRK361": {
+  "d": 45,
+  "ds": "Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로.",
+  "k": "",
+  "l": 200,
+  "p": [
+   "Data"
+  ],
+  "pr": "done",
+  "s": [
+   "Sandeep Lingam",
+   "Rajesh Setlem",
+   "Dave Byrne"
+  ],
+  "sb": [
+   "catalog",
+   "video"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK361",
+  "up": "2026-11-29",
+  "v": "https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c",
+  "y": "Breakout"
+ },
  "KEY01": {
   "d": 120,
   "ds": "Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.",

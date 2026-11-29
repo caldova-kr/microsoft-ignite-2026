@@ -152,8 +152,9 @@ def test_image_rules(tmp_path):
     (tmp_path / "BRK1-real-title").mkdir()
     (tmp_path / "BRK1-real-title" / "arch.jpg").write_bytes(b"x")
     ok_video = figure("BRK1-real-title/arch.jpg", "▶ 영상 18:40 — 구조")
+    ok_untimed = figure("BRK1-real-title/arch.jpg", "▶ BRK2 영상 — 구조")
     ok_blog = figure("BRK1-real-title/arch.jpg", "📰 공식 블로그 · [Post](https://azure.microsoft.com/en-us/blog/post/) (2026-11-18)")
-    for body in (ok_video, ok_blog):
+    for body in (ok_video, ok_untimed, ok_blog):
         errors, _ = check_note(note(tmp_path, extra_body=body), CATALOG)
         assert errors == [], errors
 
