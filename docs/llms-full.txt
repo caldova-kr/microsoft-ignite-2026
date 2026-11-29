@@ -568,7 +568,7 @@ Azure HorizonDB 와 **같은 아키텍처**를 쓰지만, vCore 를 정하고 �
 
 ## Caveats & open questions
 
-- 성능 수치는 모두 Microsoft · 고객의 자체 테스트입니다. 8배는 같은 compute 의 HA 구성 TPC-C, LSEG 수치는 "comparable systems tested" 대비이고 비교 대상 시스템은 밝히지 않았습니다.
+- 성능 수치는 모두 Microsoft · 고객의 자체 테스트입니다. 8배는 [위 조건](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#performance)에서 돌린 HammerDB TPROC-C 결과(공식 TPC-C 결과 아님)이고, LSEG 수치는 "comparable systems tested" 대비이고 비교 대상 시스템은 밝히지 않았습니다.
 - **PostgreSQL 버전**: 17 · 18 을 고를 수 있지만, Flexible Server 와의 비교표(THR884)는 18 을 "GA 시점 Preview" 로 표시합니다. 새 버전이 필요하면 지원 상태를 먼저 확인해야 합니다.
 - 가격은 THR884 슬라이드 기준 **East US, pay-as-you-go, compute 만**입니다. storage · 백업 · AI 모델 사용료는 포함되지 않았고, 한국 리전 가격과 제공 여부는 따로 확인해야 합니다.
 - AI pipelines · hybrid search · knowledge graph 의 제공 상태(GA · Preview)는 확인되지 않았습니다.
