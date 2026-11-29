@@ -107,6 +107,8 @@ nav:
           - "BRK256 — Video AI at scale with Microsoft Foundry and fal": sessions/BRK256-video-ai-scale-microsoft-foundry-fal.md
           - "BRK278 — Inside Copilot code review: From context to approval": sessions/BRK278-inside-copilot-code-review-from-context-approval.md
           - "THR859 — One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry": sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft.md
+      - "Cloud & AI":
+          - "BRK542 — Inside Azure with Mark Russinovich": sessions/BRK542-inside-azure-mark-russinovich.md
       - "Data":
           - "BRK361 — Azure HorizonDB: Deep dive into architecture and internals": sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md
   - 사이트 안내:
