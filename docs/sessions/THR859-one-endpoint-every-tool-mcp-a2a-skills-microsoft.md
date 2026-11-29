@@ -43,9 +43,11 @@ last_updated: 2026-11-29
 
 | 항목 | 상태 | 설명 |
 |---|---|---|
-| [Skills + Shell tool](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/skills-shell-tool) | Shell tool Public Preview · Skills CRUD API GA 예정 | 작업별 지침 · 예시를 skill 로 만들어 여러 에이전트가 나눠 씁니다. prompt agent 는 Shell tool 로 skill 을 불러 코드를 실행합니다. |
+| [Shell tool for skills](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/skills-shell-tool) | Public Preview | 작업별 지침 · 예시를 skill 로 만들어 여러 에이전트가 나눠 씁니다. prompt agent 는 Shell tool 로 skill 을 불러 코드를 실행합니다. |
+| [Skills CRUD API](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/skills) | GA 예정(coming soon) | skill 을 API 로 만들고 관리합니다. |
 | [Web Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/web-search) | GA | 웹 검색이 Web IQ 기반으로 바뀌어, 출처를 붙인 최신 웹 정보를 짧은 컨텍스트로 돌려줍니다. 에이전트에서 바로 쓰고, toolbox 에서 쓰는 것은 곧 지원됩니다. |
-| [A2A tool · endpoint](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent) | A2A tool · prompt agent endpoint GA, hosted agent endpoint Public Preview | Foundry 에이전트가 다른 Foundry · 외부 에이전트에 일을 맡기거나, 자신을 A2A endpoint 로 내놓습니다. toolbox 에 넣으면 다른 도구와 같은 묶음 · 거버넌스 아래에서 연결됩니다. |
+| [A2A tool · prompt agent endpoint](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent) | GA | Foundry 에이전트가 다른 Foundry · 외부 에이전트에 일을 맡기거나(A2A tool), prompt agent 를 A2A endpoint 로 내놓습니다. toolbox 에 넣으면 다른 도구와 같은 묶음 · 거버넌스 아래에서 연결됩니다. |
+| [hosted agent A2A endpoint](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent) | Public Preview | hosted agent 도 A2A endpoint 로 내놓습니다. |
 | [Browser Automation](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/browser-automation) | GA | 에이전트가 브라우저로 웹 앱을 조작합니다. MCP 기반으로 도구 동작이 늘었고, 사람이 넘겨받기(take control), 세션 녹화, private 웹사이트 · VNet injection, proxy, secret 관리를 지원합니다. |
 | [Computer Use](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use) | GA | OpenAI 모델로 Computer Use 를 씁니다. 자체 하네스와 대상 앱을 정해 Computer Use action 을 받습니다. |
 | [Fabric IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/fabric-iq) | Public Preview | Fabric item 60종 이상을 찾아 연결하고, 데이터의 업무 의미를 함께 가져옵니다. 지연이 줄고 추적이 명확해졌습니다. |
@@ -65,7 +67,7 @@ last_updated: 2026-11-29
   <figcaption>▶ 영상 — Discover: Tool Search</figcaption>
 </figure>
 
-- toolbox 에서 tool search 를 켜면 에이전트는 모든 도구 정의 대신 **검색 도구 하나**를 받고, 작업에 필요한 정의만 찾아 모델로 보냅니다.
+- toolbox 에서 tool search 를 켜면 에이전트는 모든 도구 정의 대신 **검색용 메타 도구**만 받고, 작업에 필요한 도구 정의만 찾아 모델로 보냅니다.
 - 도구 1,180개 기준 **541k → 15k tokens(36x)** 입니다.
 
 !!! supplement "세션 외 보충 · Microsoft Learn (2026-11-29 확인)"
@@ -121,7 +123,7 @@ last_updated: 2026-11-29
 ## Why it matters
 
 - 에이전트 팀마다 같은 도구 · API · 인증을 다시 붙이던 일을 **한 번 통합하고 여러 에이전트 · 개발 도구가 나눠 쓰는** 구조로 바꿉니다. 소비하는 쪽은 Foundry 에이전트가 아니어도 됩니다.
-- 이번 업데이트는 그 공유를 **운영할 수 있게** 만드는 쪽입니다 — 도구가 늘어도 컨텍스트 비용이 늘지 않고(tool search), 허용 도구를 정책으로 강제하고(Azure Policy), 어느 도구가 실패하는지 봅니다(대시보드).
+- 이번 업데이트는 그 공유를 **운영할 수 있게** 만드는 쪽입니다 — 도구 정의를 매번 모두 넘기는 부담을 줄이고(tool search), 허용 도구를 정책으로 강제하고(Azure Policy), 어느 도구가 실패하는지 봅니다(대시보드).
 - 고객과 이야기할 때는 "MCP 서버를 몇 개 붙이느냐" 보다 **어떤 단위로 toolbox 를 나누고 누가 승인하느냐** 가 설계 질문이 됩니다.
 
 ## Caveats & open questions

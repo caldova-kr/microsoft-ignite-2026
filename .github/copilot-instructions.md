@@ -16,7 +16,7 @@
 | **T1 세션 원문** | 해당 세션의 on-demand 영상, 공식 트랜스크립트(.docx), 공식 슬라이드(.pptx) | 본문 전체 | `video` · `transcript` · `slides` |
 | **T2 카탈로그** | `catalog/sessions.json` 의 제목·타입·토픽·태그·레벨·발표자·초록·`resources` | frontmatter, 세션 소개, Resources | `catalog` · `resources` |
 | **T3 Ignite 2026 공식 발표** | [Book of News 2026](https://news.microsoft.com/events/ignite/2026/book-of-news/), 카탈로그 `resources` 또는 Book of News가 링크한 Microsoft 공식 블로그 | 글: `!!! supplement "세션 외 보충 · <출처>"` 블록 안에서만 · 이미지: 출처 캡션과 함께 본문 어디든 | — |
-| **T4 공식 문서 · 제품 조회** | Microsoft Learn 등 제품 공식 문서, 실제 제품을 직접 조회한 결과(조회 조건 명시) — 상태·제약 확인용 | 글: `!!! supplement` 블록 안에서만, **확인 일자 포함** · 이미지: 출처 캡션과 함께 본문 어디든 | — |
+| **T4 공식 문서 · 제품 조회** | Microsoft Learn 등 제품 공식 문서, 실제 제품을 직접 조회한 결과(조회 조건 명시) — 상태·제약 확인용 | 글: `!!! supplement` 블록 안에서만, **확인 일자 포함** · 이미지: Microsoft Learn 문서 그림만, 2장 규칙(문서 링크 · 확인 일자 캡션)에 따라 본문 어디든 | — |
 
 규칙:
 

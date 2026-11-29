@@ -163,6 +163,7 @@ def test_image_rules(tmp_path):
     cases = {
         "hotlinked": figure("https://example.com/a.png", "▶ 영상 01:00"),
         "without <figcaption>": figure("BRK1-real-title/arch.jpg", None),
+        "without <figcaption> source": figure("BRK1-real-title/arch.jpg", None).replace("</figure>", "  <figcaptionary>▶ 영상</figcaption>\n</figure>"),
         "official Microsoft blog": figure("BRK1-real-title/arch.jpg", "[Post](https://medium.com/x)"),
         "outside <figure>": "\n![아키텍처](BRK1-real-title/arch.jpg)\n",
         "not found": figure("BRK1-real-title/missing.jpg", "▶ 영상 01:00"),
@@ -251,6 +252,11 @@ def test_llm_text_drops_markup_but_keeps_meaning():
           <figcaption>▶ 영상 2:21 — 세 기둥</figcaption>
         </figure>
 
+        <figure markdown="span">
+          ![구조도](KEY01/b.png)
+          <figcaption markdown="span">📘 Microsoft Learn · [문서](https://learn.microsoft.com/x) (확인 2026-11-29)</figcaption>
+        </figure>
+
         !!! supplement "세션 외 보충 · 블로그"
             [포스트](https://example.com)
 
@@ -259,6 +265,7 @@ def test_llm_text_drops_markup_but_keeps_meaning():
     out = llm_text(body)
     assert out.startswith("## TL;DR")
     assert "(이미지: 세 기둥 슬라이드 — ▶ 영상 2:21 — 세 기둥)" in out
+    assert "(이미지: 구조도 — 📘 Microsoft Learn · " in out and "(확인 2026-11-29))" in out
     assert "**세션 외 보충 · 블로그**\n[포스트](https://example.com)" in out
     assert "<!--" not in out and "{ ." not in out and "내부 메모" not in out
     assert "[버튼](a.md)\n" in out
