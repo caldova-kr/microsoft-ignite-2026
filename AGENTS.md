@@ -12,6 +12,7 @@
 - **노트는 세션 중계가 아니라 정리다** — 옮겨 적지 않고 필요한 정보만 추린다. 현재 제공 상태는 Microsoft Learn · 공식 블로그 같은 세션 밖 출처로 확인해, `supplement` 블록 안에 확인 일자와 함께 가볍게 덧붙인다(세션 원문 규칙의 예외는 이 블록뿐). 세부 규칙은 instructions 7장 "세션 중계가 아니라 정리".
 - Keynote 등 발표 중심 노트: `TL;DR` 에 이벤트 핵심 의제 + 키노트 영상·Book of News 링크 → `Top highlights` 는 제품 소개만(의미 포함, `Why it matters` 생략 가능) → `Customer scenarios` 에 고객·현장 사례 분리(근거는 키노트 영상 + Microsoft 공식 블로그, 화면에 나온 SNS 원문은 링크하지 않음) → 제품마다 GA / Preview 콜아웃, `Key announcements` 는 GA · Preview 표만(한 제품은 한 행, 상태 미언급 표·Caveats 생략) → 제품별 공식 소개 글 링크. 자세한 내용은 instructions 6장 "Keynote · 발표 중심 노트의 구성".
 - 기능 흐름 중심 Breakout: `Session summary` 에 흐름 SVG + `항목 | 상태 | 설명` 표 하나로 정리하고 `Key announcements` 는 따로 두지 않는다. `Customer scenarios` 는 누구인지(Microsoft 제품이 아니면 밝힘) → 솔루션 → 문제 → 적용 → 결과 순서로. 자세한 내용은 instructions 6장 "Breakout · 기능 흐름 중심 노트의 구성".
+- PR 리뷰 기준은 `.github/skills/ignite-note-review/SKILL.md` 에 모았다(Copilot code review 가 repo 의 skill 로 읽음). 지침을 바꾸면 이 체크리스트도 같은 기준으로 맞춘다.
 - 세션 메타데이터는 `catalog/sessions.json` 이 정답이며, 노트는 `python tools/new_session.py <CODE>` 로 만든다.
 - 생성물(`catalog/SESSIONS.md`, `docs/catalog/sessions.json`, `docs/sessions/index.md`, `docs/sessions/notes.json`, `docs/llms.txt`, `docs/llms-full.txt`, `gen:` 블록)은 직접 고치지 않고 `python tools/build_pages.py` 로 갱신한다.
 - 끝나면 `python tools/validate.py && python tools/build_pages.py --check && mkdocs build --strict`.
