@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="brk420-flow-title brk420-flow-desc" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <title id="brk420-flow-title">Microsoft Foundry 와 AKS 통합 배포 · 실행 제어 흐름</title>
+  <desc id="brk420-flow-desc">Microsoft Foundry 에서 개발 · 평가 · 튜닝한 모델과 에이전트를 관리형(Foundry managed compute)으로 두거나, AKS AI Manager for Foundry(Announcing)를 거쳐 고객 소유 AKS 클러스터의 Foundry models on AKS(Limited Public Preview)와 Hosted agents on AKS(Limited Public Preview)로 배포하는 흐름. 에이전트는 모델을 호출하고 Agent Grid 가 샌드박스 밖에서 아웃바운드와 MCP 를 통제하며, Flex nodes for AKS(Public Preview)는 온프레미스 · 엣지 머신을 AKS 클러스터의 워커 노드로 편입한다.</desc>
+  <defs>
+    <marker id="brk420-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#566578"/>
+    </marker>
+    <marker id="brk420-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1759c0"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="999" height="499" rx="12" fill="#ffffff" stroke="#dbe2eb"/>
+
+  <!-- zone: customer AKS cluster -->
+  <rect x="562" y="34" width="406" height="270" rx="10" fill="#eef2f7" stroke="#dbe2eb"/>
+  <text x="580" y="58" fill="#566578" font-size="12" font-weight="700" letter-spacing="0.04em">③ RUN &amp; GOVERN · 고객 소유 AKS 클러스터</text>
+
+  <!-- stage labels for left and middle -->
+  <text x="32" y="118" fill="#566578" font-size="11.5" font-weight="700" letter-spacing="0.04em">① DEVELOP</text>
+  <text x="298" y="118" fill="#566578" font-size="11.5" font-weight="700" letter-spacing="0.04em">② CONNECT &amp; OPTIMIZE</text>
+
+  <!-- connectors (drawn before boxes) -->
+  <!-- Foundry -> Managed compute -->
+  <line x1="132" y1="240" x2="132" y2="334" stroke="#566578" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#brk420-arrow)"/>
+  <rect x="74" y="274" width="116" height="20" rx="4" fill="#ffffff"/>
+  <text x="132" y="288" fill="#566578" font-size="11" font-weight="600" text-anchor="middle">서버리스 · 관리형</text>
+
+  <!-- Foundry -> AKS AI Manager -->
+  <line x1="232" y1="187" x2="296" y2="187" stroke="#1759c0" stroke-width="2" marker-end="url(#brk420-arrow-accent)"/>
+  <text x="265" y="176" fill="#1759c0" font-size="11" font-weight="700" text-anchor="middle">BYO AKS</text>
+
+  <!-- AKS AI Manager -> Models & Hosted agents -->
+  <path d="M 506,187 H 534 V 123 H 578" fill="none" stroke="#1759c0" stroke-width="2" marker-end="url(#brk420-arrow-accent)"/>
+  <path d="M 534,187 V 241 H 578" fill="none" stroke="#1759c0" stroke-width="2" marker-end="url(#brk420-arrow-accent)"/>
+
+  <!-- Hosted agents -> Models -->
+  <line x1="686" y1="194" x2="686" y2="172" stroke="#566578" stroke-width="1.5" marker-end="url(#brk420-arrow)"/>
+  <text x="696" y="186" fill="#566578" font-size="10.5">모델 호출</text>
+
+  <!-- Hosted agents -> Agent Grid -->
+  <line x1="792" y1="241" x2="820" y2="241" stroke="#566578" stroke-width="1.5" marker-end="url(#brk420-arrow)"/>
+
+  <!-- Flex nodes -> AKS cluster -->
+  <line x1="686" y1="338" x2="686" y2="306" stroke="#566578" stroke-width="1.5" marker-end="url(#brk420-arrow)"/>
+  <text x="696" y="326" fill="#566578" font-size="10.5">엣지 워커 노드로 편입</text>
+
+  <!-- Box 1: Microsoft Foundry -->
+  <rect x="32" y="134" width="200" height="106" rx="8" fill="#ffffff" stroke="#182230" stroke-width="1.5"/>
+  <text x="132" y="172" fill="#182230" font-size="15" font-weight="700" text-anchor="middle">Microsoft Foundry</text>
+  <text x="132" y="196" fill="#566578" font-size="11.5" text-anchor="middle">개발 · 평가 · 튜닝</text>
+  <text x="132" y="216" fill="#566578" font-size="11.5" text-anchor="middle">VS Code · API 워크플로</text>
+
+  <!-- Box 1b: Foundry managed compute -->
+  <rect x="32" y="338" width="200" height="80" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="132" y="372" fill="#182230" font-size="13.5" font-weight="700" text-anchor="middle">Foundry managed compute</text>
+  <text x="132" y="394" fill="#566578" font-size="11" text-anchor="middle">초기 · 간헐적 호출 · 토큰 과금</text>
+
+  <!-- Box 2: AKS AI Manager for Foundry -->
+  <rect x="298" y="134" width="208" height="106" rx="8" fill="#eaf1fb" stroke="#1759c0" stroke-width="1.8"/>
+  <rect x="312" y="146" width="84" height="17" rx="3" fill="#ffffff" stroke="#1759c0"/>
+  <text x="354" y="158" fill="#1759c0" font-size="9.5" font-weight="700" text-anchor="middle">ANNOUNCING</text>
+  <text x="312" y="186" fill="#182230" font-size="14.5" font-weight="700">AKS AI Manager</text>
+  <text x="312" y="205" fill="#1759c0" font-size="11.5" font-weight="600">for Foundry</text>
+  <text x="312" y="226" fill="#566578" font-size="11">GPU 선택 · 프로파일링 · 스케일</text>
+
+  <!-- Box 3a: Foundry models on AKS -->
+  <rect x="580" y="76" width="212" height="94" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.3"/>
+  <rect x="592" y="86" width="142" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="663" y="97.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">LIMITED PUBLIC PREVIEW</text>
+  <text x="592" y="122" fill="#182230" font-size="13.5" font-weight="700">Foundry models on AKS</text>
+  <text x="592" y="142" fill="#566578" font-size="11">오픈웨이트 추론 · 파인튜닝</text>
+  <text x="592" y="158" fill="#566578" font-size="11">DACS · 이미지 스트리밍</text>
+
+  <!-- Box 3b: Hosted agents on AKS -->
+  <rect x="580" y="194" width="212" height="94" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.3"/>
+  <rect x="592" y="204" width="142" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="663" y="215.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">LIMITED PUBLIC PREVIEW</text>
+  <text x="592" y="240" fill="#182230" font-size="13.5" font-weight="700">Hosted agents on AKS</text>
+  <text x="592" y="260" fill="#566578" font-size="11">세션별 micro-VM(Kata) 격리</text>
+  <text x="592" y="276" fill="#566578" font-size="11">기존 VNet · ACR · 정책 유지</text>
+
+  <!-- Box 3c: Agent Grid -->
+  <rect x="822" y="194" width="130" height="94" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.3"/>
+  <text x="834" y="226" fill="#182230" font-size="13.5" font-weight="700">Agent Grid</text>
+  <text x="834" y="247" fill="#566578" font-size="11">FQDN · MCP 정책</text>
+  <text x="834" y="265" fill="#566578" font-size="11">샌드박스 밖 통제</text>
+
+  <!-- Box 4: Flex nodes for AKS -->
+  <rect x="580" y="338" width="372" height="80" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.3"/>
+  <rect x="594" y="348" width="96" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="642" y="359.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">PUBLIC PREVIEW</text>
+  <text x="594" y="384" fill="#182230" font-size="13.5" font-weight="700">Flex nodes for AKS</text>
+  <text x="594" y="404" fill="#566578" font-size="11">온프레미스 · 엣지 Linux / GPU 머신 연결 · Entra ID 인증</text>
+
+  <!-- legend -->
+  <line x1="32" y1="448" x2="968" y2="448" stroke="#dbe2eb" stroke-width="1"/>
+  <text x="32" y="476" fill="#566578" font-size="10" font-weight="700" letter-spacing="0.14em">LEGEND</text>
+  <rect x="108" y="464" width="80" height="16" rx="3" fill="#ffffff" stroke="#1759c0"/>
+  <text x="148" y="475.5" fill="#1759c0" font-size="9" font-weight="700" text-anchor="middle">ANNOUNCING</text>
+  <text x="196" y="476" fill="#566578" font-size="11">신규 발표</text>
+  <rect x="268" y="464" width="60" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="298" y="475.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">PREVIEW</text>
+  <text x="336" y="476" fill="#566578" font-size="11">세션 명시 프리뷰</text>
+  <line x1="454" y1="472" x2="492" y2="472" stroke="#1759c0" stroke-width="2" marker-end="url(#brk420-arrow-accent)"/>
+  <text x="500" y="476" fill="#566578" font-size="11">Foundry → AKS 통합 경로</text>
+  <line x1="654" y1="472" x2="692" y2="472" stroke="#566578" stroke-width="1.5" marker-end="url(#brk420-arrow)"/>
+  <text x="700" y="476" fill="#566578" font-size="11">런타임 호출 · 통제 · 노드 편입</text>
+</svg>
