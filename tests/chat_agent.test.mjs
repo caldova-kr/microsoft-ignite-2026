@@ -187,7 +187,7 @@ function guideFixture() {
     ...INDEX.docs,
     { location: path, title: "Foundry", text: "Introduction" },
     ...headings.slice(0, -1).map(({ id }) => ({
-      location: `${path}#${id}`, title: id, text: id === "customer-scenarios" ? "" : "Section text"
+      location: `${path}#${id}`, title: id, text: id === "customer-scenarios" ? "" : `Section text for ${id}`
     })),
     { location: `${path}#code-samples`, title: "Indexed only", text: "Missing DOM heading" }
   ] };
@@ -255,16 +255,22 @@ test("an unedited guide question supplies its exact section and returns a deep s
   const seen = [];
   const sources = [];
   const target = "customer-example";
-  await A.runAgent({
-    fetchImpl: fakeFetch([[say("고객 사례를 정리했습니다.")]], seen),
+  const displayed = [];
+  guide.candidates.find((candidate) => candidate.id === target).keepTerms = ["RFT"];
+  const result = await A.runAgent({
+    fetchImpl: fakeFetch([[say("RFT (Resilient Fine Tuning)를 적용했습니다.")]], seen),
     token: "t", model: "m", knowledge, history: [{ role: "user", content: "고객 사례가 궁금해" }],
-    guide: { guide, target, anchor: target, questions: [] },
+    guide: { guide, target, anchor: target, questions: guide.candidates.map((candidate) => ({ id: candidate.id })) },
+    onText: (text) => displayed.push(text),
     onToolEnd: (e) => sources.push(...e.result.items.map((item) => item.url))
   });
   const system = seen[0].body.messages[0].content;
   assert.ok(system.includes(knowledge.sectionByKey[`${path}#${target}`].text));
   assert.ok(!system.includes(knowledge.sectionByKey[`${path}#demo-highlights`].text));
   assert.deepEqual(sources, [ROOT + path + "#" + target]);
+  assert.ok(!Object.hasOwn(seen[0].body, "tool_choice"));
+  assert.equal(result.text, "RFT를 적용했습니다.");
+  assert.deepEqual(displayed, [result.text]);
 });
 
 test("a recommendation-only reply recovers the answer without offering the recommendation tool again", async () => {

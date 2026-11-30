@@ -515,7 +515,11 @@
     var article = identity && pageArticle();
     if (!article) { guidePage = null; return; }
     if (guidePage && isCurrentGuidePage(guidePage)) return;
-    guidePage = { identity: identity, article: article, headingNodes: new Map(), target: "", guide: null, request: null };
+    if (!guidePage || guidePage.identity.path !== identity.path) {
+      guidePage = { identity: identity, target: "", guide: null, request: null };
+    }
+    guidePage.article = article;
+    guidePage.headingNodes = new Map();
     Array.prototype.forEach.call(article.querySelectorAll("h2[id], h3[id], h4[id], h5[id], h6[id]"), function (node) {
       guidePage.headingNodes.set(node.id, node);
     });

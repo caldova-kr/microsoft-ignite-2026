@@ -591,7 +591,7 @@
 
   async function streamCompletion(opts) {
     var body = { model: opts.model, messages: opts.messages, stream: true };
-    if (opts.tools) { body.tools = opts.tools; body.tool_choice = "auto"; }
+    if (opts.tools && opts.tools.length) { body.tools = opts.tools; body.tool_choice = "auto"; }
     var headers = authHeaders(opts.token);
     headers["Content-Type"] = "application/json";
     headers.Accept = "text/event-stream";
@@ -655,6 +655,13 @@
     });
   }
 
+  function keepNoteTerms(text, terms) {
+    return terms.reduce(function (answer, term) {
+      if (!/^[A-Z0-9]+$/.test(term)) return answer;
+      return answer.replace(new RegExp("\\b" + term + "(\\*{0,2})\\s*\\([A-Za-z][A-Za-z -]*\\)", "g"), term + "$1");
+    }, text);
+  }
+
   // history: [{role: "user"|"assistant", content}] — tool traffic stays inside one turn.
   // Events (CopilotKit-style tool rendering): onToolStart/onToolEnd({id, name, args, kind, result}),
   // onInteract({id, name, args, signal}) → Promise<result> for human-in-the-loop components.
@@ -668,8 +675,10 @@
     var tools = TOOL_SPECS.concat(COMPONENT_SPECS, extra ? extra.specs : []);
     var selected = guide && guide.guide.candidates.find(function (c) { return c.id === guide.target; });
     var excerpt = selected && selected.id === guide.anchor && k.sectionByKey[guide.guide.path + "#" + selected.id];
+    var keepTerms = excerpt && selected.keepTerms && selected.keepTerms.length ? selected.keepTerms : null;
     if (excerpt) {
-      system += "\n- 이전 답변이 아니라 아래 노트 섹션만 근거로, 현재 질문에 해당하는 내용만 짧게 답합니다. 재검색하지 않습니다. 노트에 없는 기능, 과정, 효과 또는 보장을 덧붙이지 않습니다. 수치에는 문서에 명시된 기준과 조건을 함께 적습니다." +
+      tools = [];
+      system += "\n- 이전 답변이 아니라 아래 노트 섹션만 근거로, 현재 질문에 해당하는 내용만 짧게 답합니다. 재검색하지 않습니다. 노트에 없는 기능, 과정, 효과 또는 보장을 덧붙이지 않습니다. 제품명과 약어는 노트 표기를 그대로 쓰고, 노트에 없는 약어 풀이는 쓰지 않습니다. 수치에는 문서에 명시된 기준과 조건을 함께 적습니다." +
         "\n현재 질문의 근거 URL: " + selected.url + "\n노트 섹션:\n" + excerpt.text.slice(0, 5500);
     } else if (selected) {
       system += "\n- 사용자가 고른 섹션: " + selected.url + " (현재 질문과 관련 있을 때만 참고하세요.)";
@@ -686,6 +695,10 @@
     var citedUrls = [];
     function finish(text, choices) {
       if (opts.signal && opts.signal.aborted) throw new DOMException("중지됨", "AbortError");
+      if (keepTerms) {
+        text = keepNoteTerms(text, keepTerms);
+        if (text && opts.onText) opts.onText(text);
+      }
       var urls = used.shown ? [] : autoSourceUrls(used);
       if (excerpt && text.trim() && citedUrls.indexOf(selected.url) === -1) {
         var noteUrl = k.base + guide.guide.path;
@@ -706,7 +719,7 @@
       var r = await streamCompletion({
         fetchImpl: opts.fetchImpl, token: opts.token, model: opts.model, messages: messages,
         tools: allowTools ? tools : null, signal: opts.signal,
-        onText: function (t) { shown += t; if (opts.onText) opts.onText(t); }
+        onText: function (t) { shown += t; if (!keepTerms && opts.onText) opts.onText(t); }
       });
       if (!allowTools || !r.toolCalls.length) return finish(shown);
       if (r.content) shown += "\n\n";

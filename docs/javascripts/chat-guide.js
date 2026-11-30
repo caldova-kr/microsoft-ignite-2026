@@ -41,7 +41,7 @@
       questions: {
         foundry: ["ai", "키노트에서 소개한 Microsoft Foundry의 개선 루프를 평가 기준, 개선안, 배포 결정 순서로 정리해 줘.", ["Foundry 평가와 최적화가 뭐야", "Foundry 평가 최적화"]],
         "decision-1-1": ["ai", "Microsoft Decision 1.1은 어떤 판단 작업에 쓰는 모델이야?"],
-        "alaska-airlines-foundry-eval": ["ai", "Alaska Airlines는 Foundry로 에이전트를 어떻게 평가하고 개선했어?"],
+        "alaska-airlines-foundry-eval": ["ai", "Alaska Airlines는 Foundry로 에이전트를 어떻게 평가하고 개선했어?", [], ["RFT"]],
         "github-azure-agent-scale": ["infra", "에이전트 규모에 맞춰 GitHub와 Azure 인프라는 어떻게 바뀌어?"],
         horizondb: ["data", "키노트에서 소개한 HorizonDB와 Fabric은 각각 어떤 문제를 풀어?"],
         perception: ["trust", "Perception은 어떤 보안 작업을 에이전트로 처리해?"],
@@ -104,7 +104,7 @@
       var custom = data && Object.hasOwn(data.questions, key) && data.questions[key];
       var url = knowledge.base + identity.path + "#" + sec.anchor;
       if (custom) {
-        candidates.push({ id: sec.anchor, key: key, group: custom[0], question: custom[1], aliases: custom[2] || [], next: Object.hasOwn(data.next, key) ? data.next[key] : [], url: url });
+        candidates.push({ id: sec.anchor, key: key, group: custom[0], question: custom[1], aliases: custom[2] || [], keepTerms: custom[3] || [], next: Object.hasOwn(data.next, key) ? data.next[key] : [], url: url });
         sections.set(sec.anchor, sec.anchor);
         if (!topicTargets.has(key) || key === sec.anchor) topicTargets.set(key, sec.anchor);
       } else if (row && !data) {
