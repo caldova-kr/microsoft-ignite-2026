@@ -331,20 +331,28 @@ _ADMONITION = re.compile(r'^( *)(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*
 _TAB = re.compile(r'^( *)===\+?\s+"([^"]*)"\s*$')
 
 
-def untab(body: str) -> str:
-    """Content tabs → a bold label followed by the tab body, dedented, so nothing reads as an indented code block."""
-    out, tabs, fence = [], [], ""  # body indents of the open tabs, innermost last
+def unwrap_containers(body: str) -> str:
+    """Content tabs and admonitions → a bold title followed by their body, dedented.
+
+    Containers are tracked as one stack, so a marker counts only at its container's body indent (+3); deeper indented
+    code and fenced code keep their markers and relative indent as content.
+    """
+    out, stack, fence = [], [], ""  # body indents of the open containers, innermost last
     for line in body.splitlines():
-        while tabs and line.strip() and not line.startswith(tabs[-1]):
-            tabs.pop()
-        shift = 4 * len(tabs)
-        fence = fence_step(line, fence, len(tabs[-1]) if tabs else 0)
-        m = None if fence else _TAB.match(line)
+        while stack and line.strip() and not line.startswith(stack[-1]):
+            stack.pop()
+        base = len(stack[-1]) if stack else 0
+        was, fence = fence, fence_step(line, fence, base)
+        indent = len(line) - len(line.lstrip(" "))
+        m = None
+        if not was and not fence and line.strip() and indent - base <= 3:
+            m = _TAB.match(line) or _ADMONITION.match(line)
         if m:
-            out.append(f"{m.group(1)[shift:]}**{m.group(2)}**")
-            tabs.append(" " * (len(m.group(1)) + 4))
+            title = m.group(2) if m.re is _TAB else (m.group(3) or m.group(2))
+            out.append(f"**{title}**")
+            stack.append(" " * (indent + 4))
             continue
-        out.append(line[shift:] if line.startswith(" " * shift) else line)
+        out.append(line[base:] if line.startswith(" " * base) else line.strip())
     return "\n".join(out)
 
 
@@ -385,20 +393,7 @@ def llm_text(body: str) -> str:
         return f"(이미지: {' — '.join(bits)})" if bits else ""
 
     body = re.sub(r"<figure.*?</figure>", figure, body, flags=re.S)
-    body = untab(re.sub(r"\{\s*[.#:][^}\n]*\}", "", body))
-    out, block, fence = [], [], ""  # indents of the open admonitions, innermost last
-    for line in body.splitlines():
-        while block and line.strip() and not line.startswith(block[-1]):
-            block.pop()
-        shift = 4 * len(block)
-        fence = fence_step(line, fence, len(block[-1]) if block else 0)
-        m = None if fence else _ADMONITION.match(line)
-        if m:
-            out.append(f"{m.group(1)[shift:]}**{m.group(3) or m.group(2)}**")
-            block.append(" " * (len(m.group(1)) + 4))
-            continue
-        out.append(line[shift:] if line.startswith(" " * shift) else line)
-    text = "\n".join(out)
+    text = unwrap_containers(re.sub(r"\{\s*[.#:][^}\n]*\}", "", body))
     start = text.find("\n## ")
     text = text[start + 1:] if start >= 0 else text
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"

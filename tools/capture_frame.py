@@ -141,6 +141,8 @@ def contact_sheet(code: str, src: str, span: str, every: int) -> None:
     times = list(range(start, end + 1, every))
     folder = CACHE_DIR / "sources" / code / "sheets"
     folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob(f"{span.replace(':', '')}-*.jpg"):  # earlier pages of this span (e.g. a smaller --every)
+        old.unlink()
     per, cols = 36, 6
     for page in range(0, len(times), per):  # one page in memory at a time
         with ThreadPoolExecutor(6) as ex:
