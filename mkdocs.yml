@@ -125,6 +125,7 @@ nav:
       - "Cloud & AI":
           - "BRK416 — Drive modern operations with Azure Monitor": sessions/BRK416-drive-modern-operations-azure-monitor.md
           - "BRK417 — Scale operations, not toil, with your AI SRE teammate": sessions/BRK417-scale-operations-not-toil-ai-sre-teammate.md
+          - "BRK420 — Deploy and run Microsoft Foundry models and agents on AKS": sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks.md
           - "BRK542 — Inside Azure with Mark Russinovich": sessions/BRK542-inside-azure-mark-russinovich.md
       - "Data":
           - "BRK361 — Azure HorizonDB: Deep dive into architecture and internals": sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md
