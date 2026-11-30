@@ -31,7 +31,7 @@ last_updated: 2026-11-30
 > **이번 키노트에서 꼭 전하고 싶은 발표는 네 가지입니다.** Copilot 이 사람과 에이전트가 함께 일하는 **Workspaces** 와 Dynamics 365 · Salesforce 를 잇는 **역할별 plugin** 으로 넓어졌고, 판단만 맡는 모델 **Decision 1.1**, 에이전트를 위한 PostgreSQL **HorizonDB**, 에이전트로 공격을 막는 보안 시스템 **Perception** 이 모두 GA 됐습니다.
 
 - **Copilot** — Chat · Cowork · Code · Autopilot 을 한곳에 모은 "new OS for work". 혼자 쓰던 Copilot 이 Workspaces 로 팀의 공간이 됐고, Copilotforce 로 Salesforce 까지 들어왔습니다.
-- **Decision 1.1** — LLM 보다 10x 빠르고 200x 저렴하게 라우팅 · 분류 같은 판단을 처리합니다. 이미 4,000곳 넘는 고객이 쓰고 있습니다.
+- **Decision 1.1** — LLM 보다 10x 넘게 빠르고 200x 저렴하게 라우팅 · 분류 같은 판단을 처리합니다. 이미 4,000곳 넘는 고객이 쓰고 있습니다.
 - **HorizonDB** — self-managed Postgres 대비 8x. Fabric 에도 들어와(Public Preview) 트랜잭션과 분석이 한곳에서 만납니다. Satya 가 "25년을 해 온 일" 이라고 한 대목입니다.
 - **Perception** — Red · Blue · Green team 에이전트가 공격 시뮬레이션, 탐지, 수정을 나눠 맡고, 건당 비용과 결과까지 보여 줍니다.
 
@@ -216,7 +216,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 
 - **세 팀**: Red team 에이전트는 공격을 시뮬레이션하고, Blue team 은 탐지 · 조사, Green team 은 posture · 코드 · detection 을 고칩니다.
 - **playbook**: 에이전트를 팀으로 묶어 트리거로 자율 실행합니다. 실행 전에 비용과 소요 시간을 보여 주고, 사람의 승인이 필요한 작업은 kanban 에 모읍니다.
-- **기반**: Defender · Entra · Purview · Sentinel 과 **500+ 보안 커넥터**, 하루 **165조 시그널**이 컨텍스트가 됩니다. 작업마다 맞는 모델로 라우팅하며 여기에 MAI Cyber 2 가 통합됩니다. Mustafa Suleyman 에 따르면 MAI Cyber 2 Flash 는 CyberGym end-to-end 에서 GPT-6 Astra 를 앞서고 task 당 비용은 2% 미만입니다.
+- **기반**: Defender · Entra · Purview · Sentinel 과 **500+ 보안 커넥터**, 하루 **165조가 넘는 시그널**이 컨텍스트가 됩니다. 작업마다 맞는 모델로 라우팅하며 여기에 MAI Cyber 2 가 통합됩니다. Mustafa Suleyman 에 따르면 MAI Cyber 2 Flash 는 CyberGym end-to-end 에서 GPT-6 Astra 를 앞서고 task 당 비용은 2% 미만입니다.
 - **의미**: 보안 운영이 "알림을 사람이 하나씩 처리" 에서 "**에이전트 팀이 먼저 처리하고 사람이 승인**" 으로 넘어갑니다. 자율 공격이 실제로 막힌 장면은 [ARTEX 사례](#artex-defender) 에 있습니다.
 
 !!! supplement "세션 외 보충 · Microsoft Perception Blog (2026-11-17)"
@@ -230,12 +230,12 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 </figure>
 
 !!! preview "Public Preview"
-    **Agent 365 Business Analytics** (Frontier) — delegated spending policies 와 non-Microsoft agent cost visibility 는 12월 예정
+    **Agent 365 Business Analytics**
 
 Agent 365 는 기존 governance · identity · security · management 를 에이전트로 넓히는 **control plane** 입니다. 다른 클라우드와 모델 회사의 에이전트까지 하나의 registry 로 관리하고, 이미 **5천만 개 에이전트**가 등록돼 있습니다.
 
 - **비용 통제**: 에이전트 · 부서 · 개인 단위로 한도와 알림을 걸고, Microsoft 에이전트는 **hard limit** 로 바로 멈출 수 있습니다. 비용이 뛰면 사용량 때문인지 **모델 변경 때문인지** 구분해 보여 줍니다([AT&T 사례](#att-agent-365)).
-- **Business Analytics**: Satya 의 표현으로 "**an ERP system of AI usage**". 토큰이 아니라 완료된 작업 · 절약 시간 · 만든 가치를 측정하고, 저비용 모델 mix 로 forecast 를 돌려 본 뒤 예산을 Azure subscription 으로 chargeback 합니다.
+- **Business Analytics**: Satya 의 표현으로 "**an ERP system of AI usage**". 토큰이 아니라 완료된 작업 · 절약 시간 · 만든 가치를 측정하고, 저비용 모델 mix 로 forecast 를 돌려 본 뒤 예산을 Azure subscription 으로 chargeback 합니다. Frontier 고객부터 제공하고, delegated spending policies 와 non-Microsoft agent cost visibility 는 12월 예정입니다.
 - **보안**: 로컬 디바이스의 Shadow AI 탐지(65종 로컬 에이전트), 에이전트별 dynamic agent risk, Intune 연동 차단.
 - **의미**: 에이전트가 수만 개가 되면 질문이 "몇 개 있나" 에서 "**누가, 어떤 모델로, 얼마를 쓰고, 그만한 가치가 있나**" 로 바뀝니다.
 
@@ -255,7 +255,7 @@ Unilever 는 한 해 주문 2천만 건, claim 5백만 건을 처리합니다. �
 
 - 에이전트가 deal sheet(Foundry IQ)와 청구 파일 · POS 데이터(Fabric IQ)를 three-way match 로 맞춰, 계약 요율보다 $2,000 넘게 청구된 줄을 찾았습니다.
 - 지급 여부는 사람이 정합니다. 담당 Account Lead 의 결정은 Unilever IQ 에 저장돼, 같은 패턴이 다시 나오면 에이전트가 참고합니다.
-- 이 claim 하나에서 약 $12,000 를 지켰다고 했습니다.
+- 이 claim 하나에서 $12,000 가까이 지켰다고 했습니다.
 
 ### Alaska Airlines — Foundry 로 eval → 최적화 → 학습 {#alaska-airlines-foundry-eval}
 
@@ -308,7 +308,7 @@ AT&T 는 **60,000+ 에이전트**를 Agent 365 로 관리합니다. Jeremy Legg(
 | 항목 | 설명 |
 |------|------|
 | [Copilot Home · Office in Copilot](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/) | Chat 과 Cowork 를 composer 하나로 묶은 시작 화면과, Copilot 안에서 그대로 쓰는 Word · Excel · PowerPoint 입니다. |
-| [Microsoft Decision 1.1](https://commandline.microsoft.com/microsoft-decision-model-ga/) | 라우팅 · 분류 같은 판단을 맡는 전용 모델입니다. multimodal 입력을 지원하고 LLM 대비 10x 빠르고 200x 저렴합니다. |
+| [Microsoft Decision 1.1](https://commandline.microsoft.com/microsoft-decision-model-ga/) | 라우팅 · 분류 같은 판단을 맡는 전용 모델입니다. multimodal 입력을 지원하고 LLM 대비 10x 넘게 빠르고 200x 저렴합니다. |
 | [GPT-6.2 series in Foundry](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609) | 까다로운 작업용 GPT-6.2 Astra 와 운영 에이전트용 GPT-6.2 Sol 을 Foundry 에서 씁니다. |
 | [Azure HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) | built-in Search 와 AI 기능을 갖춘 분산 managed PostgreSQL 입니다. self-managed Postgres 대비 8x 빠릅니다. |
 | [Perception](https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834) | Red · Blue · Green team 에이전트를 playbook 으로 묶어 자율 실행하는 agentic security system 입니다. |
