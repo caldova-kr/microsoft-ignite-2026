@@ -200,12 +200,14 @@
     var target = id && document.getElementById(id);
     var block = target && target.closest(".tabbed-block");
     if (!block) return;
-    var set = block.closest(".tabbed-set");
-    var idx = Array.prototype.indexOf.call(block.parentElement.children, block);
-    var input = set.querySelectorAll(":scope > input")[idx];
-    if (input && !input.checked) {
-      input.checked = true;
-      input.dispatchEvent(new Event("change"));
+    for (; block; block = block.parentElement.closest(".tabbed-block")) {  // nested tabs: open every ancestor tab
+      var set = block.closest(".tabbed-set");
+      var idx = Array.prototype.indexOf.call(block.parentElement.children, block);
+      var input = set.querySelectorAll(":scope > input")[idx];
+      if (input && !input.checked) {
+        input.checked = true;
+        input.dispatchEvent(new Event("change"));
+      }
     }
     target.scrollIntoView();
   }
