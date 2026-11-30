@@ -42,7 +42,7 @@ GitHub 에서 AI controls 를 만드는 Amrita Yellepeddy(PM)와 Greg Padak 이,
 
 ### 한눈에 보기 {#overview}
 
-**관리 기능**은 관리자가 AI Controls · 팀 페이지 · 설정 저장소에서 정하는 것이고, **개발자 기능**은 개발자가 VS Code · Copilot CLI · Copilot app 같은 클라이언트에서 그 설정 안에서 쓰는 것입니다. 아래 탭에서 필요한 쪽만 골라 보면 됩니다. 모델은 관리 ② ③ ④ ⑤ 네 곳의 설정을 거쳐 개발자에게 닿습니다.
+**관리 기능**은 관리자가 AI Controls · 팀 페이지 · 설정 저장소에서 정하는 것이고, **개발자 기능**은 개발자가 VS Code · Copilot CLI · Copilot app 같은 클라이언트에서 그 설정 안에서 쓰는 것입니다. 아래 탭에서 필요한 쪽만 골라 보면 됩니다. 모델은 네 곳에서 정합니다 — 개발자가 쓸 수 있는 모델은 ② 모델 정책과 ③ 엔터프라이즈 팀이, Fusion 이 고를 후보는 ④ 가, 새 세션의 기본 모델은 ⑤ 가 정합니다.
 
 <figure markdown="span">
   ![관리자(회색) · 개발자(파랑) 영역으로 나눈 모델 설정 관계. 관리자의 모델 정책(Configure models)과 엔터프라이즈 팀(Models 탭, Preview, 모델 정책에서 Delegate)이 쓸 수 있는 모델(엔터프라이즈 공통 모델 + 속한 팀들이 연 모델)을 정하고, 개발자는 그 안에서 Model picker 로 모델을 직접 고르거나 Copilot Fusion 을 고름. 쓸 수 있는 모델과 Managed settings 로 지정하는 새 세션 기본 모델(세션 안에서는 바꿀 수 있음, 데모는 Fusion High)은 관리자가 정하고 개발자가 그 안에서 쓰는 부분으로 회색 · 파랑 반반으로 표시. 관리자의 Fusion 후보(Configure Copilot Fusion models)가 Copilot Fusion 이 고를 모델을 정함](BRK290-humans-agents-game-plan-ai-governance-github-enterprise/model-settings.svg)

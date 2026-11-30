@@ -174,7 +174,9 @@ def main() -> None:
                     write_slides_text(out)
                     got.append("slides.md")
                 except Exception as exc:  # noqa: BLE001
-                    if (out / "slides.pptx").read_bytes()[:8] == OLE_MAGIC:
+                    with (out / "slides.pptx").open("rb") as f:
+                        protected = f.read(8) == OLE_MAGIC
+                    if protected:
                         print(f"[{code}] slides.pptx is protected (IRM) — do not unlock it. Ask the contributor for an unprotected "
                               f"copy and save it as {out.relative_to(CACHE_DIR.parent)}/slides.pptx, or capture slides from the "
                               f"video with tools/capture_frame.py --slide-area", file=sys.stderr)

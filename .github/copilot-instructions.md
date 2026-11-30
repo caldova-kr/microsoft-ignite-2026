@@ -106,7 +106,7 @@
 - 정한 의도는 노트 본문 맨 위 HTML 주석(`<!-- 범위: … / 제외: … / 구성: … -->`)과 PR 본문에 남겨, 리뷰어가 같은 기준으로 볼 수 있게 한다.
 - 초안을 보여 준 뒤 기여자 피드백(구성·문체·강조점)을 반영해 다시 쓰는 것을 기본 흐름으로 한다.
 
-명령의 `python` 은 환경에 따라 `python3` 입니다(macOS 등). 영상 캡처에는 ffmpeg, 슬라이드 내보내기에는 PowerPoint(Windows) 또는 LibreOffice + poppler(`pdftoppm`)가 필요합니다.
+`python` 이 없는 환경(macOS 등)에서는 아래 명령의 `python` 을 모두 `python3` 로 바꿔 씁니다(`python3 -m pip install …`). 영상 캡처에는 ffmpeg, 슬라이드 내보내기에는 PowerPoint(Windows) 또는 LibreOffice + poppler(`pdftoppm`)가 필요합니다.
 
 ```bash
 pip install -r requirements.txt
