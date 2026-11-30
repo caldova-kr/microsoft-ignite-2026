@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 7 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 926
+진행: ✅ 완료 8 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 925
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -93,7 +93,7 @@
 | ✅ | [BRK251](https://ignite.microsoft.com/en-US/sessions/BRK251) | [Agents in production: Observe, evaluate, and optimize with Foundry](../docs/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry.md) | Agent Platform | 100 | Microsoft Foundry, Observability and evaluation | [▶](https://medius.microsoft.com/Embed/video-nc/d0c333e4-ff00-44c0-b014-18b69ba12acf) [🖼](https://medius.microsoft.com/video/asset/PPT/d0c333e4-ff00-44c0-b014-18b69ba12acf) 📝 |
 | · | [BRK251O](https://ignite.microsoft.com/en-US/sessions/BRK251O) | Agents in production: Observe, evaluate, and optimize with Foundry (Overflow Viewing) | Agent Platform | 100 | Microsoft Foundry, Observability and evaluation |  |
 | · | [BRK252](https://ignite.microsoft.com/en-US/sessions/BRK252) | Turn your data into AI advantage with Training in Microsoft Foundry | Agent Platform | 200 | Microsoft Foundry, Customer, Model customization | [▶](https://medius.microsoft.com/Embed/video-nc/6562c56a-541a-4cd0-9446-59046e0d658a) [🖼](https://medius.microsoft.com/video/asset/PPT/6562c56a-541a-4cd0-9446-59046e0d658a) 📝 |
-| · | [BRK253](https://ignite.microsoft.com/en-US/sessions/BRK253) | Operate AI at enterprise scale with Microsoft Foundry | Agent Platform | 300 | Microsoft Foundry, Governance, Microsoft Agent 365 | [▶](https://medius.microsoft.com/Embed/video-nc/a37af8ed-5abf-410c-a590-33b43d1ed912) [🖼](https://medius.microsoft.com/video/asset/PPT/a37af8ed-5abf-410c-a590-33b43d1ed912) 📝 |
+| ✅ | [BRK253](https://ignite.microsoft.com/en-US/sessions/BRK253) | [Operate AI at enterprise scale with Microsoft Foundry](../docs/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry.md) | Agent Platform | 300 | Microsoft Foundry, Governance, Microsoft Agent 365 | [▶](https://medius.microsoft.com/Embed/video-nc/a37af8ed-5abf-410c-a590-33b43d1ed912) [🖼](https://medius.microsoft.com/video/asset/PPT/a37af8ed-5abf-410c-a590-33b43d1ed912) 📝 |
 | · | [BRK254](https://ignite.microsoft.com/en-US/sessions/BRK254) | Turn enterprise data into a durable advantage with Microsoft AI models | Agent Platform | 200 | Microsoft Foundry, Microsoft Copilot, Model customization | [▶](https://medius.microsoft.com/Embed/video-nc/2e3e9a21-e6b1-4d6a-857c-2f33c7d56359) [🖼](https://medius.microsoft.com/video/asset/PPT/2e3e9a21-e6b1-4d6a-857c-2f33c7d56359) 📝 |
 | · | [BRK255](https://ignite.microsoft.com/en-US/sessions/BRK255) | Build private, responsive on-device AI agents with Foundry | Agent Platform | 300 | Microsoft Foundry, Windows | [▶](https://medius.microsoft.com/Embed/video-nc/88f950e4-aa9d-4eb3-941a-ff1a2f18de79) [🖼](https://medius.microsoft.com/video/asset/PPT/88f950e4-aa9d-4eb3-941a-ff1a2f18de79) 📝 |
 | ✅ | [BRK256](https://ignite.microsoft.com/en-US/sessions/BRK256) | [Video AI at scale with Microsoft Foundry and fal](../docs/sessions/BRK256-video-ai-scale-microsoft-foundry-fal.md) | Agent Platform | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/cd099c8b-eee0-43e9-a94b-470e9b9c52df) [🖼](https://medius.microsoft.com/video/asset/PPT/cd099c8b-eee0-43e9-a94b-470e9b9c52df) 📝 |
