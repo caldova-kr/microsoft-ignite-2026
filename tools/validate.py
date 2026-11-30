@@ -6,14 +6,15 @@ Errors fail CI. Warnings are printed for reviewers.
 from __future__ import annotations
 
 import datetime as dt
+import json
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
-    NOTE_STATUSES, is_image_source_url, OPTIONAL_SECTIONS_BY_TYPE, REQUIRED_SECTIONS, ROOT, SECTION_ORDER, TRIAGE_STATUSES,
-    catalog_index, fence_step, load_triage, note_code, note_files, parse_note,
+    NOTE_STATUSES, is_image_source_url, OPTIONAL_SECTIONS_BY_TYPE, REQUIRED_SECTIONS, ROOT, SECTION_ORDER, SPEAKERS_JSON, TRIAGE_STATUSES,
+    catalog_index, fence_step, is_microsoft_url, is_officer_title, load_notable_speakers, load_triage, note_code, note_files, parse_note,
 )
 
 CATALOG_FIELDS = {  # frontmatter key -> catalog key; must match the catalog exactly
@@ -174,6 +175,22 @@ def check_note(path: Path, catalog: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def check_notable_speakers(speakers: dict[str, dict], names: set[str], listed: set[str] = frozenset()) -> list[str]:
+    """catalog/notable-speakers.yml: catalog speaker names, a title or company (unless catalog/speakers.json
+    already lists the person), and only official Microsoft profile links."""
+    errors = []
+    for name, who in speakers.items():
+        if name not in names:
+            errors.append(f"{name}: not a speaker name in the Ignite 2026 catalog")
+        if unknown := sorted(set(who) - {"title", "company", "profile"}):
+            errors.append(f"{name}: only title, company and profile are kept (found {', '.join(unknown)})")
+        if name not in listed and not (who.get("title") or who.get("company")):
+            errors.append(f"{name}: needs a title or company")
+        if who.get("profile") and not is_microsoft_url(who["profile"]):
+            errors.append(f"{name}: profile must be a page on microsoft.com: {who['profile']}")
+    return errors
+
+
 def main() -> int:
     catalog = catalog_index()
     n_err = 0
@@ -193,6 +210,17 @@ def main() -> int:
         if t.get("status") not in TRIAGE_STATUSES:
             print(f"ERROR catalog/triage.yml: {code} status must be one of {TRIAGE_STATUSES}")
             n_err += 1
+
+    names = {n for s in catalog.values() for n in s["speakers"]}
+    listed = json.loads(SPEAKERS_JSON.read_text(encoding="utf-8")) if SPEAKERS_JSON.exists() else {}
+    # speakers.json keeps the title and company of C-level speakers, and nothing else about anyone
+    for name, who in listed.items():
+        if name not in names or set(who) - {"title", "company"} or not is_officer_title(who.get("title", "")):
+            print(f"ERROR catalog/speakers.json: {name}: only catalog speakers with a C-level title, only title and company")
+            n_err += 1
+    for e in check_notable_speakers(load_notable_speakers(), names, set(listed)):
+        print(f"ERROR catalog/notable-speakers.yml: {e}")
+        n_err += 1
 
     print(f"validated {len(note_files())} notes — {n_err} error(s)")
     return 1 if n_err else 0

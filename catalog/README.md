@@ -12,11 +12,14 @@
 | `meta.json` | 생성 (`tools/fetch_catalog.py`) | 수집 시각·건수·해시 |
 | [`extra-sessions.txt`](extra-sessions.txt) | **사람이 편집** | 전체 목록 API 에서 빠졌지만 공식 세션 페이지에 있는 세션 코드 — 개별 API 로 보충 |
 | [`triage.yml`](triage.yml) | **사람이 편집** | 일괄 보류·제외 표시 (`hold` / `skip`). 공유 제안·점유는 [이슈로](../CONTRIBUTING.md) |
+| `speakers.json` | 생성 (`tools/fetch_catalog.py`) | 노트 상단의 발표자 툴팁용 — **노트가 있는 세션의 발표자 중 C-level 직함**(CEO · CTO · CISO, Chief … Officer 등)인 사람의 직함 · 소속. 발표자 API(`https://ignite.microsoft.com/api/speaker/all/en-US`)의 값 그대로이고, 그 밖의 발표자와 소개 글 · 사진 · 연락처는 모으지 않습니다 |
+| [`notable-speakers.yml`](notable-speakers.yml) | **사람이 편집** | 발표자 툴팁에 손으로 더하는 것 — Microsoft 공식 프로필 링크, 직함이 C-level 은 아니지만 널리 알려진 발표자. 넣는 기준은 파일 머리말에 있습니다 |
 
 ## 갱신
 
 ```bash
 python tools/fetch_catalog.py   # 카탈로그 재수집 (변경 없으면 아무것도 쓰지 않음)
+python tools/fetch_catalog.py --speakers-only   # 세션 스냅샷은 두고 speakers.json 만 — 새 노트의 발표자 툴팁을 바로 보고 싶을 때 (하지 않아도 매일 갱신에서 채워집니다)
 python tools/build_pages.py     # SESSIONS.md · 사이트 데이터 · 인덱스 재생성
 ```
 

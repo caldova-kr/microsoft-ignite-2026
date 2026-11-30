@@ -656,6 +656,15 @@
     }
   }
 
+  // Other scripts hand over a question (site.js: a note's Related sessions). It is only filled in:
+  // sending it is the reader's call, since the answer spends their Copilot requests.
+  window.IgniteChat = { ask: function (text) {
+    toggle(true);
+    input.value = text;
+    if (token()) setTimeout(function () { input.focus(); }, 0);
+  } };
+  document.dispatchEvent(new CustomEvent("icn:chatready"));   // site.js may have rendered before this script ran
+
   document.body.appendChild(fab);
   document.body.appendChild(panel);
   if (homeMount) mountHome();
