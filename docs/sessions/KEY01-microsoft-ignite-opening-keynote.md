@@ -217,7 +217,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 
 - **세 팀**: Red team 에이전트는 공격을 시뮬레이션하고, Blue team 은 탐지 · 조사, Green team 은 posture · 코드 · detection 을 고칩니다.
 - **playbook**: 에이전트를 팀으로 묶어 트리거로 자율 실행합니다. 실행 전에 비용과 소요 시간을 보여 주고, 사람의 승인이 필요한 작업은 kanban 에 모읍니다.
-- **기반**: Defender · Entra · Purview · Sentinel 과 **500+ 보안 커넥터**, 하루 **165조 시그널**이 컨텍스트가 됩니다. Perception 에 통합되는 MAI Cyber 2 Flash 는 CyberGym end-to-end 에서 GPT-6 Astra 를 앞서고 task 당 비용은 2% 미만이라고 했습니다.
+- **기반**: Defender · Entra · Purview · Sentinel 과 **500+ 보안 커넥터**, 하루 **165조 시그널**이 컨텍스트가 됩니다. 작업마다 맞는 모델로 라우팅하며 여기에 MAI Cyber 2 가 통합됩니다. Mustafa Suleyman 에 따르면 MAI Cyber 2 Flash 는 CyberGym end-to-end 에서 GPT-6 Astra 를 앞서고 task 당 비용은 2% 미만입니다.
 - **의미**: 보안 운영이 "알림을 사람이 하나씩 처리" 에서 "**에이전트 팀이 먼저 처리하고 사람이 승인**" 으로 넘어갑니다. 자율 공격이 실제로 막힌 장면은 [ARTEX 사례](#artex-defender) 에 있습니다.
 
 !!! supplement "세션 외 보충 · Microsoft Perception Blog (2026-11-17)"
