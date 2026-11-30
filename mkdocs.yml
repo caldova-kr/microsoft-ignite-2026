@@ -102,6 +102,7 @@ nav:
       - "Keynote":
           - "KEY01 — Microsoft Ignite opening keynote": sessions/KEY01-microsoft-ignite-opening-keynote.md
       - "Agent Platform":
+          - "BRK247 — Token economics: Get more from your production AI budget": sessions/BRK247-token-economics-get-more-from-production-ai-budget.md
           - "BRK249 — From traces to better agents: The Foundry improvement loop": sessions/BRK249-from-traces-better-agents-foundry-improvement-loop.md
           - "BRK251 — Agents in production: Observe, evaluate, and optimize with Foundry": sessions/BRK251-agents-production-observe-evaluate-optimize-foundry.md
           - "BRK253 — Operate AI at enterprise scale with Microsoft Foundry": sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry.md

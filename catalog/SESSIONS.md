@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 9 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 924
+진행: ✅ 완료 9 · 🔍 검토 중 0 · ✍️ 작성 중 1 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 923
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -86,7 +86,7 @@
 | · | [BRK244](https://ignite.microsoft.com/en-US/sessions/BRK244) | Voice agents in Microsoft Foundry: Prototype to production in 45 mins | Agent Platform | 200 | Microsoft Foundry, Observability and evaluation, Voice agents | [▶](https://medius.microsoft.com/Embed/video-nc/de4b1df6-9202-40d0-bbcd-b669ada274db) [🖼](https://medius.microsoft.com/video/asset/PPT/de4b1df6-9202-40d0-bbcd-b669ada274db) 📝 |
 | · | [BRK245](https://ignite.microsoft.com/en-US/sessions/BRK245) | Trusted agents need Document Intelligence & Content Understanding | Agent Platform | 200 | Content Understanding, Knowledge retrieval | [▶](https://medius.microsoft.com/Embed/video-nc/c2f9cb06-24b9-42ad-988f-4214759a1c28) [🖼](https://medius.microsoft.com/video/asset/PPT/c2f9cb06-24b9-42ad-988f-4214759a1c28) 📝 |
 | · | [BRK246](https://ignite.microsoft.com/en-US/sessions/BRK246) | From open weights to workload: Operationalizing at enterprise scale | Agent Platform | 200 | Microsoft Foundry, Customer | [▶](https://medius.microsoft.com/Embed/video-nc/aec447c9-a65b-42c9-a4ae-ddca25246a38) [🖼](https://medius.microsoft.com/video/asset/PPT/aec447c9-a65b-42c9-a4ae-ddca25246a38) 📝 |
-| · | [BRK247](https://ignite.microsoft.com/en-US/sessions/BRK247) | Token economics: Get more from your production AI budget | Agent Platform | 200 | Microsoft Foundry, Customer, FinOps | [▶](https://medius.microsoft.com/Embed/video-nc/67297ad2-a05f-44b5-96dd-3c742107e1e0) [🖼](https://medius.microsoft.com/video/asset/PPT/67297ad2-a05f-44b5-96dd-3c742107e1e0) 📝 |
+| ✍️ | [BRK247](https://ignite.microsoft.com/en-US/sessions/BRK247) | [Token economics: Get more from your production AI budget](../docs/sessions/BRK247-token-economics-get-more-from-production-ai-budget.md) | Agent Platform | 200 | Microsoft Foundry, Customer, FinOps | [▶](https://medius.microsoft.com/Embed/video-nc/67297ad2-a05f-44b5-96dd-3c742107e1e0) [🖼](https://medius.microsoft.com/video/asset/PPT/67297ad2-a05f-44b5-96dd-3c742107e1e0) 📝 |
 | · | [BRK248](https://ignite.microsoft.com/en-US/sessions/BRK248) | Trust at scale: Governance lessons from Microsoft | Agent Platform | 200 | Governance, Secure AI, Get Ready for AI | [▶](https://medius.microsoft.com/Embed/video-nc/ce52d49f-3e12-48cc-8808-c7b3a4f6ec8a) [🖼](https://medius.microsoft.com/video/asset/PPT/ce52d49f-3e12-48cc-8808-c7b3a4f6ec8a) 📝 |
 | ✅ | [BRK249](https://ignite.microsoft.com/en-US/sessions/BRK249) | [From traces to better agents: The Foundry improvement loop](../docs/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop.md) | Agent Platform | 200 | Microsoft Foundry, Observability and evaluation | [▶](https://medius.microsoft.com/Embed/video-nc/25394d02-90b5-4b9c-a642-2ee6e7b042a6) [🖼](https://medius.microsoft.com/video/asset/PPT/25394d02-90b5-4b9c-a642-2ee6e7b042a6) 📝 |
 | · | [BRK250](https://ignite.microsoft.com/en-US/sessions/BRK250) | Govern AI everywhere: From open frameworks to enterprise control | Agent Platform | 300 | Microsoft Foundry, Governance | [▶](https://medius.microsoft.com/Embed/video-nc/353389c8-c4d5-46a4-b99c-779e377bcc28) [🖼](https://medius.microsoft.com/video/asset/PPT/353389c8-c4d5-46a4-b99c-779e377bcc28) 📝 |
