@@ -44,6 +44,9 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     Array.prototype.forEach.call(document.querySelectorAll(".dg-who:hover, .dg-who:focus-within"), function (who) {
+      // Focus on the profile link inside goes back to the name before the bubble is hidden under it.
+      var name = who.querySelector(".dg-who-name");
+      if (who.contains(document.activeElement) && document.activeElement !== name) name.focus();
       who.classList.add("dg-who--off");
     });
   });
