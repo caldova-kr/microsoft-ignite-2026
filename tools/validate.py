@@ -77,13 +77,13 @@ def strip_supplements(body: str) -> str:
     """Drop `!!! ... "세션 외 보충"` admonitions (header + indented block) before other-event checks."""
     out, block_indent = [], None
     for line in body.splitlines():
+        if block_indent is not None and (line.startswith(block_indent) or not line.strip()):
+            continue
+        block_indent = None
         m = SUPPLEMENT.match(line)
         if m:
             block_indent = " " * (len(m.group(1)) + 4)  # also inside content tabs
             continue
-        if block_indent is not None and (line.startswith(block_indent) or not line.strip()):
-            continue
-        block_indent = None
         out.append(line)
     return "\n".join(out)
 

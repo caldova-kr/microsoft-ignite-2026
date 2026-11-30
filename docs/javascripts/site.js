@@ -195,7 +195,8 @@
 
   // Material doesn't switch content tabs for anchors inside a hidden tab (e.g. TOC links), so open that tab first.
   function revealHash() {
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     var target = id && document.getElementById(id);
     var block = target && target.closest(".tabbed-block");
     if (!block) return;

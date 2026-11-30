@@ -327,7 +327,29 @@ def tldr(body: str) -> str:
     return note_preview(body, limit=10**6)[1]
 
 
-_ADMONITION = re.compile(r'^(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
+_ADMONITION = re.compile(r'^( *)(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
+_TAB = re.compile(r'^( *)===\+?\s+"([^"]*)"\s*$')
+
+
+def untab(body: str) -> str:
+    """Content tabs → a bold label followed by the tab body, dedented, so nothing reads as an indented code block."""
+    out, indent = [], None
+    for line in body.splitlines():
+        m = _TAB.match(line)
+        if m:
+            out.append(f"{m.group(1)}**{m.group(2)}**")
+            indent = " " * (len(m.group(1)) + 4)
+            continue
+        if indent is not None:
+            if line.startswith(indent):
+                out.append(line[4:])
+                continue
+            if not line.strip():
+                out.append(line)
+                continue
+            indent = None
+        out.append(line)
+    return "\n".join(out)
 
 
 _MD_LINK = re.compile(r"\]\(([^)\s]+)\)")  # links and images
@@ -367,19 +389,18 @@ def llm_text(body: str) -> str:
         return f"(이미지: {' — '.join(bits)})" if bits else ""
 
     body = re.sub(r"<figure.*?</figure>", figure, body, flags=re.S)
-    body = re.sub(r"\{\s*[.#:][^}\n]*\}", "", body)
-    out, in_block = [], False
+    body = untab(re.sub(r"\{\s*[.#:][^}\n]*\}", "", body))
+    out, block = [], []  # indents of the open admonitions, innermost last
     for line in body.splitlines():
+        while block and line.strip() and not line.startswith(block[-1]):
+            block.pop()
+        shift = 4 * len(block)
         m = _ADMONITION.match(line)
         if m:
-            out.append(f"**{m.group(2) or m.group(1)}**")
-            in_block = True
+            out.append(f"{m.group(1)[shift:]}**{m.group(3) or m.group(2)}**")
+            block.append(" " * (len(m.group(1)) + 4))
             continue
-        if in_block and (line.startswith("    ") or not line.strip()):
-            out.append(line[4:] if line.startswith("    ") else line)
-            continue
-        in_block = False
-        out.append(line)
+        out.append(line[shift:] if line.startswith(" " * shift) else line)
     text = "\n".join(out)
     start = text.find("\n## ")
     text = text[start + 1:] if start >= 0 else text

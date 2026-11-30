@@ -91,7 +91,7 @@ GitHub 에서 AI controls 를 만드는 Amrita Yellepeddy(PM)와 Greg Padak 이,
     !!! supplement "세션 외 보충 · GitHub Changelog (2026-11-29 확인)"
         [Global model policy generally available](https://github.blog/changelog/2026-08-26-global-model-policy-generally-available/) (2026-08-26)
 
-        - GA 입니다. 아직 정하지 않은 모델은 처음 한 번 전역 정책 값으로 설정되고, 이후 전역 정책을 바꿔도 이미 정해진 값은 바뀌지 않습니다.
+        - GA 입니다. 아직 정하지 않은 모델은 "Delegate to default policy" 상태가 되어 전역 정책을 계속 따릅니다. 정책을 바꾸면 이 모델들도 함께 바뀌고, 개별로 Enabled · Disabled 를 정한 모델만 그대로 남습니다.
         - open-weight 모델과 GitHub 의 데이터 보존 계약에 포함되지 않은 모델은 정책과 관계없이 기본 활성화에서 빠집니다.
 
     ### 관리 ③ 엔터프라이즈 팀 {#enterprise-teams}
@@ -189,7 +189,12 @@ GitHub 에서 AI controls 를 만드는 Amrita Yellepeddy(PM)와 Greg Padak 이,
 
     개발자는 model picker 에서 모델을 직접 고르거나, **Copilot Fusion** 에 맡깁니다. Fusion 은 작업마다 모델을 골라 조합하는 오케스트레이터로, 품질 · 속도 · 비용을 맞추면서 관리자가 연 모델 안에서만 동작합니다. 작업이 얼마나 복잡할지 미리 알기 어려울 때, 할 일만 입력하고 어떤 모델을 쓸지는 Fusion 에 맡기는 방식입니다.
 
-    - 세션이 보여 준 공개 벤치마크 페이지에서는 Fusion High 가 Opus 5.5 High · GPT-6 Astra Medium 보다 더 많은 작업을 해결하면서 작업당 평균 비용은 낮았습니다.
+    <figure markdown="span">
+      ![GitHub Copilot benchmarks 페이지. Copilot agent harness 에서 DeepSWE 1.1 기준 resolution rate(세로축)와 작업당 평균 비용(USD, 가로축)을 모델별로 그린 그래프로, copilot-fusion 선이 claude-opus-5.5 · gpt-6-astra 등보다 위쪽에 있음. 오른쪽에 모델 · tier 별 순위와 비용. 슬라이드 문구: Resolves more tasks compared to Opus 5.5 High and GPT-6 Astra Medium at a lower average cost](BRK290-humans-agents-game-plan-ai-governance-github-enterprise/fusion-benchmark.jpg)
+      <figcaption>▶ 영상 — GitHub Copilot benchmarks (DeepSWE 1.1)</figcaption>
+    </figure>
+
+    - 세션이 보여 준 GitHub Copilot benchmarks 페이지(Copilot agent harness 에서 DeepSWE 1.1 로 잰 resolution rate 와 작업당 평균 비용)에서 Fusion High 는 Opus 5.5 High · GPT-6 Astra Medium 보다 더 많은 작업을 해결하면서 작업당 평균 비용은 낮았습니다.
     - VS Code, Copilot CLI, GitHub Copilot app, JetBrains IDE 에서 쓸 수 있습니다.
 
     !!! supplement "세션 외 보충 · GitHub Changelog (2026-11-29 확인)"

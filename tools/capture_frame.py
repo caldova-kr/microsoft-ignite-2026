@@ -136,15 +136,18 @@ def contact_sheet(code: str, src: str, span: str, every: int) -> None:
         start, end = (seconds(t) for t in span.split("-"))
     except ValueError:
         raise SystemExit(f"--sheet must be START-END, e.g. 13:00-20:00: {span}") from None
+    if every <= 0 or start > end:
+        raise SystemExit(f"--sheet needs START <= END and --every > 0: {span}, every {every}")
     times = list(range(start, end + 1, every))
-    with ThreadPoolExecutor(6) as ex:
-        tiles = list(ex.map(lambda t: Image.open(io.BytesIO(grab_png(src, t, "scale=480:-2"))).convert("RGB"), times))
-    tw, th = tiles[0].size
     folder = CACHE_DIR / "sources" / code / "sheets"
     folder.mkdir(parents=True, exist_ok=True)
     per, cols = 36, 6
-    for page in range(0, len(tiles), per):
-        chunk = list(zip(times, tiles))[page:page + per]
+    for page in range(0, len(times), per):  # one page in memory at a time
+        with ThreadPoolExecutor(6) as ex:
+            tiles = list(ex.map(lambda t: Image.open(io.BytesIO(grab_png(src, t, "scale=480:-2"))).convert("RGB"),
+                                times[page:page + per]))
+        tw, th = tiles[0].size
+        chunk = list(zip(times[page:page + per], tiles))
         sheet = Image.new("RGB", (tw * cols, th * ((len(chunk) + cols - 1) // cols)))
         draw = ImageDraw.Draw(sheet)
         for i, (t, tile) in enumerate(chunk):
