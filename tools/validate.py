@@ -27,7 +27,7 @@ PRIMARY_BASIS = {"video", "transcript", "slides"}
 OTHER_EVENT = re.compile(r"build\.microsoft\.com|\bBuild 20\d\d\b|\bIgnite 20(?!26)\d\d\b")
 MARKETING = re.compile(r"\b(revolutionary|game[- ]changing|seamless(ly)?|cutting[- ]edge|best[- ]in[- ]class)\b", re.I)
 SUPPLEMENT = re.compile(r'^( *)!!! \w+ "세션 외 보충', re.M)
-TAB = re.compile(r'^( *)===\+?\s+"')
+CONTAINER = re.compile(r'^( *)(?:===\+?\s+"|!!!\s|\?\?\?\+?\s)')  # content tab or admonition
 SESSION_LINK = re.compile(r"https://ignite\.microsoft\.com/en-US/sessions/([A-Z0-9-]+)")
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)[^)]*\)")
@@ -76,23 +76,21 @@ def check_images(path: Path, body: str, status: str) -> tuple[list[str], list[st
 
 def strip_supplements(body: str) -> str:
     """Drop `!!! ... "세션 외 보충"` admonitions (header + indented block) before other-event checks."""
-    out, block_indent, tabs, fence = [], None, [], ""  # tabs: body indents of the open content tabs
+    out, block_indent, stack, fence = [], None, [], ""  # stack: body indents of the open tabs / admonitions
     for line in body.splitlines():
         if block_indent is not None and (line.startswith(block_indent) or not line.strip()):
             continue
         block_indent = None
-        while tabs and line.strip() and not line.startswith(tabs[-1]):
-            tabs.pop()
-        base = len(tabs[-1]) if tabs else 0
+        while stack and line.strip() and not line.startswith(stack[-1]):
+            stack.pop()
+        base = len(stack[-1]) if stack else 0
         was, fence = fence, fence_step(line, fence, base)
-        if not was and not fence:  # markers inside code examples are content
-            t = TAB.match(line)
-            if t and len(t.group(1)) - base <= 3:
-                tabs.append(" " * (len(t.group(1)) + 4))
-            m = SUPPLEMENT.match(line)
-            if m and len(m.group(1)) - base <= 3:
-                block_indent = " " * (len(m.group(1)) + 4)
+        c = None if was or fence else CONTAINER.match(line)  # markers inside code examples are content
+        if c and len(c.group(1)) - base <= 3:
+            if SUPPLEMENT.match(line):
+                block_indent = " " * (len(c.group(1)) + 4)
                 continue
+            stack.append(" " * (len(c.group(1)) + 4))
         out.append(line)
     return "\n".join(out)
 

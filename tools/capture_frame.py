@@ -25,6 +25,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -141,25 +142,33 @@ def contact_sheet(code: str, src: str, span: str, every: int) -> None:
     times = list(range(start, end + 1, every))
     folder = CACHE_DIR / "sources" / code / "sheets"
     folder.mkdir(parents=True, exist_ok=True)
-    for old in folder.glob(f"{span.replace(':', '')}-*.jpg"):  # earlier pages of this span (e.g. a smaller --every)
-        old.unlink()
+    stem = span.replace(":", "")
+    tmp = Path(tempfile.mkdtemp(dir=folder))  # build every page first; replace the old sheet only when all succeed
     per, cols = 36, 6
-    for page in range(0, len(times), per):  # one page in memory at a time
-        with ThreadPoolExecutor(6) as ex:
-            tiles = list(ex.map(lambda t: Image.open(io.BytesIO(grab_png(src, t, "scale=480:-2"))).convert("RGB"),
-                                times[page:page + per]))
-        tw, th = tiles[0].size
-        chunk = list(zip(times[page:page + per], tiles))
-        sheet = Image.new("RGB", (tw * cols, th * ((len(chunk) + cols - 1) // cols)))
-        draw = ImageDraw.Draw(sheet)
-        for i, (t, tile) in enumerate(chunk):
-            x, y = (i % cols) * tw, (i // cols) * th
-            sheet.paste(tile, (x, y))
-            draw.rectangle((x, y, x + 52, y + 14), fill="black")
-            draw.text((x + 3, y + 2), f"{t // 60:02d}:{t % 60:02d}", fill="yellow")
-        out = folder / f"{span.replace(':', '')}-{page // per + 1}.jpg"
-        sheet.save(out, quality=80)
-        print(f"wrote {out.relative_to(CACHE_DIR.parent)} ({len(chunk)} frames)")
+    try:
+        for page in range(0, len(times), per):  # one page in memory at a time
+            with ThreadPoolExecutor(6) as ex:
+                tiles = list(ex.map(lambda t: Image.open(io.BytesIO(grab_png(src, t, "scale=480:-2"))).convert("RGB"),
+                                    times[page:page + per]))
+            tw, th = tiles[0].size
+            chunk = list(zip(times[page:page + per], tiles))
+            sheet = Image.new("RGB", (tw * cols, th * ((len(chunk) + cols - 1) // cols)))
+            draw = ImageDraw.Draw(sheet)
+            for i, (t, tile) in enumerate(chunk):
+                x, y = (i % cols) * tw, (i // cols) * th
+                sheet.paste(tile, (x, y))
+                draw.rectangle((x, y, x + 52, y + 14), fill="black")
+                draw.text((x + 3, y + 2), f"{t // 60:02d}:{t % 60:02d}", fill="yellow")
+            sheet.save(tmp / f"{stem}-{page // per + 1}.jpg", quality=80)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
+    for old in folder.glob(f"{stem}-*.jpg"):  # earlier pages of this span (e.g. a smaller --every)
+        old.unlink()
+    for new in sorted(tmp.iterdir()):
+        new.replace(folder / new.name)
+        print(f"wrote {(folder / new.name).relative_to(CACHE_DIR.parent)}")
+    tmp.rmdir()
 
 
 def main() -> None:
