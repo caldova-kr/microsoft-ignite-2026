@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" role="img" aria-labelledby="title">
+  <title id="title">음성 상담의 발화 타이밍</title>
+  <rect width="760" height="248" fill="#fff"/>
+  <g font-family="Segoe UI, Malgun Gothic, sans-serif">
+    <text x="28" y="46" fill="#182230" font-size="24" font-weight="700">음성 상담의 발화 타이밍</text>
+    <g fill="#eef2f7" stroke="#c9d3df">
+      <rect x="28" y="70" width="342" height="150" rx="14"/>
+      <rect x="390" y="70" width="342" height="150" rx="14"/>
+    </g>
+    <g fill="#566578" font-size="18">
+      <text x="50" y="108">생각하느라 잠시 쉼</text>
+      <text x="412" y="108">상담 도중 말을 고쳐 끼어듦</text>
+    </g>
+    <g fill="none" stroke="#1759c0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 145h14l6-9 7 19 7-25 8 15h18m36 0h14l7-9 7 19 7-25 8 15h18"/>
+      <path d="M412 145h14l6-9 7 19 7-25 8 15h32"/>
+    </g>
+    <path d="M503 145h14l6-11 7 21 7-26 8 16h18" fill="none" stroke="#566578" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#182230" font-size="21" font-weight="600">
+      <text x="50" y="189">발화를 끝낸 것으로 보지 않음</text>
+      <text x="412" y="189">응답을 멈추고 고객의 말을 들음</text>
+    </g>
+  </g>
+</svg>
