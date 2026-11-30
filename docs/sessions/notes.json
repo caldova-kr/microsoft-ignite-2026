@@ -560,6 +560,49 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/2d28c6b3-346b-491e-84fb-526dd3fa4fe2",
   "y": "Breakout"
  },
+ "BRK420": {
+  "d": 45,
+  "ds": "Microsoft Foundry 의 오픈웨이트 모델과 hosted agent 를 기존 AKS 클러스터와 엣지(Flex nodes)에 배포·격리·통제하는 통합 경로와 관리형·직접 관리 선택 기준.",
+  "h": [
+   "Caldova Pharmaceuticals(가상 기업) — 규제 제조 현장의 장애 조사 단축"
+  ],
+  "im": "BRK420-deploy-run-microsoft-foundry-models-agents-aks/foundry-aks-overview.jpg",
+  "k": "https://medius.microsoft.com/video/asset/PPT/43846ccd-0d47-48cd-a0b0-b02bb589c916",
+  "l": 200,
+  "n": "BRK420-deploy-run-microsoft-foundry-models-agents-aks",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "review",
+  "rel": {
+   "BRK421": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK422": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "LTG1298": {
+    "d": 15,
+    "y": "Lightning Talk"
+   }
+  },
+  "s": [
+   "Brendan Burns",
+   "Jorge Palma"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "t": "Deploy and run Microsoft Foundry models and agents on AKS",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK420",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916",
+  "y": "Breakout"
+ },
  "BRK542": {
   "d": 45,
   "ds": "Azure 인프라 업데이트 중 개발자가 실제로 쓸 수 있는 것만 — CPU 를 거치지 않는 데이터 경로(RDMA · DACS), 에이전트 샌드박스(ACI), 에이전트 보안(Agent Grid · 정보 흐름 통제).",
