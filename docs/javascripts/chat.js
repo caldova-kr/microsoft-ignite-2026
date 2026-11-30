@@ -552,7 +552,7 @@
       return;
     }
     input.value = candidate.question;
-    guideDraft = { page: page, text: candidate.question };
+    guideDraft = { page: page, text: candidate.question, anchor: candidate.id };
     status.textContent = token() ? "" : "로그인하면 이 질문을 보낼 수 있어요.";
     if (token()) input.focus({ preventScroll: true });
   }
@@ -698,10 +698,11 @@
     clearFollowups();
     if (!history.length) body.textContent = "";
     panel.classList.remove("icn-chat--empty");
+    var page = isCurrentGuidePage(guidePage) ? guidePage : null;
+    var anchor = guideDraft && guideDraft.page === page && guideDraft.text === text ? guideDraft.anchor : "";
     input.value = "";
     guideDraft = null;
-    var page = isCurrentGuidePage(guidePage) ? guidePage : null;
-    var target = page && page.target;
+    var target = anchor || (page && page.target);
     var turnPage = { title: document.title, url: location.href.split("#")[0] };
     history.push({ role: "user", content: text, guidePath: page && page.identity.path });
     saveHistory();
@@ -724,7 +725,7 @@
         fetchImpl: fetch.bind(window), token: ready[1], model: modelSel.value, knowledge: k,
         history: recentHistory(), signal: signal, page: turnPage,
         guide: turnGuide ? {
-          guide: turnGuide, target: target,
+          guide: turnGuide, target: target, anchor: anchor,
           questions: history.filter(function (m) {
             return m.role === "user" && m.guidePath === turnGuide.path;
           }).map(function (m) { return { text: m.content }; })

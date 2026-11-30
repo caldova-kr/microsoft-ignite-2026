@@ -11,22 +11,43 @@
       autoOpen: true,
       title: "오프닝 키노트에서 어떤 분야가 궁금하세요?",
       topics: [
-        ["ai", "AI 모델·에이전트 개발", "intelligence-2-microsoft-foundry"],
-        ["infra", "GitHub·Azure 인프라", "intelligence-3-github-is-the-home-for-agents-github-azure"],
-        ["data", "데이터·데이터베이스", "intelligence-4-horizondb-postgresql-fabric"],
-        ["trust", "보안·거버넌스", "trust-1-perception-agentic-security-system"],
+        ["ai", "AI 모델·에이전트 개발", "foundry"],
+        ["infra", "GitHub·Azure 인프라", "github-azure-agent-scale"],
+        ["data", "데이터·데이터베이스", "horizondb"],
+        ["trust", "보안·거버넌스", "perception"],
         ["overview", "전체 흐름 보기", "tldr"]
       ],
+      legacyAnchors: {
+        "intelligence-1-microsoft-decision-11": "decision-1-1",
+        "intelligence-2-microsoft-foundry": "foundry",
+        "intelligence-3-github-is-the-home-for-agents-github-azure": "github-azure-agent-scale",
+        "intelligence-4-horizondb-postgresql-fabric": "horizondb",
+        "trust-1-perception-agentic-security-system": "perception",
+        "trust-2-agent-365-control-plane-finops": "agent-365",
+        "att-6-agent-365": "att-agent-365"
+      },
+      next: {
+        foundry: ["alaska-airlines-foundry-eval"],
+        "alaska-airlines-foundry-eval": ["foundry"],
+        "decision-1-1": ["foundry"],
+        perception: ["artex-defender", "agent-365"],
+        "artex-defender": ["perception"],
+        "agent-365": ["att-agent-365"],
+        "att-agent-365": ["agent-365"],
+        tldr: ["ga", "preview"],
+        ga: ["preview"],
+        preview: ["ga"]
+      },
       questions: {
-        "intelligence-2-microsoft-foundry": ["ai", "키노트에서 소개한 Microsoft Foundry의 에이전트 평가·최적화 기능을 설명해 줘.", ["Foundry 평가와 최적화가 뭐야", "Foundry 평가 최적화"]],
-        "intelligence-1-microsoft-decision-11": ["ai", "Microsoft Decision 1.1은 어떤 판단 작업에 쓰는 모델이야?"],
+        foundry: ["ai", "키노트에서 소개한 Microsoft Foundry의 개선 루프를 평가 기준, 개선안, 배포 결정 순서로 정리해 줘.", ["Foundry 평가와 최적화가 뭐야", "Foundry 평가 최적화"]],
+        "decision-1-1": ["ai", "Microsoft Decision 1.1은 어떤 판단 작업에 쓰는 모델이야?"],
         "alaska-airlines-foundry-eval": ["ai", "Alaska Airlines는 Foundry로 에이전트를 어떻게 평가하고 개선했어?"],
-        "intelligence-3-github-is-the-home-for-agents-github-azure": ["infra", "에이전트 규모에 맞춰 GitHub와 Azure 인프라는 어떻게 바뀌어?"],
-        "intelligence-4-horizondb-postgresql-fabric": ["data", "키노트에서 소개한 HorizonDB와 Fabric은 각각 어떤 문제를 풀어?"],
-        "trust-1-perception-agentic-security-system": ["trust", "Perception은 어떤 보안 작업을 에이전트로 처리해?"],
-        "trust-2-agent-365-control-plane-finops": ["trust", "Agent 365로 에이전트의 비용과 운영을 어떻게 관리해?"],
+        "github-azure-agent-scale": ["infra", "에이전트 규모에 맞춰 GitHub와 Azure 인프라는 어떻게 바뀌어?"],
+        horizondb: ["data", "키노트에서 소개한 HorizonDB와 Fabric은 각각 어떤 문제를 풀어?"],
+        perception: ["trust", "Perception은 어떤 보안 작업을 에이전트로 처리해?"],
+        "agent-365": ["trust", "Agent 365로 에이전트의 비용과 운영을 어떻게 관리해?"],
         "artex-defender": ["trust", "ARTEX 테스트에서 Defender는 어떤 공격을 막았어?"],
-        "att-6-agent-365": ["trust", "AT&T는 Agent 365로 비용과 위험을 어떻게 관리했어?"],
+        "att-agent-365": ["trust", "AT&T는 Agent 365로 비용과 위험을 어떻게 관리했어?"],
         tldr: ["overview", "Human Ambition·Intelligence·Trust로 나눈 키노트의 전체 흐름을 정리해 줘."],
         ga: ["overview", "키노트에서 GA로 소개한 기능은 뭐야?"],
         preview: ["overview", "키노트에서 Preview로 소개한 기능은 뭐야?"]
@@ -70,6 +91,7 @@
     var candidates = [];
     var sections = new Map();
     var groupTarget = new Map();
+    var topicTargets = new Map();
     var sectionGroup;
     headings.forEach(function (heading) {
       if (heading.level === 2) sectionGroup = heading.id;
@@ -78,11 +100,13 @@
       // Some standard headings have no text of their own; the first real subsection
       // supplies a grounded target without inventing a question about a missing section.
       var row = Object.hasOwn(defaults, sectionGroup) && defaults[sectionGroup];
-      var custom = data && Object.hasOwn(data.questions, sec.anchor) && data.questions[sec.anchor];
+      var key = data && Object.hasOwn(data.legacyAnchors, sec.anchor) ? data.legacyAnchors[sec.anchor] : sec.anchor;
+      var custom = data && Object.hasOwn(data.questions, key) && data.questions[key];
       var url = knowledge.base + identity.path + "#" + sec.anchor;
       if (custom) {
-        candidates.push({ id: sec.anchor, group: custom[0], question: custom[1], aliases: custom[2] || [], url: url });
+        candidates.push({ id: sec.anchor, key: key, group: custom[0], question: custom[1], aliases: custom[2] || [], next: Object.hasOwn(data.next, key) ? data.next[key] : [], url: url });
         sections.set(sec.anchor, sec.anchor);
+        if (!topicTargets.has(key) || key === sec.anchor) topicTargets.set(key, sec.anchor);
       } else if (row && !data) {
         if (!groupTarget.has(sectionGroup)) {
           candidates.push({ id: sec.anchor, group: row[0], label: row[1], question: row[2], url: url });
@@ -92,9 +116,9 @@
       }
     });
     var topics = data ? data.topics.map(function (row) {
-      return { id: row[0], label: row[1], target: row[2] };
+      return { id: row[0], label: row[1], target: topicTargets.get(row[2]) };
     }).filter(function (topic) {
-      return candidates.some(function (c) { return c.id === topic.target; });
+      return !!topic.target;
     }) : candidates.map(function (c) { return { id: c.id, label: c.label, target: c.id }; });
     if (!topics.length) return null;
     return { path: identity.path, title: data ? data.title : "이 세션, 어디부터 볼까요?", topics: topics, candidates: candidates, sections: sections };
@@ -115,8 +139,11 @@
     });
   }
 
-  function available(guide, questions) {
-    return guide.candidates.filter(function (c) { return !isAsked(c, questions); });
+  function available(guide, questions, anchor) {
+    var selected = guide.candidates.find(function (c) { return c.id === anchor; });
+    return guide.candidates.filter(function (c) {
+      return c.id !== anchor && (!selected || !selected.next || selected.next.indexOf(c.key) !== -1) && !isAsked(c, questions);
+    });
   }
 
   function sourceIds(guide, base, urls) {
@@ -134,7 +161,7 @@
 
   function followups(context, base, choices, urls) {
     var guide = context.guide;
-    var relevant = available(guide, context.questions);
+    var relevant = available(guide, context.questions, context.anchor);
     var cited = sourceIds(guide, base, urls);
     var result = [];
     if (Array.isArray(choices)) choices.forEach(function (id) {

@@ -250,6 +250,23 @@ test("follow-up fallback requires a recognized citation or selection and skips a
   assert.deepEqual((await run(`다른 페이지의 [링크](https://elsewhere.example/${path}#session-summary)입니다.`)).followups, []);
 });
 
+test("an unedited guide question supplies its exact section and returns a deep source link", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const seen = [];
+  const sources = [];
+  const target = "customer-example";
+  await A.runAgent({
+    fetchImpl: fakeFetch([[say("고객 사례를 정리했습니다.")]], seen),
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "고객 사례가 궁금해" }],
+    guide: { guide, target, anchor: target, questions: [] },
+    onToolEnd: (e) => sources.push(...e.result.items.map((item) => item.url))
+  });
+  const system = seen[0].body.messages[0].content;
+  assert.ok(system.includes(knowledge.sectionByKey[`${path}#${target}`].text));
+  assert.ok(!system.includes(knowledge.sectionByKey[`${path}#demo-highlights`].text));
+  assert.deepEqual(sources, [ROOT + path + "#" + target]);
+});
+
 test("a recommendation-only reply recovers the answer without offering the recommendation tool again", async () => {
   const { knowledge, guide } = guideFixture();
   const seen = [];

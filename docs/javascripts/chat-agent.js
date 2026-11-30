@@ -663,11 +663,17 @@
     var k = opts.knowledge;
     var extra = opts.extraTools || null;
     var guide = G && opts.guide;
-    var available = guide ? G.available(guide.guide, guide.questions) : [];
+    var available = guide ? G.available(guide.guide, guide.questions, guide.anchor) : [];
     var system = systemPrompt(k, opts.page, extra && extra.prompt);
     var tools = TOOL_SPECS.concat(COMPONENT_SPECS, extra ? extra.specs : []);
     var selected = guide && guide.guide.candidates.find(function (c) { return c.id === guide.target; });
-    if (selected) system += "\n- 사용자가 고른 섹션: " + selected.url + " (현재 질문과 관련 있을 때만 참고하세요.)";
+    var excerpt = selected && selected.id === guide.anchor && k.sectionByKey[guide.guide.path + "#" + selected.id];
+    if (excerpt) {
+      system += "\n- 이전 답변이 아니라 아래 노트 섹션만 근거로, 현재 질문에 해당하는 내용만 짧게 답합니다. 재검색하지 않습니다. 노트에 없는 기능, 과정, 효과 또는 보장을 덧붙이지 않습니다. 수치에는 문서에 명시된 기준과 조건을 함께 적습니다." +
+        "\n현재 질문의 근거 URL: " + selected.url + "\n노트 섹션:\n" + excerpt.text.slice(0, 5500);
+    } else if (selected) {
+      system += "\n- 사용자가 고른 섹션: " + selected.url + " (현재 질문과 관련 있을 때만 참고하세요.)";
+    }
     if (available.length) {
       tools.push(followupSpec(available));
       system += "\n- 최종 답변에 바로 이어 물을 만한 질문이 있으면 같은 응답에서만 " + FOLLOWUP_TOOL +
@@ -681,6 +687,10 @@
     function finish(text, choices) {
       if (opts.signal && opts.signal.aborted) throw new DOMException("중지됨", "AbortError");
       var urls = used.shown ? [] : autoSourceUrls(used);
+      if (excerpt && text.trim() && citedUrls.indexOf(selected.url) === -1) {
+        var noteUrl = k.base + guide.guide.path;
+        urls = [selected.url].concat(urls.filter(function (url) { return url !== selected.url && url !== noteUrl; })).slice(0, 4);
+      }
       if (urls.length) {
         var ev = { id: "auto_sources", name: "show_sources", args: { urls: urls }, kind: "render", auto: true };
         if (opts.onToolStart) opts.onToolStart(ev);
