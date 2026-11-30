@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 12 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 921
+진행: ✅ 완료 13 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 920
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -157,7 +157,7 @@
 | · | [BRK307](https://ignite.microsoft.com/en-US/sessions/BRK307) | Foundry IQ: Knowledge graphs for better enterprise context | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/95336c31-5288-4a05-87fd-5a92c6dffc40) [🖼](https://medius.microsoft.com/video/asset/PPT/95336c31-5288-4a05-87fd-5a92c6dffc40) 📝 |
 | · | [BRK308](https://ignite.microsoft.com/en-US/sessions/BRK308) | How Microsoft IQ shapes the cost of enterprise AI | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/82198f4d-55c9-4c6d-8351-cd3095fcc33d) [🖼](https://medius.microsoft.com/video/asset/PPT/82198f4d-55c9-4c6d-8351-cd3095fcc33d) 📝 |
 | · | [BRK309](https://ignite.microsoft.com/en-US/sessions/BRK309) | Optimizing AI agents to meet your goals: Grounding with Web IQ | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/fb505202-b890-4eda-967f-8d05a3675ff6) [🖼](https://medius.microsoft.com/video/asset/PPT/fb505202-b890-4eda-967f-8d05a3675ff6) 📝 |
-| · | [BRK310](https://ignite.microsoft.com/en-US/sessions/BRK310) | The evaluation loop for Microsoft IQ | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/5206a819-5758-4701-ab12-d0f0ef80068f) [🖼](https://medius.microsoft.com/video/asset/PPT/5206a819-5758-4701-ab12-d0f0ef80068f) 📝 |
+| ✅ | [BRK310](https://ignite.microsoft.com/en-US/sessions/BRK310) | [The evaluation loop for Microsoft IQ](../docs/sessions/BRK310-evaluation-loop-microsoft-iq.md) | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/5206a819-5758-4701-ab12-d0f0ef80068f) [🖼](https://medius.microsoft.com/video/asset/PPT/5206a819-5758-4701-ab12-d0f0ef80068f) 📝 |
 | · | [BRK311](https://ignite.microsoft.com/en-US/sessions/BRK311) | Web IQ in action: How enterprises build grounded, governed AI agents | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/7375f9f2-bdc4-496c-af01-532d0fc51bf3) [🖼](https://medius.microsoft.com/video/asset/PPT/7375f9f2-bdc4-496c-af01-532d0fc51bf3) 📝 |
 | · | [BRK312](https://ignite.microsoft.com/en-US/sessions/BRK312) | The trust foundation for the next era of intelligence | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9c74ef7a-de2d-4493-91c5-02e55fe6751e) [🖼](https://medius.microsoft.com/video/asset/PPT/9c74ef7a-de2d-4493-91c5-02e55fe6751e) 📝 |
 | · | [BRK313](https://ignite.microsoft.com/en-US/sessions/BRK313) | Build with Web IQ: From API call to cited answer | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/3db0a967-9023-4766-86b6-b08faeaa8043) [🖼](https://medius.microsoft.com/video/asset/PPT/3db0a967-9023-4766-86b6-b08faeaa8043) 📝 |

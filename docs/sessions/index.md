@@ -47,3 +47,9 @@ hide:
 <div class="dg-note-list" markdown="0">
 <a class="dg-note-card dg-note-card--done" href="BRK361-azure-horizondb-deep-dive-into-architecture-internals/"><span class="dg-note-thumb"><img src="BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-architecture.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK361</code><span>Breakout</span><span>45분</span></span><strong>Azure HorizonDB: Deep dive into architecture and internals</strong><span class="dg-note-excerpt">Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로.</span><span class="dg-note-points"><span>아키텍처 — compute 와 storage 를 완전히 분리</span><span>성능 — 같은 compute 에서 8배</span><span>Flexible Server 와의 차이 · 비용</span></span><span class="dg-note-foot"><span>Sandeep Lingam, Rajesh Setlem 외 1명</span><span>Data</span></span></span></a>
 </div>
+
+## Microsoft IQ
+
+<div class="dg-note-list" markdown="0">
+<a class="dg-note-card dg-note-card--done" href="BRK310-evaluation-loop-microsoft-iq/"><span class="dg-note-thumb"><img src="BRK310-evaluation-loop-microsoft-iq/retrieval-and-answer.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK310</code><span>Breakout</span><span>45분</span></span><strong>The evaluation loop for Microsoft IQ</strong><span class="dg-note-excerpt">출장 예약 데모로 검색 품질과 근거 사용을 구분하고, 골든 데이터셋과 운영 트레이스로 Microsoft IQ 에이전트를 평가하는 방법을 정리합니다.</span><span class="dg-note-points"><span>출장 예약의 평가 기준</span><span>운영 트레이스에서 드러난 통화 환산 오류</span></span><span class="dg-note-foot"><span>Divya Chirasani, Ahmad Qardahji</span><span>Microsoft IQ</span></span></span></a>
+</div>

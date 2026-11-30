@@ -168,6 +168,29 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/59c48509-8738-4035-bee9-d8651bb5cb4e",
   "y": "Breakout"
  },
+ "BRK310": {
+  "d": 45,
+  "ds": "출장 예약 데모로 검색 품질과 근거 사용을 구분하고, 골든 데이터셋과 운영 트레이스로 Microsoft IQ 에이전트를 평가하는 방법을 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/5206a819-5758-4701-ab12-d0f0ef80068f",
+  "l": 200,
+  "p": [
+   "Microsoft IQ"
+  ],
+  "pr": "done",
+  "s": [
+   "Divya Chirasani",
+   "Ahmad Qardahji"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK310",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/5206a819-5758-4701-ab12-d0f0ef80068f",
+  "y": "Breakout"
+ },
  "BRK361": {
   "d": 45,
   "ds": "Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로.",
