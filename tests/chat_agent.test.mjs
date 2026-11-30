@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
-const A = createRequire(import.meta.url)("../docs/javascripts/chat-agent.js");
+const require = createRequire(import.meta.url);
+const A = require("../docs/javascripts/chat-agent.js");
+const G = require("../docs/javascripts/chat-guide.js");
 const ROOT = "https://caldova-kr.github.io/microsoft-ignite-2026/";
 
 const INDEX = {
@@ -166,8 +168,105 @@ test("device-flow errors and refresh go through the relay", async () => {
   await assert.rejects(A.refreshLogin(one({}), { refresh: "" }), (e) => e.kind === "auth");
 });
 
-const call = (id, name, args) => ({ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id, function: { name, arguments: JSON.stringify(args) } }] } }] });
+const call = (id, name, args, index = 0) => ({ choices: [{ index: 0, delta: { tool_calls: [{ index, id, function: { name, arguments: JSON.stringify(args) } }] } }] });
 const say = (text) => ({ choices: [{ index: 0, delta: { content: text } }] });
+
+function guideFixture() {
+  const slug = "BRK251-foundry";
+  const path = `sessions/${slug}/`;
+  const headings = [
+    { id: "session-summary", level: 2 },
+    { id: "workflow-detail", level: 3 },
+    { id: "demo-highlights", level: 2 },
+    { id: "customer-scenarios", level: 2 },
+    { id: "customer-example", level: 3 },
+    { id: "tldr", level: 2 },
+    { id: "architecture", level: 2 } // exists in the DOM but not in the index
+  ];
+  const index = { docs: [
+    ...INDEX.docs,
+    { location: path, title: "Foundry", text: "Introduction" },
+    ...headings.slice(0, -1).map(({ id }) => ({
+      location: `${path}#${id}`, title: id, text: id === "customer-scenarios" ? "" : "Section text"
+    })),
+    { location: `${path}#code-samples`, title: "Indexed only", text: "Missing DOM heading" }
+  ] };
+  const knowledge = A.buildKnowledge(index, CATALOG, ROOT, {
+    BRK251: { n: slug, pr: "review" },
+    KEY01: { n: "KEY01-keynote", pr: "done" }
+  });
+  const page = G.pageIdentity(ROOT, `${ROOT}${path}index.html?view=landing#demo-highlights`);
+  const guide = G.build(knowledge, page, headings);
+  return { knowledge, page, headings, guide, path };
+}
+
+test("page guide uses stable note identity and only targets real indexed headings in reviewed notes", () => {
+  const { knowledge, page, headings, guide, path } = guideFixture();
+  assert.equal(page.path, path);
+  assert.equal(G.pageIdentity(ROOT, `https://elsewhere.example/${path}`), null);
+  assert.deepEqual(guide.topics.map((x) => x.target), ["session-summary", "demo-highlights", "customer-example", "tldr"]);
+  assert.equal(G.autoOpen(page), false);
+  const keynote = G.pageIdentity(ROOT, ROOT + "sessions/KEY01-keynote/");
+  assert.equal(G.autoOpen(keynote), true);
+  assert.deepEqual(G.build(knowledge, keynote, [{ id: "tldr", level: 2 }]).topics.map((x) => x.id), ["overview"]);
+  knowledge.notesMeta.BRK251.pr = "draft";
+  assert.equal(G.build(knowledge, page, headings), null);
+});
+
+test("follow-up IDs from the answer round stop after sources without repeating an asked or cited question", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const seen = [];
+  const events = [];
+  const fetchImpl = fakeFetch([[
+    say("세션의 기능 흐름입니다."),
+    call("f1", "select_followups", { ids: ["session-summary", "demo-highlights"] }),
+    call("f2", "select_followups", { ids: ["unknown", "customer-example"] }, 1),
+    call("f3", "select_followups", { ids: ["tldr", "customer-example"] }, 2),
+    call("s1", "show_sources", { urls: [`${ROOT}${path}#session-summary`] }, 3)
+  ]], seen);
+  const response = await A.runAgent({
+    fetchImpl, token: "t", model: "m", knowledge, history: [{ role: "user", content: "..." }],
+    guide: { guide, target: "demo-highlights", questions: [{ id: "demo-highlights" }] },
+    onToolEnd: (e) => events.push(e.name)
+  });
+  assert.equal(seen.length, 1);
+  assert.deepEqual(response, { text: "세션의 기능 흐름입니다.", followups: ["customer-example", "tldr"] });
+  assert.deepEqual(events, ["show_sources"]);
+  const spec = seen[0].body.tools.find((t) => t.function.name === "select_followups");
+  assert.ok(!spec.function.parameters.properties.ids.items.enum.includes("demo-highlights"));
+});
+
+test("follow-up fallback requires a recognized citation or selection and skips an equivalent starter", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const run = (text, target = "") => A.runAgent({
+    fetchImpl: fakeFetch([[say(text)]], []), token: "t", model: "m", knowledge,
+    history: [{ role: "user", content: "..." }],
+    guide: {
+      guide, target, questions: [{ text: "이 세션의 데모에서 어떤 작업 흐름을 보여 줬어!" }]
+    }
+  });
+  assert.deepEqual((await run("기능은 [기능 흐름](#workflow-detail)을 참고하세요.")).followups, ["customer-example"]);
+  assert.deepEqual((await run("기능 흐름입니다.", "demo-highlights")).followups, ["session-summary", "customer-example"]);
+  assert.deepEqual((await run(`다른 페이지의 [링크](https://elsewhere.example/${path}#session-summary)입니다.`)).followups, []);
+});
+
+test("a recommendation-only reply does not spend another request or produce follow-ups without an answer", async () => {
+  const { knowledge, guide } = guideFixture();
+  const seen = [];
+  const opts = {
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "..." }],
+    guide: { guide, target: "demo-highlights", questions: [] }
+  };
+  const r = await A.runAgent({ ...opts, fetchImpl: fakeFetch([[call("f1", "select_followups", { ids: ["tldr"] })]], seen) });
+  assert.deepEqual(r, { text: "" });
+  assert.equal(seen.length, 1);
+
+  const controller = new AbortController();
+  await assert.rejects(A.runAgent({
+    ...opts, signal: controller.signal, onText: () => controller.abort(),
+    fetchImpl: fakeFetch([[say("답변."), call("f1", "select_followups", { ids: ["tldr"] })]], [])
+  }), { name: "AbortError" });
+});
 
 test("component tools render from site data and end the turn once text was written", async () => {
   const seen = [];

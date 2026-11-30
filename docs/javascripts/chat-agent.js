@@ -2,10 +2,9 @@
  * Knowledge is limited to this site's own build outputs (search/search_index.json, catalog/sessions.json).
  * The model is the visitor's own GitHub Copilot, called straight from the browser with their token. */
 (function (root, factory) {
-  var api = factory();
-  if (typeof module === "object" && module.exports) module.exports = api;
-  else root.IgniteChatAgent = api;
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./chat-guide.js"));
+  else root.IgniteChatAgent = factory(root.IgniteChatGuide);
+})(typeof self !== "undefined" ? self : this, function (G) {
   "use strict";
 
   var COPILOT_API = "https://api.githubcopilot.com";
@@ -634,6 +633,28 @@
     if (name === "show_sources") used.shown = true;
   }
 
+  var FOLLOWUP_TOOL = "select_followups";
+  function followupSpec(candidates) {
+    return {
+      type: "function",
+      function: {
+        name: FOLLOWUP_TOOL,
+        description: "최종 답변과 같은 호출에서, 답변을 마친 뒤 이어서 물어볼 만한 질문 ID를 선택합니다. 본문에 질문을 반복하지 않습니다.",
+        parameters: {
+          type: "object",
+          properties: { ids: { type: "array", items: { type: "string", enum: candidates.map(function (c) { return c.id; }) }, maxItems: 2 } },
+          required: ["ids"]
+        }
+      }
+    };
+  }
+
+  function answerLinks(text, base) {
+    return Array.from(renderMarkdown(text, base).matchAll(/<a href="([^"]+)"/g), function (m) {
+      return m[1].replace(/&amp;/g, "&");
+    });
+  }
+
   // history: [{role: "user"|"assistant", content}] — tool traffic stays inside one turn.
   // Events (CopilotKit-style tool rendering): onToolStart/onToolEnd({id, name, args, kind, result}),
   // onInteract({id, name, args, signal}) → Promise<result> for human-in-the-loop components.
@@ -641,18 +662,34 @@
   async function runAgent(opts) {
     var k = opts.knowledge;
     var extra = opts.extraTools || null;
-    var messages = [{ role: "system", content: systemPrompt(k, opts.page, extra && extra.prompt) }].concat(opts.history);
+    var guide = G && opts.guide;
+    var available = guide ? G.available(guide.guide, guide.questions) : [];
+    var system = systemPrompt(k, opts.page, extra && extra.prompt);
     var tools = TOOL_SPECS.concat(COMPONENT_SPECS, extra ? extra.specs : []);
+    var selected = guide && guide.guide.candidates.find(function (c) { return c.id === guide.target; });
+    if (selected) system += "\n- 사용자가 고른 섹션: " + selected.url + " (현재 질문과 관련 있을 때만 참고하세요.)";
+    if (available.length) {
+      tools.push(followupSpec(available));
+      system += "\n- 최종 답변에 바로 이어 물을 만한 질문이 있으면 같은 응답에서만 " + FOLLOWUP_TOOL +
+        " 도구로 최대 2개를 선택하세요. 이미 물었거나 답한 내용, 관련 없는 질문은 제외하고, 적절한 질문이 없으면 이 도구를 호출하지 마세요." +
+        "\n후속 질문 후보 (ID → 질문): " + JSON.stringify(available.map(function (c) { return [c.id, c.question]; }));
+    }
+    var messages = [{ role: "system", content: system }].concat(opts.history);
     var shown = "";
     var used = { read: {}, hits: [], shown: false };
-    function finish(text) {
+    var citedUrls = [];
+    function finish(text, choices) {
+      if (opts.signal && opts.signal.aborted) throw new DOMException("중지됨", "AbortError");
       var urls = used.shown ? [] : autoSourceUrls(used);
       if (urls.length) {
         var ev = { id: "auto_sources", name: "show_sources", args: { urls: urls }, kind: "render", auto: true };
         if (opts.onToolStart) opts.onToolStart(ev);
         if (opts.onToolEnd) opts.onToolEnd({ id: ev.id, name: ev.name, args: ev.args, kind: ev.kind, auto: true, result: resolveSources(k, ev.args) });
       }
-      return { text: text };
+      return guide && text.trim() ? {
+        text: text,
+        followups: G.followups(guide, k.base, choices, citedUrls.concat(answerLinks(text, k.base)))
+      } : { text: text };
     }
     for (var round = 0; round <= MAX_TOOL_ROUNDS; round++) {
       var allowTools = round < MAX_TOOL_ROUNDS;
@@ -665,12 +702,22 @@
       if (r.content) shown += "\n\n";
       messages.push({ role: "assistant", content: r.content || null, tool_calls: r.toolCalls });
       var onlyRender = true;
+      var onlyFollowups = true;
+      var choices = [];
       for (var i = 0; i < r.toolCalls.length; i++) {
         var tc = r.toolCalls[i];
         var name = tc.function.name;
         var kind = COMPONENT_KIND[name] || (extra && extra.has(name) ? "page" : "tool");
         var args = {};
         try { args = JSON.parse(tc.function.arguments || "{}"); } catch (e) { args = {}; }
+        // This is output metadata, not an immediate card or another reason to call the model.
+        // Deferring it keeps it after sources and lets the UI reject stale and cancelled turns.
+        if (name === FOLLOWUP_TOOL) {
+          if (available.length && args && Array.isArray(args.ids)) choices = choices.concat(args.ids.slice(0, 2));
+          messages.push({ role: "tool", tool_call_id: tc.id, content: "{}" });
+          continue;
+        }
+        onlyFollowups = false;
         if (kind !== "render") onlyRender = false;
         if (kind === "interactive") args = choiceArgs(args);
         var ev = { id: tc.id, name: name, args: args, kind: kind };
@@ -692,11 +739,12 @@
           forModel = result;
         }
         noteSourcesUsed(used, name, result);
+        if (guide && name === "show_sources" && args && Array.isArray(args.urls)) citedUrls = citedUrls.concat(args.urls.slice(0, 6));
         if (opts.onToolEnd) opts.onToolEnd({ id: tc.id, name: name, args: args, kind: kind, result: result });
         messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(forModel) });
       }
       // Text already written and only display components called → the answer is complete.
-      if (onlyRender && r.content) return finish(shown.replace(/\n\n$/, ""));
+      if (onlyFollowups || (onlyRender && r.content)) return finish(shown.replace(/\n\n$/, ""), choices);
     }
     return finish(shown);
   }

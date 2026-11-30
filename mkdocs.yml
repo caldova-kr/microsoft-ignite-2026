@@ -98,6 +98,7 @@ extra_css:
 extra_javascript:
   - javascripts/catalog.js
   - javascripts/site.js
+  - javascripts/chat-guide.js
   - javascripts/chat-agent.js
   - javascripts/site-tools.js
   - javascripts/chat.js
