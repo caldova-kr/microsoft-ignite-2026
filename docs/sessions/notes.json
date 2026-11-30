@@ -23,6 +23,30 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/d0c333e4-ff00-44c0-b014-18b69ba12acf",
   "y": "Breakout"
  },
+ "BRK253": {
+  "d": 45,
+  "ds": "두 은행 에이전트의 시연으로 Foundry의 구독 운영, AI Gateway의 트래픽·비용 제어, Agent 365의 테넌트 정책이 어떻게 이어지는지 살펴봅니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/a37af8ed-5abf-410c-a590-33b43d1ed912",
+  "l": 300,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Mayunk Jain",
+   "Rong Lu",
+   "Mehrnoosh Sameki"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK253",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/a37af8ed-5abf-410c-a590-33b43d1ed912",
+  "y": "Breakout"
+ },
  "BRK256": {
   "d": 45,
   "ds": "fal 이 서빙하는 Kling Video v3 · MiniMax H3 · LTX-2.5 가 Foundry 에 Public Preview — 품질·속도·제어로 갈리는 세 계열의 차이와 고르는 법, US 호스팅 조건.",

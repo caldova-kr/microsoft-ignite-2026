@@ -921,22 +921,37 @@ body {
 /* ───────── Ignite 2026 design guide: session note layout ───────── */
 /* Scoped to session notes via the catalog fact sheet line every note starts with. */
 
-/* TL;DR = "key takeaways" container: gradient only on the top band, body text on the surface for contrast */
-/* TL;DR = lead paragraph: slightly larger text on a hairline rail, no box */
-.md-typeset h2#tldr + blockquote {
-  margin: 0.6rem 0 1.4rem;
-  padding: 0 0 0 0.9rem;
-  border-inline-start: 2px solid var(--dg-strong-border);
+/* Keep the Ignite accent on session summaries without changing the editorial page chrome. */
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote {
+  margin: 0.6rem 0 1.2rem;
+  padding: 0 1rem 0.8rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.6rem;
+  background: var(--dg-surface);
   color: var(--dg-text);
   font-size: 0.8rem;
   line-height: 1.75;
+  overflow: hidden;
 }
 
-.md-typeset h2#tldr + blockquote > :last-child {
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote::before {
+  content: "KEY TAKEAWAYS";
+  display: block;
+  margin-inline: -1rem;
+  padding: 0.22rem 1rem;
+  background: linear-gradient(#0005, #0005), var(--ig-gradient);
+  color: #fff;
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote > :last-child {
   margin-bottom: 0;
 }
 
-.md-typeset h2#tldr + blockquote strong {
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote strong {
   color: var(--dg-text);
   font-weight: 600;
 }
@@ -1022,15 +1037,17 @@ body {
   justify-content: space-between;
   gap: 0.8rem 1.2rem;
   margin: 0.4rem 0 1.6rem;
-  padding: 0.8rem 0;
-  border-block: 1px solid var(--dg-border);
-  background: transparent;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--dg-border);
+  border-inline-start: 3px solid var(--dg-accent);
+  border-radius: 0.6rem;
+  background: var(--dg-accent-soft);
 }
 
 .md-typeset .dg-meta-main {
   display: grid;
   gap: 0.35rem;
-  min-width: min(100%, 22rem);
+  min-width: min(100%, 16rem);
   flex: 1;
 }
 
@@ -1054,9 +1071,9 @@ body {
 
 .md-typeset .dg-meta-type {
   padding: 0.02rem 0.45rem;
-  border: 1px solid var(--dg-strong-border);
-  border-radius: 999px;
-  color: var(--dg-text);
+  border-radius: 0.25rem;
+  background: var(--dg-accent);
+  color: var(--dg-on-accent);
   font-weight: 600;
 }
 
@@ -1084,6 +1101,7 @@ body {
   color: var(--dg-text);
   font-size: 0.66rem;
   font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -1094,12 +1112,12 @@ body {
 
 .md-typeset a.dg-meta-btn--primary {
   border-color: transparent;
-  background: var(--dg-text);
-  color: var(--dg-bg);
+  background: var(--dg-accent);
+  color: var(--dg-on-accent);
 }
 
 .md-typeset a.dg-meta-btn--primary:hover {
-  color: var(--dg-bg);
+  color: var(--dg-on-accent);
   filter: brightness(1.15);
 }
 
