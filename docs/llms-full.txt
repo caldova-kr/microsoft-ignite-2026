@@ -818,7 +818,7 @@ Managed settings 는 VS Code · Copilot CLI · Copilot app 같은 **클라이언
 **세션 외 보충 · GitHub Changelog (2026-11-29 확인)**
 [Customize GitHub Copilot for your team](https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team/) (2026-11-18) · [Enterprise team specialization for managed settings](https://github.blog/changelog/2026-08-03-enterprise-team-specialization-for-managed-settings/) (2026-08-03)
 
-- 세션 이후 2026-11-18 Changelog 는 조직 팀의 team customizations 를 **GA** 로 안내합니다. 팀 maintainer 와 조직 owner 가 조직 팀의 Customize Copilot 탭에서 승인된 plugin 을 팀 기본값으로 고르면, 팀의 직속 멤버에게 VS Code · GitHub Copilot app · Copilot CLI 에서 기본으로 켜집니다. 하위 팀은 상속하지 않고, 엔터프라이즈 · 조직 정책이 팀 선택보다 우선합니다.
+- 2026-11-18 Changelog 는 조직 팀의 team customizations 를 **GA** 로 안내합니다. 팀 maintainer 와 조직 owner 가 조직 팀의 Customize Copilot 탭에서 승인된 plugin 을 팀 기본값으로 고르면, 팀의 직속 멤버에게 VS Code · GitHub Copilot app · Copilot CLI 에서 기본으로 켜집니다. 하위 팀은 상속하지 않고, 엔터프라이즈 · 조직 정책이 팀 선택보다 우선합니다.
 - managed settings 의 팀 특화에서 `enabledPlugins` · `extraKnownMarketplaces` 는 더해지는 방식이라, 엔터프라이즈 기준은 어디서나 보장되고 팀은 필요한 것을 덧붙입니다.
 
 ### 관리 ⑦ 관찰 
@@ -871,7 +871,7 @@ Managed settings 는 VS Code · Copilot CLI · Copilot app 같은 **클라이언
 
 ### 개발자 ④ Policy diagnostics 
 
-여러 엔터프라이즈 팀에 속하면 설정이 어디서 왔는지 헷갈릴 수 있습니다. 클라이언트에서 policy diagnostics(데모는 VS Code)를 실행하면 나에게 적용된 plugin · Fusion · 기본 모델 · tier 를 하나의 effective policy 로 볼 수 있습니다. Copilot app · Copilot CLI 에도 몇 주 안에 들어올 예정입니다.
+여러 엔터프라이즈 팀에 속하면 설정이 어디서 왔는지 헷갈릴 수 있습니다. 클라이언트에서 policy diagnostics(데모는 VS Code)를 실행하면 나에게 적용된 plugin · Fusion · 기본 모델 · tier 를 하나의 effective policy 로 볼 수 있습니다. Copilot app · Copilot CLI 에는 세션 시점 기준으로 몇 주 안에 들어올 예정이었습니다.
 
 ### 로드맵 
 

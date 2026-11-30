@@ -329,16 +329,19 @@ def tldr(body: str) -> str:
 
 _ADMONITION = re.compile(r'^( *)(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
 _TAB = re.compile(r'^( *)===\+?\s+"([^"]*)"\s*$')
+_FENCE = re.compile(r"^ *(```|~~~)")  # tab / admonition markers inside code fences are content
 
 
 def untab(body: str) -> str:
     """Content tabs → a bold label followed by the tab body, dedented, so nothing reads as an indented code block."""
-    out, tabs = [], []  # body indents of the open tabs, innermost last
+    out, tabs, fence = [], [], False  # body indents of the open tabs, innermost last
     for line in body.splitlines():
         while tabs and line.strip() and not line.startswith(tabs[-1]):
             tabs.pop()
         shift = 4 * len(tabs)
-        m = _TAB.match(line)
+        if _FENCE.match(line):
+            fence = not fence
+        m = None if fence else _TAB.match(line)
         if m:
             out.append(f"{m.group(1)[shift:]}**{m.group(2)}**")
             tabs.append(" " * (len(m.group(1)) + 4))
@@ -385,12 +388,14 @@ def llm_text(body: str) -> str:
 
     body = re.sub(r"<figure.*?</figure>", figure, body, flags=re.S)
     body = untab(re.sub(r"\{\s*[.#:][^}\n]*\}", "", body))
-    out, block = [], []  # indents of the open admonitions, innermost last
+    out, block, fence = [], [], False  # indents of the open admonitions, innermost last
     for line in body.splitlines():
         while block and line.strip() and not line.startswith(block[-1]):
             block.pop()
         shift = 4 * len(block)
-        m = _ADMONITION.match(line)
+        if _FENCE.match(line):
+            fence = not fence
+        m = None if fence else _ADMONITION.match(line)
         if m:
             out.append(f"{m.group(1)[shift:]}**{m.group(3) or m.group(2)}**")
             block.append(" " * (len(m.group(1)) + 4))
