@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_DIR = ROOT / "catalog"
 SESSIONS_JSON = CATALOG_DIR / "sessions.json"
 META_JSON = CATALOG_DIR / "meta.json"
+SPEAKERS_JSON = CATALOG_DIR / "speakers.json"
 TRIAGE_YML = CATALOG_DIR / "triage.yml"
+NOTABLE_SPEAKERS_YML = CATALOG_DIR / "notable-speakers.yml"
 DOCS_DIR = ROOT / "docs"
 NOTES_DIR = DOCS_DIR / "sessions"
 CACHE_DIR = ROOT / ".cache"
@@ -19,6 +21,7 @@ RAW_CACHE = CACHE_DIR / "catalog-raw.json"
 
 EVENT_NAME = "Microsoft Ignite 2026"
 API_URL = "https://ignite.microsoft.com/api/session/all/en-US"
+SPEAKERS_URL = "https://ignite.microsoft.com/api/speaker/all/en-US"
 SESSION_URL = "https://ignite.microsoft.com/en-US/sessions/{code}"
 
 NOTE_STATUSES = ("draft", "review", "done")
@@ -182,8 +185,62 @@ def is_watchable(s: dict) -> bool:
     return "Online" in s["delivery"] or bool(s["video"]) or "Will be recorded" in s["recorded"]
 
 
+# A C-level title: "Chief … Officer", or its abbreviation (CEO, CTO, CISO, CPTO …) standing as a word.
+_OFFICER_RE = re.compile(r"\bChief\b[^,;|/()]*?\bOfficer\b", re.I)
+# Not the officer: a field (pre-sales) CTO, someone's assistant or chief of staff, a member of the CTO office.
+_OFFICER_ABBR_RE = re.compile(r"(?<!\bField )(?<!\bto the )(?<!\bof the )\bC[A-Z]{1,3}O\b(?! Office\b)")
+
+
+def is_officer_title(title: str) -> bool:
+    return bool(_OFFICER_RE.search(title) or _OFFICER_ABBR_RE.search(title))
+
+
+def normalize_speakers(raw: list[dict], names: set[str]) -> dict[str, dict]:
+    """Title and company of the given speakers who hold a C-level title, by display name (speaker API).
+
+    Nothing else about a person is kept, and nobody without such a title. The session list carries speaker
+    names only, so records are matched by name. One person can be listed more than once (an empty record
+    beside a filled one): those are merged. A name whose records disagree on title or company may be two
+    people, so it is left out rather than guessed.
+    """
+    found: dict[str, list[dict]] = {}
+    for r in raw:
+        name = (r.get("displayName") or "").strip()
+        if name in names:
+            found.setdefault(name, []).append(r)
+    speakers = {}
+    for name in sorted(found):
+        titles = {t for r in found[name] if (t := (r.get("jobTitle") or "").strip())}
+        companies = {c for r in found[name] if (c := (r.get("company") or "").strip())}
+        if len(titles) != 1 or len(companies) > 1 or not is_officer_title(next(iter(titles))):
+            continue
+        speakers[name] = {"title": next(iter(titles)), "company": next(iter(companies), "")}
+    return speakers
+
+
 def load_catalog() -> list[dict]:
     return json.loads(SESSIONS_JSON.read_text(encoding="utf-8"))
+
+
+def load_speakers() -> dict[str, dict]:
+    """Speakers shown with a tooltip: name -> {title, company, profile}.
+
+    catalog/speakers.json (C-level titles, generated) with catalog/notable-speakers.yml (hand-kept) on top.
+    """
+    speakers = json.loads(SPEAKERS_JSON.read_text(encoding="utf-8")) if SPEAKERS_JSON.exists() else {}
+    for name, who in load_notable_speakers().items():
+        speakers[name] = {**speakers.get(name, {}), **who}
+    return speakers
+
+
+def load_notable_speakers() -> dict[str, dict]:
+    """The hand-kept additions: name -> {title, company, profile} (catalog/notable-speakers.yml)."""
+    import yaml
+
+    if not NOTABLE_SPEAKERS_YML.exists():
+        return {}
+    data = yaml.safe_load(NOTABLE_SPEAKERS_YML.read_text(encoding="utf-8")) or {}
+    return {str(name): value or {} for name, value in data.items()}
 
 
 def catalog_index() -> dict[str, dict]:

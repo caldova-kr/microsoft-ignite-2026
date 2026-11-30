@@ -116,6 +116,7 @@ last_updated: 2026-11-20
 
 ## Related sessions  <!-- [권장] 카탈로그에 실재하는 Ignite 2026 세션만. 노트가 있으면 노트, 없으면 세션 페이지 링크 -->
 
-<!-- - [BRKxxx — Title](BRKxxx-slug.md) · - [BRKxxx — Title](https://ignite.microsoft.com/en-US/sessions/BRKxxx) -->
+<!-- - [BRKxxx — Title](BRKxxx-slug.md) · - [BRKxxx — Title](https://ignite.microsoft.com/en-US/sessions/BRKxxx)
+     링크 뒤에 ` — 왜 이어지는지` 를 한 줄 붙이면 사이트의 카드에 함께 보인다 -->
 
 -

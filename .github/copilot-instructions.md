@@ -141,14 +141,14 @@ mkdocs build --strict
 ## 4. File layout
 
 ```
-catalog/                 # 공식 카탈로그 스냅샷 — sessions.json/csv/meta.json/SESSIONS.md 는 생성물, triage.yml(hold/skip)만 수동
+catalog/                 # 공식 카탈로그 스냅샷 — sessions.json/csv/meta.json/speakers.json/SESSIONS.md 는 생성물, triage.yml(hold/skip) · notable-speakers.yml(발표자 툴팁 추가분)만 수동
 docs/
 ├── index.md             # 홈 — Ignite 2026 개요. 영역별 "세션에서 나온 이야기" 는 손으로 쓴다(3장 "홈에 올릴지 검토"). <!-- gen:pillar-* --> 블록(영역별 카탈로그 토픽)은 생성물
 ├── catalog/index.md     # 세션 탐색기 (sessions.json 은 생성물)
 ├── sessions/
 │   ├── _TEMPLATE.md     # 노트 템플릿 (사이트 빌드 제외, 직접 복사하지 말고 new_session.py 사용)
 │   ├── index.md         # 생성물
-│   ├── notes.json       # 생성물 — 노트 상단 메타 카드용 (javascripts/site.js)
+│   ├── notes.json       # 생성물 — 노트 페이지용 (메타 카드 · 발표자 툴팁 · Related sessions 카드, javascripts/site.js)
 │   ├── <CODE>-<slug>.md # 세션 1개 = 파일 1개
 │   └── <CODE>-<slug>/   # 그 노트의 이미지·다이어그램
 ├── themes/              # 여러 노트를 묶는 주제 페이지 (작성된 노트만 근거)
@@ -157,7 +157,7 @@ tools/                   # fetch_catalog · fetch_sources · new_session · capt
 ```
 
 - 파일명: `<CODE>-<slug>.md`. CODE 는 카탈로그 `sessionCode` 그대로(`KEY01`, `BRK220`, `THRSP312`, `LTG401` …), slug 는 소문자·하이픈.
-- **생성물은 손으로 고치지 않는다**: `catalog/SESSIONS.md`, `catalog/sessions.*`, `catalog/meta.json`, `docs/catalog/sessions.json`, `docs/sessions/index.md`, `docs/sessions/notes.json`, `docs/index.md` 의 `gen:` 블록, `mkdocs.yml` 의 `gen:nav` 블록, `docs/llms.txt`·`docs/llms-full.txt`(GEO — 노트의 `## TL;DR` 인용문이 요약으로 쓰인다). CI 가 `build_pages.py --check` 로 확인한다.
+- **생성물은 손으로 고치지 않는다**: `catalog/SESSIONS.md`, `catalog/sessions.*`, `catalog/meta.json`, `catalog/speakers.json`, `docs/catalog/sessions.json`, `docs/sessions/index.md`, `docs/sessions/notes.json`, `docs/index.md` 의 `gen:` 블록, `mkdocs.yml` 의 `gen:nav` 블록, `docs/llms.txt`·`docs/llms-full.txt`(GEO — 노트의 `## TL;DR` 인용문이 요약으로 쓰인다). CI 가 `build_pages.py --check` 로 확인한다.
 
 ## 5. Frontmatter schema
 
@@ -239,6 +239,19 @@ Keynote 처럼 여러 제품이 발표되는 세션은 시간순 요약이 아�
 !!! roadmap "Roadmap"
 !!! supplement "세션 외 보충 · Book of News 2026"   # T3/T4 정보는 반드시 이 블록 안에, 링크와 함께
 ```
+
+### 사이트가 모양을 바꿔 보여 주는 형식
+
+아래처럼 쓰면 노트 페이지에서 사이트(`docs/javascripts/site.js`)가 읽기 좋은 모양으로 바꿔 보여 준다. 새 문법은 없고 마크다운은 그대로다 — 같은 종류의 내용은 같은 형식으로 쓰면 된다.
+
+| 이렇게 쓰면 | 이렇게 보인다 |
+|---|---|
+| `### <분류> ① <이름> — <한 줄 의미>` · `### 1. <이름> — <부제>` | 분류 · 번호는 작은 라벨, 이름은 제목, ` — ` 뒤는 제목 아래 한 줄 |
+| 모든 항목이 `- **용어**: 설명` (또는 `- **용어** — 설명`) 인 목록 | 용어 · 설명 두 열. 번호 목록이면 단계(번호 · 제목 · 설명) |
+| `- **의미**: …` | 그 절을 닫는 결론 상자 |
+| `!!! supplement` | 작은 버튼 — 짧으면 툴팁으로, 표가 있거나 길면 제자리에서 펼쳐진다 |
+| 표의 `상태` 열 | GA / Preview 배지 |
+| `## TL;DR` 을 굵은 한 문장으로 시작 | 그 문장이 한 줄로 크게 |
 
 ## 7. Writing rules
 

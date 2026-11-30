@@ -400,3 +400,64 @@ def test_files_not_refreshed_are_reported(tmp_path):
         (tmp_path / name).write_text("x", encoding="utf-8")
     assert kept_from_earlier_run(tmp_path, {"catalog.md", "transcript.txt"}) == ["slides.pptx", "slides.md"]
     assert kept_from_earlier_run(tmp_path, {"catalog.md", "transcript.txt", "slides.pptx", "slides.md"}) == []
+
+
+def test_only_c_level_speakers_are_kept_and_matched_by_name_without_guessing():
+    from catalog_lib import normalize_speakers
+
+    out = normalize_speakers([
+        {"displayName": "Ann", "company": "Contoso"},                                    # empty twin of the next record
+        {"displayName": "Ann", "jobTitle": "Azure CTO, Technical Fellow", "company": "Contoso", "bio": "Lives in Seattle."},
+        {"displayName": "Bo", "jobTitle": "CEO", "company": "Contoso"},
+        {"displayName": "Bo", "jobTitle": "Designer", "company": "Fabrikam"},            # two people called Bo
+        {"displayName": "Cy", "jobTitle": "CEO"},                                        # not one of the wanted names
+        {"displayName": "Di", "jobTitle": "Executive Vice President and Chief Information Officer"},
+        {"displayName": "Ed", "jobTitle": "Field CTO"},
+        {"displayName": "Flo", "jobTitle": "Sr. Executive Assistant to the CEO"},
+        {"displayName": "Gus", "jobTitle": "Solutions Architect | Office of the CTO"},
+        {"displayName": "Hal", "jobTitle": "Chief of Staff"},
+        {"displayName": "Ida", "jobTitle": "Corporate Vice President"},
+    ], {"Ann", "Bo", "Di", "Ed", "Flo", "Gus", "Hal", "Ida"})
+    assert out == {"Ann": {"title": "Azure CTO, Technical Fellow", "company": "Contoso"},
+                   "Di": {"title": "Executive Vice President and Chief Information Officer", "company": ""}}
+
+
+def test_hand_kept_speakers_keep_only_public_role_and_official_profile():
+    from validate import check_notable_speakers
+
+    names = {"Ann", "Bo"}
+    ok = {"Ann": {"title": "CTO", "company": "Contoso", "profile": "https://news.microsoft.com/source/exec/ann/"},
+          "Bo": {"profile": "https://news.microsoft.com/source/exec/bo/"}}           # role comes from speakers.json
+    assert check_notable_speakers(ok, names, listed={"Bo"}) == []
+    assert len(check_notable_speakers(ok, names)) == 1
+    bad = {"Cy": {"title": "PM"},                                                          # not a catalog speaker
+           "Ann": {"title": "CTO", "profile": "https://en.wikipedia.org/wiki/Ann"},        # third-party link
+           "Bo": {"title": "Engineer", "bio": "Lives in Seattle with two dogs."}}          # more than role
+    errors = check_notable_speakers(bad, names)
+    assert len(errors) == 3 and all(name in e for name, e in zip(("Cy", "Ann", "Bo"), errors))
+
+
+def test_related_sessions_and_home_stories_are_read_from_markdown():
+    from build_pages import home_hooks, related_codes
+
+    body = textwrap.dedent("""\
+        ## Resources
+
+        - [BRK9 — not related](https://ignite.microsoft.com/en-US/sessions/BRK9)
+
+        ## Related sessions  <!-- - [BRK8 — example](BRK8-example.md) -->
+
+        세션이 이어서 볼 것으로 소개한 세션입니다.
+
+        - [BRK2: With a note](BRK2-with-note.md)
+        - [THRSP31 — Session page](https://ignite.microsoft.com/en-US/sessions/THRSP31) — 이어지는 이유
+        - [BRK2 — listed twice](https://ignite.microsoft.com/en-US/sessions/BRK2)
+        """)
+    assert related_codes(body) == ["BRK2", "THRSP31"]
+
+    home = textwrap.dedent("""\
+        - **첫 이야기** 본문 **굵게** 한 줄. [노트 읽기 →](sessions/BRK2-with-note.md#anchor)
+        - **둘째 이야기** 같은 노트. [노트 읽기 →](sessions/BRK2-with-note.md)
+        - **노트 없는 이야기** 발표 글만 있는 줄.
+        """)
+    assert home_hooks(home) == {"BRK2-with-note": {"t": "첫 이야기", "x": "본문 굵게 한 줄."}}
