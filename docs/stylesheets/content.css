@@ -415,13 +415,21 @@
     border-radius: 0.5rem;
   }
 
-  .md-typeset .dg-sup > .dg-sup-body {
+  /* the second selector outweighs the on-screen bubble rules, so a tooltip left open prints in the flow too */
+  .md-typeset .dg-sup > .dg-sup-body,
+  .md-typeset .admonition.dg-sup > .dg-sup-body:not([hidden]) {
     display: block;
     position: static;
     width: auto;
+    max-height: none;
+    margin: 0;
     padding: 0.2rem 0.6rem 0.1rem;
     border: 0;
+    background: none;
     box-shadow: none;
+    transform: none;
+    animation: none;
+    overflow: visible;
     content-visibility: visible;
   }
 

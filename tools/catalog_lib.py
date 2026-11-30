@@ -185,14 +185,17 @@ def is_watchable(s: dict) -> bool:
     return "Online" in s["delivery"] or bool(s["video"]) or "Will be recorded" in s["recorded"]
 
 
-# A C-level title: "Chief … Officer", or its abbreviation (CEO, CTO, CISO, CPTO …) standing as a word.
-_OFFICER_RE = re.compile(r"\bChief\b[^,;|/()]*?\bOfficer\b", re.I)
-# Not the officer: a field (pre-sales) CTO, someone's assistant or chief of staff, a member of the CTO office.
-_OFFICER_ABBR_RE = re.compile(r"(?<!\bField )(?<!\bto the )(?<!\bof the )\bC[A-Z]{1,3}O\b(?! Office\b)")
+# A C-level title: "Chief … Officer" (not reaching over another "Chief" or "of Staff"), or its abbreviation
+# (CEO, CTO, CISO, CPTO …) standing as a word.
+_OFFICER = r"(?:(?i:chief\b(?:(?!\bchief\b|\bof staff\b)[^,;|/()])*?\bofficer)|C[A-Z]{1,3}O)"
+# Not the officer, spelled out or abbreviated: a field (pre-sales) CTO, someone's assistant or chief of staff
+# ("… to the CEO"), a member of the CTO office ("Office of the CTO", "CTO Office").
+_OFFICER_RE = re.compile(
+    r"(?<!(?i:\bfield ))(?<!(?i:\bto the ))(?<!(?i:\bof the ))\b" + _OFFICER + r"\b(?!(?i: office\b|'s office\b))")
 
 
 def is_officer_title(title: str) -> bool:
-    return bool(_OFFICER_RE.search(title) or _OFFICER_ABBR_RE.search(title))
+    return bool(_OFFICER_RE.search(title))
 
 
 def normalize_speakers(raw: list[dict], names: set[str]) -> dict[str, dict]:

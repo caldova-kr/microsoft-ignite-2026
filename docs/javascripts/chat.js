@@ -663,6 +663,7 @@
     input.value = text;
     if (token()) setTimeout(function () { input.focus(); }, 0);
   } };
+  document.dispatchEvent(new CustomEvent("icn:chatready"));   // site.js may have rendered before this script ran
 
   document.body.appendChild(fab);
   document.body.appendChild(panel);

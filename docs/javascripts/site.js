@@ -38,7 +38,14 @@
   // Speaker names. A speaker with a C-level title (catalog/speakers.json) or on the hand-kept list
   // (catalog/notable-speakers.yml) gets a tooltip on hover or focus: title, company, and the official
   // Microsoft profile if there is one. Everyone else stays plain text.
+  // Escape puts the tooltip away without moving the pointer or focus; it comes back on the next visit.
   var tips = 0;
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    Array.prototype.forEach.call(document.querySelectorAll(".dg-who:hover, .dg-who:focus-within"), function (who) {
+      who.classList.add("dg-who--off");
+    });
+  });
   function speakerList(n) {
     var out = [];
     n.s.forEach(function (name, i) {
@@ -46,14 +53,17 @@
       if (i) out.push(", ");
       if (!who) { out.push(name); return; }
       var id = "dg-tip-" + (++tips);
-      out.push(el("span", { class: "dg-who" }, [
+      var wrap = el("span", { class: "dg-who" }, [
         el("button", { type: "button", class: "dg-who-name", "aria-describedby": id, text: name }),
         el("span", { class: "dg-tip", role: "tooltip", id: id }, [
           el("strong", { text: name }),
           who.j || who.c ? el("span", { class: "dg-tip-role", text: [who.j, who.c].filter(Boolean).join(" · ") }) : null,
           who.u ? el("a", { class: "dg-tip-link", href: who.u, target: "_blank", rel: "noopener", text: "Microsoft 공식 프로필 ↗" }) : null
         ])
-      ]));
+      ]);
+      wrap.addEventListener("mouseleave", function () { if (!wrap.contains(document.activeElement)) wrap.classList.remove("dg-who--off"); });
+      wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget) && !wrap.matches(":hover")) wrap.classList.remove("dg-who--off"); });
+      out.push(wrap);
     });
     return out;
   }
@@ -397,13 +407,17 @@
       if (!codes.length) return;
       list.classList.add("dg-next-list");
       // The Agent answers on the reader's own Copilot requests, so the question is only handed over.
-      if (window.IgniteChat && window.IgniteChat.ask) {
+      // chat.js loads after this script, and may be ready before or after notes.json arrives.
+      var askRow = function () {
+        if (!list.isConnected || list.querySelector(".dg-next-ask-row")) return;
         var ask = el("button", { type: "button", class: "dg-next-ask", text: "💬 다음에 볼 세션, Agent 에게 물어보기" });
         ask.addEventListener("click", function () {
           window.IgniteChat.ask("이 노트(" + own[1] + ") 다음에 볼 만한 세션을 추천해 줘. 관련 세션은 " + codes.join(", ") + " 이야. 각각 이 노트와 어떻게 이어지는지도 알려 줘.");
         });
         list.appendChild(el("li", { class: "dg-next-ask-row" }, [ask]));
-      }
+      };
+      if (window.IgniteChat && window.IgniteChat.ask) askRow();
+      else document.addEventListener("icn:chatready", askRow, { once: true });
       aim();   // the cards are taller than the list they replace
       alignHash();
     });

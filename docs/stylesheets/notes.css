@@ -128,7 +128,7 @@
   cursor: help;
 }
 
-.md-typeset .dg-who:is(:hover, :focus-within) .dg-who-name {
+.md-typeset .dg-who:not(.dg-who--off):is(:hover, :focus-within) .dg-who-name {
   color: var(--dg-text);
   text-decoration-color: currentColor;
 }
@@ -171,7 +171,8 @@
   height: 0.45rem;
 }
 
-.md-typeset .dg-who:is(:hover, :focus-within) .dg-tip {
+/* Escape puts it away until the pointer or focus comes back (site.js: dg-who--off) */
+.md-typeset .dg-who:not(.dg-who--off):is(:hover, :focus-within) .dg-tip {
   opacity: 1;
   visibility: visible;
   transform: none;
