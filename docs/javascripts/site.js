@@ -67,6 +67,7 @@
       ]);
       sheet.after(card);
       sheet.classList.add("dg-factsheet--replaced");
+      aim();   // the card is taller than the line it replaces
     });
   }
 
@@ -299,7 +300,12 @@
   function smoothAgain() {
     if (!smooth) return;
     document.documentElement.style.scrollBehavior = "";
-    var target = smooth.page === pageKey() && document.getElementById(smooth.id);
+    aim();
+  }
+
+  // The page moved under a scroll that is still on its way: aim at where the target is now.
+  function aim() {
+    var target = smooth && smooth.page === pageKey() && document.getElementById(smooth.id);
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
