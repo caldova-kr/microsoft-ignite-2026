@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
     NOTE_STATUSES, is_image_source_url, OPTIONAL_SECTIONS_BY_TYPE, REQUIRED_SECTIONS, ROOT, SECTION_ORDER, SPEAKERS_JSON, TRIAGE_STATUSES,
-    catalog_index, fence_step, is_official_url, load_notable_speakers, load_triage, note_code, note_files, parse_note,
+    catalog_index, fence_step, is_officer_title, is_official_url, load_notable_speakers, load_triage, note_code, note_files, parse_note,
 )
 
 CATALOG_FIELDS = {  # frontmatter key -> catalog key; must match the catalog exactly
@@ -211,8 +211,14 @@ def main() -> int:
             print(f"ERROR catalog/triage.yml: {code} status must be one of {TRIAGE_STATUSES}")
             n_err += 1
 
-    listed = set(json.loads(SPEAKERS_JSON.read_text(encoding="utf-8"))) if SPEAKERS_JSON.exists() else set()
-    for e in check_notable_speakers(load_notable_speakers(), {n for s in catalog.values() for n in s["speakers"]}, listed):
+    names = {n for s in catalog.values() for n in s["speakers"]}
+    listed = json.loads(SPEAKERS_JSON.read_text(encoding="utf-8")) if SPEAKERS_JSON.exists() else {}
+    # speakers.json keeps the title and company of C-level speakers, and nothing else about anyone
+    for name, who in listed.items():
+        if name not in names or set(who) - {"title", "company"} or not is_officer_title(who.get("title", "")):
+            print(f"ERROR catalog/speakers.json: {name}: only catalog speakers with a C-level title, only title and company")
+            n_err += 1
+    for e in check_notable_speakers(load_notable_speakers(), names, set(listed)):
         print(f"ERROR catalog/notable-speakers.yml: {e}")
         n_err += 1
 
