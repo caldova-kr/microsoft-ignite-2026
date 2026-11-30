@@ -1,4 +1,29 @@
 {
+ "BRK249": {
+  "d": 45,
+  "ds": "Microsoft Foundry에서 운영 트레이스와 전문가 피드백을 평가 기준으로 바꾸고, 수정안을 비교해 다음 버전을 결정하는 과정을 데모와 PMO 사례로 살펴봅니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Avinav Jami",
+   "Charles Kim",
+   "Takashi Okamoto",
+   "Yuji Shono"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK249",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
+  "y": "Breakout"
+ },
  "BRK251": {
   "d": 45,
   "ds": "운영 중인 에이전트를 '돌아가는가' 에서 '맞게 하는가' 로 — Foundry Insights GA, 평가 데이터셋·Agent Optimizer·Fleet 비용 Preview, TCS 토큰 66% 절감 사례.",
