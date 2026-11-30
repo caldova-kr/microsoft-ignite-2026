@@ -774,7 +774,7 @@
 
   // ---------- home page: landing (floating panel) or ChatGPT-style chat view ----------
 
-  // The notes landing is the default; the chat view is an opt-in for this tab only.
+  // The notes landing starts with the floating chat open; the inline view is opt-in.
   var HOME_MODE = "icn-home-view";
   del("localStorage", HOME_MODE);
   var modeButtons = {};
@@ -796,7 +796,7 @@
       fab.hidden = false;
       // Switching views by hand starts with the floating panel closed.
       if (byUser) set("sessionStorage", K.open, "");
-      panel.hidden = !get("sessionStorage", K.open);
+      panel.hidden = get("sessionStorage", K.open) === "";
       fab.setAttribute("aria-expanded", String(!panel.hidden));
       fab.classList.toggle("icn-chat-fab--open", !panel.hidden);
     }
