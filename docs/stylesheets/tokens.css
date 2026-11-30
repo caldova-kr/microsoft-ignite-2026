@@ -1,0 +1,86 @@
+/* Tokens: colours, type sizes and the Material variables they feed. Loaded first; every other
+   stylesheet reads these. Base tokens adapted from hellices/devguidesample.
+   Editorial theme: neutral greys, one restrained link colour, type and hairlines carry the structure
+   (layout borrowed from OpenAI / Anthropic article pages — not their colours). --ig-* stay for status tokens. */
+:root,
+[data-md-color-scheme] {
+  --ig-magenta: #da4494;
+  --ig-blue: #0078d4;
+  --ig-green: #4ba647;
+  --ig-dark-blue: #050721;
+  --ig-med-blue: #2a446f;
+  --ig-light-blue: #8dc8e8;
+  --ig-pale-grey: #f4f3f5;
+  --ig-gradient: linear-gradient(90deg, var(--ig-magenta) 0%, var(--ig-blue) 50%, var(--ig-green) 100%);
+  /* Segoe UI has no Hangul glyphs: Korean falls through to Noto Sans KR. */
+  --md-text-font-family: "Segoe UI Variable Text", "Segoe UI", "Noto Sans KR", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --dg-font-body: 0.76rem;
+  --dg-font-h1: 1.36rem;
+  --dg-font-h2: 0.98rem;
+  --dg-font-h3: 0.82rem;
+  --dg-font-code: 0.64rem;
+  --dg-bg: #ffffff;
+  --dg-surface: #ffffff;
+  --dg-soft: #f6f6f5;
+  --dg-text: #1d1d1f;
+  --dg-muted: #6b6b6b;
+  --dg-border: #e6e6e4;
+  --dg-strong-border: #c9c9c6;
+  --dg-accent: #1f5aa6;
+  --dg-accent-soft: #f2f5f9;
+  --dg-on-accent: #ffffff;
+  --dg-case: #b3261e;
+  --dg-guide: var(--ig-blue);
+  --dg-lab: #2f7d2c;
+  --dg-research: var(--ig-med-blue);
+  --md-default-bg-color: var(--dg-bg);
+  --md-default-fg-color: var(--dg-text);
+  --md-default-fg-color--light: var(--dg-muted);
+  --md-default-fg-color--lighter: #8e8e8e;
+  --md-default-fg-color--lightest: var(--dg-border);
+  --md-primary-fg-color: var(--dg-accent);
+  --md-primary-bg-color: var(--dg-on-accent);
+  --md-accent-fg-color: var(--dg-accent);
+  --md-accent-fg-color--transparent: var(--dg-accent-soft);
+  --md-typeset-a-color: var(--dg-accent);
+  --md-code-bg-color: #f4f4f3;
+  --md-code-fg-color: #2b2b2b;
+  /* note progress */
+  --dg-done: #3a7a37;
+  --dg-review: #1f5aa6;
+  --dg-draft: #8a6200;
+  --dg-pick: #4b5b75;
+  /* status badge fills: muted, white badge text stays >= 4.5:1 */
+  --dg-st-ga: #3a7a37;
+  --dg-st-preview: #1f5aa6;
+  --dg-st-private: #4b5b75;
+  --dg-st-limited: #8a6200;
+  --dg-st-other: #5f5f5f;
+}
+
+[data-md-color-scheme="slate"] {
+  /* neutral dark grey, surfaces step up slightly */
+  --dg-bg: #161616;
+  --dg-surface: #1c1c1c;
+  --dg-soft: #212121;
+  --dg-text: #ececec;
+  --dg-muted: #a3a3a3;
+  --dg-border: #2d2d2d;
+  --dg-strong-border: #484848;
+  --dg-accent: #8ab4f8;
+  --dg-accent-soft: #1f2530;
+  --dg-on-accent: #161616;
+  --dg-case: #f28b82;
+  --dg-guide: var(--ig-light-blue);
+  --dg-lab: #8fd68b;
+  --dg-research: var(--ig-light-blue);
+  --md-default-fg-color--lighter: #8a8a8a;
+  --md-code-bg-color: #222222;
+  --md-code-fg-color: #e6e6e6;
+  --dg-done: #8cc68a;
+  --dg-review: #8ab4f8;
+  --dg-draft: #e0b35c;
+  --dg-pick: #c8d3e3;
+  --dg-st-private: #55657f;
+  --dg-st-other: #5a5a5a;
+}

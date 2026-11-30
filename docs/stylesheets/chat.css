@@ -255,8 +255,12 @@
 }
 
 /* ---------- home page: view switch + ChatGPT-style inline chat ---------- */
-.icn-chat-home:empty { display: none; }
-.icn-home-switch { display: flex; justify-content: flex-end; gap: 0.3rem; margin-top: 0.2rem; }
+/* chat.js mounts the switch after the page arrives. Its room is kept from the start, so the page
+   below does not move — an in-page link measures where to scroll before the switch is there.
+   The switch has a fixed height (and its buttons a fixed line height) so both states match in any font. */
+.icn-chat-home:empty { height: 1.55rem; margin-top: 0.2rem; }
+.no-js .icn-chat-home { display: none; }
+.icn-home-switch { display: flex; justify-content: flex-end; gap: 0.3rem; height: 1.55rem; margin-top: 0.2rem; }
 .icn-home-switch button {
   border: 1px solid var(--dg-border);
   border-radius: 999px;
@@ -264,6 +268,7 @@
   color: var(--dg-muted);
   padding: 0.25rem 0.7rem;
   font-size: 0.62rem;
+  line-height: 1.4;
   cursor: pointer;
 }
 .icn-home-switch button[aria-pressed="true"] {
@@ -273,6 +278,16 @@
   font-weight: 600;
 }
 .icn-home--chat .dg-home > :not(#icn-chat-home) { display: none; }
+
+/* View switch: chat.js cross-fades the views (document.startViewTransition, browser default) and the
+   entering view fades up in steps — landing blocks through the scroll reveal in site.js, the chat
+   here. The animation restarts whenever the panel is moved into the stage. */
+@media (prefers-reduced-motion: no-preference) {
+  .icn-chat--inline .icn-chat__body,
+  .icn-chat--inline .icn-chat__foot { animation: icn-view-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .icn-chat--inline .icn-chat__foot { animation-delay: 90ms; }
+}
+@keyframes icn-view-in { from { opacity: 0; transform: translateY(0.7rem); } }
 
 .icn-chat.icn-chat--inline {
   position: relative;
@@ -436,21 +451,3 @@
   letter-spacing: 0.12em;
 }
 .icn-chat__waiting { animation: icn-pulse 1.4s ease-in-out infinite; }
-
-/* ---------- architecture diagrams (docs/agent/*.svg, inlined) ---------- */
-.ar-svg{display:block;width:100%;height:auto;font-family:var(--md-text-font-family,"Noto Sans KR",sans-serif)}
-.ar-zone{fill:var(--dg-soft,#eef2f7);stroke:var(--dg-border,#dbe2eb)}
-.ar-box{fill:var(--dg-surface,#fff);stroke:var(--dg-border,#c9d3df);stroke-width:1.2}
-.ar-key{stroke:var(--dg-accent,#1759c0);stroke-width:1.8}
-.ar-t{fill:var(--dg-text,#182230);font-size:14px;font-weight:700}
-.ar-s{fill:var(--dg-muted,#566578);font-size:12px}
-.ar-z{fill:var(--dg-muted,#566578);font-size:12px;font-weight:700;letter-spacing:.06em}
-.ar-c{font-family:var(--md-code-font-family,"JetBrains Mono",monospace);font-size:11.5px}
-.ar-line{stroke:var(--dg-accent,#1759c0);stroke-width:1.6;fill:none}
-.ar-ret{stroke-dasharray:5 4}
-.ar-life{stroke:var(--dg-border,#c9d3df);stroke-width:1.2;stroke-dasharray:4 5}
-.ar-lbl{fill:var(--dg-text,#182230);font-size:12px}
-.ar-head{fill:var(--dg-accent,#1759c0)}
-.ar-loop{fill:none;stroke:var(--dg-muted,#566578);stroke-dasharray:3 4}
-.md-typeset .ar-figure { width: 100%; max-width: none; box-sizing: border-box; margin: 1.2rem 0 1.6rem; padding: 1rem; border: 1px solid var(--dg-border); border-radius: 0.8rem; background: var(--dg-bg); }
-.md-typeset .ar-figure figcaption { margin-top: 0.6rem; color: var(--dg-muted); font-size: 0.66rem; }

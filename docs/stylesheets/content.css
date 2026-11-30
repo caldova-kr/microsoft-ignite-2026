@@ -1,0 +1,208 @@
+/* Markdown inside .md-typeset: text, headings, links, code, tables, figures, callouts. */
+
+/* ───────── text · headings · links ───────── */
+
+.md-typeset {
+  font-size: var(--dg-font-body);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--dg-text);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.md-typeset h1 {
+  margin-bottom: 0.8rem;
+  font-size: var(--dg-font-h1);
+  line-height: 1.25;
+}
+
+.md-typeset h2 {
+  margin-top: 2.2rem;
+  font-size: var(--dg-font-h2);
+  line-height: 1.25;
+}
+
+.md-typeset h3 {
+  font-size: var(--dg-font-h3);
+  line-height: 1.25;
+}
+
+.md-typeset :is(h1, h2, h3)[id] {
+  scroll-margin-top: 6rem;
+}
+
+.md-typeset a {
+  text-underline-offset: 0.2em;
+}
+
+/* links in running text: the link colour is close to the body colour, so keep a light underline */
+.md-typeset :is(p, li, td, figcaption) a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.md-typeset :is(p, li, td, figcaption) a:not([class]):hover {
+  text-decoration-color: currentColor;
+}
+
+.md-typeset a:focus-visible,
+.md-header a:focus-visible {
+  outline: 2px solid var(--dg-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ───────── code · quotes · tables ───────── */
+
+.md-typeset code,
+.md-typeset pre {
+  font-size: var(--dg-font-code);
+  letter-spacing: 0;
+  word-break: normal;
+}
+
+.md-typeset pre {
+  line-height: 1.5;
+}
+
+.md-typeset .highlight,
+.md-typeset .highlighttable {
+  border: 1px solid var(--dg-border);
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+.md-typeset .highlight > pre {
+  margin: 0;
+}
+
+.md-typeset pre > code {
+  padding: 1rem;
+}
+
+.md-typeset blockquote {
+  color: var(--dg-muted);
+  border-left-color: var(--dg-border);
+}
+
+.md-typeset table:not([class]) {
+  background: var(--dg-surface);
+  border-color: var(--dg-border);
+  border-radius: 0.35rem;
+  font-size: 0.68rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--dg-soft);
+  color: var(--dg-text);
+  font-weight: 600;
+}
+
+/* ───────── figures: video captures, slides, official blog images ───────── */
+
+.md-typeset figure {
+  margin: 1.2rem auto 1.6rem;
+}
+
+.md-typeset figure img {
+  border: 1px solid var(--dg-border);
+  border-radius: 0.4rem;
+  background: var(--dg-surface);
+}
+
+/* SVG has no intrinsic size here (viewBox only); Material shrink-wraps figures, so widen both */
+.md-typeset figure:has(> img[src$=".svg"]) {
+  width: 100%;
+}
+
+.md-typeset figure img[src$=".svg"] {
+  width: 100%;
+  height: auto;
+}
+
+.md-typeset figure > br {
+  display: none;
+}
+
+.md-typeset figcaption {
+  max-width: none;
+  margin-top: 0.5rem;
+  color: var(--dg-muted);
+  font-size: 0.62rem;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+/* ───────── callouts ───────── */
+
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.7rem;
+  line-height: 1.7;
+  box-shadow: none;
+}
+
+/* status & source callouts used in notes — styled as the design guide's "announcing bugs" */
+.md-typeset .admonition:is(.ga, .preview, .preview-private, .limited, .roadmap) {
+  --dg-bug: var(--ig-blue);
+  padding: 0.7rem 0.9rem 0.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--dg-text) 5%, transparent);
+}
+
+.md-typeset .admonition.ga { --dg-bug: var(--dg-st-ga); }
+.md-typeset .admonition.preview { --dg-bug: var(--dg-st-preview); }
+.md-typeset .admonition.preview-private { --dg-bug: var(--dg-st-private); }
+.md-typeset .admonition.limited { --dg-bug: var(--dg-st-limited); }
+.md-typeset .admonition.roadmap { --dg-bug: var(--dg-st-limited); }
+
+.md-typeset .admonition:is(.ga, .preview, .preview-private, .limited, .roadmap) > .admonition-title {
+  display: inline-block;
+  margin: 0 0 0.2rem;
+  padding: 0.1rem 0.6rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--dg-bug);
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.md-typeset .admonition:is(.ga, .preview, .preview-private, .limited, .roadmap) > .admonition-title::before {
+  display: none;
+}
+
+.md-typeset .admonition:is(.ga, .preview, .preview-private, .limited, .roadmap) > .admonition-title + p {
+  margin-top: 0.3rem;
+}
+
+/* supplement = inset container: outlined, clearly outside the session's own content */
+.md-typeset .admonition.supplement {
+  border: 1px dashed color-mix(in srgb, var(--dg-text) 40%, transparent);
+  border-radius: 0.6rem;
+  background: var(--dg-surface);
+}
+
+.md-typeset .admonition.supplement > .admonition-title {
+  background: transparent;
+  color: var(--dg-muted);
+  border-bottom: 1px solid var(--dg-border);
+}
+
+.md-typeset .admonition.supplement > .admonition-title::before {
+  background-color: var(--dg-muted);
+}
