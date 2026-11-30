@@ -46,6 +46,14 @@
       who.classList.add("dg-who--off");
     });
   });
+  // The tooltip hangs under its own name, so the pointer reaches it without leaving. Near the edge
+  // of the card it is pulled back in.
+  function placeTip(wrap) {
+    var tip = wrap.querySelector(".dg-tip"), card = wrap.closest(".dg-meta-card") || document.documentElement;
+    tip.style.removeProperty("--dg-tip-shift");
+    var over = tip.getBoundingClientRect().right - (card.getBoundingClientRect().right - 8);
+    if (over > 0) tip.style.setProperty("--dg-tip-shift", over + "px");
+  }
   function speakerList(n) {
     var out = [];
     n.s.forEach(function (name, i) {
@@ -61,6 +69,9 @@
           who.u ? el("a", { class: "dg-tip-link", href: who.u, target: "_blank", rel: "noopener", text: "Microsoft 공식 프로필 ↗" }) : null
         ])
       ]);
+      var place = function () { placeTip(wrap); };
+      wrap.addEventListener("mouseenter", place);
+      wrap.addEventListener("focusin", place);
       wrap.addEventListener("mouseleave", function () { if (!wrap.contains(document.activeElement)) wrap.classList.remove("dg-who--off"); });
       wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget) && !wrap.matches(":hover")) wrap.classList.remove("dg-who--off"); });
       out.push(wrap);
@@ -168,7 +179,13 @@
   // Find-in-page still reaches a closed one where the browser supports hidden="until-found".
   var sups = 0, shown = null;   // shown: the tooltip that is up
   document.addEventListener("click", function (e) { if (shown && !shown.box.contains(e.target)) shown.set(""); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shown) shown.set(""); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !shown) return;
+    var me = shown, inside = me.box.contains(document.activeElement);
+    me.set("");
+    // Focus was on a link inside the bubble, which is hidden now: hand it back to the trigger, without peeking again.
+    if (inside) { me.quiet = true; me.title.focus(); me.quiet = false; }
+  });
 
   function supplements(article) {
     shown = null;
@@ -180,7 +197,7 @@
       while (title.nextSibling) body.appendChild(title.nextSibling);
       box.appendChild(body);
       var text = body.textContent.replace(/\s+/g, " ").trim();
-      var tip = text.length <= 800 && !body.querySelector("table, pre, figure");
+      var tip = text.length <= 800 && !body.querySelector("table, pre, figure, mark");
       var label = el("span", { class: "dg-sup-label" });
       while (title.firstChild) label.appendChild(title.firstChild);
       title.appendChild(label);
@@ -190,7 +207,7 @@
       title.setAttribute("aria-controls", body.id);
       box.classList.add("dg-sup", tip ? "dg-sup--tip" : "dg-sup--fold");
       var timer = 0, state = "";
-      var me = { box: box, set: set };
+      var me = { box: box, title: title, set: set, quiet: false };
 
       // Keep the bubble on screen: pull it left when it would run off, put it above when there is no room below.
       function place() {
@@ -216,22 +233,39 @@
         place();
       }
 
+      // One tooltip is up at a time, so a note with a search hit opens in place instead: every hit on
+      // the page stays readable. Material marks the hits after the page is enhanced, hence the observer.
+      function inline() {
+        if (!tip) return;
+        tip = false;
+        if (shown === me) shown = null;
+        body.style.removeProperty("--dg-sup-shift");
+        box.classList.remove("dg-sup--tip", "dg-sup--peek", "dg-sup--up");
+        box.classList.add("dg-sup--fold");
+        title.appendChild(el("span", { class: "dg-sup-preview", "aria-hidden": "true", text: text.slice(0, 160) }));
+      }
+      new MutationObserver(function () {
+        if (!body.querySelector("mark")) return;
+        inline();
+        if (state !== "open") set("open");
+      }).observe(body, { childList: true, subtree: true });
+
       title.addEventListener("click", function () { set(state === "open" ? "" : "open"); });
       title.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(state === "open" ? "" : "open"); }
       });
       body.addEventListener("beforematch", function () { set("open"); });
       if (tip) {
-        title.addEventListener("focus", function () { if (!state) set("peek"); });
-        box.addEventListener("focusout", function (e) { if (state === "peek" && !box.contains(e.relatedTarget)) set(""); });
+        title.addEventListener("focus", function () { if (tip && !state && !me.quiet) set("peek"); });
+        box.addEventListener("focusout", function (e) { if (tip && state === "peek" && !box.contains(e.relatedTarget)) set(""); });
         if (matchMedia("(hover: hover)").matches) {
           box.addEventListener("mouseenter", function () {
             clearTimeout(timer);
-            if (!state) timer = setTimeout(function () { set("peek"); }, 120);
+            if (tip && !state) timer = setTimeout(function () { if (tip) set("peek"); }, 120);
           });
           box.addEventListener("mouseleave", function () {
             clearTimeout(timer);
-            if (state === "peek" && !box.contains(document.activeElement)) timer = setTimeout(function () { set(""); }, 220);
+            if (tip && state === "peek" && !box.contains(document.activeElement)) timer = setTimeout(function () { set(""); }, 220);
           });
         }
       }
@@ -628,8 +662,26 @@
   function hashId(hash) {
     try { return decodeURIComponent(hash.slice(1)); } catch (err) { return ""; }
   }
+  // Back / forward is different: Material puts the page at the scroll position it saved for that
+  // history entry, on the page as fetched, and enhancing the page then moves what was there. So the
+  // saved position is put back instead. When the entry carries none (navigation.tracking replaces
+  // the entry's state when it rewrites the hash, and Material then shows the top of the page), the
+  // heading the URL names is the nearest thing to where the reader was. An anchor asked for earlier
+  // is forgotten either way. (A clicked "#link" fires popstate too, right after the click: not that one.)
+  var restore = null, clickAt = -1e4;
+  window.addEventListener("popstate", function (e) {
+    if (performance.now() - clickAt < 500) return;
+    var id = hashId(location.hash);
+    restore = e.state && typeof e.state.y === "number" ? { page: pageKey(), y: e.state.y } : null;
+    arrival = !restore && id ? { page: pageKey(), id: id } : null;
+  });
   function alignHash() {
-    if (touched || smooth || !arrival || arrival.page !== pageKey()) return;
+    if (touched || smooth) return;
+    if (restore && restore.page === pageKey()) {
+      if (Math.abs(window.scrollY - restore.y) > 2) window.scrollTo({ top: restore.y, behavior: "instant" });
+      return;
+    }
+    if (!arrival || arrival.page !== pageKey()) return;
     var target = document.getElementById(arrival.id);
     if (!target || !target.getClientRects().length) return;
     var gap = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop);
@@ -641,6 +693,8 @@
     clicked = null;
     var link = e.target.closest ? e.target.closest("a[href]") : null;
     if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    clickAt = performance.now();
+    restore = null;
     // A new navigation takes over from a scroll that is still on its way.
     if (smooth) smooth.off();
     // Material's instant navigation rewrites "#id" to an absolute URL, so compare the parts.

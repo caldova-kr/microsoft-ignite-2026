@@ -113,7 +113,7 @@ def note_highlights(body: str, limit: int = 3) -> list[str]:
 
 
 _RELATED_RE = re.compile(r"^## Related sessions[^\n]*\n(.*?)(?=^## |\Z)", re.M | re.S)
-_RELATED_LINK_RE = re.compile(r"\]\((?:[^)\s]*/)?([A-Z]+[0-9]+[A-Z0-9]*)(?=[-)#/?])")
+_RELATED_LINK_RE = re.compile(r"\]\((?:[^)\s]*/)?([A-Z]+[0-9]+[A-Z0-9]*)(?=[-)#/?]|\.md\b)")
 _STORY_RE = re.compile(r"^- \*\*(.+?)\*\*\s*(.*?)\s*\[[^\]]*\]\(sessions/([^)#\s]+)\.md(?:#[^)]*)?\)\s*$", re.M)
 
 

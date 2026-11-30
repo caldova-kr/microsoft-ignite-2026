@@ -113,8 +113,9 @@
 }
 
 /* speakers with a C-level title or on the hand-kept list: title, company, official profile on hover or focus (site.js) */
-.md-typeset .dg-meta-speakers {
+.md-typeset .dg-who {
   position: relative;
+  display: inline-block;
 }
 
 .md-typeset .dg-who-name {
@@ -143,11 +144,12 @@
   position: absolute;
   z-index: 3;
   top: 100%;
-  left: 0;
-  display: grid;
+  left: calc(0px - var(--dg-tip-shift, 0px));
+  /* out of the layout while it is not up: a hidden bubble near the edge must not widen the page */
+  display: none;
   gap: 0.25rem;
   width: max-content;
-  max-width: min(100%, 22rem);
+  max-width: min(22rem, 100vw - 3rem);
   margin-top: 0.4rem;
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--dg-strong-border);
@@ -157,10 +159,6 @@
   color: var(--dg-muted);
   font-size: 0.64rem;
   line-height: 1.55;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.25rem);
-  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
 }
 
 /* keeps it open while the pointer crosses from the name */
@@ -173,10 +171,15 @@
 
 /* Escape puts it away until the pointer or focus comes back (site.js: dg-who--off) */
 .md-typeset .dg-who:not(.dg-who--off):is(:hover, :focus-within) .dg-tip {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
+  display: grid;
+  animation: dg-tip-in 160ms ease;
+}
+
+@keyframes dg-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
 }
 
 .md-typeset .dg-tip strong {
@@ -195,8 +198,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-typeset .dg-tip {
-    transition: none;
+  .md-typeset .dg-who .dg-tip {
+    animation: none;
   }
 }
 

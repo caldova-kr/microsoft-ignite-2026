@@ -188,10 +188,11 @@ def is_watchable(s: dict) -> bool:
 # A C-level title: "Chief … Officer" (not reaching over another "Chief" or "of Staff"), or its abbreviation
 # (CEO, CTO, CISO, CPTO …) standing as a word.
 _OFFICER = r"(?:(?i:chief\b(?:(?!\bchief\b|\bof staff\b)[^,;|/()])*?\bofficer)|C[A-Z]{1,3}O)"
-# Not the officer, spelled out or abbreviated: a field (pre-sales) CTO, someone's assistant or chief of staff
-# ("… to the CEO"), a member of the CTO office ("Office of the CTO", "CTO Office").
+# Not the officer, spelled out or abbreviated: a field or pre-sales CTO, someone's assistant or chief of staff
+# ("… to the CEO", "… to CEO"), a member of the CTO office ("Office of the CTO", "CTO Office").
+_NOT_AFTER = ("field ", "pre-sales ", "presales ", "pre sales ", "to ", "to the ", "of ", "of the ")
 _OFFICER_RE = re.compile(
-    r"(?<!(?i:\bfield ))(?<!(?i:\bto the ))(?<!(?i:\bof the ))\b" + _OFFICER + r"\b(?!(?i: office\b|'s office\b))")
+    "".join(rf"(?<!(?i:\b{re.escape(w)}))" for w in _NOT_AFTER) + r"\b" + _OFFICER + r"\b(?!(?i: office\b|'s office\b))")
 
 
 def is_officer_title(title: str) -> bool:

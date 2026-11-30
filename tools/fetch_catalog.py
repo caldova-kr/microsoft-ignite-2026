@@ -111,25 +111,28 @@ def write_csv(sessions: list[dict], path: Path) -> None:
             ])
 
 
-def sync_speakers(sessions: list[dict]) -> None:
-    """catalog/speakers.json: only the speakers of sessions that have a note, and only those with a C-level title."""
+def sync_speakers(sessions: list[dict]) -> bool:
+    """catalog/speakers.json: only the speakers of sessions that have a note, and only those with a C-level title.
+
+    False when the speaker API could not be read (the file is left as it is)."""
     by_code = {s["code"]: s for s in sessions}
     names = {n for p in note_files() if (code := note_code(p, by_code)) for n in by_code[code]["speakers"]}
     try:
         raw = fetch(SPEAKERS_URL)
     except SystemExit as exc:  # the session catalog is the product; speaker titles are an extra
         print(f"speakers not refreshed: {exc}")
-        return
+        return False
     if not isinstance(raw, list) or not raw:
         print("speakers not refreshed: unexpected payload")
-        return
+        return False
     speakers = normalize_speakers(raw, names)
     body = json.dumps(speakers, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     if SPEAKERS_JSON.exists() and SPEAKERS_JSON.read_text(encoding="utf-8") == body:
         print(f"speakers unchanged ({len(speakers)})")
-        return
+        return True
     SPEAKERS_JSON.write_text(body, encoding="utf-8")
     print(f"wrote {len(speakers)} speakers")
+    return True
 
 
 def main() -> None:
@@ -141,8 +144,9 @@ def main() -> None:
                     help="refresh catalog/speakers.json for the notes in the repository, nothing else")
     args = ap.parse_args()
 
-    if args.speakers_only:
-        sync_speakers(load_catalog())
+    if args.speakers_only:   # here the speakers are the whole job, so a failed refresh is a failure
+        if not sync_speakers(load_catalog()):
+            raise SystemExit(1)
         return
     raw = json.loads(args.from_file.read_text()) if args.from_file else fetch(API_URL)
     if not isinstance(raw, list) or len(raw) < MIN_EXPECTED:
