@@ -267,6 +267,29 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/59c48509-8738-4035-bee9-d8651bb5cb4e",
   "y": "Breakout"
  },
+ "BRK300": {
+  "d": 45,
+  "ds": "검색 쿼리 분해와 재검색을 직접 구현하는 방식과 Foundry IQ Auto를 비교하고, 질문 유형별 근거·지연·비용의 차이를 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/b575c273-cf0d-44d5-b578-3d7e52783cfb",
+  "l": 200,
+  "p": [
+   "Microsoft IQ"
+  ],
+  "pr": "done",
+  "s": [
+   "Pamela Fox",
+   "Matt Gotteiner"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK300",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/b575c273-cf0d-44d5-b578-3d7e52783cfb",
+  "y": "Breakout"
+ },
  "BRK310": {
   "d": 45,
   "ds": "출장 예약 데모로 검색 품질과 근거 사용을 구분하고, 골든 데이터셋과 운영 트레이스로 Microsoft IQ 에이전트를 평가하는 방법을 정리합니다.",

@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 17 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 916
+진행: ✅ 완료 18 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 915
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -146,7 +146,7 @@
 | · | [BRK297](https://ignite.microsoft.com/en-US/sessions/BRK297) | The shift from RAG to context: Grounding agents with Foundry IQ | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/85bdce8d-1c2e-4d13-90d0-12d673dd09ee) 📝 |
 | · | [BRK298](https://ignite.microsoft.com/en-US/sessions/BRK298) | Bringing conversational analytics to where decisions happen | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/e6398747-5afb-4ece-8d3c-642778ee74c5) 📝 |
 | · | [BRK299](https://ignite.microsoft.com/en-US/sessions/BRK299) | Give agents and people the business context to act with Work IQ | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/e5b96969-974e-4fa1-81aa-8ca8a512a415) [🖼](https://medius.microsoft.com/video/asset/PPT/e5b96969-974e-4fa1-81aa-8ca8a512a415) 📝 |
-| · | [BRK300](https://ignite.microsoft.com/en-US/sessions/BRK300) | Building agentic retrieval: From DIY to Foundry IQ | Microsoft IQ | 200 | Foundry IQ, Knowledge retrieval, Model customization | [▶](https://medius.microsoft.com/Embed/video-nc/b575c273-cf0d-44d5-b578-3d7e52783cfb) [🖼](https://medius.microsoft.com/video/asset/PPT/b575c273-cf0d-44d5-b578-3d7e52783cfb) 📝 |
+| ✅ | [BRK300](https://ignite.microsoft.com/en-US/sessions/BRK300) | [Building agentic retrieval: From DIY to Foundry IQ](../docs/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq.md) | Microsoft IQ | 200 | Foundry IQ, Knowledge retrieval, Model customization | [▶](https://medius.microsoft.com/Embed/video-nc/b575c273-cf0d-44d5-b578-3d7e52783cfb) [🖼](https://medius.microsoft.com/video/asset/PPT/b575c273-cf0d-44d5-b578-3d7e52783cfb) 📝 |
 | · | [BRK301](https://ignite.microsoft.com/en-US/sessions/BRK301) | Building context-aware agents with Microsoft IQ | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/a0c3c768-c836-4f86-a53c-6cb5b8b58311) [🖼](https://medius.microsoft.com/video/asset/PPT/a0c3c768-c836-4f86-a53c-6cb5b8b58311) 📝 |
 | · | [BRK302](https://ignite.microsoft.com/en-US/sessions/BRK302) | Build personalized AI experiences with Work IQ | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/e241973d-6bc2-4333-8aa4-d78d94c37b2b) [🖼](https://medius.microsoft.com/video/asset/PPT/e241973d-6bc2-4333-8aa4-d78d94c37b2b) 📝 |
 | · | [BRK303](https://ignite.microsoft.com/en-US/sessions/BRK303) | Secure your business presence in the AI web with Web IQ | Microsoft IQ | 200 | Get Ready for AI, Web IQ | [▶](https://medius.microsoft.com/Embed/video-nc/2d533d86-4b53-4fe7-b545-3cebc4e609f5) [🖼](https://medius.microsoft.com/video/asset/PPT/2d533d86-4b53-4fe7-b545-3cebc4e609f5) 📝 |
