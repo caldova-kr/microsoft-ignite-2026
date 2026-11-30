@@ -35,7 +35,9 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 > **Foundry 의 개발자 경험을 그대로 쓰면서, 모델과 에이전트를 내 AKS 클러스터와 온프레미스 엣지까지 직접 통제해 운영하는 경로를 소개한 세션입니다.** 중간 계층인 **AKS AI Manager for Foundry**(`Announcing`)를 통해 기존 AKS 에 오픈웨이트 모델 추론 · 파인튜닝(`Limited Public Preview`), micro-VM 격리 hosted agent(`Limited Public Preview`), Flex nodes(`Public Preview`) 기반 엣지 배포와 Agent Grid 통제를 한 흐름으로 묶었습니다.
 
 <figure markdown="span">
+
   ![From cloud platform to AI infrastructure 슬라이드. 세 가지 NEW 항목으로 AKS AI Manager(GPU 활용 극대화와 추론·에이전트 통합 관리), Run Foundry models on Kubernetes(기존 Kubernetes 도구로 오픈웨이트 모델 추론·post-training 실행), Agents on infrastructure you govern(Foundry hosted agents on AKS, 세션별 micro-VM 격리 및 기존 네트워크·정책·용량 제어 적용)이 나열됨](BRK420-deploy-run-microsoft-foundry-models-agents-aks/foundry-aks-overview.jpg)
+
   <figcaption>▶ 영상 — From cloud platform to AI infrastructure: AKS AI Manager · 모델 · hosted agent 세 가지 신규 발표</figcaption>
 </figure>
 
@@ -48,7 +50,9 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 애플리케이션을 만들고 운영하는 방식 자체도 바뀌고 있습니다.
 
 <figure markdown="span">
+
   ![AI is changing how applications are built and run 슬라이드. Gartner 인용 수치 네 가지 — 인프라 지출의 55% 가 추론 지원(2026-08), AI 워크로드의 95% 가 Kubernetes 에서 실행(2025), 2028년까지 워크로드의 50% 를 오픈웨이트 모델이 처리(2026-09), 조직의 80% 가 온프레미스·클라우드·엣지에 걸쳐 AI 배포(2026-09)](BRK420-deploy-run-microsoft-foundry-models-agents-aks/ai-workloads-shift.jpg)
+
   <figcaption>▶ 영상 — AI is changing how applications are built and run (Gartner 조사 인용)</figcaption>
 </figure>
 
@@ -71,7 +75,9 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 세션의 엔드투엔드 데모는 **Caldova Pharmaceuticals** 라는 가상 제약 제조사를 배경으로 진행됩니다(실제 고객사가 아닌 데모 시나리오입니다). 여러 지역에 걸쳐 이미 규제 승인을 마친 AKS 를 클라우드와 온프레미스에서 함께 운영 중입니다. 문제는 생산라인의 반복적인 미세 중단(micro-stop)으로, 수동 근본 원인 분석(RCA)에 최장 40시간 이상, 장비 재시작만 해도 최소 20분이 걸렸습니다.
 
 <figure markdown="span">
+
   ![Fix the incidents behind recurring micro-stops 슬라이드. 왼쪽 The problem 에 가상 제약사 규모(4 plants, 120 lines, 2 shifts, 라인·교대당 약 40회 중단·약 70초, 중단 시간 절반 단축 시 하루 47 line-hours 회복 — 거의 3개 라인 분량), 오른쪽 Why Caldova chose an open-weight model 에 Open weights(자체 검토 장애 이력 튜닝), Sovereignty(모델과 데이터 위치 직접 결정), Flexibility(GPU·리전·서빙 구성 선택)가 정리됨](BRK420-deploy-run-microsoft-foundry-models-agents-aks/caldova-scenario.jpg)
+
   <figcaption>▶ 영상 — Fix the incidents behind recurring micro-stops: 가상 제약사 Caldova 시나리오</figcaption>
 </figure>
 
@@ -84,7 +90,9 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 ## Session summary
 
 <figure markdown="span">
+
   ![Microsoft Foundry 에서 개발 · 평가 · 튜닝한 모델과 에이전트를 관리형(Foundry managed compute)으로 두거나, AKS AI Manager for Foundry(Announcing)를 거쳐 고객 소유 AKS 클러스터의 Foundry models on AKS(Limited Public Preview)와 Hosted agents on AKS(Limited Public Preview)로 배포하는 흐름도. 에이전트는 모델을 호출하고 Agent Grid 가 샌드박스 밖에서 아웃바운드와 MCP 를 통제하며, Flex nodes for AKS(Public Preview)는 온프레미스 · 엣지 머신을 AKS 워커 노드로 편입함](BRK420-deploy-run-microsoft-foundry-models-agents-aks/foundry-aks-flow.svg)
+
   <figcaption>슬라이드 #7 · #13 · #14–#16 을 바탕으로 다시 그린 흐름</figcaption>
 </figure>
 
@@ -99,7 +107,9 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 | [Agent Grid](https://learn.microsoft.com/en-us/azure/agent-grid/overview) | 미언급 | 에이전트 샌드박스 바깥의 네트워크 계층에서 아웃바운드 FQDN 필터링과 MCP 도구별 정책(예: 읽기 허용, 쓰기 차단)을 강제합니다. 허용 · 차단 내역이 Foundry 트레이스와 Azure Portal Flow Map 양쪽에 함께 남습니다. |
 
 <figure markdown="span">
+
   ![Microsoft Foundry 포털의 Llama 3.3 70B Instruct 모델 배포 패널. Deployment type 을 Azure Kubernetes Service (AKS) 로 선택하고 Connected AKS cluster(aks-caldova-inference-westus2)를 지정하자 Recommended GPU SKU 로 Standard_NC80adis_H100_v5(NVIDIA H100 NVL GPU 2개, 총 188 GB, VM 당 1 serving replica)와 gpupool 노드 풀 생성이 자동 추천됨](BRK420-deploy-run-microsoft-foundry-models-agents-aks/model-deploy-aks.jpg)
+
   <figcaption>▶ 영상 — Foundry 에서 AKS 를 배포 대상으로 고르면 GPU SKU 와 노드 풀 구성이 자동 추천</figcaption>
 </figure>
 
@@ -115,7 +125,9 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 ### 1. Foundry · AKS · 엣지 엔드투엔드 통합 구조
 
 <figure markdown="span">
+
   ![One AI system spans Azure and the planet 아키텍처 슬라이드. 왼쪽 Microsoft Foundry(Develop·evaluate·tune) → AKS AI Manager for Foundry(Deploy·profile·scale)가 오른쪽 Azure Kubernetes Service 클러스터에 연결됨. AKS 내부에 Fine-tuning → Model streaming(DACS warm weights) · Context Cache(Reusable KV)와 Inference gateway(Routing + policy)가 Model service(Llama 3.3 70B · H100)로 이어지고, Snapshot Restore(Durable agent state)가 Agent sandbox 안의 Investigation agent 로 연결되며, 에이전트에서 Agent Grid(Routing + egress)를 거쳐 Supplier diagnostics 로 나가는 요청이 빨간 Blocked 로 차단됨. 하단에 Security + operations(Azure Monitor · Defender for Cloud · Fleet Manager), Flex nodes(Vision inference Qwen3-VL-4B-Instruct), Bare-metal AKS(On-premises deployment of the solution)가 배치됨](BRK420-deploy-run-microsoft-foundry-models-agents-aks/e2e-architecture.jpg)
+
   <figcaption>▶ 영상 — One AI system spans Azure and the planet: Foundry · AKS · Flex nodes · 베어메탈 AKS 통합 구조</figcaption>
 </figure>
 
@@ -126,7 +138,9 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 ### 2. Azure AI Core 프리미티브
 
 <figure markdown="span">
+
   ![AI core 아키텍처 슬라이드. 최상단 Azure 아래 AI core 영역에 Agent Grid(Agent networking and security), Agent Sandbox(Isolation and confidentiality), Context Cache(Caching and state) 세 블록이 나란히 놓이고, 그 아래 Silicon · Compute · Storage · Networking 기반 계층과 하단 Agentic operations 가 배치됨](BRK420-deploy-run-microsoft-foundry-models-agents-aks/ai-core-primitives.jpg)
+
   <figcaption>▶ 영상 — AI core: Azure 공통 프리미티브(Agent Grid · Agent Sandbox · Context Cache)와 기반 계층</figcaption>
 </figure>
 
@@ -146,12 +160,16 @@ Caldova 데모에서 실무에 그대로 가져갈 만한 패턴은 네 가지�
 | 클라우드 → 베어메탈 온프레미스 이전 | Ubuntu 하드웨어에 베어메탈 AKS 배포 → Copilot 으로 매니페스트 차이 반영 및 PR → Argo CD GitOps 동기화 | 규제 변경으로 클라우드에서 검증한 AI 앱을 온프레미스로 옮길 때 |
 
 <figure markdown="span">
+
   ![Azure Portal 의 Deploy model 화면. Existing AI workload manager(ai-manager-caldova-prod)와 namespace(model-serving)에서 GPU SKU 탭을 Flex nodes 로 선택해 plant2-line7-local-vision 풀의 NVIDIA Jetson AGX Thor(Blackwell, 128 GB LPDDR5X, 14 Arm Neoverse-V3AE 코어)에 Qwen/Qwen3-VL-4B-Instruct 를 배포하며 오른쪽 예상 비용에 Not billed by Azure 로 표시됨](BRK420-deploy-run-microsoft-foundry-models-agents-aks/flex-node-deploy.jpg)
+
   <figcaption>▶ 영상 — Flex nodes 로 공장 내 NVIDIA Jetson AGX Thor 에 Qwen3-VL-4B-Instruct 배포 (Azure 코어 미과금)</figcaption>
 </figure>
 
 <figure markdown="span">
+
   ![Azure Portal 의 Agent Grid Flow map 화면. caldova-microstop-investigator 에이전트의 총 77개 흐름(허용 68건, 차단 9건) 중 records·maintenance·telemetry·evidence·tracing·llama33-70b 등 내부 도메인 호출은 초록색 허용으로, 외부 공급사 도메인 remote-support.nivaramarking.com 요청은 빨간색 차단으로 표시됨](BRK420-deploy-run-microsoft-foundry-models-agents-aks/agent-grid-flow.jpg)
+
   <figcaption>▶ 영상 — Agent Grid Flow Map: 내부 허용 트래픽과 외부 공급사 진단 요청 차단</figcaption>
 </figure>
 
