@@ -33,7 +33,21 @@ UA = {"User-Agent": "Mozilla/5.0 (ignite-2026-notes source fetch)"}
 RAW_LINKS = {"video": "onDemand", "transcript": "captionFileLink", "slides": "slideDeck"}
 CUE = re.compile(r"(?:(\d+):)?(\d\d):(\d\d)[.,]\d+[ \t]+-->[ \t]+")
 EVIDENCE = ("transcript.txt", "slides.pptx", "slides.md")
-OLE_MAGIC = bytes.fromhex("d0cf11e0a1b11ae1")  # protected Office files are OLE containers, not zip
+OLE_MAGIC = bytes.fromhex("d0cf11e0a1b11ae1")  # OLE compound file (protected Office files use one instead of zip)
+ENCRYPTED_STREAM = "EncryptedPackage".encode("utf-16-le")  # stream name inside an encrypted / IRM Office file
+
+
+def is_encrypted_office(path: Path) -> bool:
+    """An OLE container holding an EncryptedPackage stream — not just any legacy OLE document. Reads in chunks."""
+    with path.open("rb") as f:
+        if f.read(8) != OLE_MAGIC:
+            return False
+        tail = b""
+        while chunk := f.read(1 << 20):
+            if ENCRYPTED_STREAM in tail + chunk:
+                return True
+            tail = chunk[-len(ENCRYPTED_STREAM):]
+    return False
 
 
 def get(url: str) -> bytes:
@@ -174,9 +188,7 @@ def main() -> None:
                     write_slides_text(out)
                     got.append("slides.md")
                 except Exception as exc:  # noqa: BLE001
-                    with (out / "slides.pptx").open("rb") as f:
-                        protected = f.read(8) == OLE_MAGIC
-                    if protected:
+                    if is_encrypted_office(out / "slides.pptx"):
                         print(f"[{code}] slides.pptx is protected (IRM) — do not unlock it. Ask the contributor for an unprotected "
                               f"copy and save it as {out.relative_to(CACHE_DIR.parent)}/slides.pptx, or capture slides from the "
                               f"video with tools/capture_frame.py --slide-area", file=sys.stderr)

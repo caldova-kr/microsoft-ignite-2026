@@ -183,7 +183,8 @@ GitHub 에서 AI controls 를 만드는 Amrita Yellepeddy(PM)와 Greg Padak 이,
     |---|---|---|
     | [① Copilot Fusion · model picker](#fusion) | VS Code · Copilot CLI · GitHub Copilot app · JetBrains IDE | ② 모델 정책 · ③ 엔터프라이즈 팀이 연 모델 안에서, Fusion 은 ④ 후보 안에서 고릅니다. 새 세션의 기본값은 ⑤ |
     | [② 팀 plugin · skill](#team-plugins) | 지원되는 Copilot 클라이언트 | ⑥ 조직 팀이 고르고, ⑤ 가 허용 marketplace · MCP 의 경계를 정합니다. |
-    | [③ Sandbox](#sandbox) | 로컬: Copilot CLI · Copilot app · VS Code Agent Host sessions / 클라우드: GitHub 호스팅 환경 | ⑤ 로 sandbox 를 요구하고 팀별 예외를 둡니다. |
+    | [③ 로컬 sandbox](#sandbox) | Copilot CLI · Copilot app · VS Code Agent Host sessions | ⑤ 로 요구하고 팀별 예외를 둡니다. |
+    | [③ Cloud sandbox](#sandbox) | GitHub 호스팅 격리 Linux 환경 | ⑤ 의 sandbox 설정이 아니라, 작업을 원격 환경에서 실행하는 방식입니다. |
     | [④ Policy diagnostics](#policy-diagnostics) | VS Code (Copilot app · CLI 는 예정) | ⑤ 와 엔터프라이즈 팀 설정이 합쳐진 결과를 보여 줍니다. |
 
     ### 개발자 ① Copilot Fusion · model picker {#fusion}

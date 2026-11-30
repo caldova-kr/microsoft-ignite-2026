@@ -25,7 +25,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
-    CATALOG_DIR, DOCS_DIR, NOTES_DIR, ROOT, load_catalog, load_triage, note_code, note_files, parse_note,
+    CATALOG_DIR, DOCS_DIR, NOTES_DIR, ROOT, fence_step, load_catalog, load_triage, note_code, note_files, parse_note,
 )
 
 TYPE_ORDER = ["Keynote", "Breakout", "Theater", "Lightning Talk", "Table Talk", "Lab", "Digital Lab",
@@ -329,20 +329,6 @@ def tldr(body: str) -> str:
 
 _ADMONITION = re.compile(r'^( *)(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
 _TAB = re.compile(r'^( *)===\+?\s+"([^"]*)"\s*$')
-_FENCE = re.compile(r"^ *(`{3,}|~{3,})")  # tab / admonition markers inside code fences are content
-
-
-def fence_step(line: str, fence: str) -> str:
-    """Open fence marker after this line ("" when outside); a fence closes only on the same char, at least as long."""
-    m = _FENCE.match(line)
-    if not m:
-        return fence
-    mark = m.group(1)
-    if not fence:
-        # a backtick run with more backticks on the line is an inline code span, not a fence
-        return "" if mark[0] == "`" and "`" in line.strip()[len(mark):] else mark
-    closes = mark[0] == fence[0] and len(mark) >= len(fence) and not line.strip()[len(mark):].strip()
-    return "" if closes else fence
 
 
 def untab(body: str) -> str:
@@ -352,7 +338,7 @@ def untab(body: str) -> str:
         while tabs and line.strip() and not line.startswith(tabs[-1]):
             tabs.pop()
         shift = 4 * len(tabs)
-        fence = fence_step(line, fence)
+        fence = fence_step(line, fence, len(tabs[-1]) if tabs else 0)
         m = None if fence else _TAB.match(line)
         if m:
             out.append(f"{m.group(1)[shift:]}**{m.group(2)}**")
@@ -405,7 +391,7 @@ def llm_text(body: str) -> str:
         while block and line.strip() and not line.startswith(block[-1]):
             block.pop()
         shift = 4 * len(block)
-        fence = fence_step(line, fence)
+        fence = fence_step(line, fence, len(block[-1]) if block else 0)
         m = None if fence else _ADMONITION.match(line)
         if m:
             out.append(f"{m.group(1)[shift:]}**{m.group(3) or m.group(2)}**")

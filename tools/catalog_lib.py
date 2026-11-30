@@ -237,3 +237,22 @@ def slugify(title: str, max_words: int = 8) -> str:
     stop = {"a", "an", "the", "of", "for", "to", "and", "with", "in", "on", "your", "at", "by"}
     kept = [w for w in words if w not in stop] or words
     return "-".join(kept[:max_words])
+
+
+_FENCE = re.compile(r"^( *)(`{3,}|~{3,})")
+
+
+def fence_step(line: str, fence: str, base: int = 0) -> str:
+    """Open fence marker after this line ("" when outside).
+
+    `base` is the body indent of the enclosing tab/admonition; a marker more than 3 spaces past it is indented code,
+    not a fence. A fence closes only on the same character, at least as long; a backtick run with more backticks on
+    the line is an inline code span.
+    """
+    m = _FENCE.match(line)
+    if not m or len(m.group(1)) - base > 3:
+        return fence
+    mark, rest = m.group(2), line.strip()[len(m.group(2)):]
+    if not fence:
+        return "" if mark[0] == "`" and "`" in rest else mark
+    return "" if mark[0] == fence[0] and len(mark) >= len(fence) and not rest.strip() else fence
