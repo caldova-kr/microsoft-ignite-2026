@@ -671,6 +671,10 @@
     var extra = opts.extraTools || null;
     var guide = G && opts.guide;
     var available = guide ? G.available(guide.guide, guide.questions, guide.anchor) : [];
+    var topicSections = guide && guide.topic ? guide.guide.candidates.filter(function (c) {
+      return guide.topic.items.indexOf(c.id) !== -1 && k.sectionByKey[guide.guide.path + "#" + c.id];
+    }) : [];
+    if (topicSections.length) available = available.filter(function (c) { return topicSections.indexOf(c) !== -1; });
     var system = systemPrompt(k, opts.page, extra && extra.prompt);
     var tools = TOOL_SPECS.concat(COMPONENT_SPECS, extra ? extra.specs : []);
     var selected = guide && guide.guide.candidates.find(function (c) { return c.id === guide.target; });
@@ -680,6 +684,12 @@
       tools = [];
       system += "\n- 이전 답변이 아니라 아래 노트 섹션만 근거로, 현재 질문에 해당하는 내용만 짧게 답합니다. 재검색하지 않습니다. 노트에 없는 기능, 과정, 효과 또는 보장을 덧붙이지 않습니다. 제품명과 약어는 노트 표기를 그대로 쓰고, 노트에 없는 약어 풀이는 쓰지 않습니다. 수치에는 문서에 명시된 기준과 조건을 함께 적습니다." +
         "\n현재 질문의 근거 URL: " + selected.url + "\n노트 섹션:\n" + excerpt.text.slice(0, 5500);
+    } else if (topicSections.length) {
+      tools = [];
+      system += "\n- 아래 노트 섹션만 근거로 이 분야에서 소개한 내용을 최대 세 항목으로 짧게 정리합니다. 항목당 제품·사례 이름과 무엇을 소개했는지 한 문장만 적습니다. 이전 답변을 근거로 삼거나 재검색하지 않습니다. 고객 사례는 발표와 구분합니다. 이 개요에는 수치, 성능 비교, GA·Preview 상태를 넣지 않습니다.\n" +
+        topicSections.map(function (c) {
+          return c.label + " (" + c.url + ")\n" + k.sectionByKey[guide.guide.path + "#" + c.id].text.slice(0, 3200);
+        }).join("\n\n");
     } else if (selected) {
       system += "\n- 사용자가 고른 섹션: " + selected.url + " (현재 질문과 관련 있을 때만 참고하세요.)";
     }
@@ -700,6 +710,8 @@
         if (text && opts.onText) opts.onText(text);
       }
       var urls = used.shown ? [] : autoSourceUrls(used);
+      var recommendationSources = urls;
+      if (topicSections.length && text.trim()) urls = topicSections.slice(0, 4).map(function (c) { return c.url; });
       if (excerpt && text.trim() && citedUrls.indexOf(selected.url) === -1) {
         var noteUrl = k.base + guide.guide.path;
         urls = [selected.url].concat(urls.filter(function (url) { return url !== selected.url && url !== noteUrl; })).slice(0, 4);
@@ -711,7 +723,7 @@
       }
       return guide && text.trim() ? {
         text: text,
-        followups: G.followups(guide, k.base, choices, citedUrls.concat(urls, answerLinks(text, k.base)))
+        followups: G.followups(guide, k.base, choices, citedUrls.concat(recommendationSources, answerLinks(text, k.base)))
       } : { text: text };
     }
     for (var round = 0; round <= MAX_TOOL_ROUNDS; round++) {

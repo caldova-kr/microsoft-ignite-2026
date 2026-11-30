@@ -222,6 +222,13 @@ test("page guide uses stable note identity and only targets real indexed heading
   assert.equal(G.build(knowledge, page, headings), null);
 });
 
+test("page identity treats the site root as a whole directory segment", () => {
+  const root = "https://example.test/docs";
+  assert.equal(G.pageIdentity(root, "https://example.test/docssessions/KEY01-opening/"), null);
+  assert.equal(G.pageIdentity(root, "https://example.test/docs/sessions/KEY01-opening/").code, "KEY01");
+  assert.equal(G.pageIdentity(root, "sessions/KEY01-opening/").code, "KEY01");
+});
+
 test("follow-up IDs from the answer round stop after sources without repeating an asked or cited question", async () => {
   const { knowledge, guide, path } = guideFixture();
   const seen = [];
@@ -243,6 +250,26 @@ test("follow-up IDs from the answer round stop after sources without repeating a
   assert.deepEqual(events, ["show_sources"]);
   const spec = seen[0].body.tools.find((t) => t.function.name === "select_followups");
   assert.ok(!spec.function.parameters.properties.ids.items.enum.includes("demo-highlights"));
+});
+
+test("a topic question uses only that topic's sections and recommends an item within it", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const topic = { items: ["session-summary", "demo-highlights"] };
+  const seen = [];
+  const sources = [];
+  const result = await A.runAgent({
+    fetchImpl: fakeFetch([[say("기능의 사용 흐름과 데모를 소개했습니다.")]], seen),
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "이 분야에서 무엇을 소개했어?" }],
+    guide: { guide, topic, questions: [] },
+    onToolEnd: (e) => sources.push(...e.result.items.map((item) => item.url))
+  });
+  const system = seen[0].body.messages[0].content;
+  assert.match(system, /Section text for session-summary/);
+  assert.match(system, /Section text for demo-highlights/);
+  assert.doesNotMatch(system, /Section text for customer-example/);
+  assert.deepEqual(sources, topic.items.map((id) => ROOT + path + "#" + id));
+  assert.deepEqual(result.followups, topic.items);
+  assert.equal(seen.length, 1);
 });
 
 test("follow-up fallback requires a recognized citation or selection and skips an equivalent starter", async () => {

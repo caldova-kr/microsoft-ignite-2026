@@ -12,11 +12,11 @@
       title: "오프닝 키노트에서 어떤 분야가 궁금하세요?",
       intro: "이번 키노트에서는 Human Ambition · Intelligence · Trust를 중심으로 AI 에이전트를 만들고, 운영 중에 개선하며, 안전하게 관리하는 방법을 다뤘습니다.",
       topics: [
-        ["ai", "AI 모델·에이전트 개발"],
-        ["infra", "GitHub·Azure 인프라"],
-        ["data", "데이터·데이터베이스"],
-        ["trust", "보안·거버넌스"],
-        ["overview", "전체 흐름 보기"]
+        ["ai", "AI 모델·에이전트 개발", "키노트에서 AI 모델과 에이전트 개발에 관해 무엇을 발표했나요?"],
+        ["infra", "GitHub·Azure 인프라", "키노트에서 GitHub와 Azure 인프라의 어떤 변화를 소개했나요?"],
+        ["data", "데이터·데이터베이스", "키노트에서 HorizonDB와 Fabric에 관해 무엇을 소개했나요?"],
+        ["trust", "보안·거버넌스", "키노트에서 에이전트의 보안과 거버넌스에 관해 무엇을 소개했나요?"],
+        ["overview", "전체 흐름 보기", "오프닝 키노트의 세 가지 의제와 주요 발표를 짧게 정리해 주세요."]
       ],
       items: {
         "decision-1-1": ["Microsoft Decision 1.1"],
@@ -85,8 +85,9 @@
 
   function pageIdentity(siteRoot, href) {
     var base = new URL(siteRoot);
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
     var url = new URL(href, base);
-    if (url.origin !== base.origin || url.pathname.indexOf(base.pathname) !== 0) return null;
+    if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return null;
     var match = /^sessions\/(([A-Z]+\d+[A-Z0-9]*)-[a-z0-9-]+)(?:\/(?:index\.html)?)?$/.exec(url.pathname.slice(base.pathname.length));
     if (!match) return null;
     return { code: match[2], slug: match[1], path: "sessions/" + match[1] + "/" };
@@ -133,10 +134,10 @@
       }
     });
     var topics = data ? data.topics.map(function (row) {
-      return { id: row[0], label: row[1], items: candidates.filter(function (c) { return c.group === row[0]; }).map(function (c) { return c.id; }) };
+      return { id: row[0], label: row[1], question: row[2], items: candidates.filter(function (c) { return c.group === row[0]; }).map(function (c) { return c.id; }) };
     }).filter(function (topic) {
       return topic.items.length;
-    }) : candidates.map(function (c) { return { id: c.id, label: c.label, items: [c.id] }; });
+    }) : candidates.map(function (c) { return { id: c.id, label: c.label, question: c.question, items: [c.id] }; });
     if (!topics.length) return null;
     return { path: identity.path, title: data ? data.title : "이 세션, 어디부터 볼까요?", intro: data && data.intro, topics: topics, candidates: candidates, sections: sections };
   }
@@ -178,7 +179,9 @@
 
   function followups(context, base, choices, urls) {
     var guide = context.guide;
-    var relevant = available(guide, context.questions, context.anchor);
+    var relevant = available(guide, context.questions, context.anchor).filter(function (c) {
+      return !context.topic || context.topic.items.indexOf(c.id) !== -1;
+    });
     var cited = sourceIds(guide, base, urls);
     var result = [];
     if (Array.isArray(choices)) choices.forEach(function (id) {
@@ -190,7 +193,7 @@
     var citedGroups = new Set(guide.candidates.filter(function (c) { return cited.has(c.id); }).map(function (c) { return c.group; }));
     var selected = guide.candidates.find(function (c) { return c.id === context.target; });
     return relevant.filter(function (c) {
-      return c !== selected && !cited.has(c.id) && (citedGroups.has(c.group) || (selected && c.group === selected.group));
+      return c !== selected && !cited.has(c.id) && (context.topic || citedGroups.has(c.group) || (selected && c.group === selected.group));
     }).sort(function (a, b) {
       return Number(citedGroups.has(b.group)) - Number(citedGroups.has(a.group));
     }).slice(0, 2).map(function (c) { return c.id; });

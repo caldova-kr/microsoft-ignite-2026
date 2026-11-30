@@ -548,17 +548,17 @@
     }, function () { page.request = null; });
   }
 
-  function askGuideQuestion(page, candidate, status) {
+  function draftGuideQuestion(page, question, status, anchor, topic) {
     if (busy || !isCurrentGuidePage(page)) return;
-    if (input.value && input.value !== candidate.question) {
+    if (input.value && input.value !== question && (!guideDraft || input.value !== guideDraft.text)) {
       status.textContent = "작성 중인 질문을 먼저 보내거나 지워 주세요.";
       input.focus({ preventScroll: true });
       return;
     }
-    input.value = candidate.question;
-    guideDraft = { page: page, text: candidate.question, anchor: candidate.id };
+    input.value = question;
+    guideDraft = { page: page, text: question, anchor: anchor, topic: topic };
     status.textContent = token() ? "" : "로그인하면 이 질문을 보낼 수 있어요.";
-    if (token() && profile) submit();
+    if (token() && profile) input.focus({ preventScroll: true });
   }
 
   function renderGuide() {
@@ -572,6 +572,7 @@
     guideHost.dataset.note = page.identity.code;
     var row = el("div", { class: "icn-chat__chips" });
     var starter = el("div", { class: "icn-chat-guide__starter" });
+    var topicStatus = el("p", { class: "icn-chat__fine", role: "status" });
 
     function select(topic, target) {
       page.topic = topic.id;
@@ -580,12 +581,16 @@
         button.setAttribute("aria-pressed", String(button.dataset.topic === topic.id));
       });
       starter.textContent = "";
-      if (topic.items.length > 1) starter.appendChild(el("div", { class: "icn-chat__chips" }, topic.items.map(function (id) {
-        var item = guide.candidates.find(function (c) { return c.id === id; });
-        return el("button", { type: "button", class: "icn-chat__chip", "aria-pressed": String(id === target), text: item.label,
-          onclick: function () { select(topic, id); moveTo(id); }
-        });
-      })));
+      starter.appendChild(el("details", { class: "icn-chat__fine" }, [
+        el("summary", { text: topic.items.length > 1 ? "발표·사례별로 보기" : "본문에서 보기" }),
+        el("div", { class: "icn-chat__chips" }, topic.items.map(function (id) {
+          var item = guide.candidates.find(function (c) { return c.id === id; });
+          return el("button", { type: "button", class: "icn-chat__chip", "aria-pressed": String(id === target), text: item.label,
+            onclick: function () { select(topic, id); moveTo(id); }
+          });
+        }))
+      ]));
+      starter.querySelector("details").open = !!target;
       var c = guide.candidates.find(function (item) { return item.id === target; });
       if (!c) return;
       var status = el("p", { class: "icn-chat__fine", role: "status" });
@@ -593,10 +598,9 @@
       var related = c.next && c.next.length ? G.available(guide, [], c.id).slice(0, 1) : [];
       starter.appendChild(el("div", { class: "icn-chat__chips" }, [c].concat(related).map(function (item) {
         return el("button", { type: "button", class: "icn-chat__chip", text: item.question,
-          onclick: function () { askGuideQuestion(page, item, status); }
+          onclick: function () { draftGuideQuestion(page, item.question, status, item.id); }
         });
       })));
-      starter.appendChild(el("p", { class: "icn-chat__fine", text: "질문 버튼을 누르면 Copilot에 바로 보냅니다." }));
       starter.appendChild(status);
     }
 
@@ -609,15 +613,16 @@
       row.appendChild(el("button", {
         type: "button", class: "icn-chat__chip", "aria-pressed": "false", "data-topic": topic.id, text: topic.label,
         onclick: function () {
-          var target = topic.items.length === 1 ? topic.items[0] : "";
-          select(topic, target);
-          if (target) moveTo(target);
+          select(topic, "");
+          draftGuideQuestion(page, topic.question, topicStatus,
+            topic.items.length === 1 ? topic.items[0] : "", topic.items.length > 1 ? topic.id : "");
         }
       }));
     });
     if (guide.intro) guideHost.appendChild(el("p", { class: "icn-chat__fine", text: guide.intro }));
     guideHost.appendChild(el("p", { class: "icn-gen__title", text: guide.title }));
     guideHost.appendChild(row);
+    guideHost.appendChild(topicStatus);
     guideHost.appendChild(starter);
     var topic = guide.topics.find(function (item) { return item.id === page.topic; });
     if (topic) select(topic, page.target);
@@ -638,12 +643,11 @@
     }).map(function (id) {
       var c = state.guide.candidates.find(function (item) { return item.id === id; });
       return el("button", { class: "icn-chat__chip", type: "button", "data-candidate": id, text: c.question,
-        onclick: function () { askGuideQuestion(state.page, c, status); } });
+        onclick: function () { draftGuideQuestion(state.page, c.question, status, c.id); } });
     });
     if (!chips.length) return;
     turn.followups(el("div", { class: "icn-gen icn-chat-followups", role: "group", "aria-label": "이어서 물어보기" }, [
       el("p", { class: "icn-gen__title", text: "이어서 물어보기" }),
-      el("p", { class: "icn-chat__fine", text: "질문 버튼을 누르면 Copilot에 바로 보냅니다." }),
       el("div", { class: "icn-chat__chips" }, chips), status
     ]));
   }
@@ -719,7 +723,8 @@
     if (!history.length) body.textContent = "";
     panel.classList.remove("icn-chat--empty");
     var page = isCurrentGuidePage(guidePage) ? guidePage : null;
-    var anchor = guideDraft && guideDraft.page === page && guideDraft.text === text ? guideDraft.anchor : "";
+    var draft = guideDraft && guideDraft.page === page && guideDraft.text === text ? guideDraft : null;
+    var anchor = draft && draft.anchor;
     input.value = "";
     guideDraft = null;
     var target = anchor || (page && page.target);
@@ -746,6 +751,7 @@
         history: recentHistory(), signal: signal, page: turnPage,
         guide: turnGuide ? {
           guide: turnGuide, target: target, anchor: anchor,
+          topic: draft && turnGuide.topics.find(function (topic) { return topic.id === draft.topic; }),
           questions: history.filter(function (m) {
             return m.role === "user" && m.guidePath === turnGuide.path;
           }).map(function (m) { return { text: m.content }; })
