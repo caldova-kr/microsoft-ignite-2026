@@ -2,7 +2,8 @@
 
 /* ───────── scroll reveal (site.js) ───────── */
 
-/* a block waiting below the screen, then fading up each time it scrolls in; site.js swaps the two classes */
+/* a block waiting below the screen, then fading up each time it scrolls in; site.js swaps the two classes
+   and drops both once the block has settled */
 .dg-reveal {
   opacity: 0;
 }

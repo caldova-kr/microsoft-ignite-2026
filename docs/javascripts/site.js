@@ -184,7 +184,7 @@
   // screen, so nothing that has already painted flickers; without JS or with reduced motion nothing is hidden.
   var REVEAL_HOME = ".dg-hero-copy > *, .dg-hero-visual, .dg-home > .dg-section-heading, .dg-home > .dg-overview, " +
     ".dg-pillar-head, .dg-pillar-story, .dg-pillar-foot, .dg-home > .dg-source, .dg-home > .dg-cta";
-  var revealers = [];
+  var revealer = null, revealNodes = [];
 
   function revealTargets(article) {
     if (article.querySelector(".dg-home")) return article.querySelectorAll(REVEAL_HOME);
@@ -195,54 +195,73 @@
     });
   }
 
+  // Back to the untouched state: no reveal class, no stagger delay.
+  function settle(node) {
+    node.classList.remove("dg-reveal", "dg-reveal-in");
+    node.style.animationDelay = "";
+    if (!node.getAttribute("style")) node.removeAttribute("style");
+  }
+
+  function hide(node) {
+    node.classList.remove("dg-reveal-in");
+    node.classList.add("dg-reveal");
+  }
+
   function rise(node, step) {
+    node.style.animationDelay = step ? Math.min(step, 5) * 70 + "ms" : "";
+    node.classList.replace("dg-reveal", "dg-reveal-in");
+    // Something else owns the block's animation (the Agent's highlight, or motion was just reduced):
+    // show it as it is, or the fade would start late, once that lets go.
+    if (getComputedStyle(node).animationName.indexOf("dg-reveal-in") < 0) return settle(node);
     function done(e) {
       if (e.target !== node || e.animationName !== "dg-reveal-in") return;
       node.removeEventListener("animationend", done);
       node.removeEventListener("animationcancel", done);
-      node.classList.remove("dg-reveal-in");
-      node.style.animationDelay = "";
-      if (!node.getAttribute("style")) node.removeAttribute("style");
+      if (!node.classList.contains("dg-reveal")) settle(node);
     }
     node.addEventListener("animationend", done);
     node.addEventListener("animationcancel", done);
-    if (step) node.style.animationDelay = Math.min(step, 5) * 70 + "ms";
-    node.classList.replace("dg-reveal", "dg-reveal-in");
   }
 
   function reveal(article) {
-    revealers.forEach(function (o) { o.disconnect(); });
-    revealers = [];
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (revealer) { revealer.disconnect(); revealer = null; }
     var nodes = Array.prototype.slice.call(revealTargets(article));
+    revealNodes = [];
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Nothing will bring a hidden block back, so leave none behind.
+      nodes.forEach(settle);
+      return;
+    }
     if (!nodes.length) return;
     var fold = window.innerHeight;
     nodes.forEach(function (n) {
       var r = n.getBoundingClientRect();
       // Below the fold, or not rendered at all (the home page opened in its chat view).
-      if (r.top >= fold || (!r.width && !r.height)) n.classList.add("dg-reveal");
+      if (r.top >= fold || (!r.width && !r.height)) hide(n);
     });
-    // Coming in from below: fade up, in steps when several arrive together.
-    var enter = new IntersectionObserver(function (entries) {
+    revealer = new IntersectionObserver(function (entries) {
       var step = 0;
       entries.forEach(function (e) {
-        if (!e.target.classList.contains("dg-reveal")) return;
-        if (e.isIntersecting) rise(e.target, step++);
-        // Already scrolled past (anchor jump, restored scroll position): show it as it is.
-        else if (e.boundingClientRect.bottom < 0) e.target.classList.remove("dg-reveal");
-      });
-    }, { rootMargin: "0px 0px -40px 0px" });
-    // Gone back below the screen: hide again, so it fades up the next time down.
-    var leave = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) return;
-        e.target.classList.remove("dg-reveal-in");
-        e.target.classList.add("dg-reveal");
+        var node = e.target, top = e.boundingClientRect.top;
+        // Coming in: fade up, in steps when several arrive together.
+        if (e.isIntersecting) { if (node.classList.contains("dg-reveal")) rise(node, step++); }
+        // Gone back below the screen: hide again, so it fades up the next time down.
+        else if (top > 0) hide(node);
+        // Scrolled past (anchor jump, restored scroll position): show it as it is.
+        else if (top < 0) node.classList.remove("dg-reveal");
       });
     });
-    revealers = [enter, leave];
-    nodes.forEach(function (n) { enter.observe(n); leave.observe(n); });
+    nodes.forEach(function (n) { revealer.observe(n); });
+    revealNodes = nodes;
   }
+
+  // A jump (back to top, Home key) passes blocks without ever crossing the screen, so the observer
+  // stays silent: hide again whatever ended up below.
+  window.addEventListener("scrollend", function () {
+    if (!revealer) return;
+    var fold = window.innerHeight;
+    revealNodes.forEach(function (n) { if (n.getBoundingClientRect().top >= fold) hide(n); });
+  });
 
   /* ── in-page links scroll smoothly ──────────────────────────────── */
   // Switched on for the click only: a page-wide scroll-behavior would also animate Material's own
