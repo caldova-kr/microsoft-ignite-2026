@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 258" role="img" aria-labelledby="title">
+  <title id="title">Foundry IQ Auto의 단계별 검색</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0l8 4-8 4z" fill="#1759c0"/>
+    </marker>
+  </defs>
+  <rect width="820" height="258" fill="#fff"/>
+  <g font-family="Segoe UI, Malgun Gothic, sans-serif">
+    <text x="26" y="46" fill="#182230" font-size="24" font-weight="700">Foundry IQ Auto의 단계별 검색</text>
+    <g fill="#eef2f7" stroke="#c9d3df">
+      <rect x="26" y="85" width="190" height="65" rx="12"/>
+      <rect x="315" y="85" width="190" height="65" rx="12"/>
+      <rect x="604" y="85" width="190" height="65" rx="12"/>
+      <rect x="26" y="201" width="768" height="37" rx="10"/>
+    </g>
+    <g fill="none" stroke="#1759c0" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M222 118h87"/>
+      <path d="M511 118h87"/>
+      <path d="M121 154v41"/>
+      <path d="M410 154v41"/>
+      <path d="M699 154v41"/>
+    </g>
+    <g text-anchor="middle" fill="#182230" font-size="18" font-weight="700">
+      <text x="121" y="125">하이브리드 검색</text>
+      <text x="410" y="125">Microsoft Retriever 1</text>
+      <text x="699" y="125">Azure OpenAI 모델</text>
+      <text x="410" y="226">검색 근거 반환</text>
+    </g>
+    <g text-anchor="middle" fill="#566578" font-size="14">
+      <text x="265" y="105">근거 부족</text>
+      <text x="554" y="105">상위 모델 필요</text>
+      <text x="163" y="178">충분</text>
+      <text x="452" y="178">충분</text>
+      <text x="741" y="178">종료 판단</text>
+    </g>
+  </g>
+</svg>

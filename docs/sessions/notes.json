@@ -2,8 +2,13 @@
  "BRK243": {
   "d": 45,
   "ds": "Foundry에서 Responses API 기반 Prompt agent, Copilot harness, Hosted agent 중 무엇을 고를지 실행 순서와 하네스의 관리 책임을 기준으로 비교합니다.",
+  "h": [
+   "Nous Research의 Hermes Agent"
+  ],
+  "im": "BRK243-how-much-should-you-own-choosing-right-agent/architecture-choices.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/8ed62341-3a6a-4d9d-af8d-ffecad34b07f",
   "l": 200,
+  "n": "BRK243-how-much-should-you-own-choosing-right-agent",
   "p": [
    "Agent Platform"
   ],
@@ -19,6 +24,13 @@
    "video",
    "slides"
   ],
+  "sp": {
+   "Jeffrey Quesnelle": {
+    "c": "Nous Research",
+    "j": "CTO"
+   }
+  },
+  "t": "How much should you own? Choosing the right agent architecture",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK243",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/8ed62341-3a6a-4d9d-af8d-ffecad34b07f",
@@ -27,8 +39,14 @@
  "BRK244": {
   "d": 45,
   "ds": "Foundry 음성 에이전트의 채널 배포와 핸드오프를 비교하고, 상담 사례에서 음성 지연을 추적하고 통화 품질을 점검하는 방법을 정리합니다.",
+  "h": [
+   "Landis Technologies: 같은 Teams 통화에서 상담원 연결",
+   "ASUS Voice Genio: 발음과 지연을 따로 관리"
+  ],
+  "im": "BRK244-voice-agents-microsoft-foundry-prototype-production-45-mins/conversation-timing.svg",
   "k": "https://medius.microsoft.com/video/asset/PPT/de4b1df6-9202-40d0-bbcd-b669ada274db",
   "l": 200,
+  "n": "BRK244-voice-agents-microsoft-foundry-prototype-production-45-mins",
   "p": [
    "Agent Platform"
   ],
@@ -44,6 +62,7 @@
    "video",
    "slides"
   ],
+  "t": "Voice agents in Microsoft Foundry: Prototype to production in 45 mins",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK244",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/de4b1df6-9202-40d0-bbcd-b669ada274db",
@@ -52,12 +71,23 @@
  "BRK245": {
   "d": 45,
   "ds": "복합 문서를 파싱·분류·추출하고, 필드별 신뢰도와 원문 위치를 활용해 자동 처리와 사람 검토를 나누는 방법을 정리합니다.",
+  "h": [
+   "Legora: 계약 검토 결과에서 원문으로 돌아가는 법률 에이전트"
+  ],
+  "im": "BRK245-trusted-agents-need-document-intelligence-content-understanding/field-evidence.svg",
   "k": "https://medius.microsoft.com/video/asset/PPT/c2f9cb06-24b9-42ad-988f-4214759a1c28",
   "l": 200,
+  "n": "BRK245-trusted-agents-need-document-intelligence-content-understanding",
   "p": [
    "Agent Platform"
   ],
   "pr": "done",
+  "rel": {
+   "LAB664": {
+    "d": 75,
+    "y": "Lab"
+   }
+  },
   "s": [
    "Chu Lahlou",
    "Krishna Doss Mohan",
@@ -68,6 +98,7 @@
    "video",
    "slides"
   ],
+  "t": "Trusted agents need Document Intelligence & Content Understanding",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK245",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/c2f9cb06-24b9-42ad-988f-4214759a1c28",
@@ -76,8 +107,14 @@
  "BRK247": {
   "d": 45,
   "ds": "같은 품질 기준을 유지하면서 업무 건당 비용을 낮추는 모델 선택, 프롬프트 캐시, 처리 옵션, 예약 용량과 예산 제어를 정리합니다.",
+  "h": [
+   "Wolters Kluwer · 반복해서 보내는 컨텍스트의 재사용",
+   "Enhans · 계획과 실행의 모델 분리"
+  ],
+  "im": "BRK247-token-economics-get-more-from-production-ai-budget/token-spend-workflow.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/67297ad2-a05f-44b5-96dd-3c742107e1e0",
   "l": 200,
+  "n": "BRK247-token-economics-get-more-from-production-ai-budget",
   "p": [
    "Agent Platform"
   ],
@@ -93,6 +130,17 @@
    "video",
    "slides"
   ],
+  "sp": {
+   "Alex Tyrrell": {
+    "c": "Wolters Kluwer",
+    "j": "EVP & CTO Health and Advanced Technology"
+   },
+   "SukYeon Jung": {
+    "c": "Enhans",
+    "j": "Chief Business Officer"
+   }
+  },
+  "t": "Token economics: Get more from your production AI budget",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK247",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/67297ad2-a05f-44b5-96dd-3c742107e1e0",
@@ -101,12 +149,25 @@
  "BRK249": {
   "d": 45,
   "ds": "Microsoft Foundry에서 운영 트레이스와 전문가 피드백을 평가 기준으로 바꾸고, 수정안을 비교해 다음 버전을 결정하는 과정을 데모와 PMO 사례로 살펴봅니다.",
+  "h": [
+   "Establish · 좋은 실행의 기준",
+   "Identify · 트레이스에서 반복 실패의 우선순위",
+   "Optimize · 같은 평가로 수정 후보 비교"
+  ],
+  "im": "BRK249-from-traces-better-agents-foundry-improvement-loop/improvement-loop.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
   "l": 200,
+  "n": "BRK249-from-traces-better-agents-foundry-improvement-loop",
   "p": [
    "Agent Platform"
   ],
   "pr": "done",
+  "rel": {
+   "THR860": {
+    "d": 25,
+    "y": "Theater"
+   }
+  },
   "s": [
    "Avinav Jami",
    "Charles Kim",
@@ -118,6 +179,7 @@
    "video",
    "slides"
   ],
+  "t": "From traces to better agents: The Foundry improvement loop",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK249",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
@@ -126,12 +188,31 @@
  "BRK251": {
   "d": 45,
   "ds": "운영 중인 에이전트를 '돌아가는가' 에서 '맞게 하는가' 로 — Foundry Insights GA, 평가 데이터셋·Agent Optimizer·Fleet 비용 Preview, TCS 토큰 66% 절감 사례.",
+  "h": [
+   "TCS — AKS 진단 에이전트의 토큰 66% 절감"
+  ],
+  "hk": {
+   "t": "대시보드는 초록색인데 답은 틀린 에이전트",
+   "x": "운영의 질문이 \"Is it up?\" 에서 \"Is it right?\" 으로 바뀌었습니다. TCS 는 Foundry 로 AKS 진단 에이전트의 토큰을 66% 줄였습니다."
+  },
+  "im": "BRK251-agents-production-observe-evaluate-optimize-foundry/everything-new-by-stage.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/d0c333e4-ff00-44c0-b014-18b69ba12acf",
   "l": 100,
+  "n": "BRK251-agents-production-observe-evaluate-optimize-foundry",
   "p": [
    "Agent Platform"
   ],
   "pr": "done",
+  "rel": {
+   "BRK260": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "THR860": {
+    "d": 25,
+    "y": "Theater"
+   }
+  },
   "s": [
    "Han Che",
    "Divya Chirasani",
@@ -142,20 +223,70 @@
    "video",
    "slides"
   ],
+  "t": "Agents in production: Observe, evaluate, and optimize with Foundry",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK251",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/d0c333e4-ff00-44c0-b014-18b69ba12acf",
   "y": "Breakout"
  },
- "BRK253": {
+ "BRK252": {
   "d": 45,
-  "ds": "두 은행 에이전트의 시연으로 Foundry의 구독 운영, AI Gateway의 트래픽·비용 제어, Agent 365의 테넌트 정책이 어떻게 이어지는지 살펴봅니다.",
-  "k": "https://medius.microsoft.com/video/asset/PPT/a37af8ed-5abf-410c-a590-33b43d1ed912",
-  "l": 300,
+  "ds": "Foundry에서 SFT·DPO·강화학습을 고르는 기준과, 업무 피드백을 학습·평가에 활용해 품질과 추론 비용을 비교하는 방법을 정리합니다.",
+  "h": [
+   "Docusign: 필드의 성격에 따라 SFT와 RFT 선택",
+   "Heidi Health: 합성 데이터로 학습하고 실제 질문으로 검증"
+  ],
+  "im": "BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/continuous-improvement.jpg",
+  "k": "https://medius.microsoft.com/video/asset/PPT/6562c56a-541a-4cd0-9446-59046e0d658a",
+  "l": 200,
+  "n": "BRK252-turn-data-into-ai-advantage-training-microsoft-foundry",
   "p": [
    "Agent Platform"
   ],
   "pr": "done",
+  "s": [
+   "Vijay Aski",
+   "Meng Tang",
+   "Shengtao Ma",
+   "Simon Zhao"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "t": "Turn your data into AI advantage with Training in Microsoft Foundry",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK252",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/6562c56a-541a-4cd0-9446-59046e0d658a",
+  "y": "Breakout"
+ },
+ "BRK253": {
+  "d": 45,
+  "ds": "두 은행 에이전트의 시연으로 Foundry의 구독 운영, AI Gateway의 트래픽·비용 제어, Agent 365의 테넌트 정책이 어떻게 이어지는지 살펴봅니다.",
+  "h": [
+   "Build · 접근 경계부터 설정",
+   "Scale · 예산과 트래픽의 제어 지점 분리",
+   "Govern · 구독의 상태와 테넌트의 기준"
+  ],
+  "im": "BRK253-operate-ai-enterprise-scale-microsoft-foundry/foundry-governance.jpg",
+  "k": "https://medius.microsoft.com/video/asset/PPT/a37af8ed-5abf-410c-a590-33b43d1ed912",
+  "l": 300,
+  "n": "BRK253-operate-ai-enterprise-scale-microsoft-foundry",
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK250": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "LAB662": {
+    "d": 75,
+    "y": "Lab"
+   }
+  },
   "s": [
    "Mayunk Jain",
    "Rong Lu",
@@ -166,6 +297,7 @@
    "video",
    "slides"
   ],
+  "t": "Operate AI at enterprise scale with Microsoft Foundry",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK253",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/a37af8ed-5abf-410c-a590-33b43d1ed912",
@@ -174,8 +306,14 @@
  "BRK256": {
   "d": 45,
   "ds": "fal 이 서빙하는 Kling Video v3 · MiniMax H3 · LTX-2.5 가 Foundry 에 Public Preview — 품질·속도·제어로 갈리는 세 계열의 차이와 고르는 법, US 호스팅 조건.",
+  "h": [
+   "세 계열 한눈에",
+   "고르는 기준"
+  ],
+  "im": "BRK256-video-ai-scale-microsoft-foundry-fal/new-video-models-from-fal.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/cd099c8b-eee0-43e9-a94b-470e9b9c52df",
   "l": 300,
+  "n": "BRK256-video-ai-scale-microsoft-foundry-fal",
   "p": [
    "Agent Platform"
   ],
@@ -192,6 +330,13 @@
    "video",
    "slides"
   ],
+  "sp": {
+   "Burkay Gur": {
+    "c": "fal",
+    "j": "CEO/Co-Founder"
+   }
+  },
+  "t": "Video AI at scale with Microsoft Foundry and fal",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK256",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/cd099c8b-eee0-43e9-a94b-470e9b9c52df",
@@ -200,8 +345,19 @@
  "BRK278": {
   "d": 45,
   "ds": "Copilot code review 가 diff 밖 컨텍스트(연결 issue · skills · Dreaming · 다른 repo · MCP)를 읽고, 여러 에이전트로 리뷰한 뒤 verdict 와 승인까지 내는 방법.",
+  "h": [
+   "리뷰 컨텍스트 — 가장 좋은 리뷰어가 아는 것",
+   "리뷰가 도는 구조 — 병렬 에이전트와 aggregation",
+   "Secret 탐지"
+  ],
+  "hk": {
+   "t": "diff 밖 파일을 평균 84개 읽는 리뷰어",
+   "x": "Copilot code review 는 연결된 issue 와 팀 규칙까지 읽고, 허용한 범위에서는 PR 을 승인합니다."
+  },
+  "im": "BRK278-inside-copilot-code-review-from-context-approval/best-reviewer.jpg",
   "k": "",
   "l": 300,
+  "n": "BRK278-inside-copilot-code-review-from-context-approval",
   "p": [
    "Agent Platform"
   ],
@@ -214,6 +370,7 @@
    "catalog",
    "video"
   ],
+  "t": "Inside Copilot code review: From context to approval",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK278",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff",
@@ -222,12 +379,32 @@
  "BRK290": {
   "d": 45,
   "ds": "GitHub Enterprise 관리자가 Copilot · 에이전트를 어디서 무엇으로 관리하는지와, 그 범위 안에서 개발자가 쓰는 Copilot Fusion · 팀 plugin · sandbox · policy diagnostics.",
+  "h": [
+   "한눈에 보기",
+   "로드맵"
+  ],
+  "im": "BRK290-humans-agents-game-plan-ai-governance-github-enterprise/four-pillars.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/59c48509-8738-4035-bee9-d8651bb5cb4e",
   "l": 300,
+  "n": "BRK290-humans-agents-game-plan-ai-governance-github-enterprise",
   "p": [
    "Agent Platform"
   ],
   "pr": "done",
+  "rel": {
+   "BRK268": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK271": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK273": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
   "s": [
    "Greg Padak",
    "Amrita Yellepeddy"
@@ -237,16 +414,59 @@
    "video",
    "slides"
   ],
+  "t": "Humans, agents, and a game plan: AI governance with GitHub Enterprise",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK290",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/59c48509-8738-4035-bee9-d8651bb5cb4e",
   "y": "Breakout"
  },
+ "BRK300": {
+  "d": 45,
+  "ds": "검색 쿼리 분해와 재검색을 직접 구현하는 방식과 Foundry IQ Auto를 비교하고, 질문 유형별 근거·지연·비용의 차이를 정리합니다.",
+  "h": [
+   "Cocoarynth의 질문 유형별 검색 경로",
+   "같은 질문으로 비교한 지연과 비용"
+  ],
+  "im": "BRK300-building-agentic-retrieval-from-diy-foundry-iq/retrieval-ownership.jpg",
+  "k": "https://medius.microsoft.com/video/asset/PPT/b575c273-cf0d-44d5-b578-3d7e52783cfb",
+  "l": 200,
+  "n": "BRK300-building-agentic-retrieval-from-diy-foundry-iq",
+  "p": [
+   "Microsoft IQ"
+  ],
+  "pr": "done",
+  "rel": {
+   "LAB673": {
+    "d": 75,
+    "y": "Lab"
+   }
+  },
+  "s": [
+   "Pamela Fox",
+   "Matt Gotteiner"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "t": "Building agentic retrieval: From DIY to Foundry IQ",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK300",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/b575c273-cf0d-44d5-b578-3d7e52783cfb",
+  "y": "Breakout"
+ },
  "BRK310": {
   "d": 45,
   "ds": "출장 예약 데모로 검색 품질과 근거 사용을 구분하고, 골든 데이터셋과 운영 트레이스로 Microsoft IQ 에이전트를 평가하는 방법을 정리합니다.",
+  "h": [
+   "출장 예약의 평가 기준",
+   "운영 트레이스에서 드러난 통화 환산 오류"
+  ],
+  "im": "BRK310-evaluation-loop-microsoft-iq/retrieval-and-answer.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/5206a819-5758-4701-ab12-d0f0ef80068f",
   "l": 200,
+  "n": "BRK310-evaluation-loop-microsoft-iq",
   "p": [
    "Microsoft IQ"
   ],
@@ -260,6 +480,7 @@
    "video",
    "slides"
   ],
+  "t": "The evaluation loop for Microsoft IQ",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK310",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/5206a819-5758-4701-ab12-d0f0ef80068f",
@@ -268,12 +489,33 @@
  "BRK361": {
   "d": 45,
   "ds": "Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로.",
+  "h": [
+   "아키텍처 — compute 와 storage 를 완전히 분리",
+   "성능 — 같은 compute 에서 8배",
+   "Flexible Server 와의 차이 · 비용"
+  ],
+  "hk": {
+   "t": "PostgreSQL 은 그대로, 구조는 클라우드에 맞게",
+   "x": "Azure HorizonDB 는 같은 wire protocol · 확장을 쓰는 PostgreSQL 을 그대로 두고, compute 와 storage 를 완전히 나눈 구조로 다시 설계했습니다. 노드를 늘려도 데이터를 복사하지 않고, storage 는 데이터만큼 자동으로 커집니다."
+  },
+  "im": "BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-architecture.jpg",
   "k": "",
   "l": 200,
+  "n": "BRK361-azure-horizondb-deep-dive-into-architecture-internals",
   "p": [
    "Data"
   ],
   "pr": "done",
+  "rel": {
+   "LIVE127": {
+    "d": null,
+    "y": "Broadcast Stage"
+   },
+   "THR923": {
+    "d": 25,
+    "y": "Theater"
+   }
+  },
   "s": [
    "Sandeep Lingam",
    "Rajesh Setlem",
@@ -283,6 +525,7 @@
    "catalog",
    "video"
   ],
+  "t": "Azure HorizonDB: Deep dive into architecture and internals",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK361",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c",
@@ -291,8 +534,13 @@
  "BRK416": {
   "d": 45,
   "ds": "Azure Monitor로 에이전트의 도구 호출 지연을 앱과 인프라에서 진단하고, 건강 모델과 Fabric으로 서비스 상태와 고객 영향을 판단하는 흐름을 정리합니다.",
+  "h": [
+   "서비스 상태의 기준부터 정하기"
+  ],
+  "im": "BRK416-drive-modern-operations-azure-monitor/monitor-stack.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/2d28c6b3-346b-491e-84fb-526dd3fa4fe2",
   "l": 200,
+  "n": "BRK416-drive-modern-operations-azure-monitor",
   "p": [
    "Cloud & AI"
   ],
@@ -306,6 +554,7 @@
    "video",
    "slides"
   ],
+  "t": "Drive modern operations with Azure Monitor",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK416",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/2d28c6b3-346b-491e-84fb-526dd3fa4fe2",
@@ -314,8 +563,14 @@
  "BRK417": {
   "d": 45,
   "ds": "Azure SRE Agent에 반복 장애 조사를 맡기는 세 가지 방식과 운영자 승인·실행 권한의 경계, InEight의 조사 기록 재사용 사례를 정리한다.",
+  "h": [
+   "조사를 시작하는 세 가지 방식",
+   "Ignite 2026 기능"
+  ],
+  "im": "BRK417-scale-operations-not-toil-ai-sre-teammate/msft-internal-adoption.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/63ebe7f8-f6b8-4a42-8bc8-5951587b9382",
   "l": 200,
+  "n": "BRK417-scale-operations-not-toil-ai-sre-teammate",
   "p": [
    "Cloud & AI"
   ],
@@ -330,6 +585,7 @@
    "slides",
    "video"
   ],
+  "t": "Scale operations, not toil, with your AI SRE teammate",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK417",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-5951587b9382",
@@ -338,8 +594,19 @@
  "BRK542": {
   "d": 45,
   "ds": "Azure 인프라 업데이트 중 개발자가 실제로 쓸 수 있는 것만 — CPU 를 거치지 않는 데이터 경로(RDMA · DACS), 에이전트 샌드박스(ACI), 에이전트 보안(Agent Grid · 정보 흐름 통제).",
+  "h": [
+   "데이터를 CPU 를 거치지 않고 옮기기 — Guest RDMA · Blob over RDMA",
+   "GPU 노드끼리 모델 가중치 캐시 나누기 — DACS (오픈소스)",
+   "에이전트 실행 환경 — ACI AI sandboxes"
+  ],
+  "hk": {
+   "t": "지원 티켓에 숨은 지시 한 줄",
+   "x": "데모에서 prompt injection 에 속은 에이전트가 다른 고객의 정보까지 꺼냈고, Agent Grid 는 샌드박스 밖 네트워크 정책 규칙 하나로 그 호출을 막았습니다."
+  },
+  "im": "BRK542-inside-azure-mark-russinovich/outline.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/9441dc33-9528-43bf-b7de-14356d5a0df1",
   "l": 300,
+  "n": "BRK542-inside-azure-mark-russinovich",
   "p": [
    "Cloud & AI"
   ],
@@ -352,6 +619,13 @@
    "transcript",
    "slides"
   ],
+  "sp": {
+   "Mark Russinovich": {
+    "c": "Microsoft",
+    "j": "Azure CTO, dCISO, Technical Fellow"
+   }
+  },
+  "t": "Inside Azure with Mark Russinovich",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK542",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1",
@@ -360,8 +634,19 @@
  "KEY01": {
   "d": 120,
   "ds": "Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.",
+  "h": [
+   "Intelligence ① Microsoft Decision 1.1 — \"판단\" 만 전문으로 하는 모델",
+   "Intelligence ② Microsoft Foundry — 모델을 고르는 곳에서 \"계속 좋아지는\" 곳으로",
+   "Intelligence ③ \"GitHub is the home for agents\" — 에이전트 규모로 다시 짜는 GitHub 과 Azure"
+  ],
+  "hk": {
+   "t": "프롬프트를 고쳤더니 정확도는 오르고 비용은 약 4배",
+   "x": "Alaska Airlines 는 길어진 instruction 을 모델 학습으로 옮겼습니다. 키노트 데모(synthetic 정비 기록 150건 평가, 호스팅을 뺀 예시 추론 비용)에서 정확도 97%, 비용 98% 절감이 나왔습니다."
+  },
+  "im": "KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg",
   "k": "",
   "l": null,
+  "n": "KEY01-microsoft-ignite-opening-keynote",
   "p": [
    "Security",
    "Frontier Transformation",
@@ -380,6 +665,19 @@
    "transcript",
    "video"
   ],
+  "sp": {
+   "Judson Althoff": {
+    "c": "Microsoft",
+    "j": "CEO, Microsoft Commercial Business",
+    "u": "https://news.microsoft.com/source/exec/judson-althoff/"
+   },
+   "Satya Nadella": {
+    "c": "Microsoft",
+    "j": "Chairman and Chief Executive Officer",
+    "u": "https://news.microsoft.com/source/exec/satya-nadella/"
+   }
+  },
+  "t": "Microsoft Ignite opening keynote",
   "u": "https://ignite.microsoft.com/en-US/sessions/KEY01",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589",
@@ -388,8 +686,19 @@
  "THR859": {
   "d": 25,
   "ds": "Foundry toolbox 의 Ignite 업데이트 — skill · A2A · Web IQ 웹 검색 · 브라우저 자동화 GA/Preview, tool search, GitHub Copilot 설치, Azure Policy 도구 거버넌스.",
+  "h": [
+   "toolbox 에 넣을 수 있는 것 — skill · A2A · Web IQ · 브라우저",
+   "Tool search — 도구가 늘어도 컨텍스트는 그대로",
+   "Foundry 밖에서 쓰기 — GitHub Copilot 에 한 번에 설치 (GA)"
+  ],
+  "hk": {
+   "t": "도구 1,180개를 붙여도 늘지 않는 컨텍스트",
+   "x": "Foundry toolbox 의 tool search 를 켜면 541k tokens 가 15k 로 줄어듭니다."
+  },
+  "im": "THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/toolbox-architecture.png",
   "k": "",
   "l": 200,
+  "n": "THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft",
   "p": [
    "Agent Platform"
   ],
@@ -401,6 +710,7 @@
    "catalog",
    "video"
   ],
+  "t": "One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry",
   "u": "https://ignite.microsoft.com/en-US/sessions/THR859",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/b6a56d3c-069b-411c-994d-247d0e0847f3",

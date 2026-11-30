@@ -5,7 +5,7 @@ Outputs (all generated — never edit by hand):
   catalog/SESSIONS.md        GitHub-browsable list of every session, grouped by session type
   docs/catalog/sessions.json compact data for the site's session explorer
   docs/sessions/index.md     written notes as cards (what each note covers), grouped by keynote / topic
-  docs/sessions/notes.json   per-note catalog facts for the note page meta card (small; avoids loading sessions.json)
+  docs/sessions/notes.json   per-note facts for the note page: meta card, Related sessions teaser cards (small; avoids loading sessions.json)
   docs/index.md              per-pillar catalog topic links between <!-- gen:pillar-* --> markers
   docs/llms.txt              site map for AI engines/agents (llms.txt format) — GEO
   docs/llms-full.txt         every note as clean text with URL, session and sources — GEO
@@ -25,7 +25,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
-    CATALOG_DIR, DOCS_DIR, NOTES_DIR, ROOT, fence_step, load_catalog, load_triage, note_code, note_files, parse_note,
+    CATALOG_DIR, DOCS_DIR, NOTES_DIR, ROOT, fence_step, load_catalog, load_speakers, load_triage, note_code, note_files, parse_note,
 )
 
 TYPE_ORDER = ["Keynote", "Breakout", "Theater", "Lightning Talk", "Table Talk", "Lab", "Digital Lab",
@@ -110,6 +110,30 @@ def note_highlights(body: str, limit: int = 3) -> list[str]:
         if heads:
             return [re.sub(r"^\d+\.\s*", "", inline_text(h)) for h in heads[:limit]]
     return []
+
+
+_RELATED_RE = re.compile(r"^## Related sessions[^\n]*\n(.*?)(?=^## |\Z)", re.M | re.S)
+_RELATED_LINK_RE = re.compile(r"\]\((?:[^)\s]*/)?([A-Z]+[0-9]+[A-Z0-9]*)(?=[-)#/?]|\.md\b)")
+_STORY_RE = re.compile(r"^- \*\*(.+?)\*\*\s*(.*?)\s*\[[^\]]*\]\(sessions/([^)#\s]+)\.md(?:#[^)]*)?\)\s*$", re.M)
+
+
+def related_codes(body: str) -> list[str]:
+    """Session codes linked from the list under `## Related sessions` (note link or session page), in order."""
+    m = _RELATED_RE.search(re.sub(r"<!--.*?-->", "", body, flags=re.S))
+    codes: list[str] = []
+    for line in m.group(1).splitlines() if m else []:
+        link = _RELATED_LINK_RE.search(line) if line.lstrip().startswith(("- ", "* ")) else None
+        if link and link.group(1) not in codes:
+            codes.append(link.group(1))
+    return codes
+
+
+def home_hooks(home: str) -> dict[str, dict]:
+    """Note file stem → the first home story that links to it ({"t": headline, "x": text}), for teaser cards."""
+    hooks: dict[str, dict] = {}
+    for m in _STORY_RE.finditer(home):
+        hooks.setdefault(m.group(3), {"t": inline_text(m.group(1)), "x": inline_text(m.group(2))})
+    return hooks
 
 
 def note_card(s: dict, base: str = "", *, covers: tuple[str, ...] | list[str] = ()) -> str:
@@ -219,16 +243,37 @@ def explorer_json(sessions: list[dict]) -> str:
     return json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
-def notes_json(sessions: list[dict]) -> str:
+def notes_json(sessions: list[dict], home: str = "", speakers: dict[str, dict] | None = None) -> str:
+    """Per-note facts for the note page: the meta card, and the teaser cards under Related sessions.
+
+    t/n/im/h/hk describe the note itself, so another note can tease it; rel carries the catalog facts of
+    the related sessions that have no note yet; sp the title, company and official profile of the speakers
+    who get a tooltip (catalog_lib.load_speakers: C-level titles, plus the hand-kept additions).
+    """
+    by_code = {s["code"]: s for s in sessions}
+    hooks = home_hooks(home)
+    speakers = speakers or {}
     meta = {}
     for s in sessions:
         if not s["note_path"]:
             continue
-        meta[s["code"]] = {
+        entry = meta[s["code"]] = {
             "y": s["type"], "p": s["topics"], "l": s["level"], "s": s["speakers"], "d": s["duration_min"], "u": s["url"],
             "v": s["video"], "k": s["slides"], "pr": s["progress"], "sb": s["note_fm"].get("source_basis") or [],
             "up": str(s["note_fm"].get("last_updated", "")), "ds": str(s["note_fm"].get("description") or ""),
+            "t": s["title"], "n": s["note_path"].stem, "im": note_preview(s["note_body"])[0],
+            "h": note_highlights(s["note_body"]),
         }
+        if s["note_path"].stem in hooks:
+            entry["hk"] = hooks[s["note_path"].stem]
+        rel = {c: {"y": by_code[c]["type"], "d": by_code[c]["duration_min"]}
+               for c in related_codes(s["note_body"]) if c in by_code and not by_code[c]["note_path"]}
+        if rel:
+            entry["rel"] = rel
+        sp = {n: {k: speakers[n][src] for k, src in (("j", "title"), ("c", "company"), ("u", "profile")) if speakers[n].get(src)}
+              for n in s["speakers"] if n in speakers}
+        if sp:
+            entry["sp"] = sp
     return json.dumps(meta, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
 
 
@@ -469,13 +514,14 @@ def main() -> None:
 
     sessions = collect()
     home = DOCS_DIR / "index.md"
+    home_text = home.read_text(encoding="utf-8")
     mkdocs_yml = ROOT / "mkdocs.yml"
     outputs = {
         CATALOG_DIR / "SESSIONS.md": sessions_md(sessions),
         DOCS_DIR / "catalog" / "sessions.json": explorer_json(sessions),
         NOTES_DIR / "index.md": notes_index(sessions),
-        NOTES_DIR / "notes.json": notes_json(sessions),
-        home: home_blocks(sessions, home.read_text(encoding="utf-8")),
+        NOTES_DIR / "notes.json": notes_json(sessions, home_text, load_speakers()),
+        home: home_blocks(sessions, home_text),
         mkdocs_yml: mkdocs_nav(sessions, mkdocs_yml.read_text(encoding="utf-8")),
     }
     meta = site_meta(mkdocs_yml.read_text(encoding="utf-8"))

@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_DIR = ROOT / "catalog"
 SESSIONS_JSON = CATALOG_DIR / "sessions.json"
 META_JSON = CATALOG_DIR / "meta.json"
+SPEAKERS_JSON = CATALOG_DIR / "speakers.json"
 TRIAGE_YML = CATALOG_DIR / "triage.yml"
+NOTABLE_SPEAKERS_YML = CATALOG_DIR / "notable-speakers.yml"
 DOCS_DIR = ROOT / "docs"
 NOTES_DIR = DOCS_DIR / "sessions"
 CACHE_DIR = ROOT / ".cache"
@@ -19,6 +21,7 @@ RAW_CACHE = CACHE_DIR / "catalog-raw.json"
 
 EVENT_NAME = "Microsoft Ignite 2026"
 API_URL = "https://ignite.microsoft.com/api/session/all/en-US"
+SPEAKERS_URL = "https://ignite.microsoft.com/api/speaker/all/en-US"
 SESSION_URL = "https://ignite.microsoft.com/en-US/sessions/{code}"
 
 NOTE_STATUSES = ("draft", "review", "done")
@@ -58,6 +61,14 @@ def is_official_url(url: str) -> bool:
         return False
     # www.microsoft.com hosts many things; only its blogs count (e.g. /en-us/security/blog/, /en-us/microsoft-365/blog/).
     return u.hostname != "www.microsoft.com" or "/blog" in u.path
+
+
+def is_microsoft_url(url: str) -> bool:
+    """Any page Microsoft publishes itself (a leadership or research profile, not only the announcement blogs)."""
+    from urllib.parse import urlparse
+
+    u = urlparse(url)
+    return u.scheme == "https" and bool(u.hostname) and (u.hostname == "microsoft.com" or u.hostname.endswith(".microsoft.com"))
 
 
 # Microsoft Learn product docs — their diagrams may also be reused, with the doc linked in the caption.
@@ -182,8 +193,73 @@ def is_watchable(s: dict) -> bool:
     return "Online" in s["delivery"] or bool(s["video"]) or "Will be recorded" in s["recorded"]
 
 
+# A C-level title: "Chief … Officer" (not reaching over another "Chief" or "of Staff"), or its abbreviation
+# (CEO, CTO, CISO, CPTO …) standing as a word.
+_OFFICER = r"(?:(?i:chief\b(?:(?!\bchief\b|\bof staff\b)[^,;|/()])*?\bofficer)|C[A-Z]{1,3}O)"
+# Not the officer, spelled out or abbreviated: a field or pre-sales CTO, someone reporting "to the CEO", a
+# member of the CTO office ("Office of the CTO", "CTO Office").
+_NOT_AFTER = ("field ", "pre-sales ", "presales ", "pre sales ", "to ", "to the ", "of ", "of the ")
+_OFFICER_RE = re.compile(
+    "".join(rf"(?<!(?i:\b{re.escape(w)}))" for w in _NOT_AFTER) + r"\b" + _OFFICER + r"\b(?!(?i: office\b|'s office\b))")
+
+
+# An assistant, a chief of staff or a deputy names the officer they work for, in any word order and with
+# words in between ("CEO Executive Assistant", "Deputy Group Chief Technology Officer").
+_SUPPORT_RE = re.compile(r"\b(?:assistant|chief of staff|deputy)\b", re.I)
+
+
+def is_officer_title(title: str) -> bool:
+    """Whether a free-text job title names a C-level role the person holds. A title can list several roles
+    ("Deputy Director of …/ State Chief Platform Officer"): one of them has to be the officer's own."""
+    return any(_OFFICER_RE.search(part) and not _SUPPORT_RE.search(part) for part in re.split(r"[,;|/]", title))
+
+
+def normalize_speakers(raw: list[dict], names: set[str]) -> dict[str, dict]:
+    """Title and company of the given speakers who hold a C-level title, by display name (speaker API).
+
+    Nothing else about a person is kept, and nobody without such a title. The session list carries speaker
+    names only, so records are matched by name. One person can be listed more than once (an empty record
+    beside a filled one): those are merged. A name whose records disagree on title or company may be two
+    people, so it is left out rather than guessed.
+    """
+    found: dict[str, list[dict]] = {}
+    for r in raw:
+        name = (r.get("displayName") or "").strip()
+        if name in names:
+            found.setdefault(name, []).append(r)
+    speakers = {}
+    for name in sorted(found):
+        titles = {t for r in found[name] if (t := (r.get("jobTitle") or "").strip())}
+        companies = {c for r in found[name] if (c := (r.get("company") or "").strip())}
+        if len(titles) != 1 or len(companies) > 1 or not is_officer_title(next(iter(titles))):
+            continue
+        speakers[name] = {"title": next(iter(titles)), "company": next(iter(companies), "")}
+    return speakers
+
+
 def load_catalog() -> list[dict]:
     return json.loads(SESSIONS_JSON.read_text(encoding="utf-8"))
+
+
+def load_speakers() -> dict[str, dict]:
+    """Speakers shown with a tooltip: name -> {title, company, profile}.
+
+    catalog/speakers.json (C-level titles, generated) with catalog/notable-speakers.yml (hand-kept) on top.
+    """
+    speakers = json.loads(SPEAKERS_JSON.read_text(encoding="utf-8")) if SPEAKERS_JSON.exists() else {}
+    for name, who in load_notable_speakers().items():
+        speakers[name] = {**speakers.get(name, {}), **who}
+    return speakers
+
+
+def load_notable_speakers() -> dict[str, dict]:
+    """The hand-kept additions: name -> {title, company, profile} (catalog/notable-speakers.yml)."""
+    import yaml
+
+    if not NOTABLE_SPEAKERS_YML.exists():
+        return {}
+    data = yaml.safe_load(NOTABLE_SPEAKERS_YML.read_text(encoding="utf-8")) or {}
+    return {str(name): value or {} for name, value in data.items()}
 
 
 def catalog_index() -> dict[str, dict]:
