@@ -617,6 +617,8 @@
     ].map(function (o) {
       return (modeButtons[o[0]] = el("button", { type: "button", "aria-pressed": "false", text: o[1], onclick: function () {
         var go = function () {
+          // The transition runs this a frame later; the page may have been swapped out by then.
+          if (!stage.isConnected) return;
           applyHomeMode(o[0], stage, true);
           if (o[0] === "chat" && token()) input.focus();
         };

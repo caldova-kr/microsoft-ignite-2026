@@ -1,6 +1,7 @@
 /* Site-wide enhancements — vanilla JS, no dependencies.
  * Session notes: catalog meta card, Key announcements as status cards, image lightbox.
- * Home, notes index, session notes: blocks fade up as they scroll into view; in-page links scroll smoothly.
+ * Home, notes index, session notes: blocks fade up as they scroll into view.
+ * Everywhere: in-page links scroll smoothly.
  * Everywhere: ⌘K / Ctrl+K opens search (catalog page: focuses the catalog search box). */
 (function () {
   "use strict";
@@ -266,18 +267,59 @@
   /* ── in-page links scroll smoothly ──────────────────────────────── */
   // Switched on for the click only: a page-wide scroll-behavior would also animate Material's own
   // jumps (instant navigation, restored scroll positions).
-  document.addEventListener("click", function (e) {
-    // Material's instant navigation rewrites "#id" to an absolute URL, so compare the parts.
-    var link = e.target.closest ? e.target.closest(".md-content__inner a[href]") : null;
-    if (!link || !link.hash || link.host !== location.host || link.pathname !== location.pathname) return;
-    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var smooth = null;   // { id, off } while a link's scroll is on its way
+
+  function smoothTo(id, settle) {
+    var target = document.getElementById(id);
+    if (!target) return;
     var root = document.documentElement;
-    var reset = function () { root.style.scrollBehavior = ""; };
+    var me = { id: id, off: function () {
+      clearTimeout(timer);
+      window.removeEventListener("scrollend", arrived);
+      root.style.scrollBehavior = "";
+      if (smooth === me) smooth = null;
+    } };
+    var arrived = function () {
+      me.off();
+      // The page can still move under the scroll (images loading late). If the target ended up
+      // somewhere else, go the rest of the way once.
+      var t = settle && document.getElementById(id);
+      if (!t) return;
+      var gap = t.getBoundingClientRect().top - parseFloat(getComputedStyle(t).scrollMarginTop);
+      var room = gap > 0 ? root.scrollHeight - window.innerHeight - window.scrollY : window.scrollY;
+      if (Math.abs(gap) > 2 && room > 2) smoothTo(id, false);
+    };
+    var timer = setTimeout(me.off, 3000);   // no scrollend event, or nothing to scroll
+    window.addEventListener("scrollend", arrived);
     root.style.scrollBehavior = "smooth";
-    window.addEventListener("scrollend", reset, { once: true });
-    setTimeout(reset, 1500);
+    smooth = me;
+    // Scroll there directly as well: Chrome drops the link's own scroll when it starts while
+    // another smooth scroll is still running, and the page would end up at the earlier target.
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // Material re-renders the page on the first in-page click and aims at the target before the page
+  // is enhanced again (meta card, announcement cards): aim at where it really is.
+  function smoothAgain() {
+    var target = smooth && document.getElementById(smooth.id);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // A new navigation takes over from a scroll that is still on its way.
+    if (smooth) smooth.off();
+    // Material's instant navigation rewrites "#id" to an absolute URL, so compare the parts.
+    if (!link.hash || link.host !== location.host || link.pathname !== location.pathname) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { smoothTo(decodeURIComponent(link.hash.slice(1)), true); } catch (err) { /* malformed hash: leave it to the browser */ }
   }, true);
+
+  // The reader scrolls: stop steering, and do not settle against them.
+  ["wheel", "touchstart", "keydown"].forEach(function (type) {
+    window.addEventListener(type, function () { if (smooth) smooth.off(); }, { passive: true });
+  });
 
   /* ── ⌘K / Ctrl+K ────────────────────────────────────────────────── */
   document.addEventListener("keydown", function (e) {
@@ -328,6 +370,7 @@
     }
     lightbox(article);
     reveal(article);
+    if (smooth) setTimeout(smoothAgain, 0);
   }
   if (typeof document$ !== "undefined") document$.subscribe(boot); else document.addEventListener("DOMContentLoaded", boot);
   // The home page swapped its landing / chat view (chat.js): blocks that were hidden come back through the reveal.
