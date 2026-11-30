@@ -250,16 +250,20 @@ test("follow-up fallback requires a recognized citation or selection and skips a
   assert.deepEqual((await run(`다른 페이지의 [링크](https://elsewhere.example/${path}#session-summary)입니다.`)).followups, []);
 });
 
-test("a recommendation-only reply does not spend another request or produce follow-ups without an answer", async () => {
+test("a recommendation-only reply recovers the answer without offering the recommendation tool again", async () => {
   const { knowledge, guide } = guideFixture();
   const seen = [];
   const opts = {
     token: "t", model: "m", knowledge, history: [{ role: "user", content: "..." }],
     guide: { guide, target: "demo-highlights", questions: [] }
   };
-  const r = await A.runAgent({ ...opts, fetchImpl: fakeFetch([[call("f1", "select_followups", { ids: ["tldr"] })]], seen) });
-  assert.deepEqual(r, { text: "" });
-  assert.equal(seen.length, 1);
+  const r = await A.runAgent({ ...opts, fetchImpl: fakeFetch([
+    [call("f1", "select_followups", { ids: ["tldr"] })],
+    [say("먼저 기능을 설정한 뒤 데모의 순서대로 진행합니다.")]
+  ], seen) });
+  assert.match(r.text, /데모의 순서대로/);
+  assert.equal(seen.length, 2);
+  assert.ok(!seen[1].body.tools.some((t) => t.function.name === "select_followups"));
 
   const controller = new AbortController();
   await assert.rejects(A.runAgent({

@@ -13,6 +13,7 @@
   var HISTORY_LIMIT = 12;
   var homeMount = document.getElementById("icn-chat-home");
   var guidePage = null;
+  var guideDraft = null;
   var currentSuggestions = null;
   var automaticallyOpened = false;
   function suggestions() { return document.getElementById("icn-chat-home") ? HOME_SUGGESTIONS : PAGE_SUGGESTIONS; }
@@ -44,6 +45,7 @@
     del("sessionStorage", K.welcome);
     history = [];
     welcome = null;
+    guideDraft = null;
     clearFollowups();
   }
 
@@ -125,6 +127,7 @@
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
   });
+  input.addEventListener("input", function () { guideDraft = null; });
   panel.addEventListener("keydown", function (e) { if (e.key === "Escape" && !inline) toggle(false); });
 
   // ---------- state ----------
@@ -488,6 +491,7 @@
       el("div", { class: "icn-chat__chips" }, [
         el("a", { class: "icn-chat__chip", href: KEYNOTE_URL.href, text: "예, 키노트 보기", onclick: function () {
           finishWelcome("done");
+          automaticallyOpened = false;
           set("sessionStorage", K.open, "1");
         } }),
         el("button", { class: "icn-chat__chip", type: "button", text: "아니요, 괜찮아요", onclick: function () {
@@ -548,6 +552,7 @@
       return;
     }
     input.value = candidate.question;
+    guideDraft = { page: page, text: candidate.question };
     status.textContent = token() ? "" : "로그인하면 이 질문을 보낼 수 있어요.";
     if (token()) input.focus({ preventScroll: true });
   }
@@ -694,6 +699,7 @@
     if (!history.length) body.textContent = "";
     panel.classList.remove("icn-chat--empty");
     input.value = "";
+    guideDraft = null;
     var page = isCurrentGuidePage(guidePage) ? guidePage : null;
     var target = page && page.target;
     var turnPage = { title: document.title, url: location.href.split("#")[0] };
@@ -781,6 +787,7 @@
 
   function applyHomeMode(mode, stage, byUser) {
     inline = mode === "chat";
+    automaticallyOpened = false;
     set("sessionStorage", HOME_MODE, mode);
     document.body.classList.toggle("icn-home--chat", inline);
     panel.classList.toggle("icn-chat--inline", inline);
@@ -796,7 +803,9 @@
       fab.hidden = false;
       // Switching views by hand starts with the floating panel closed.
       if (byUser) set("sessionStorage", K.open, "");
-      panel.hidden = get("sessionStorage", K.open) === "";
+      var open = get("sessionStorage", K.open);
+      automaticallyOpened = open === null;
+      panel.hidden = open === "";
       fab.setAttribute("aria-expanded", String(!panel.hidden));
       fab.classList.toggle("icn-chat-fab--open", !panel.hidden);
     }
@@ -835,8 +844,13 @@
   function onPage() {
     var wasHome = !!homeMount;
     var oldGuidePage = guidePage;
+    homeMount = document.getElementById("icn-chat-home");
     captureGuidePage();
-    if (oldGuidePage !== guidePage) {
+    if (guideDraft && guideDraft.page !== guidePage) {
+      if (input.value === guideDraft.text) input.value = "";
+      guideDraft = null;
+    }
+    if (oldGuidePage !== guidePage || (wasHome && !homeMount)) {
       clearFollowups();
       renderGuide();
       if (automaticallyOpened) {
@@ -844,7 +858,6 @@
         toggle(false, false, false);
       }
     }
-    homeMount = document.getElementById("icn-chat-home");
     if (homeMount) {
       if (!homeMount.firstChild) mountHome();
       return;
@@ -869,6 +882,7 @@
   // sending it is the reader's call, since the answer spends their Copilot requests.
   window.IgniteChat = { ask: function (text) {
     toggle(true);
+    guideDraft = null;
     input.value = text;
     if (token()) setTimeout(function () { input.focus(); }, 0);
   } };

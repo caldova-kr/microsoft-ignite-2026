@@ -688,7 +688,7 @@
       }
       return guide && text.trim() ? {
         text: text,
-        followups: G.followups(guide, k.base, choices, citedUrls.concat(answerLinks(text, k.base)))
+        followups: G.followups(guide, k.base, choices, citedUrls.concat(urls, answerLinks(text, k.base)))
       } : { text: text };
     }
     for (var round = 0; round <= MAX_TOOL_ROUNDS; round++) {
@@ -739,12 +739,21 @@
           forModel = result;
         }
         noteSourcesUsed(used, name, result);
-        if (guide && name === "show_sources" && args && Array.isArray(args.urls)) citedUrls = citedUrls.concat(args.urls.slice(0, 6));
+        if (guide && name === "show_sources" && result.items) {
+          citedUrls = citedUrls.concat(result.items.map(function (item) { return item.url; }));
+        }
         if (opts.onToolEnd) opts.onToolEnd({ id: tc.id, name: name, args: args, kind: kind, result: result });
         messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(forModel) });
       }
       // Text already written and only display components called → the answer is complete.
-      if (onlyFollowups || (onlyRender && r.content)) return finish(shown.replace(/\n\n$/, ""), choices);
+      if (onlyRender && (r.content || (onlyFollowups && shown.trim()))) {
+        return finish(shown.replace(/\n\n$/, ""), choices);
+      }
+      if (onlyFollowups) {
+        // A tool-only reply still owes the reader an answer, not more recommendations.
+        tools = tools.filter(function (tool) { return tool.function.name !== FOLLOWUP_TOOL; });
+        messages.push({ role: "user", content: "후속 질문 대신 원래 질문에 먼저 답해 주세요." });
+      }
     }
     return finish(shown);
   }
