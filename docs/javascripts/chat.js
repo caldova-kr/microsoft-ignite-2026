@@ -606,6 +606,8 @@
       fab.classList.toggle("icn-chat-fab--open", !panel.hidden);
     }
     render();
+    // site.js re-arms its scroll reveal, so the landing blocks fade up again when they come back.
+    document.dispatchEvent(new CustomEvent("icn:homeview"));
   }
 
   function mountHome() {
@@ -614,8 +616,14 @@
       ["landing", "📰 소개 화면"], ["chat", "💬 대화 화면"]
     ].map(function (o) {
       return (modeButtons[o[0]] = el("button", { type: "button", "aria-pressed": "false", text: o[1], onclick: function () {
-        applyHomeMode(o[0], stage, true);
-        if (o[0] === "chat" && token()) input.focus();
+        var go = function () {
+          applyHomeMode(o[0], stage, true);
+          if (o[0] === "chat" && token()) input.focus();
+        };
+        // Cross-fade the two views where the browser can; otherwise switch at once.
+        var animated = inline !== (o[0] === "chat") && document.startViewTransition &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (animated) document.startViewTransition(go); else go();
       } }));
     }));
     homeMount.appendChild(sw);

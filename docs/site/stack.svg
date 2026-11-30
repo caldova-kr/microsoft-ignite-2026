@@ -7,7 +7,7 @@
 <text class="ar-s" x="236" y="80">instant 이동 · 검색 · 라이트/다크</text>
 <rect class="ar-box" x="480" y="34" width="230" height="58" rx="8"/>
 <text class="ar-t" x="496" y="58">자체 CSS</text>
-<text class="ar-s ar-c" x="496" y="80">extra.css · chat.css</text>
+<text class="ar-s ar-c" x="496" y="80">stylesheets/*.css</text>
 <rect class="ar-box" x="730" y="34" width="234" height="58" rx="8"/>
 <text class="ar-t" x="746" y="58">Vanilla JS · 의존성 0</text>
 <text class="ar-s ar-c" x="746" y="80">catalog · site · agent</text>

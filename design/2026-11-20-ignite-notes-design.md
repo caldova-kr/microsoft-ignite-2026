@@ -25,7 +25,7 @@
 
 | 참고 | 관찰 | 반영 |
 |---|---|---|
-| `hellices/devguidesample` | MkDocs Material + 커스텀 토큰(`--dg-*`), Noto Sans KR / JetBrains Mono, eyebrow·hero·stats·카드, 다크 슬레이트 | 토큰·타이포·랜딩 컴포넌트를 그대로 차용 (`docs/stylesheets/extra.css`) |
+| `hellices/devguidesample` | MkDocs Material + 커스텀 토큰(`--dg-*`), Noto Sans KR / JetBrains Mono, eyebrow·hero·stats·카드, 다크 슬레이트 | 토큰·타이포·랜딩 컴포넌트를 그대로 차용 (`docs/stylesheets/tokens.css` · `components.css` · `home.css`) |
 | `caldova-kr/microsoft-build-2026` | 세션 1개 = 파일 1개, 6 카테고리 고정 섹션, 상태 콜아웃, Copilot 지침 | 구조·섹션 체계 계승. 근거 등급·카탈로그 일치 검증을 추가 |
 | `kronatus/ignite-catalog` (Ignite 2025, Next.js) | 카탈로그 slice & dice 포털 | 필터형 탐색기 아이디어. 서버 없이 정적 JSON + vanilla JS로 구현 |
 | `tdwg/2026-conference-explorer` | 완전 정적, 브라우저 내 검색, 테마별 탐색, 근거 링크 | "evidence-linked" 원칙, 정적 인덱스 |

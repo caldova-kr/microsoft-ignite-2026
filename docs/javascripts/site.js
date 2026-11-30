@@ -1,5 +1,6 @@
 /* Site-wide enhancements — vanilla JS, no dependencies.
  * Session notes: catalog meta card, Key announcements as status cards, image lightbox.
+ * Home, notes index, session notes: blocks fade up as they scroll into view; in-page links scroll smoothly.
  * Everywhere: ⌘K / Ctrl+K opens search (catalog page: focuses the catalog search box). */
 (function () {
   "use strict";
@@ -178,6 +179,87 @@
     });
   }
 
+  /* ── scroll reveal ──────────────────────────────────────────────── */
+  // Blocks fade up each time they scroll in from below. A block is only ever hidden while it is off
+  // screen, so nothing that has already painted flickers; without JS or with reduced motion nothing is hidden.
+  var REVEAL_HOME = ".dg-hero-copy > *, .dg-hero-visual, .dg-home > .dg-section-heading, .dg-home > .dg-overview, " +
+    ".dg-pillar-head, .dg-pillar-story, .dg-pillar-foot, .dg-home > .dg-source, .dg-home > .dg-cta";
+  var revealers = [];
+
+  function revealTargets(article) {
+    if (article.querySelector(".dg-home")) return article.querySelectorAll(REVEAL_HOME);
+    if (article.querySelector(".dg-note-list")) return article.querySelectorAll(".dg-note-card");
+    if (!article.querySelector(".dg-factsheet")) return [];
+    return Array.prototype.filter.call(article.children, function (n) {
+      return !n.matches("h1, .dg-factsheet, .md-content__button, script, style");
+    });
+  }
+
+  function rise(node, step) {
+    function done(e) {
+      if (e.target !== node || e.animationName !== "dg-reveal-in") return;
+      node.removeEventListener("animationend", done);
+      node.removeEventListener("animationcancel", done);
+      node.classList.remove("dg-reveal-in");
+      node.style.animationDelay = "";
+      if (!node.getAttribute("style")) node.removeAttribute("style");
+    }
+    node.addEventListener("animationend", done);
+    node.addEventListener("animationcancel", done);
+    if (step) node.style.animationDelay = Math.min(step, 5) * 70 + "ms";
+    node.classList.replace("dg-reveal", "dg-reveal-in");
+  }
+
+  function reveal(article) {
+    revealers.forEach(function (o) { o.disconnect(); });
+    revealers = [];
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var nodes = Array.prototype.slice.call(revealTargets(article));
+    if (!nodes.length) return;
+    var fold = window.innerHeight;
+    nodes.forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      // Below the fold, or not rendered at all (the home page opened in its chat view).
+      if (r.top >= fold || (!r.width && !r.height)) n.classList.add("dg-reveal");
+    });
+    // Coming in from below: fade up, in steps when several arrive together.
+    var enter = new IntersectionObserver(function (entries) {
+      var step = 0;
+      entries.forEach(function (e) {
+        if (!e.target.classList.contains("dg-reveal")) return;
+        if (e.isIntersecting) rise(e.target, step++);
+        // Already scrolled past (anchor jump, restored scroll position): show it as it is.
+        else if (e.boundingClientRect.bottom < 0) e.target.classList.remove("dg-reveal");
+      });
+    }, { rootMargin: "0px 0px -40px 0px" });
+    // Gone back below the screen: hide again, so it fades up the next time down.
+    var leave = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) return;
+        e.target.classList.remove("dg-reveal-in");
+        e.target.classList.add("dg-reveal");
+      });
+    });
+    revealers = [enter, leave];
+    nodes.forEach(function (n) { enter.observe(n); leave.observe(n); });
+  }
+
+  /* ── in-page links scroll smoothly ──────────────────────────────── */
+  // Switched on for the click only: a page-wide scroll-behavior would also animate Material's own
+  // jumps (instant navigation, restored scroll positions).
+  document.addEventListener("click", function (e) {
+    // Material's instant navigation rewrites "#id" to an absolute URL, so compare the parts.
+    var link = e.target.closest ? e.target.closest(".md-content__inner a[href]") : null;
+    if (!link || !link.hash || link.host !== location.host || link.pathname !== location.pathname) return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var root = document.documentElement;
+    var reset = function () { root.style.scrollBehavior = ""; };
+    root.style.scrollBehavior = "smooth";
+    window.addEventListener("scrollend", reset, { once: true });
+    setTimeout(reset, 1500);
+  }, true);
+
   /* ── ⌘K / Ctrl+K ────────────────────────────────────────────────── */
   document.addEventListener("keydown", function (e) {
     if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "k") return;
@@ -226,6 +308,12 @@
       announcementCards(article);
     }
     lightbox(article);
+    reveal(article);
   }
   if (typeof document$ !== "undefined") document$.subscribe(boot); else document.addEventListener("DOMContentLoaded", boot);
+  // The home page swapped its landing / chat view (chat.js): blocks that were hidden come back through the reveal.
+  document.addEventListener("icn:homeview", function () {
+    var article = document.querySelector(".md-content__inner");
+    if (article) reveal(article);
+  });
 })();
