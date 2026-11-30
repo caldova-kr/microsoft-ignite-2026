@@ -113,14 +113,15 @@
   }
 
   /* ── Key announcements → status cards ───────────────────────────── */
+  // Only a status stated as such gets a status colour: the text has to be the status itself, with at
+  // most a qualifier in brackets ("Public Preview (Frontier)"). "GA 예정", "GA 명시 없음" and the like
+  // mention a status without being in it, so they stay plain.
+  var STATUS = {
+    "ga": "ga", "generally available": "ga", "preview": "preview", "public preview": "preview",
+    "private preview": "preview-private", "limited availability": "limited", "roadmap": "roadmap"
+  };
   function statusClass(text) {
-    var t = text.toLowerCase();
-    if (/\bga\b|generally available/.test(t)) return "ga";
-    if (t.indexOf("private") >= 0) return "preview-private";
-    if (t.indexOf("preview") >= 0) return "preview";
-    if (t.indexOf("limited") >= 0) return "limited";
-    if (t.indexOf("roadmap") >= 0) return "roadmap";
-    return "other";
+    return STATUS[text.toLowerCase().replace(/\s*[(（][^)）]*[)）]\s*$/, "").trim()] || "other";
   }
 
   function announcementCards(article) {
