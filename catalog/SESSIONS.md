@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 13 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 920
+진행: ✅ 완료 14 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 919
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -82,7 +82,7 @@
 | · | [BRK240O](https://ignite.microsoft.com/en-US/sessions/BRK240O) | Build and scale the next generation of AI agents in Microsoft Foundry (Overflow Viewing) | Agent Platform | 200 | Microsoft Foundry, Foundry IQ, Observability and evaluation |  |
 | · | [BRK241](https://ignite.microsoft.com/en-US/sessions/BRK241) | How SThree is reimagining recruitment with human-led AI | Agent Platform | 200 | Microsoft Foundry, Governance, Customer | [▶](https://medius.microsoft.com/Embed/video-nc/a7513650-c8a7-4537-8ac3-220310b99962) 📝 |
 | · | [BRK242](https://ignite.microsoft.com/en-US/sessions/BRK242) | Build your self-improving AI Platform with Microsoft Foundry | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/54889b94-6ed1-4fe5-a78f-0fecf2b1f4bf) 📝 |
-| · | [BRK243](https://ignite.microsoft.com/en-US/sessions/BRK243) | How much should you own? Choosing the right agent architecture | Agent Platform | 200 | Github Copilot, Microsoft Foundry, Governance | [▶](https://medius.microsoft.com/Embed/video-nc/8ed62341-3a6a-4d9d-af8d-ffecad34b07f) [🖼](https://medius.microsoft.com/video/asset/PPT/8ed62341-3a6a-4d9d-af8d-ffecad34b07f) 📝 |
+| ✅ | [BRK243](https://ignite.microsoft.com/en-US/sessions/BRK243) | [How much should you own? Choosing the right agent architecture](../docs/sessions/BRK243-how-much-should-you-own-choosing-right-agent.md) | Agent Platform | 200 | Github Copilot, Microsoft Foundry, Governance | [▶](https://medius.microsoft.com/Embed/video-nc/8ed62341-3a6a-4d9d-af8d-ffecad34b07f) [🖼](https://medius.microsoft.com/video/asset/PPT/8ed62341-3a6a-4d9d-af8d-ffecad34b07f) 📝 |
 | · | [BRK244](https://ignite.microsoft.com/en-US/sessions/BRK244) | Voice agents in Microsoft Foundry: Prototype to production in 45 mins | Agent Platform | 200 | Microsoft Foundry, Observability and evaluation, Voice agents | [▶](https://medius.microsoft.com/Embed/video-nc/de4b1df6-9202-40d0-bbcd-b669ada274db) [🖼](https://medius.microsoft.com/video/asset/PPT/de4b1df6-9202-40d0-bbcd-b669ada274db) 📝 |
 | · | [BRK245](https://ignite.microsoft.com/en-US/sessions/BRK245) | Trusted agents need Document Intelligence & Content Understanding | Agent Platform | 200 | Content Understanding, Knowledge retrieval | [▶](https://medius.microsoft.com/Embed/video-nc/c2f9cb06-24b9-42ad-988f-4214759a1c28) [🖼](https://medius.microsoft.com/video/asset/PPT/c2f9cb06-24b9-42ad-988f-4214759a1c28) 📝 |
 | · | [BRK246](https://ignite.microsoft.com/en-US/sessions/BRK246) | From open weights to workload: Operationalizing at enterprise scale | Agent Platform | 200 | Microsoft Foundry, Customer | [▶](https://medius.microsoft.com/Embed/video-nc/aec447c9-a65b-42c9-a4ae-ddca25246a38) [🖼](https://medius.microsoft.com/video/asset/PPT/aec447c9-a65b-42c9-a4ae-ddca25246a38) 📝 |
