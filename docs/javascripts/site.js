@@ -209,7 +209,9 @@
       title.setAttribute("aria-controls", body.id);
       box.classList.add("dg-sup", tip ? "dg-sup--tip" : "dg-sup--fold");
       var timer = 0, state = "";
-      var me = { box: box, title: title, set: set, quiet: false };
+      var me = { box: box, title: title, set: set, quiet: false, pinned: false };
+      // A tooltip pinned by a click stays until a click elsewhere or Escape: passing over another one does not replace it.
+      function free() { return !shown || shown === me || !shown.pinned; }
 
       // Keep the bubble on screen: pull it left when it would run off, put it above when there is no room below.
       function place() {
@@ -224,6 +226,7 @@
       function set(next) {   // "" closed · "peek" shown while hovered or focused · "open" kept open
         clearTimeout(timer);
         state = next;
+        me.pinned = state === "open";
         box.classList.toggle("dg-sup--open", state === "open");
         box.classList.toggle("dg-sup--peek", state === "peek");
         title.setAttribute("aria-expanded", String(!!state));
@@ -258,12 +261,12 @@
       });
       body.addEventListener("beforematch", function () { set("open"); });
       if (tip) {
-        title.addEventListener("focus", function () { if (tip && !state && !me.quiet) set("peek"); });
+        title.addEventListener("focus", function () { if (tip && !state && !me.quiet && free()) set("peek"); });
         box.addEventListener("focusout", function (e) { if (tip && state === "peek" && !box.contains(e.relatedTarget)) set(""); });
         if (matchMedia("(hover: hover)").matches) {
           box.addEventListener("mouseenter", function () {
             clearTimeout(timer);
-            if (tip && !state) timer = setTimeout(function () { if (tip) set("peek"); }, 120);
+            if (tip && !state) timer = setTimeout(function () { if (tip && free()) set("peek"); }, 120);
           });
           box.addEventListener("mouseleave", function () {
             clearTimeout(timer);

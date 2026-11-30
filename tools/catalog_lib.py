@@ -63,6 +63,14 @@ def is_official_url(url: str) -> bool:
     return u.hostname != "www.microsoft.com" or "/blog" in u.path
 
 
+def is_microsoft_url(url: str) -> bool:
+    """Any page Microsoft publishes itself (a leadership or research profile, not only the announcement blogs)."""
+    from urllib.parse import urlparse
+
+    u = urlparse(url)
+    return u.scheme == "https" and bool(u.hostname) and (u.hostname == "microsoft.com" or u.hostname.endswith(".microsoft.com"))
+
+
 # Microsoft Learn product docs — their diagrams may also be reused, with the doc linked in the caption.
 LEARN_DOMAINS = ("learn.microsoft.com",)
 
@@ -188,15 +196,16 @@ def is_watchable(s: dict) -> bool:
 # A C-level title: "Chief … Officer" (not reaching over another "Chief" or "of Staff"), or its abbreviation
 # (CEO, CTO, CISO, CPTO …) standing as a word.
 _OFFICER = r"(?:(?i:chief\b(?:(?!\bchief\b|\bof staff\b)[^,;|/()])*?\bofficer)|C[A-Z]{1,3}O)"
-# Not the officer, spelled out or abbreviated: a field or pre-sales CTO, a deputy, someone reporting "to the
-# CEO", a member of the CTO office ("Office of the CTO", "CTO Office").
-_NOT_AFTER = ("field ", "pre-sales ", "presales ", "pre sales ", "deputy ", "to ", "to the ", "of ", "of the ")
+# Not the officer, spelled out or abbreviated: a field or pre-sales CTO, someone reporting "to the CEO", a
+# member of the CTO office ("Office of the CTO", "CTO Office").
+_NOT_AFTER = ("field ", "pre-sales ", "presales ", "pre sales ", "to ", "to the ", "of ", "of the ")
 _OFFICER_RE = re.compile(
     "".join(rf"(?<!(?i:\b{re.escape(w)}))" for w in _NOT_AFTER) + r"\b" + _OFFICER + r"\b(?!(?i: office\b|'s office\b))")
 
 
-# An assistant or chief of staff names the officer they work for, in any word order ("CEO Executive Assistant").
-_SUPPORT_RE = re.compile(r"\b(?:assistant|chief of staff)\b", re.I)
+# An assistant, a chief of staff or a deputy names the officer they work for, in any word order and with
+# words in between ("CEO Executive Assistant", "Deputy Group Chief Technology Officer").
+_SUPPORT_RE = re.compile(r"\b(?:assistant|chief of staff|deputy)\b", re.I)
 
 
 def is_officer_title(title: str) -> bool:

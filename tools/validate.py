@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
     NOTE_STATUSES, is_image_source_url, OPTIONAL_SECTIONS_BY_TYPE, REQUIRED_SECTIONS, ROOT, SECTION_ORDER, SPEAKERS_JSON, TRIAGE_STATUSES,
-    catalog_index, fence_step, is_officer_title, is_official_url, load_notable_speakers, load_triage, note_code, note_files, parse_note,
+    catalog_index, fence_step, is_microsoft_url, is_officer_title, load_notable_speakers, load_triage, note_code, note_files, parse_note,
 )
 
 CATALOG_FIELDS = {  # frontmatter key -> catalog key; must match the catalog exactly
@@ -186,8 +186,8 @@ def check_notable_speakers(speakers: dict[str, dict], names: set[str], listed: s
             errors.append(f"{name}: only title, company and profile are kept (found {', '.join(unknown)})")
         if name not in listed and not (who.get("title") or who.get("company")):
             errors.append(f"{name}: needs a title or company")
-        if who.get("profile") and not is_official_url(who["profile"]):
-            errors.append(f"{name}: profile must be an official Microsoft page: {who['profile']}")
+        if who.get("profile") and not is_microsoft_url(who["profile"]):
+            errors.append(f"{name}: profile must be a page on microsoft.com: {who['profile']}")
     return errors
 
 
