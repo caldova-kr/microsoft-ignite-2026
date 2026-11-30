@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-labelledby="title description">
+  <title id="title">The agent observability lifecycle</title>
+  <desc id="description">Build, Monitor, Detect, and Improve, with fixes feeding the next build.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#1759c0"/>
+    </marker>
+  </defs>
+  <rect width="760" height="160" fill="#fff"/>
+  <g fill="#eef2f7" stroke="#c9d3df">
+    <rect x="24" y="24" width="148" height="60" rx="8"/>
+    <rect x="212" y="24" width="148" height="60" rx="8"/>
+    <rect x="400" y="24" width="148" height="60" rx="8"/>
+    <rect x="588" y="24" width="148" height="60" rx="8"/>
+  </g>
+  <g fill="#182230" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+    <text x="98" y="61">Build</text>
+    <text x="286" y="61">Monitor</text>
+    <text x="474" y="61">Detect</text>
+    <text x="662" y="61">Improve</text>
+  </g>
+  <g fill="none" stroke="#1759c0" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M178 54H205"/>
+    <path d="M366 54H393"/>
+    <path d="M554 54H581"/>
+    <path d="M662 91V115Q662 127 650 127H110Q98 127 98 115V91"/>
+  </g>
+  <text x="380" y="150" fill="#566578" font-family="Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle">Every fix feeds the next build</text>
+</svg>

@@ -123,6 +123,8 @@ nav:
           - "BRK542 — Inside Azure with Mark Russinovich": sessions/BRK542-inside-azure-mark-russinovich.md
       - "Data":
           - "BRK361 — Azure HorizonDB: Deep dive into architecture and internals": sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md
+      - "Microsoft IQ":
+          - "BRK310 — The evaluation loop for Microsoft IQ": sessions/BRK310-evaluation-loop-microsoft-iq.md
   - 세션 카탈로그: catalog/index.md
   - 사이트 안내:
       - 사이트 기술: site.md
