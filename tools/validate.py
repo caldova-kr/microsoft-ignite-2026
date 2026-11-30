@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
     NOTE_STATUSES, is_image_source_url, OPTIONAL_SECTIONS_BY_TYPE, REQUIRED_SECTIONS, ROOT, SECTION_ORDER, TRIAGE_STATUSES,
-    catalog_index, load_triage, note_code, note_files, parse_note,
+    catalog_index, fence_step, load_triage, note_code, note_files, parse_note,
 )
 
 CATALOG_FIELDS = {  # frontmatter key -> catalog key; must match the catalog exactly
@@ -26,7 +26,8 @@ SOURCE_BASIS = {"catalog", "video", "transcript", "slides", "resources"}
 PRIMARY_BASIS = {"video", "transcript", "slides"}
 OTHER_EVENT = re.compile(r"build\.microsoft\.com|\bBuild 20\d\d\b|\bIgnite 20(?!26)\d\d\b")
 MARKETING = re.compile(r"\b(revolutionary|game[- ]changing|seamless(ly)?|cutting[- ]edge|best[- ]in[- ]class)\b", re.I)
-SUPPLEMENT = re.compile(r'^!!! \w+ "세션 외 보충', re.M)
+SUPPLEMENT = re.compile(r'^( *)!!! \w+ "세션 외 보충', re.M)
+CONTAINER = re.compile(r'^( *)(?:===\+?\s+"|!!!\s|\?\?\?\+?\s)')  # content tab or admonition
 SESSION_LINK = re.compile(r"https://ignite\.microsoft\.com/en-US/sessions/([A-Z0-9-]+)")
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)[^)]*\)")
@@ -75,14 +76,21 @@ def check_images(path: Path, body: str, status: str) -> tuple[list[str], list[st
 
 def strip_supplements(body: str) -> str:
     """Drop `!!! ... "세션 외 보충"` admonitions (header + indented block) before other-event checks."""
-    out, skipping = [], False
+    out, block_indent, stack, fence = [], None, [], ""  # stack: body indents of the open tabs / admonitions
     for line in body.splitlines():
-        if SUPPLEMENT.match(line):
-            skipping = True
+        if block_indent is not None and (line.startswith(block_indent) or not line.strip()):
             continue
-        if skipping and (line.startswith("    ") or not line.strip()):
-            continue
-        skipping = False
+        block_indent = None
+        while stack and line.strip() and not line.startswith(stack[-1]):
+            stack.pop()
+        base = len(stack[-1]) if stack else 0
+        was, fence = fence, fence_step(line, fence, base)
+        c = None if was or fence else CONTAINER.match(line)  # markers inside code examples are content
+        if c and len(c.group(1)) - base <= 3:
+            if SUPPLEMENT.match(line):
+                block_indent = " " * (len(c.group(1)) + 4)
+                continue
+            stack.append(" " * (len(c.group(1)) + 4))
         out.append(line)
     return "\n".join(out)
 

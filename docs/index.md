@@ -12,76 +12,214 @@ hide:
 
 <div class="dg-hero" markdown="1">
 
+<div class="dg-hero-copy" markdown="1">
+
 <p class="dg-eyebrow">MICROSOFT IGNITE 2026 · SAN FRANCISCO · NOV 17–20</p>
 
 # Ignite 2026 Session Notes
 
-<p class="dg-lead">2026년 11월 17–20일, 샌프란시스코에서 열린 Microsoft Ignite 2026.</p>
+<p class="dg-hero-tagline">Human ambition · Intelligence · Trust</p>
 
-[Microsoft Ignite](https://ignite.microsoft.com/en-US/home) 는 Microsoft 의 주요 발표와 깊이 있는 기술 학습, 다음 변화를 만드는 사람들을 직접 만나는 자리입니다.
-키노트 · 기술 세션 · 핸즈온 랩 · 자격증 과정으로 agentic business applications, agent platform, cloud & AI platform, Copilot, data & AI platform, Frontier Transformation, security, Windows ecosystem 등을 다룹니다.
+<p class="dg-lead">Microsoft Ignite 2026 의 주제는 "Building the frontier ecosystem" 이었습니다. 무엇이 발표됐는지 공식 글로 먼저 훑고, 세션에서 실제로 어떻게 설명했는지는 세션 노트에서 볼 수 있습니다.</p>
 
 <div class="dg-actions" markdown="1">
 
-[세션 카탈로그](catalog/index.md){ .dg-button .dg-button--primary }
-[작성된 노트](sessions/index.md){ .dg-button .dg-button--secondary }
+[세션 노트 읽기](sessions/index.md){ .dg-button .dg-button--primary }
+[세션 카탈로그](catalog/index.md){ .dg-button .dg-button--secondary }
+[발표 한눈에 ↓](#overview){ .dg-button .dg-button--text }
 
 </div>
+
 </div>
 
-<!-- gen:stats -->
-<div class="dg-stats" markdown="0">
-<div class="dg-stat"><strong>934<small>/1,426</small></strong><span>online sessions</span></div>
-<div class="dg-stat"><strong>10</strong><span>session types</span></div>
-<div class="dg-stat"><strong>831</strong><span>on-demand videos</span></div>
-<div class="dg-stat"><strong>728</strong><span>transcripts</span></div>
-<div class="dg-stat"><strong>8<small>/8</small></strong><span>notes / done</span></div>
+<div class="dg-hero-visual" markdown="1">
+
+<figure markdown="span">
+  [![Building the frontier ecosystem 키노트 슬라이드. Human Ambition(Copilot), Intelligence(Your IQ, Microsoft IQ, GitHub, Foundry, Fabric, Azure), Trust(Agent 365, Foundry, Perception, Defender, Entra, Purview) 세 기둥](sessions/KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg)](sessions/KEY01-microsoft-ignite-opening-keynote.md)
+  <figcaption markdown="span">▶ KEY01 영상 — Building the frontier ecosystem · [오프닝 키노트 노트 읽기 →](sessions/KEY01-microsoft-ignite-opening-keynote.md)</figcaption>
+</figure>
+
 </div>
-<!-- /gen:stats -->
+
+</div>
 
 <div class="dg-section-heading" markdown="1">
 
-<p class="dg-eyebrow">RECENT NOTES</p>
+<p class="dg-eyebrow">IGNITE 2026 AT A GLANCE</p>
 
-## 최근 노트
-
-</div>
-
-<!-- gen:recent -->
-<div class="dg-note-grid" markdown="0">
-<a class="dg-note-card dg-note-card--done" href="sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/"><span class="dg-note-thumb"><img src="sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/msft-internal-adoption.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK417</code><span>Breakout</span><span>✅ 완료</span></span><strong>Scale operations, not toil, with your AI SRE teammate</strong><span class="dg-note-excerpt">장애 원인을 찾는 반복 조사는 Azure SRE Agent에 맡기고, 서비스에 영향을 줄 수 있는 조치는 운영자가 판단한다. 조사 기록을 남기면 InEight처럼 다음 조사에 쓸 지식으로 재사용할 수 있다.</span><span class="dg-note-topics">Cloud & AI</span></span></a>
-<a class="dg-note-card dg-note-card--done" href="sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/"><span class="dg-note-thumb"><img src="sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/toolbox-architecture.png" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>THR859</code><span>Theater</span><span>✅ 완료</span></span><strong>One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry</strong><span class="dg-note-excerpt">Foundry toolbox 는 MCP 서버 · OpenAPI · A2A 에이전트 · skill · 기본 제공 도구를 묶어 MCP endpoint 하나로 내주는 기능입니다. Ignite 에서는 그 안에 넣을 수 있는 도구가 늘었고, 공유한 도구를 운영하는 기능이 붙었습니다 — 도구가 많…</span><span class="dg-note-topics">Agent Platform</span></span></a>
-<a class="dg-note-card dg-note-card--done" href="sessions/KEY01-microsoft-ignite-opening-keynote/"><span class="dg-note-thumb"><img src="sessions/KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>KEY01</code><span>Keynote</span><span>✅ 완료</span></span><strong>Microsoft Ignite opening keynote</strong><span class="dg-note-excerpt">Ignite 2026 오프닝 키노트는 Human Ambition · Intelligence · Trust 세 가지 의제로 짜여 있었습니다. Satya Nadella 는 이를 AI 시대의 세 가지 &quot;architectural imperative&quot; 로, Judson Althoff 는 fron…</span><span class="dg-note-topics">Security · Frontier Transformation · Agent Platform</span></span></a>
-<a class="dg-note-card dg-note-card--done" href="sessions/BRK542-inside-azure-mark-russinovich/"><span class="dg-note-thumb"><img src="sessions/BRK542-inside-azure-mark-russinovich/outline.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK542</code><span>Breakout</span><span>✅ 완료</span></span><strong>Inside Azure with Mark Russinovich</strong><span class="dg-note-excerpt">세션 내용 중 세 가지를 꼽았습니다. ① 데이터를 CPU 를 거치지 않고 옮기는 경로 — VM · Blob Storage · GPU 사이 RDMA, GPU 노드끼리 모델 가중치를 나눠 쓰는 캐시(DACS). ② 에이전트 실행 환경 — 빠르게 뜨고, 스냅숏에서 이어 가고, 실행 중에 크기…</span><span class="dg-note-topics">Cloud & AI</span></span></a>
-<a class="dg-note-card dg-note-card--done" href="sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/"><span class="dg-note-thumb"><img src="sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/brk361-architecture.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK361</code><span>Breakout</span><span>✅ 완료</span></span><strong>Azure HorizonDB: Deep dive into architecture and internals</strong><span class="dg-note-excerpt">Azure HorizonDB 가 GA 됐습니다. 핵심은 compute 와 storage 의 완전한 분리입니다. 엔진은 그대로 PostgreSQL 이지만, 모든 compute 가 storage 하나를 공유해 노드를 늘려도 데이터를 복사하지 않고 storage 는 데이터만큼 자동으로 커집니…</span><span class="dg-note-topics">Data</span></span></a>
-<a class="dg-note-card dg-note-card--done" href="sessions/BRK278-inside-copilot-code-review-from-context-approval/"><span class="dg-note-thumb"><img src="sessions/BRK278-inside-copilot-code-review-from-context-approval/best-reviewer.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK278</code><span>Breakout</span><span>✅ 완료</span></span><strong>Inside Copilot code review: From context to approval</strong><span class="dg-note-excerpt">AI 가 코드를 쓰는 속도를 사람의 리뷰가 따라가지 못하면서 리뷰가 병목이 됐습니다. Copilot code review 는 diff 만 보던 리뷰어에서, 팀에서 가장 좋은 리뷰어가 아는 맥락(연결된 issue, 팀 규칙, 과거 리뷰, 다른 repo, repo 밖 시스템)을 읽는 에이전…</span><span class="dg-note-topics">Agent Platform</span></span></a>
-</div>
-<!-- /gen:recent -->
-
-<div class="dg-section-heading" markdown="1">
-
-<p class="dg-eyebrow">BROWSE BY TOPIC</p>
-
-## 토픽으로 둘러보기
-
-온라인으로 볼 수 있는 세션을 카탈로그 토픽별로 모았습니다. 카드를 누르면 그 토픽으로 걸러진 카탈로그가 열립니다.
+## Ignite 2026 한눈에 { #overview }
 
 </div>
 
-<!-- gen:topics -->
-<div class="dg-topic-grid" markdown="0">
-<a class="dg-topic-card" href="catalog/?topic=Cloud%20%26%20AI"><strong>Cloud &amp; AI</strong><span class="dg-topic-count">192<small> sessions</small></span><span class="dg-topic-meta">▶ 175 · 📝 노트 3</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Agent%20Platform"><strong>Agent Platform</strong><span class="dg-topic-count">136<small> sessions</small></span><span class="dg-topic-meta">▶ 118 · 📝 노트 5</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Security"><strong>Security</strong><span class="dg-topic-count">116<small> sessions</small></span><span class="dg-topic-meta">▶ 100 · 📝 노트 1</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Copilot"><strong>Copilot</strong><span class="dg-topic-count">92<small> sessions</small></span><span class="dg-topic-meta">▶ 81 · 📝 노트 1</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Agentic%20Business%20Applications"><strong>Agentic Business Applications</strong><span class="dg-topic-count">87<small> sessions</small></span><span class="dg-topic-meta">▶ 80 · 📝 노트 0</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Data"><strong>Data</strong><span class="dg-topic-count">75<small> sessions</small></span><span class="dg-topic-meta">▶ 67 · 📝 노트 1</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Frontier%20Transformation"><strong>Frontier Transformation</strong><span class="dg-topic-count">71<small> sessions</small></span><span class="dg-topic-meta">▶ 65 · 📝 노트 1</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Windows"><strong>Windows</strong><span class="dg-topic-count">56<small> sessions</small></span><span class="dg-topic-meta">▶ 47 · 📝 노트 0</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Microsoft%20IQ"><strong>Microsoft IQ</strong><span class="dg-topic-count">44<small> sessions</small></span><span class="dg-topic-meta">▶ 36 · 📝 노트 1</span></a>
-<a class="dg-topic-card" href="catalog/?topic=Other"><strong>Other</strong><span class="dg-topic-count">35<small> sessions</small></span><span class="dg-topic-meta">▶ 34 · 📝 노트 0</span></a>
-<a class="dg-topic-card" href="catalog/?topic=MAICPP"><strong>MAICPP</strong><span class="dg-topic-count">32<small> sessions</small></span><span class="dg-topic-meta">▶ 27 · 📝 노트 0</span></a>
+<div class="dg-overview" markdown="1">
+
+> "For us, that comes down to three things: Keeping human ambition at the center, ensuring your control of your organization’s intelligence and learning, and trust."
+>
+> — Satya Nadella, 오프닝 키노트 · [Ignite 2026: Building the frontier ecosystem](https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/) (Official Microsoft Blog, 2026-11-17)
+
 </div>
-<!-- /gen:topics -->
+
+<div class="dg-pillar dg-pillar--ambition" markdown="1">
+
+<div class="dg-pillar-head" markdown="1">
+
+<p class="dg-pillar-kicker">01 · HUMAN AMBITION</p>
+
+### 사람이 하려는 일을 키우는 AI
+
+AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 더 큰 일을 하도록 역할 · 조직 · 제품을 설계한다는 뜻입니다. Microsoft 는 이 자리에 Copilot 을 놓았습니다.
+
+</div>
+
+<div class="dg-pillar-story" markdown="1">
+
+<p class="dg-pillar-label">발표에서 나온 이야기</p>
+
+- **혼자 쓰던 Copilot 이 여럿이 쓰는 공간으로** Copilot Workspaces 는 사람과 그 사람의 에이전트, 그리고 다른 사람들이 같은 context 를 보며 한 목표를 향해 일하는 화면입니다. Chat · Cowork · Code · Autopilot 도 Copilot 한곳으로 모였습니다.
+- **지시하지 않아도 일을 이어 가는 Autopilot** 반복 작업을 맡아 두면 매번 프롬프트를 쓰지 않아도 프로젝트를 계속 진행하는 long-running agent 입니다.
+- **Copilot 안으로 들어온 Salesforce** Salesforce in Copilot plugin 이 38개가 넘는 pre-built sales skill 과 함께 Preview 로 나왔고, Dynamics 365 plugin 도 같이 발표됐습니다.
+
+</div>
+
+<div class="dg-pillar-foot" markdown="1">
+
+<!-- gen:pillar-ambition -->
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Copilot">Copilot<small>92</small></a><a href="catalog/?topic=Agentic%20Business%20Applications">Agentic Business Applications<small>87</small></a></p>
+<!-- /gen:pillar-ambition -->
+
+<p class="dg-pillar-read" markdown="1">발표 글 · [Copilot at Microsoft Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/) · [Salesforce in Copilot](https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/)</p>
+
+</div>
+
+</div>
+
+<div class="dg-pillar dg-pillar--intelligence" markdown="1">
+
+<div class="dg-pillar-head" markdown="1">
+
+<p class="dg-pillar-kicker">02 · INTELLIGENCE</p>
+
+### 조직이 스스로 쌓고 갖는 지능
+
+지능이 모델 몇 개에 모이지 않고, 기업마다 자기 학습과 암묵지를 쌓고 가져야 한다는 뜻입니다. Judson Althoff 는 "Not artificial, yours." 라고 줄였습니다. Microsoft IQ 는 조직의 지식을 모아 에이전트가 쓰게 하는 플랫폼으로, Foundry 는 운영 신호로 에이전트와 모델을 계속 고치는 도구로 나왔습니다.
+
+</div>
+
+<div class="dg-pillar-story" markdown="1">
+
+<p class="dg-pillar-label">세션에서 나온 이야기</p>
+
+- **대시보드는 초록색인데 답은 틀린 에이전트** 운영의 질문이 "Is it up?" 에서 "Is it right?" 으로 바뀌었습니다. TCS 는 Foundry 로 AKS 진단 에이전트의 토큰을 66% 줄였습니다. [노트 읽기 →](sessions/BRK251-agents-production-observe-evaluate-optimize-foundry.md)
+- **프롬프트를 고쳤더니 정확도는 오르고 비용은 약 4배** Alaska Airlines 는 길어진 instruction 을 모델 학습으로 옮겼습니다. 키노트 데모(synthetic 정비 기록 150건 평가, 호스팅을 뺀 예시 추론 비용)에서 정확도 97%, 비용 98% 절감이 나왔습니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#alaska-airlines-foundry-eval)
+- **도구 1,180개를 붙여도 늘지 않는 컨텍스트** Foundry toolbox 의 tool search 를 켜면 541k tokens 가 15k 로 줄어듭니다. [노트 읽기 →](sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft.md)
+- **diff 밖 파일을 평균 84개 읽는 리뷰어** Copilot code review 는 연결된 issue 와 팀 규칙까지 읽고, 허용한 범위에서는 PR 을 승인합니다. [노트 읽기 →](sessions/BRK278-inside-copilot-code-review-from-context-approval.md)
+
+</div>
+
+<div class="dg-pillar-foot" markdown="1">
+
+<!-- gen:pillar-intelligence -->
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Microsoft%20IQ">Microsoft IQ<small>44</small></a><a href="catalog/?topic=Agent%20Platform">Agent Platform<small>136</small></a></p>
+<!-- /gen:pillar-intelligence -->
+
+<p class="dg-pillar-read" markdown="1">발표 글 · [Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/) · [Microsoft Foundry](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609) · [Microsoft-Decision-1.1 GA](https://commandline.microsoft.com/microsoft-decision-model-ga/) · [신규 MAI 모델](https://microsoft.ai/news/microsoft-ignite-2026/)</p>
+
+</div>
+
+</div>
+
+<div class="dg-pillar dg-pillar--trust" markdown="1">
+
+<div class="dg-pillar-head" markdown="1">
+
+<p class="dg-pillar-kicker">03 · TRUST</p>
+
+### 지능의 공급과 통제 권한의 분리
+
+모델은 계속 강해지는데 그 내부는 아직 다 이해하지 못합니다. 그래서 지능을 공급하는 쪽과 그것을 통제하는 권한을 나누고, 에이전트가 하는 일을 밖에서 보고 막을 수 있어야 한다는 뜻입니다.
+
+</div>
+
+<div class="dg-pillar-story" markdown="1">
+
+<p class="dg-pillar-label">세션에서 나온 이야기</p>
+
+- **에이전트가 6만 개를 넘으면 생기는 일** AT&T 는 60,000개가 넘는 에이전트를 Agent 365 로 관리합니다. 데모에서 비용이 갑자기 오른 10건 중 3건은 사용량이 아니라 더 비싼 모델로 바뀐 것이 원인이었습니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#att-6-agent-365)
+- **자율 AI 공격 프레임워크로 Defender 환경을 공격해 보니** 한 보안 연구자의 ARTEX 테스트에서 탈취된 계정은 격리되고 디바이스는 고립됐습니다. 방어도 machine speed 여야 한다는 것이 Perception 의 출발점입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#artex-defender)
+- **지원 티켓에 숨은 지시 한 줄** 데모에서 prompt injection 에 속은 에이전트가 다른 고객의 정보까지 꺼냈고, Agent Grid 는 샌드박스 밖 네트워크 정책 규칙 하나로 그 호출을 막았습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md#agent-grid)
+
+</div>
+
+<div class="dg-pillar-foot" markdown="1">
+
+<!-- gen:pillar-trust -->
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Security">Security<small>116</small></a><a href="catalog/?topic=Windows">Windows<small>56</small></a></p>
+<!-- /gen:pillar-trust -->
+
+<p class="dg-pillar-read" markdown="1">발표 글 · [Microsoft Perception GA](https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/) · [Agent 365 Business Analytics](https://techcommunity.microsoft.com/blog/ai-finops-blog/introducing-microsoft-agent-365-business-analytics-turn-ai-investment-into-busin/4574149) · [Windows](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) · [AI Transparency Initiative](https://news.microsoft.com/source/2026/11/17/microsoft-and-organizations-across-industries-launch-ai-transparency-initiative-to-strengthen-enterprise-trust-in-ai-models-and-agents/)</p>
+
+</div>
+
+</div>
+
+<div class="dg-pillar dg-pillar--infra" markdown="1">
+
+<div class="dg-pillar-head" markdown="1">
+
+<p class="dg-pillar-kicker">기반 · INFRASTRUCTURE</p>
+
+### 에이전트 워크로드에 맞춰 다시 짜는 인프라
+
+인프라는 그 시대의 주된 워크로드를 따라 바뀌고, 지금은 대규모 학습과 에이전트 추론이 그 워크로드입니다.
+
+</div>
+
+<div class="dg-pillar-story" markdown="1">
+
+<p class="dg-pillar-label">세션에서 나온 이야기</p>
+
+- **repo 하나에 에이전트 약 5,000개** 에이전트 때문에 push · commit · PR 이 급격히 늘자 GitHub 은 Git 아키텍처부터 다시 짜고 있고, 테스트에서 초당 7,200 writes 를 유지했습니다. 현재 처리량의 180배입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#intelligence-3-github-is-the-home-for-agents-github-azure)
+- **샌드박스 10,000개를 한꺼번에 띄우면** 데모에서 P50 2초가 나왔고 Mark Russinovich 는 "not good enough" 라고 했습니다. 미리 계산해 둔 약 198,000 토큰의 컨텍스트를 RDMA 로 가져와 첫 토큰까지 약 4초에 끊는 데모도 같은 세션에 있습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md)
+- **PostgreSQL 은 그대로, 구조는 클라우드에 맞게** Azure HorizonDB 는 같은 wire protocol · 확장을 쓰는 PostgreSQL 을 그대로 두고, compute 와 storage 를 완전히 나눈 구조로 다시 설계했습니다. 노드를 늘려도 데이터를 복사하지 않고, storage 는 데이터만큼 자동으로 커집니다. [노트 읽기 →](sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md#architecture)
+
+</div>
+
+<div class="dg-pillar-foot" markdown="1">
+
+<!-- gen:pillar-infra -->
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Cloud%20%26%20AI">Cloud &amp; AI<small>192</small></a><a href="catalog/?topic=Data">Data<small>75</small></a></p>
+<!-- /gen:pillar-infra -->
+
+<p class="dg-pillar-read" markdown="1">발표 글 · [Cobalt 200 VMs GA](https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/) · [Azure HorizonDB GA](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) · [Azure Catalyst GA](https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988) · [AKS](https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912)</p>
+
+</div>
+
+</div>
+
+<div class="dg-source" markdown="1">
+
+세션에서 나온 이야기는 연결된 세션 노트가 출처입니다. 발표 내용과 상태 — Microsoft Source · [Microsoft Ignite 2026: Empowering human ambition, intelligence and trust](https://news.microsoft.com/source/2026/11/17/microsoft-ignite-2026-empowering-human-ambition-intelligence-and-trust/) · Official Microsoft Blog · [Ignite 2026: Building the frontier ecosystem](https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/) · [Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) (2026-11-17)
+
+더 보기 — [Book of News 한국어](https://news.microsoft.com/events/ko/ignite/2026/book-of-news/) · [Ignite 2026 뉴스 허브](https://news.microsoft.com/events/ignite/2026/) · [키노트 on-demand 영상](https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589)
+
+</div>
+
+<div class="dg-cta" markdown="1">
+
+<p class="dg-eyebrow">FROM ANNOUNCEMENTS TO SESSIONS</p>
+
+## 세션 노트로 이어 읽기 { #notes }
+
+세션 노트는 Ignite 2026 세션을 정리한 글입니다. 발표된 기능이 어떻게 동작하고 어떤 조건이 붙는지를 세션 영상 · 트랜스크립트 · 슬라이드로 확인해 적었고, 계속 추가하고 있습니다.
+
+<div class="dg-actions" markdown="1">
+
+[세션 노트 읽기](sessions/index.md){ .dg-button .dg-button--primary }
+[카탈로그에서 세션 찾기](catalog/index.md){ .dg-button .dg-button--secondary }
+[노트 기여하기](contributing.md){ .dg-button .dg-button--text }
+
+</div>
+
+</div>
 
 </div>

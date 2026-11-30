@@ -1,4 +1,128 @@
 {
+ "BRK243": {
+  "d": 45,
+  "ds": "Foundry에서 Responses API 기반 Prompt agent, Copilot harness, Hosted agent 중 무엇을 고를지 실행 순서와 하네스의 관리 책임을 기준으로 비교합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/8ed62341-3a6a-4d9d-af8d-ffecad34b07f",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Glenn Condron",
+   "Amanda Foster",
+   "Lakshmi Ramakrishnan",
+   "Jeffrey Quesnelle"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK243",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/8ed62341-3a6a-4d9d-af8d-ffecad34b07f",
+  "y": "Breakout"
+ },
+ "BRK244": {
+  "d": 45,
+  "ds": "Foundry 음성 에이전트의 채널 배포와 핸드오프를 비교하고, 상담 사례에서 음성 지연을 추적하고 통화 품질을 점검하는 방법을 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/de4b1df6-9202-40d0-bbcd-b669ada274db",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Yiwen Rong",
+   "Archer Zhao",
+   "Marvin Hsu",
+   "Matt Landis"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK244",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/de4b1df6-9202-40d0-bbcd-b669ada274db",
+  "y": "Breakout"
+ },
+ "BRK245": {
+  "d": 45,
+  "ds": "복합 문서를 파싱·분류·추출하고, 필드별 신뢰도와 원문 위치를 활용해 자동 처리와 사람 검토를 나누는 방법을 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/c2f9cb06-24b9-42ad-988f-4214759a1c28",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Chu Lahlou",
+   "Krishna Doss Mohan",
+   "Aman Dhesi"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK245",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/c2f9cb06-24b9-42ad-988f-4214759a1c28",
+  "y": "Breakout"
+ },
+ "BRK247": {
+  "d": 45,
+  "ds": "같은 품질 기준을 유지하면서 업무 건당 비용을 낮추는 모델 선택, 프롬프트 캐시, 처리 옵션, 예약 용량과 예산 제어를 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/67297ad2-a05f-44b5-96dd-3c742107e1e0",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Chris Hoder",
+   "Kosti Vasilakakis",
+   "SukYeon Jung",
+   "Alex Tyrrell"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK247",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/67297ad2-a05f-44b5-96dd-3c742107e1e0",
+  "y": "Breakout"
+ },
+ "BRK249": {
+  "d": 45,
+  "ds": "Microsoft Foundry에서 운영 트레이스와 전문가 피드백을 평가 기준으로 바꾸고, 수정안을 비교해 다음 버전을 결정하는 과정을 데모와 PMO 사례로 살펴봅니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Avinav Jami",
+   "Charles Kim",
+   "Takashi Okamoto",
+   "Yuji Shono"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK249",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/25394d02-90b5-4b9c-a642-2ee6e7b042a6",
+  "y": "Breakout"
+ },
  "BRK251": {
   "d": 45,
   "ds": "운영 중인 에이전트를 '돌아가는가' 에서 '맞게 하는가' 로 — Foundry Insights GA, 평가 데이터셋·Agent Optimizer·Fleet 비용 Preview, TCS 토큰 66% 절감 사례.",
@@ -21,6 +145,30 @@
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK251",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/d0c333e4-ff00-44c0-b014-18b69ba12acf",
+  "y": "Breakout"
+ },
+ "BRK253": {
+  "d": 45,
+  "ds": "두 은행 에이전트의 시연으로 Foundry의 구독 운영, AI Gateway의 트래픽·비용 제어, Agent 365의 테넌트 정책이 어떻게 이어지는지 살펴봅니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/a37af8ed-5abf-410c-a590-33b43d1ed912",
+  "l": 300,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Mayunk Jain",
+   "Rong Lu",
+   "Mehrnoosh Sameki"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK253",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/a37af8ed-5abf-410c-a590-33b43d1ed912",
   "y": "Breakout"
  },
  "BRK256": {
@@ -71,6 +219,52 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff",
   "y": "Breakout"
  },
+ "BRK290": {
+  "d": 45,
+  "ds": "GitHub Enterprise 관리자가 Copilot · 에이전트를 어디서 무엇으로 관리하는지와, 그 범위 안에서 개발자가 쓰는 Copilot Fusion · 팀 plugin · sandbox · policy diagnostics.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/59c48509-8738-4035-bee9-d8651bb5cb4e",
+  "l": 300,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Greg Padak",
+   "Amrita Yellepeddy"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK290",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/59c48509-8738-4035-bee9-d8651bb5cb4e",
+  "y": "Breakout"
+ },
+ "BRK310": {
+  "d": 45,
+  "ds": "출장 예약 데모로 검색 품질과 근거 사용을 구분하고, 골든 데이터셋과 운영 트레이스로 Microsoft IQ 에이전트를 평가하는 방법을 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/5206a819-5758-4701-ab12-d0f0ef80068f",
+  "l": 200,
+  "p": [
+   "Microsoft IQ"
+  ],
+  "pr": "done",
+  "s": [
+   "Divya Chirasani",
+   "Ahmad Qardahji"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK310",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/5206a819-5758-4701-ab12-d0f0ef80068f",
+  "y": "Breakout"
+ },
  "BRK361": {
   "d": 45,
   "ds": "Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로.",
@@ -92,6 +286,29 @@
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK361",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c",
+  "y": "Breakout"
+ },
+ "BRK416": {
+  "d": 45,
+  "ds": "Azure Monitor로 에이전트의 도구 호출 지연을 앱과 인프라에서 진단하고, 건강 모델과 Fabric으로 서비스 상태와 고객 영향을 판단하는 흐름을 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/2d28c6b3-346b-491e-84fb-526dd3fa4fe2",
+  "l": 200,
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "done",
+  "s": [
+   "Rahul Bagaria",
+   "Evgeny Ternovsky"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK416",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/2d28c6b3-346b-491e-84fb-526dd3fa4fe2",
   "y": "Breakout"
  },
  "BRK417": {
