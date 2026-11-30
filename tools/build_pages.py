@@ -339,7 +339,8 @@ def fence_step(line: str, fence: str) -> str:
         return fence
     mark = m.group(1)
     if not fence:
-        return mark
+        # a backtick run with more backticks on the line is an inline code span, not a fence
+        return "" if mark[0] == "`" and "`" in line.strip()[len(mark):] else mark
     closes = mark[0] == fence[0] and len(mark) >= len(fence) and not line.strip()[len(mark):].strip()
     return "" if closes else fence
 

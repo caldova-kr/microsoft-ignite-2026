@@ -205,6 +205,8 @@ def main() -> None:
         slide = frame.crop((bx, by, bx + bw, by + bh))
         if args.crop:
             cw, ch, cx, cy = (int(v) for v in args.crop.split(":"))
+            if cw <= 0 or ch <= 0 or cx < 0 or cy < 0 or cx + cw > bw or cy + ch > bh:
+                raise SystemExit(f"--crop {args.crop} must fit inside the slide area {bw}x{bh}")
             slide = slide.crop((cx, cy, cx + cw, cy + ch))
         slide.save(out, quality=90, optimize=True)
         print(f"slide area {bw}:{bh}:{bx}:{by} (source pixels)" + (f", then --crop {args.crop} inside it" if args.crop else ""))
