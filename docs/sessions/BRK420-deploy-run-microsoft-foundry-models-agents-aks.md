@@ -91,10 +91,10 @@ Kubernetes 는 이식성 · 확장성 · GPU 인식 스케줄링 덕분에 AI �
 </figure>
 
 !!! supplement "세션 외 보충 · Microsoft Learn · Ignite 2026 공식 블로그 (확인 2026-11-30)"
-    - **BYO-AKS hosted agents 프리뷰 일정 및 책임 분담**: [Apps on Azure 블로그](https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912)(2026-11-17)와 [Microsoft Foundry 블로그](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/)(2026-11-18)에 따르면, 현재 Limited Preview 등록(`aka.ms/byoaks-foundry-registration`)이 열려 있으며 **12월 초 Public Preview** 가 목표입니다. Foundry 가 에이전트 수명주기와 통합 컴포넌트를 맡고, 고객이 AKS 클러스터 · 노드 풀 · 네트워크 · 컨테이너 레지스트리 · 스토리지를 운영합니다.
+    - **BYO-AKS hosted agents 프리뷰 일정 및 책임 분담**: [Apps on Azure 블로그](https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912)(2026-11-17)와 [Microsoft Foundry 블로그](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/)(2026-11-18)에 따르면, 현재 Limited Preview 등록([aka.ms/byoaks-foundry-registration](https://aka.ms/byoaks-foundry-registration))이 열려 있으며 **12월 초 Public Preview** 가 목표입니다. Foundry 가 에이전트 수명주기와 통합 컴포넌트를 맡고, 고객이 AKS 클러스터 · 노드 풀 · 네트워크 · 컨테이너 레지스트리 · 스토리지를 운영합니다.
     - **AI Manager 리소스 모델 · RBAC**: [AI Manager concepts (preview)](https://learn.microsoft.com/en-us/azure/aks/ai-manager/concepts)(Learn, 2026-11-18 갱신) 기준 네임스페이스별 OpenAI 호환 엔드포인트를 제공하며, 플랫폼 관리자(`Azure AIManager Contributor`) · 모델 운영자 · 앱 개발자(`Azure AIManager Inference User`)로 역할을 나눕니다. `deletePolicy`(`Delete`/`Keep`)로 AI Manager 삭제 시 하위 AKS 클러스터 유지 여부를 고를 수 있습니다.
     - **Flex nodes 지원 아키텍처 · 인증**: [What are flex nodes for AKS? (preview)](https://learn.microsoft.com/en-us/azure/aks/flex-nodes-for-aks-overview)(Learn) 기준 오픈소스 `AKSFlexNode` 에이전트가 `amd64` · `arm64` 호스트를 지원하며, Azure Arc 관리 ID · Azure VM 관리 ID · 서비스 주체 중 호스트 환경에 맞는 인증을 선택합니다.
-    - **Agent Grid 현재 상태 · 보안 기능**: [What is Azure Agent Grid? (limited preview)](https://learn.microsoft.com/en-us/azure/agent-grid/overview)(Learn, 2026-11-18 갱신) · [Introducing Agent Grid](https://techcommunity.microsoft.com/blog/AzureNetworkingBlog/introducing-agent-grid/4573407)(2026-11-17) 기준 ACI AI 샌드박스와 AKS 대상으로 **Limited Preview**(`aka.ms/AG_RequestAccess`) 진행 중이며, SPIFFE X.509 워크로드 신원(SVID) · mTLS, FQDN/URL/MCP 정책, TLS 검사, 자체 Azure AI Content Safety 연동 Prompt Shields 를 제공합니다.
+    - **Agent Grid 현재 상태 · 보안 기능**: [What is Azure Agent Grid? (limited preview)](https://learn.microsoft.com/en-us/azure/agent-grid/overview)(Learn, 2026-11-18 갱신) · [Introducing Agent Grid](https://techcommunity.microsoft.com/blog/AzureNetworkingBlog/introducing-agent-grid/4573407)(2026-11-17) 기준 ACI AI 샌드박스와 AKS 대상으로 **Limited Preview**([aka.ms/AG_RequestAccess](https://aka.ms/AG_RequestAccess)) 진행 중이며, SPIFFE X.509 워크로드 신원(SVID) · mTLS, FQDN/URL/MCP 정책, TLS 검사, 자체 Azure AI Content Safety 연동 Prompt Shields 를 제공합니다.
     - **함께 공개된 AKS 에이전트 확장**: Apps on Azure 블로그에서 [Agent Sandbox extension for AKS](https://learn.microsoft.com/en-us/azure/aks/agent-sandbox-cluster-extension)(Preview — 오픈소스 Kubernetes Agent Sandbox 기반 Kata microVM 또는 서버리스 ACI 런타임)와 [Pod Snapshot cluster extension](https://learn.microsoft.com/en-us/azure/aks/pod-snapshot-cluster-extension)(Preview — Azure Blob Storage 기반 Pod 메모리 · 프로세스 스냅숏 복원)도 함께 발표됐습니다.
 
 ## Architecture
@@ -154,9 +154,9 @@ Caldova 데모에서 실무에 그대로 가져갈 만한 패턴은 네 가지�
 
 ## Resources
 
-- 🎥 Session: https://ignite.microsoft.com/en-US/sessions/BRK420
-- ▶️ Video: https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916
-- 🖼️ Slides: https://medius.microsoft.com/video/asset/PPT/43846ccd-0d47-48cd-a0b0-b02bb589c916
+- 🎥 [공식 세션 페이지 (BRK420)](https://ignite.microsoft.com/en-US/sessions/BRK420)
+- ▶️ [온디맨드 영상 및 영어 자막](https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916)
+- 🖼️ [공식 발표 자료 (PowerPoint)](https://medius.microsoft.com/video/asset/PPT/43846ccd-0d47-48cd-a0b0-b02bb589c916)
 
 **슬라이드 공식 리소스**
 
