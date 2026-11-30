@@ -25,7 +25,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
-    CATALOG_DIR, DOCS_DIR, NOTES_DIR, ROOT, load_catalog, load_triage, note_code, note_files, parse_note,
+    CATALOG_DIR, DOCS_DIR, NOTES_DIR, ROOT, fence_step, load_catalog, load_triage, note_code, note_files, parse_note,
 )
 
 TYPE_ORDER = ["Keynote", "Breakout", "Theater", "Lightning Talk", "Table Talk", "Lab", "Digital Lab",
@@ -327,7 +327,33 @@ def tldr(body: str) -> str:
     return note_preview(body, limit=10**6)[1]
 
 
-_ADMONITION = re.compile(r'^(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
+_ADMONITION = re.compile(r'^( *)(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
+_TAB = re.compile(r'^( *)===\+?\s+"([^"]*)"\s*$')
+
+
+def unwrap_containers(body: str) -> str:
+    """Content tabs and admonitions → a bold title followed by their body, dedented.
+
+    Containers are tracked as one stack, so a marker counts only at its container's body indent (+3); deeper indented
+    code and fenced code keep their markers and relative indent as content.
+    """
+    out, stack, fence = [], [], ""  # body indents of the open containers, innermost last
+    for line in body.splitlines():
+        while stack and line.strip() and not line.startswith(stack[-1]):
+            stack.pop()
+        base = len(stack[-1]) if stack else 0
+        was, fence = fence, fence_step(line, fence, base)
+        indent = len(line) - len(line.lstrip(" "))
+        m = None
+        if not was and not fence and line.strip() and indent - base <= 3:
+            m = _TAB.match(line) or _ADMONITION.match(line)
+        if m:
+            title = m.group(2) if m.re is _TAB else (m.group(3) or m.group(2))
+            out.append(f"**{title}**")
+            stack.append(" " * (indent + 4))
+            continue
+        out.append(line[base:] if line.startswith(" " * base) else line.strip())
+    return "\n".join(out)
 
 
 _MD_LINK = re.compile(r"\]\(([^)\s]+)\)")  # links and images
@@ -367,20 +393,7 @@ def llm_text(body: str) -> str:
         return f"(이미지: {' — '.join(bits)})" if bits else ""
 
     body = re.sub(r"<figure.*?</figure>", figure, body, flags=re.S)
-    body = re.sub(r"\{\s*[.#:][^}\n]*\}", "", body)
-    out, in_block = [], False
-    for line in body.splitlines():
-        m = _ADMONITION.match(line)
-        if m:
-            out.append(f"**{m.group(2) or m.group(1)}**")
-            in_block = True
-            continue
-        if in_block and (line.startswith("    ") or not line.strip()):
-            out.append(line[4:] if line.startswith("    ") else line)
-            continue
-        in_block = False
-        out.append(line)
-    text = "\n".join(out)
+    text = unwrap_containers(re.sub(r"\{\s*[.#:][^}\n]*\}", "", body))
     start = text.find("\n## ")
     text = text[start + 1:] if start >= 0 else text
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"

@@ -905,6 +905,16 @@ body {
   background: var(--dg-surface);
 }
 
+/* SVG has no intrinsic size here (viewBox only); Material shrink-wraps figures, so widen both */
+.md-typeset figure:has(> img[src$=".svg"]) {
+  width: 100%;
+}
+
+.md-typeset figure img[src$=".svg"] {
+  width: 100%;
+  height: auto;
+}
+
 .md-typeset figure > br {
   display: none;
 }

@@ -110,6 +110,14 @@ def test_other_event_only_allowed_inside_supplement(tmp_path):
     errors, _ = check_note(note(tmp_path, extra_body=inside), CATALOG)
     assert errors == []
 
+    nested = '\n=== "관리자"\n\n    !!! note "맥락"\n        !!! supplement "세션 외 보충 · Learn"\n            Build 2026 에서 처음 공개.\n\n'
+    errors, _ = check_note(note(tmp_path, extra_body=nested), CATALOG)
+    assert errors == []
+
+    example = '\n```markdown\n!!! supplement "세션 외 보충 · 예시"\n    Build 2026\n```\n'
+    errors, _ = check_note(note(tmp_path, extra_body=example), CATALOG)
+    assert len(errors) == 1 and "other-event reference" in errors[0]
+
 
 def test_why_it_matters_optional_only_for_keynotes(tmp_path):
     p = note(tmp_path)

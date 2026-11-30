@@ -145,6 +145,29 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff",
   "y": "Breakout"
  },
+ "BRK290": {
+  "d": 45,
+  "ds": "GitHub Enterprise 관리자가 Copilot · 에이전트를 어디서 무엇으로 관리하는지와, 그 범위 안에서 개발자가 쓰는 Copilot Fusion · 팀 plugin · sandbox · policy diagnostics.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/59c48509-8738-4035-bee9-d8651bb5cb4e",
+  "l": 300,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Greg Padak",
+   "Amrita Yellepeddy"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK290",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/59c48509-8738-4035-bee9-d8651bb5cb4e",
+  "y": "Breakout"
+ },
  "BRK361": {
   "d": 45,
   "ds": "Azure HorizonDB GA — compute · storage 를 나눈 아키텍처, Flexible Server 와의 차이 · 비용, PostgreSQL 안의 AI 기능, Fabric HorizonDB(Preview)까지 HorizonDB 세션 5개를 한 노트로.",

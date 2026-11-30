@@ -78,7 +78,7 @@ description: Ignite 2026 Session Notes 를 만드는 기술 — GitHub Pages · 
 - **hooks · 서드파티 플러그인 · 테마 override 를 쓰지 않습니다.** 나중에 [Zensical](https://zensical.org/)(Material for MkDocs 팀의 차세대 생성기)로 옮길 수 있게 하기 위해서입니다.
 - **생성물은 손으로 고치지 않습니다.** 카탈로그 표 · 인덱스 · nav · `llms.txt` 는 `tools/build_pages.py` 가 만들고, CI 가 `--check` 로 어긋남을 막습니다.
 - **빌드 단계를 늘리지 않습니다.** 번들러 · npm 빌드가 없어 배포물은 MkDocs 결과 그대로입니다.
-- **디자인은 색과 글꼴만 가져옵니다.** Ignite 2026 Breakout Design Guide 의 Magenta-Blue-Green 테마를 따르고, 브랜드 아트는 쓰지 않습니다.
+- **디자인은 담백한 문서 스타일입니다.** 중립 회색과 차분한 링크색 하나만 쓰고, 구조는 글자 크기 · 여백 · 가는 선으로 나눕니다(글 중심 기술 블로그의 구성을 참고, 색은 따라 하지 않음). 브랜드 아트는 쓰지 않습니다.
 
 ## 로컬 개발
 

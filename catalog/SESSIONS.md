@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 10 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 923
+진행: ✅ 완료 11 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 922
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -137,7 +137,7 @@
 | · | [BRK287](https://ignite.microsoft.com/en-US/sessions/BRK287) | Trusted code at scale, from legacy to AI | Agent Platform | 200 | Security, Governance, GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/23d5af02-b07a-47b0-80d4-f38879618cb5) [🖼](https://medius.microsoft.com/video/asset/PPT/23d5af02-b07a-47b0-80d4-f38879618cb5) 📝 |
 | · | [BRK288](https://ignite.microsoft.com/en-US/sessions/BRK288) | Visual Studio governance for the agentic era | Agent Platform | 300 | GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/f0b6112c-05da-4881-8d62-b51f091f39c1) [🖼](https://medius.microsoft.com/video/asset/PPT/f0b6112c-05da-4881-8d62-b51f091f39c1) 📝 |
 | · | [BRK289](https://ignite.microsoft.com/en-US/sessions/BRK289) | GitHub, the agent native engineering system | Agent Platform | 300 | GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/3df62977-f254-4566-9be5-5acb8c7314e1) 📝 |
-| · | [BRK290](https://ignite.microsoft.com/en-US/sessions/BRK290) | Humans, agents, and a game plan: AI governance with GitHub Enterprise | Agent Platform | 300 | GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/59c48509-8738-4035-bee9-d8651bb5cb4e) [🖼](https://medius.microsoft.com/video/asset/PPT/59c48509-8738-4035-bee9-d8651bb5cb4e) 📝 |
+| ✅ | [BRK290](https://ignite.microsoft.com/en-US/sessions/BRK290) | [Humans, agents, and a game plan: AI governance with GitHub Enterprise](../docs/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise.md) | Agent Platform | 300 | GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/59c48509-8738-4035-bee9-d8651bb5cb4e) [🖼](https://medius.microsoft.com/video/asset/PPT/59c48509-8738-4035-bee9-d8651bb5cb4e) 📝 |
 | · | [BRK291](https://ignite.microsoft.com/en-US/sessions/BRK291) | GitHub Intelligence: The intelligence layer for the self-improving SDLC | Agent Platform | 300 | GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/d2608b1b-c365-434f-9992-e2dbd3314acb) 📝 |
 | · | [BRK292](https://ignite.microsoft.com/en-US/sessions/BRK292) | Getting the most out of GitHub Copilot and Azure DevOps | Agent Platform | 300 | GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/91992e2e-a746-4cd1-865e-5563ca26fc64) [🖼](https://medius.microsoft.com/video/asset/PPT/91992e2e-a746-4cd1-865e-5563ca26fc64) 📝 |
 | · | [BRK293](https://ignite.microsoft.com/en-US/sessions/BRK293) | Build your IQ using your unique enterprise context with Microsoft IQ | Microsoft IQ | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/fac4aaae-82b8-46fb-9ca6-82fab0420a59) 📝 |

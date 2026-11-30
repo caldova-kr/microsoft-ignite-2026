@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="brk290-model-title brk290-model-desc" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Segoe UI',sans-serif">
+  <title id="brk290-model-title">관리자와 개발자가 모델을 정하는 곳</title>
+  <desc id="brk290-model-desc">관리자 영역의 모델 정책 · 엔터프라이즈 팀 · Fusion 후보가 쓸 수 있는 모델과 Fusion 의 범위를 정하고, 겹치는 영역의 쓸 수 있는 모델과 새 세션 기본 모델을 거쳐, 개발자 영역에서 model picker 로 모델이나 Copilot Fusion 을 고르는 관계.</desc>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#566578"/></marker>
+    <marker id="ab" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1759c0"/></marker>
+    <linearGradient id="shared-stroke" x1="0" x2="1" y1="0" y2="0"><stop offset="0.5" stop-color="#566578"/><stop offset="0.5" stop-color="#1759c0"/></linearGradient>
+    <linearGradient id="shared-fill" x1="0" x2="1" y1="0" y2="0"><stop offset="0.5" stop-color="#e9edf2"/><stop offset="0.5" stop-color="#dfeafb"/></linearGradient>
+  </defs>
+  <rect width="900" height="500" fill="#ffffff"/>
+
+  <!-- zones -->
+  <rect x="8" y="12" width="516" height="392" rx="8" fill="#eef2f7" stroke="#c9d3df"/>
+  <rect x="316" y="12" width="576" height="392" rx="8" fill="#1759c0" fill-opacity="0.07" stroke="#1759c0" stroke-opacity="0.5"/>
+  <text x="24" y="40" font-size="14" font-weight="700" fill="#566578">관리자</text>
+  <text x="80" y="40" font-size="12" fill="#566578">AI Controls · 설정 저장소</text>
+  <text x="876" y="40" font-size="12" fill="#566578" text-anchor="end">VS Code · Copilot CLI · Copilot app</text>
+  <text x="664" y="40" font-size="14" font-weight="700" fill="#1759c0" text-anchor="end">개발자</text>
+
+  <!-- connectors (drawn before boxes) -->
+  <path d="M272 100 H284 Q292 100 292 108 V132 Q292 140 300 140 H328" fill="none" stroke="#566578" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M272 220 H284 Q292 220 292 212 V188 Q292 180 300 180 H328" fill="none" stroke="#566578" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="152" y1="136" x2="152" y2="180" stroke="#566578" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#a)"/>
+  <rect x="160" y="150" width="60" height="16" fill="#eef2f7"/>
+  <text x="164" y="162" font-size="12" fill="#566578">Delegate</text>
+  <path d="M272 352 H552" fill="none" stroke="#566578" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="420" y="342" font-size="11" fill="#566578" text-anchor="middle">Fusion 이 고를 후보</text>
+  <path d="M508 140 H552" fill="none" stroke="#1759c0" stroke-width="1.4" marker-end="url(#ab)"/>
+  <path d="M508 282 H524 Q532 282 532 274 V168 Q532 160 540 160 H552" fill="none" stroke="#566578" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#a)"/>
+  <path d="M710 176 V284" fill="none" stroke="#1759c0" stroke-width="1.4" marker-end="url(#ab)"/>
+  <text x="720" y="234" font-size="12" fill="#1759c0">Fusion 을 고르면</text>
+
+  <!-- admin nodes -->
+  <rect x="32" y="64" width="240" height="72" rx="6" fill="#e9edf2" stroke="#566578" stroke-width="1.4"/>
+  <text x="48" y="88" font-size="15" font-weight="700" fill="#182230">모델 정책</text>
+  <text x="48" y="108" font-size="12" fill="#566578">Configure models</text>
+  <text x="48" y="125" font-size="12" fill="#566578">엔터프라이즈 전체 Enabled · Disabled</text>
+
+  <rect x="32" y="184" width="240" height="72" rx="6" fill="#e9edf2" stroke="#566578" stroke-width="1.4"/>
+  <text x="48" y="208" font-size="15" font-weight="700" fill="#182230">엔터프라이즈 팀</text>
+  <rect x="196" y="195" width="62" height="18" rx="3" fill="#eef2f7" stroke="#c9d3df"/>
+  <text x="227" y="208" font-size="11" fill="#566578" text-anchor="middle">Preview</text>
+  <text x="48" y="228" font-size="12" fill="#566578">Enterprise teams → Models 탭</text>
+  <text x="48" y="245" font-size="12" fill="#566578">Optional 모델을 팀에 켜기</text>
+
+  <rect x="32" y="304" width="240" height="72" rx="6" fill="#e9edf2" stroke="#566578" stroke-width="1.4"/>
+  <text x="48" y="328" font-size="15" font-weight="700" fill="#182230">Fusion 후보</text>
+  <text x="48" y="348" font-size="12" fill="#566578">Configure Copilot Fusion models</text>
+  <text x="48" y="365" font-size="12" fill="#566578">Fusion 이 고를 모델에서 빼기</text>
+
+  <!-- overlap nodes -->
+  <rect x="332" y="104" width="176" height="112" rx="6" fill="url(#shared-fill)" stroke="url(#shared-stroke)" stroke-width="2"/>
+  <text x="420" y="144" font-size="15" font-weight="700" fill="#182230" text-anchor="middle">쓸 수 있는 모델</text>
+  <text x="420" y="168" font-size="12" fill="#566578" text-anchor="middle">엔터프라이즈 공통 모델</text>
+  <text x="420" y="186" font-size="12" fill="#566578" text-anchor="middle">+ 속한 팀들이 연 모델</text>
+
+  <rect x="332" y="248" width="176" height="68" rx="6" fill="url(#shared-fill)" stroke="url(#shared-stroke)" stroke-width="2"/>
+  <text x="420" y="272" font-size="14" font-weight="700" fill="#182230" text-anchor="middle">새 세션 기본 모델</text>
+  <text x="420" y="291" font-size="12" fill="#566578" text-anchor="middle">Managed settings 로 지정</text>
+  <text x="420" y="307" font-size="12" fill="#566578" text-anchor="middle">세션 안에서는 바꿀 수 있음</text>
+
+  <!-- developer nodes -->
+  <rect x="556" y="104" width="300" height="72" rx="6" fill="#dfeafb" stroke="#1759c0" stroke-width="1.4"/>
+  <text x="572" y="132" font-size="15" font-weight="700" fill="#182230">Model picker</text>
+  <text x="572" y="155" font-size="12" fill="#566578">모델을 직접 고르거나 Copilot Fusion 을 고름</text>
+
+  <rect x="556" y="288" width="300" height="72" rx="6" fill="#dfeafb" stroke="#1759c0" stroke-width="1.4"/>
+  <text x="572" y="316" font-size="15" font-weight="700" fill="#182230">Copilot Fusion</text>
+  <text x="572" y="339" font-size="12" fill="#566578">할 일만 입력하면 작업에 맞는 모델을 골라 조합</text>
+
+  <!-- legend -->
+  <line x1="16" y1="424" x2="884" y2="424" stroke="#c9d3df"/>
+  <rect x="16" y="440" width="28" height="16" rx="3" fill="#e9edf2" stroke="#566578" stroke-width="1.4"/>
+  <text x="52" y="453" font-size="12" fill="#566578">관리자가 정함</text>
+  <rect x="172" y="440" width="28" height="16" rx="3" fill="url(#shared-fill)" stroke="url(#shared-stroke)" stroke-width="2"/>
+  <text x="208" y="453" font-size="12" fill="#566578">관리자가 정하고 개발자가 그 안에서 씀</text>
+  <rect x="468" y="440" width="28" height="16" rx="3" fill="#dfeafb" stroke="#1759c0" stroke-width="1.4"/>
+  <text x="504" y="453" font-size="12" fill="#566578">개발자가 씀</text>
+  <line x1="16" y1="480" x2="44" y2="480" stroke="#566578" stroke-width="1.4"/>
+  <text x="52" y="484" font-size="12" fill="#566578">범위를 정함</text>
+  <line x1="172" y1="480" x2="200" y2="480" stroke="#1759c0" stroke-width="1.4"/>
+  <text x="208" y="484" font-size="12" fill="#566578">개발자가 고름</text>
+  <line x1="320" y1="480" x2="348" y2="480" stroke="#566578" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="356" y="484" font-size="12" fill="#566578">위임 · 기본값 (데모의 기본값은 Fusion High)</text>
+</svg>

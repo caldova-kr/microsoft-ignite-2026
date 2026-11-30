@@ -108,6 +108,7 @@ nav:
           - "BRK253 — Operate AI at enterprise scale with Microsoft Foundry": sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry.md
           - "BRK256 — Video AI at scale with Microsoft Foundry and fal": sessions/BRK256-video-ai-scale-microsoft-foundry-fal.md
           - "BRK278 — Inside Copilot code review: From context to approval": sessions/BRK278-inside-copilot-code-review-from-context-approval.md
+          - "BRK290 — Humans, agents, and a game plan: AI governance with GitHub Enterprise": sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise.md
           - "THR859 — One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry": sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft.md
       - "Cloud & AI":
           - "BRK542 — Inside Azure with Mark Russinovich": sessions/BRK542-inside-azure-mark-russinovich.md
