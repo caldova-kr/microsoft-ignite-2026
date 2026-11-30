@@ -548,7 +548,7 @@
     }, function () { page.request = null; });
   }
 
-  function offerDraft(page, candidate, status) {
+  function askGuideQuestion(page, candidate, status) {
     if (busy || !isCurrentGuidePage(page)) return;
     if (input.value && input.value !== candidate.question) {
       status.textContent = "작성 중인 질문을 먼저 보내거나 지워 주세요.";
@@ -558,7 +558,7 @@
     input.value = candidate.question;
     guideDraft = { page: page, text: candidate.question, anchor: candidate.id };
     status.textContent = token() ? "" : "로그인하면 이 질문을 보낼 수 있어요.";
-    if (token()) input.focus({ preventScroll: true });
+    if (token() && profile) submit();
   }
 
   function renderGuide() {
@@ -573,39 +573,54 @@
     var row = el("div", { class: "icn-chat__chips" });
     var starter = el("div", { class: "icn-chat-guide__starter" });
 
-    function select(target) {
-      page.target = target;
-      Array.prototype.forEach.call(row.children, function (link) {
-        if (link.dataset.target === target) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
+    function select(topic, target) {
+      page.topic = topic.id;
+      page.target = target || "";
+      Array.prototype.forEach.call(row.children, function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.topic === topic.id));
       });
       starter.textContent = "";
+      if (topic.items.length > 1) starter.appendChild(el("div", { class: "icn-chat__chips" }, topic.items.map(function (id) {
+        var item = guide.candidates.find(function (c) { return c.id === id; });
+        return el("button", { type: "button", class: "icn-chat__chip", "aria-pressed": String(id === target), text: item.label,
+          onclick: function () { select(topic, id); moveTo(id); }
+        });
+      })));
       var c = guide.candidates.find(function (item) { return item.id === target; });
       if (!c) return;
       var status = el("p", { class: "icn-chat__fine", role: "status" });
-      starter.appendChild(el("button", {
-        type: "button", class: "icn-chat__chip", text: c.question,
-        onclick: function () { offerDraft(page, c, status); }
-      }));
+      starter.appendChild(el("p", { class: "icn-chat__fine", text: c.summary }));
+      var related = c.next && c.next.length ? G.available(guide, [], c.id).slice(0, 1) : [];
+      starter.appendChild(el("div", { class: "icn-chat__chips" }, [c].concat(related).map(function (item) {
+        return el("button", { type: "button", class: "icn-chat__chip", text: item.question,
+          onclick: function () { askGuideQuestion(page, item, status); }
+        });
+      })));
+      starter.appendChild(el("p", { class: "icn-chat__fine", text: "질문 버튼을 누르면 Copilot에 바로 보냅니다." }));
       starter.appendChild(status);
     }
 
+    function moveTo(target) {
+      if (!isCurrentGuidePage(page) || !page.headingNodes.has(target)) return;
+      location.hash = encodeURIComponent(target);
+    }
+
     guide.topics.forEach(function (topic) {
-      row.appendChild(el("a", {
-        class: "icn-chat__chip", href: location.pathname + location.search + "#" + encodeURIComponent(topic.target),
-        "data-target": topic.target, text: topic.label,
-        onclick: function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-          var heading = page.headingNodes.get(topic.target);
-          if (!isCurrentGuidePage(page) || !page.article.contains(heading)) { e.preventDefault(); return; }
-          select(topic.target);
+      row.appendChild(el("button", {
+        type: "button", class: "icn-chat__chip", "aria-pressed": "false", "data-topic": topic.id, text: topic.label,
+        onclick: function () {
+          var target = topic.items.length === 1 ? topic.items[0] : "";
+          select(topic, target);
+          if (target) moveTo(target);
         }
       }));
     });
+    if (guide.intro) guideHost.appendChild(el("p", { class: "icn-chat__fine", text: guide.intro }));
     guideHost.appendChild(el("p", { class: "icn-gen__title", text: guide.title }));
     guideHost.appendChild(row);
     guideHost.appendChild(starter);
-    if (page.target) select(page.target);
+    var topic = guide.topics.find(function (item) { return item.id === page.topic; });
+    if (topic) select(topic, page.target);
   }
 
   function clearFollowups() {
@@ -623,11 +638,12 @@
     }).map(function (id) {
       var c = state.guide.candidates.find(function (item) { return item.id === id; });
       return el("button", { class: "icn-chat__chip", type: "button", "data-candidate": id, text: c.question,
-        onclick: function () { offerDraft(state.page, c, status); } });
+        onclick: function () { askGuideQuestion(state.page, c, status); } });
     });
     if (!chips.length) return;
     turn.followups(el("div", { class: "icn-gen icn-chat-followups", role: "group", "aria-label": "이어서 물어보기" }, [
       el("p", { class: "icn-gen__title", text: "이어서 물어보기" }),
+      el("p", { class: "icn-chat__fine", text: "질문 버튼을 누르면 Copilot에 바로 보냅니다." }),
       el("div", { class: "icn-chat__chips" }, chips), status
     ]));
   }

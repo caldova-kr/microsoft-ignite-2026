@@ -10,13 +10,28 @@
     KEY01: {
       autoOpen: true,
       title: "오프닝 키노트에서 어떤 분야가 궁금하세요?",
+      intro: "이번 키노트에서는 Human Ambition · Intelligence · Trust를 중심으로 AI 에이전트를 만들고, 운영 중에 개선하며, 안전하게 관리하는 방법을 다뤘습니다.",
       topics: [
-        ["ai", "AI 모델·에이전트 개발", "foundry"],
-        ["infra", "GitHub·Azure 인프라", "github-azure-agent-scale"],
-        ["data", "데이터·데이터베이스", "horizondb"],
-        ["trust", "보안·거버넌스", "perception"],
-        ["overview", "전체 흐름 보기", "tldr"]
+        ["ai", "AI 모델·에이전트 개발"],
+        ["infra", "GitHub·Azure 인프라"],
+        ["data", "데이터·데이터베이스"],
+        ["trust", "보안·거버넌스"],
+        ["overview", "전체 흐름 보기"]
       ],
+      items: {
+        "decision-1-1": ["Microsoft Decision 1.1"],
+        foundry: ["Microsoft Foundry", "팀이 정한 기준으로 에이전트를 평가하면 Foundry가 개선안을 제안합니다. 개선안을 배포할지는 사람이 결정합니다."],
+        "alaska-airlines-foundry-eval": ["Alaska Airlines", "정비 기록에서 ATA 코드를 추천하는 에이전트를 평가·최적화·학습한 사례입니다."],
+        "github-azure-agent-scale": ["GitHub·Azure 에이전트 인프라"],
+        horizondb: ["HorizonDB·Fabric"],
+        perception: ["Perception"],
+        "agent-365": ["Agent 365"],
+        "artex-defender": ["Defender · ARTEX 테스트"],
+        "att-agent-365": ["AT&T 사례"],
+        tldr: ["키노트의 세 가지 의제"],
+        ga: ["GA 발표"],
+        preview: ["Preview 발표"]
+      },
       legacyAnchors: {
         "intelligence-1-microsoft-decision-11": "decision-1-1",
         "intelligence-2-microsoft-foundry": "foundry",
@@ -91,8 +106,10 @@
     var candidates = [];
     var sections = new Map();
     var groupTarget = new Map();
-    var topicTargets = new Map();
     var sectionGroup;
+    function excerpt(text) {
+      return text.split(/\n\s*\n/)[0].match(/^.{1,180}?(?:[.!?](?=\s|$)|$)/u)?.[0] || text.slice(0, 157).trim() + "…";
+    }
     headings.forEach(function (heading) {
       if (heading.level === 2) sectionGroup = heading.id;
       var sec = knowledge.sectionByKey[identity.path + "#" + heading.id];
@@ -104,24 +121,24 @@
       var custom = data && Object.hasOwn(data.questions, key) && data.questions[key];
       var url = knowledge.base + identity.path + "#" + sec.anchor;
       if (custom) {
-        candidates.push({ id: sec.anchor, key: key, group: custom[0], question: custom[1], aliases: custom[2] || [], keepTerms: custom[3] || [], next: Object.hasOwn(data.next, key) ? data.next[key] : [], url: url });
+        var item = data.items[key];
+        candidates.push({ id: sec.anchor, key: key, group: custom[0], label: item[0], summary: item[1] || excerpt(sec.text), question: custom[1], aliases: custom[2] || [], keepTerms: custom[3] || [], next: Object.hasOwn(data.next, key) ? data.next[key] : [], url: url });
         sections.set(sec.anchor, sec.anchor);
-        if (!topicTargets.has(key) || key === sec.anchor) topicTargets.set(key, sec.anchor);
       } else if (row && !data) {
         if (!groupTarget.has(sectionGroup)) {
-          candidates.push({ id: sec.anchor, group: row[0], label: row[1], question: row[2], url: url });
+          candidates.push({ id: sec.anchor, group: row[0], label: row[1], summary: excerpt(sec.text), question: row[2], url: url });
           groupTarget.set(sectionGroup, sec.anchor);
         }
         sections.set(sec.anchor, groupTarget.get(sectionGroup));
       }
     });
     var topics = data ? data.topics.map(function (row) {
-      return { id: row[0], label: row[1], target: topicTargets.get(row[2]) };
+      return { id: row[0], label: row[1], items: candidates.filter(function (c) { return c.group === row[0]; }).map(function (c) { return c.id; }) };
     }).filter(function (topic) {
-      return !!topic.target;
-    }) : candidates.map(function (c) { return { id: c.id, label: c.label, target: c.id }; });
+      return topic.items.length;
+    }) : candidates.map(function (c) { return { id: c.id, label: c.label, items: [c.id] }; });
     if (!topics.length) return null;
-    return { path: identity.path, title: data ? data.title : "이 세션, 어디부터 볼까요?", topics: topics, candidates: candidates, sections: sections };
+    return { path: identity.path, title: data ? data.title : "이 세션, 어디부터 볼까요?", intro: data && data.intro, topics: topics, candidates: candidates, sections: sections };
   }
 
   function normalizedQuestion(text) {

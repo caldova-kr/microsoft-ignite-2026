@@ -81,7 +81,7 @@
   border-bottom: 1px solid var(--dg-border, var(--md-default-fg-color--lightest));
 }
 .icn-chat-guide__starter:not(:empty) { margin-top: 0.35rem; }
-.icn-chat-guide .icn-chat__chip[aria-current] {
+.icn-chat-guide .icn-chat__chip[aria-pressed="true"] {
   border-color: var(--dg-accent);
   background: var(--dg-accent-soft);
   color: var(--dg-accent);

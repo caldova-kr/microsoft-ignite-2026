@@ -204,11 +204,20 @@ test("page guide uses stable note identity and only targets real indexed heading
   const { knowledge, page, headings, guide, path } = guideFixture();
   assert.equal(page.path, path);
   assert.equal(G.pageIdentity(ROOT, `https://elsewhere.example/${path}`), null);
-  assert.deepEqual(guide.topics.map((x) => x.target), ["session-summary", "demo-highlights", "customer-example", "tldr"]);
+  assert.deepEqual(guide.topics.flatMap((x) => x.items), ["session-summary", "demo-highlights", "customer-example", "tldr"]);
   assert.equal(G.autoOpen(page), false);
   const keynote = G.pageIdentity(ROOT, ROOT + "sessions/KEY01-keynote/");
   assert.equal(G.autoOpen(keynote), true);
   assert.deepEqual(G.build(knowledge, keynote, [{ id: "tldr", level: 2 }]).topics.map((x) => x.id), ["overview"]);
+  const itemAnchors = ["decision-1-1", "foundry", "alaska-airlines-foundry-eval"];
+  for (const id of itemAnchors) {
+    knowledge.sectionByKey[keynote.path + "#" + id] = { anchor: id, text: `Evidence for ${id}` };
+  }
+  const keynoteGuide = G.build(knowledge, keynote, itemAnchors.map(id => ({ id, level: 3 })));
+  assert.match(keynoteGuide.intro, /Human Ambition · Intelligence · Trust/);
+  assert.equal(guide.intro, undefined);
+  assert.deepEqual(keynoteGuide.topics[0].items, itemAnchors);
+  assert.match(keynoteGuide.candidates.find(c => c.id === "foundry").summary, /배포할지는 사람이/);
   knowledge.notesMeta.BRK251.pr = "draft";
   assert.equal(G.build(knowledge, page, headings), null);
 });
