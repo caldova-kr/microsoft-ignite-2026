@@ -188,15 +188,21 @@ def is_watchable(s: dict) -> bool:
 # A C-level title: "Chief … Officer" (not reaching over another "Chief" or "of Staff"), or its abbreviation
 # (CEO, CTO, CISO, CPTO …) standing as a word.
 _OFFICER = r"(?:(?i:chief\b(?:(?!\bchief\b|\bof staff\b)[^,;|/()])*?\bofficer)|C[A-Z]{1,3}O)"
-# Not the officer, spelled out or abbreviated: a field or pre-sales CTO, someone's assistant or chief of staff
-# ("… to the CEO", "… to CEO"), a member of the CTO office ("Office of the CTO", "CTO Office").
-_NOT_AFTER = ("field ", "pre-sales ", "presales ", "pre sales ", "to ", "to the ", "of ", "of the ")
+# Not the officer, spelled out or abbreviated: a field or pre-sales CTO, a deputy, someone reporting "to the
+# CEO", a member of the CTO office ("Office of the CTO", "CTO Office").
+_NOT_AFTER = ("field ", "pre-sales ", "presales ", "pre sales ", "deputy ", "to ", "to the ", "of ", "of the ")
 _OFFICER_RE = re.compile(
     "".join(rf"(?<!(?i:\b{re.escape(w)}))" for w in _NOT_AFTER) + r"\b" + _OFFICER + r"\b(?!(?i: office\b|'s office\b))")
 
 
+# An assistant or chief of staff names the officer they work for, in any word order ("CEO Executive Assistant").
+_SUPPORT_RE = re.compile(r"\b(?:assistant|chief of staff)\b", re.I)
+
+
 def is_officer_title(title: str) -> bool:
-    return bool(_OFFICER_RE.search(title))
+    """Whether a free-text job title names a C-level role the person holds. A title can list several roles
+    ("Deputy Director of …/ State Chief Platform Officer"): one of them has to be the officer's own."""
+    return any(_OFFICER_RE.search(part) and not _SUPPORT_RE.search(part) for part in re.split(r"[,;|/]", title))
 
 
 def normalize_speakers(raw: list[dict], names: set[str]) -> dict[str, dict]:

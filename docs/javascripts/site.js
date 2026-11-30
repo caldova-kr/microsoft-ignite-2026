@@ -38,7 +38,8 @@
   // Speaker names. A speaker with a C-level title (catalog/speakers.json) or on the hand-kept list
   // (catalog/notable-speakers.yml) gets a tooltip on hover or focus: title, company, and the official
   // Microsoft profile if there is one. Everyone else stays plain text.
-  // Escape puts the tooltip away without moving the pointer or focus; it comes back on the next visit.
+  // Escape puts the tooltip away without moving the pointer or focus; it comes back when the pointer
+  // or the focus next enters the name.
   var tips = 0;
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
@@ -69,11 +70,9 @@
           who.u ? el("a", { class: "dg-tip-link", href: who.u, target: "_blank", rel: "noopener", text: "Microsoft 공식 프로필 ↗" }) : null
         ])
       ]);
-      var place = function () { placeTip(wrap); };
-      wrap.addEventListener("mouseenter", place);
-      wrap.addEventListener("focusin", place);
-      wrap.addEventListener("mouseleave", function () { if (!wrap.contains(document.activeElement)) wrap.classList.remove("dg-who--off"); });
-      wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget) && !wrap.matches(":hover")) wrap.classList.remove("dg-who--off"); });
+      var visit = function () { wrap.classList.remove("dg-who--off"); placeTip(wrap); };
+      wrap.addEventListener("mouseenter", visit);
+      wrap.addEventListener("focusin", function (e) { if (!wrap.contains(e.relatedTarget)) visit(); });
       out.push(wrap);
     });
     return out;
@@ -296,7 +295,7 @@
       h.dataset.parts = "1";
       var link = h.querySelector(":scope > .headerlink");
       var first = h.firstChild;
-      var k = first && first.nodeType === 3 && first.textContent.match(/^\s*(?:((?:[A-Za-z][A-Za-z &]*\s)?[①-⑳])\s+|(\d+)\.\s+)/);
+      var k = first && first.nodeType === 3 && first.textContent.match(/^\s*(?:((?:[^\s\d①-⑳][^①-⑳]{0,23}\s)?[①-⑳])\s+|(\d+)\.\s+)/);   // the category may be in any script
       if (k) {
         first.textContent = first.textContent.slice(k[0].length);
         h.insertBefore(el("span", { class: "dg-head-kicker", text: k[1] || ("0" + k[2]).slice(-2) }), first);

@@ -198,7 +198,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-typeset .dg-who .dg-tip {
+  .md-typeset .dg-who:not(.dg-who--off):is(:hover, :focus-within) .dg-tip {
     animation: none;
   }
 }
