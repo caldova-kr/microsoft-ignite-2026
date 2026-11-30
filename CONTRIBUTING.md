@@ -100,7 +100,7 @@ python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 또는 Lea
 ```
 
 - 이미지는 항목을 가장 잘 보여 주는 장면이 있을 때만 넣고, 이미지를 글로 다시 설명하지 않습니다. 캡션은 출처만 짧게. 긴 문단은 쓰지 않습니다.
-- 문체는 주변에 공유하는 **참관 후기**(합니다체)입니다. Keynote 처럼 발표가 많은 세션은 핵심 의제 → 제품 소개(의미 포함) → 고객 사례 → GA / Preview 구분 순서로 씁니다 (instructions 6장 "Keynote · 발표 중심 노트의 구성").
+- 문체는 주변에 공유하는 **참관 후기**(합니다체)입니다. Keynote 처럼 발표가 많은 세션은 핵심 발표 → 의제별 제품 소개(의미 포함) → 고객 사례 → GA / Preview 구분 순서로 씁니다 (instructions 6장 "Keynote · 발표 중심 노트의 구성").
 - 공식 블로그는 Ignite 2026 발표 포스트(Book of News, Azure/Tech Community/Microsoft 블로그, GitHub Blog 등)만. 블로그에서만 나온 *글* 정보는 `세션 외 보충` 블록에 둡니다.
 - 캡처 전에 테넌트·구독 ID, 이메일, 토큰이 보이는지 확인하고 `--crop` 으로 잘라냅니다. 공개되지 않은 사내 자료는 넣지 않습니다.
 - 영상 프레임 캡처에는 `ffmpeg` 가 필요합니다 (`brew install ffmpeg`). 슬라이드 내보내기에는 PowerPoint(Windows) 또는 LibreOffice + `pdftoppm`(poppler)이 필요합니다.

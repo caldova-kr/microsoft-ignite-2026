@@ -633,11 +633,11 @@
  },
  "KEY01": {
   "d": 120,
-  "ds": "Ignite 2026 오프닝 키노트를 Human Ambition · Intelligence · Trust 세 의제로 정리 — Decision 1.1·HorizonDB·Perception GA, Foundry 지속 개선 루프, Agent 365 비용 통제.",
+  "ds": "Ignite 2026 오프닝 키노트 참관 후기 — Copilot Workspaces · 역할별 plugin, Decision 1.1 · HorizonDB · Perception GA 를 Human Ambition · Intelligence · Trust 순서로 정리.",
   "h": [
-   "Intelligence ① Microsoft Decision 1.1 — \"판단\" 만 전문으로 하는 모델",
-   "Intelligence ② Microsoft Foundry — 모델을 고르는 곳에서 \"계속 좋아지는\" 곳으로",
-   "Intelligence ③ \"GitHub is the home for agents\" — 에이전트 규모로 다시 짜는 GitHub 과 Azure"
+   "Human Ambition ① Copilot — 혼자 쓰는 도구에서 팀이 함께 일하는 곳으로",
+   "Human Ambition ② GitHub Projects · Copilot Fusion — 여러 모델을 엮어 더 높은 점수를 더 싸게",
+   "Intelligence ① Microsoft IQ — 조직의 컨텍스트를 한곳에 모아 어디서나 쓰기"
   ],
   "hk": {
    "t": "프롬프트를 고쳤더니 정확도는 오르고 비용은 약 4배",
@@ -679,7 +679,7 @@
   },
   "t": "Microsoft Ignite opening keynote",
   "u": "https://ignite.microsoft.com/en-US/sessions/KEY01",
-  "up": "2026-11-29",
+  "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589",
   "y": "Keynote"
  },

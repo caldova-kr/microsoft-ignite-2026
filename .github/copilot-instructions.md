@@ -29,7 +29,7 @@
 7. **수치·벤치마크·고객 사례**는 세션에서 말한 수치 그대로, 조건(비교 대상·환경)과 함께 쓴다. 단위 변환·반올림·재계산 금지.
 8. **확신이 없으면 단정하지 말고** `Caveats & open questions` 에 질문으로 남긴다.
 9. 인용은 짧게, 영어 원문 + 발화자 표기 후 한국어로 설명한다. 트랜스크립트·슬라이드·영상 **원본 파일**은 커밋하지 않는다(`.cache/` 는 git-ignored). 슬라이드 · 영상 **캡처 이미지**와 공식 블로그 · Microsoft Learn **이미지**는 2장 규칙에 따라 커밋한다.
-10. 근거 표기: 근거를 문장마다 나열하지 않는다. 발표 항목의 설명 · 상태는 **세션 원문(T1)으로 확인한 것만** 쓰고(작성자가 원문 위치를 추적할 수 있어야 함), 항목 이름의 링크는 근거가 아니라 **더 알아보기용 참고 자료**다. 세션 원문은 노트의 영상 · 슬라이드 링크(`Resources`)와 슬라이드 캡션으로 독자가 확인할 수 있다. 본문에는 수치·인용처럼 꼭 필요한 곳에만 짧게 두고, bullet 마다 `(transcript: …)`·`(영상 MM:SS)` 를 붙이지 않는다 — 읽는 흐름이 우선이다. 발표 항목 표에는 `슬라이드 #N` 같은 근거 열 대신 **`설명` 열**(무엇인지 → 어떻게 쓰는지, 합니다체 1~3문장)을 두고, 항목 이름에는 링크를 건다 — ① 그 항목을 소개한 Ignite 2026 공식 발표 글, ② 없으면 Microsoft Learn 문서, ③ 둘 다 없으면 참고 링크 대신 **설명 끝에 세션 원문 위치를 짧게** 남긴다(예: `(영상 23:40)` · `(슬라이드 #12)`). URL 은 추측하지 않고, 실제로 열리는지 확인한다. 여러 기능을 한 글에서 함께 소개해 항목별 글이 없으면 Learn 문서로 연결하고, 공통 발표 글은 `Resources` 에 둔다. Keynote 처럼 발화자의 말이 상태의 근거로 의미가 있을 때만 `Satya Nadella "…"` 같은 근거 열을 둘 수 있다.
+10. 근거 표기: 근거를 문장마다 나열하지 않는다. 발표 항목의 설명 · 상태는 **세션 원문(T1)으로 확인한 것만** 쓰고(작성자가 원문 위치를 추적할 수 있어야 함), 항목 이름의 링크는 근거가 아니라 **더 알아보기용 참고 자료**다. 세션 원문은 노트의 영상 · 슬라이드 링크(`Resources`)와 슬라이드 캡션으로 독자가 확인할 수 있다. 본문에는 수치·인용처럼 꼭 필요한 곳에만 짧게 두고, bullet 마다 `(transcript: …)`·`(영상 MM:SS)` 를 붙이지 않는다 — 읽는 흐름이 우선이다. 발표 항목 표에는 `슬라이드 #N` 같은 근거 열 대신 **`설명` 열**(무엇인지 → 어떻게 쓰는지, 합니다체 1~3문장)을 두고, 항목 이름에는 링크를 건다 — ① 그 항목을 소개한 Ignite 2026 공식 발표 글, ② 없으면 Microsoft Learn 문서, ③ 둘 다 없으면 참고 링크 대신 **설명 끝에 세션 원문 위치를 짧게** 남긴다(예: `(영상 23:40)` · `(슬라이드 #12)`). URL 은 추측하지 않고, 실제로 열리는지 확인한다. 여러 기능을 한 글에서 함께 소개해 항목별 글이 없으면 Learn 문서로 연결하고, 공통 발표 글은 `Resources` 에 둔다. Keynote 노트의 `Key announcements` 표에도 근거 열은 두지 않는다.
 
 ## 2. 이미지 — 슬라이드 · 영상 캡처 + 공식 블로그 · Learn 이미지
 
@@ -200,7 +200,7 @@ last_updated: YYYY-MM-DD
 
 | session_type (카탈로그) | 핵심 섹션 |
 |---|---|
-| `Keynote` | TL;DR(이벤트 핵심 의제) · **Top highlights**(제품 소개 + 의미) · Customer scenarios(사례) · **Key announcements**(GA / Preview 구분) · Resources |
+| `Keynote` | TL;DR(핵심 발표 + 의제 한 줄) · **Top highlights**(의제별 제품 소개 + 의미) · Customer scenarios(사례) · **Key announcements**(GA / Preview 구분) · Resources · Related sessions |
 | `Breakout`, `Pre-recorded` | TL;DR · Why it matters · Customer scenarios · Key announcements · **Session summary** · Architecture · Demo highlights · Code & samples · Caveats · Resources (기능 흐름 중심이면 Key announcements 를 Session summary 에 합친다 — 아래 "Breakout · 기능 흐름 중심 노트의 구성") |
 | `Theater`, `Lightning Talk`, `Broadcast Stage` | TL;DR · **Top highlights** · Why it matters · Demo highlights · Resources |
 | `Table Talk`, `Innovation Session` | TL;DR · **Top highlights**(논의 포인트) · Why it matters · Caveats · Resources |
@@ -210,12 +210,12 @@ last_updated: YYYY-MM-DD
 
 Keynote 처럼 여러 제품이 발표되는 세션은 시간순 요약이 아니라 **핵심 발표 중심의 참관 후기**로 쓴다 (예: `docs/sessions/KEY01-*.md`).
 
-1. **`TL;DR` = 이벤트가 전달하려는 핵심 의제** — 키노트가 내세운 프레임(예: Human Ambition · Intelligence · Trust)을 먼저 소개하고, 각 의제에 어떤 제품이 놓이는지 연결한다. 끝에 **키노트 on-demand 영상**과 **주요 발표 모음(Book of News)** 링크를 둬서 바로 찾아볼 수 있게 한다. "이 노트에서 다루는 N가지" 같은 목차형 문장은 쓰지 않는다.
-2. **`Top highlights` = 제품 소개만** — 의제 순서대로 `### <의제> ① <제품> — <한 줄 의미>`. 각 항목은 무엇인지 → 핵심 수치·기능 → **의미**(아키텍트·고객 관점)를 자연스럽게 이어서 쓴다. 의미는 따로 `Why it matters` 로 빼지 않고 소개 안에 담는다(Keynote 는 `Why it matters` 생략 가능).
+1. **`TL;DR` = 꼭 전할 핵심 발표** — 참관한 사람이 "이런 것이 발표됐다" 고 전하는 굵직한 발표 서너 가지(예: HorizonDB GA, Decision 1.1 GA)를 수치와 함께 먼저 쓴다. 키노트가 내세운 프레임(예: Human Ambition · Intelligence · Trust)은 한두 문장과 대표 이미지로만 소개하고, 의제를 풀어 설명하는 bullet 은 두지 않는다. 끝에 **키노트 on-demand 영상**과 **주요 발표 모음(Book of News)** 링크를 둬서 바로 찾아볼 수 있게 한다. "이 노트에서 다루는 N가지" 같은 목차형 문장은 쓰지 않는다.
+2. **`Top highlights` = 제품 소개만** — 의제 순서대로 `### <의제> ① <제품> — <한 줄 의미> {#anchor}`. 키노트가 내세운 **의제를 빠뜨리지 않고** 다루되, 기여자의 관점 밖인 의제는 핵심 발표만 짧게 쓴다. 각 항목은 무엇인지 → 핵심 수치·기능 → **의미**(아키텍트·고객 관점)를 자연스럽게 이어서 쓴다. 의미는 따로 `Why it matters` 로 빼지 않고 소개 안에 담는다(Keynote 는 `Why it matters` 생략 가능). 이미지는 제품 이름과 상태만 적힌 발표 슬라이드보다 **구조 · 수치 · 데모 화면**이 보이는 장면을 고른다. 항목이 늘어도 전체 분량이 늘지 않게 줄인다.
 3. **`Customer scenarios` = 고객·현장 사례만** — 무대에서 보여 준 고객 데모·외부 사례는 제품 소개와 섞지 않고 여기 모은다. 제품 소개에서는 `[사례 이름](#anchor)` 로 링크만 건다. 사례의 근거는 **키노트 영상 + 관련 Microsoft 공식 블로그**로 한정한다(화면에 나온 SNS 글 원문은 링크하지 않음). 우리 해석은 *적용 아이디어* 로 표시한다.
-4. **상태는 눈에 띄게, 섞지 않게** — 세션이 GA · Preview 라고 말한 제품에는 `!!! ga` / `!!! preview` 콜아웃을 두고, 다른 표현(예: "Announcing", "Coming soon")으로 소개한 것은 그 표현을 제품 소개에 그대로 쓴다. 아무 표현도 없으면 상태를 적지 않는다(규칙 6 — "상태 미언급" 같은 문장도 쓰지 않는다). `Key announcements` 는 상태가 확인된 것만 `### GA` · `### Preview` 표로 나누고(상태 미언급 표는 두지 않음), **한 제품은 한 행만** 둔다. 블로그에만 나온 상태는 `supplement` 블록에. Keynote 노트는 `Caveats & open questions` 를 두지 않아도 된다 — 데모 수치의 조건 같은 주의점은 해당 사례 안에 한 줄로 적는다.
+4. **상태는 눈에 띄게, 섞지 않게** — 세션이 GA · Preview 라고 말한 제품에는 `!!! ga` / `!!! preview` 콜아웃을 **제품 이름만** 적어 두고(발화 인용이나 "슬라이드에 … 표시" 같은 근거는 적지 않는다), 다른 표현(예: "Announcing", "Coming soon")으로 소개한 것은 그 표현을 제품 소개에 그대로 쓴다. 아무 표현도 없으면 상태를 적지 않는다(규칙 6 — "상태 미언급" 같은 문장도 쓰지 않는다). `Key announcements` 는 상태가 확인된 것만 `### GA`(`항목 | 설명`) · `### Preview`(`항목 | 상태 | 설명`) 표로 나누고(상태 미언급 표 · 근거 열은 두지 않음), **한 제품은 한 행만** 둔다. 블로그에만 나온 상태는 `supplement` 블록에. Keynote 노트는 `Caveats & open questions` 를 두지 않아도 된다 — 데모 수치의 조건 같은 주의점은 해당 사례 안에 한 줄로 적는다.
 5. **제품마다 공식 소개 글 링크** — 세션 화면의 aka.ms 링크를 따라가거나 Ignite 2026 공식 포스트를 찾아 `supplement` 블록과 `Resources` 의 "제품별 공식 소개 글" 목록에 건다. 세부 스펙·가격·리전은 본문에 늘어놓지 말고 링크로 넘긴다.
-6. 후속 세션은 각자의 노트에서 다루므로 Keynote 노트에는 `Related sessions` 를 넣지 않아도 된다.
+6. **세션 노트로 잇기** — 키노트에서 짧게 지나간 발표를 깊이 다룬 노트가 이 저장소에 있으면, 제품 소개 끝에 `📖 **세션 노트** — [CODE · 한 줄](노트.md)` 한 줄로 연결하고 맨 아래 `Related sessions` 에 모은다. 노트가 없는 세션은 항목마다 달지 않는다.
 
 ### Breakout · 기능 흐름 중심 노트의 구성
 

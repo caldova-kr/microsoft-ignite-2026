@@ -144,7 +144,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 <p class="dg-pillar-label">세션에서 나온 이야기</p>
 
-- **에이전트가 6만 개를 넘으면 생기는 일** AT&T 는 60,000개가 넘는 에이전트를 Agent 365 로 관리합니다. 데모에서 비용이 갑자기 오른 10건 중 3건은 사용량이 아니라 더 비싼 모델로 바뀐 것이 원인이었습니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#att-6-agent-365)
+- **에이전트가 6만 개를 넘으면 생기는 일** AT&T 는 60,000개가 넘는 에이전트를 Agent 365 로 관리합니다. 데모에서 비용이 갑자기 오른 10건 중 3건은 사용량이 아니라 더 비싼 모델로 바뀐 것이 원인이었습니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#att-agent-365)
 - **자율 AI 공격 프레임워크로 Defender 환경을 공격해 보니** 한 보안 연구자의 ARTEX 테스트에서 탈취된 계정은 격리되고 디바이스는 고립됐습니다. 방어도 machine speed 여야 한다는 것이 Perception 의 출발점입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#artex-defender)
 - **지원 티켓에 숨은 지시 한 줄** 데모에서 prompt injection 에 속은 에이전트가 다른 고객의 정보까지 꺼냈고, Agent Grid 는 샌드박스 밖 네트워크 정책 규칙 하나로 그 호출을 막았습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md#agent-grid)
 
@@ -178,7 +178,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 <p class="dg-pillar-label">세션에서 나온 이야기</p>
 
-- **repo 하나에 에이전트 약 5,000개** 에이전트 때문에 push · commit · PR 이 급격히 늘자 GitHub 은 Git 아키텍처부터 다시 짜고 있고, 테스트에서 초당 7,200 writes 를 유지했습니다. 현재 처리량의 180배입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#intelligence-3-github-is-the-home-for-agents-github-azure)
+- **repo 하나에 에이전트 약 5,000개** 에이전트 때문에 push · commit · PR 이 급격히 늘자 GitHub 은 Git 아키텍처부터 다시 짜고 있고, 테스트에서 초당 7,200 writes 를 유지했습니다. 현재 처리량의 180배입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#github-azure-agent-scale)
 - **샌드박스 10,000개를 한꺼번에 띄우면** 데모에서 P50 2초가 나왔고 Mark Russinovich 는 "not good enough" 라고 했습니다. 미리 계산해 둔 약 198,000 토큰의 컨텍스트를 RDMA 로 가져와 첫 토큰까지 약 4초에 끊는 데모도 같은 세션에 있습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md)
 - **PostgreSQL 은 그대로, 구조는 클라우드에 맞게** Azure HorizonDB 는 같은 wire protocol · 확장을 쓰는 PostgreSQL 을 그대로 두고, compute 와 storage 를 완전히 나눈 구조로 다시 설계했습니다. 노드를 늘려도 데이터를 복사하지 않고, storage 는 데이터만큼 자동으로 커집니다. [노트 읽기 →](sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md#architecture)
 
