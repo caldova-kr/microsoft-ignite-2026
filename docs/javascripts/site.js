@@ -265,60 +265,66 @@
   });
 
   /* ── in-page links scroll smoothly ──────────────────────────────── */
-  // Switched on for the click only: a page-wide scroll-behavior would also animate Material's own
-  // jumps (instant navigation, restored scroll positions).
-  var smooth = null;   // { id, off } while a link's scroll is on its way
+  // Material jumps to the target itself. The jump is undone and replaced by a smooth scroll within
+  // the same click, before anything is painted. No page-wide scroll-behavior: that would also
+  // animate Material's own jumps (instant navigation, restored scroll positions).
+  var smooth = null;   // { id, page, off } while a link's scroll is on its way
+  var clicked = null;  // { id, y } between the two click listeners below
+  var boots = 0;       // how often Material has handed over a page since the full load
 
-  function smoothTo(id, settle) {
+  // A different query is a different view (home mode, catalog filters), not a place on this page.
+  function pageKey() { return location.pathname + location.search; }
+
+  function smoothTo(id, viaCss) {
     var target = document.getElementById(id);
     if (!target) return;
     var root = document.documentElement;
-    var me = { id: id, off: function () {
+    var me = { id: id, page: pageKey(), off: function () {
       clearTimeout(timer);
-      window.removeEventListener("scrollend", arrived);
+      window.removeEventListener("scrollend", me.off);
       root.style.scrollBehavior = "";
       if (smooth === me) smooth = null;
     } };
-    var arrived = function () {
-      me.off();
-      // The page can still move under the scroll (images loading late). If the target ended up
-      // somewhere else, go the rest of the way once.
-      var t = settle && document.getElementById(id);
-      if (!t) return;
-      var gap = t.getBoundingClientRect().top - parseFloat(getComputedStyle(t).scrollMarginTop);
-      var room = gap > 0 ? root.scrollHeight - window.innerHeight - window.scrollY : window.scrollY;
-      if (Math.abs(gap) > 2 && room > 2) smoothTo(id, false);
-    };
     var timer = setTimeout(me.off, 3000);   // no scrollend event, or nothing to scroll
-    window.addEventListener("scrollend", arrived);
-    root.style.scrollBehavior = "smooth";
+    window.addEventListener("scrollend", me.off);
+    if (viaCss) root.style.scrollBehavior = "smooth";
     smooth = me;
-    // Scroll there directly as well: Chrome drops the link's own scroll when it starts while
-    // another smooth scroll is still running, and the page would end up at the earlier target.
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // Material re-renders the page on the first in-page click and aims at the target before the page
-  // is enhanced again (meta card, announcement cards): aim at where it really is.
+  // The first in-page click after a full load: Material fetches and re-renders the page, then
+  // jumps — too late to undo unseen, and aimed at the page before it is enhanced again (meta card,
+  // announcement cards). Until then its jump is made smooth through CSS; here, once the page is
+  // back, that is switched off and the scroll aimed at where the target really is.
   function smoothAgain() {
-    var target = smooth && document.getElementById(smooth.id);
+    if (!smooth) return;
+    document.documentElement.style.scrollBehavior = "";
+    var target = smooth.page === pageKey() && document.getElementById(smooth.id);
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // Before Material: note where the page is.
   document.addEventListener("click", function (e) {
+    clicked = null;
     var link = e.target.closest ? e.target.closest("a[href]") : null;
     if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     // A new navigation takes over from a scroll that is still on its way.
     if (smooth) smooth.off();
     // Material's instant navigation rewrites "#id" to an absolute URL, so compare the parts.
-    if (!link.hash || link.host !== location.host || link.pathname !== location.pathname) return;
+    if (!link.hash || link.host !== location.host || link.pathname + link.search !== pageKey()) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    try { smoothTo(decodeURIComponent(link.hash.slice(1)), true); } catch (err) { /* malformed hash: leave it to the browser */ }
+    try { clicked = { id: decodeURIComponent(link.hash.slice(1)), y: window.scrollY }; } catch (err) { /* malformed hash */ }
   }, true);
 
-  // The reader scrolls: stop steering, and do not settle against them.
-  ["wheel", "touchstart", "keydown"].forEach(function (type) {
-    window.addEventListener(type, function () { if (smooth) smooth.off(); }, { passive: true });
+  // After Material: take the jump back and scroll there instead. Scrolling directly also covers
+  // Chrome dropping a link's own scroll when it starts while another smooth scroll is still running.
+  window.addEventListener("click", function () {
+    var c = clicked;
+    clicked = null;
+    if (!c || !document.getElementById(c.id)) return;
+    var jumped = window.scrollY !== c.y;
+    if (jumped) window.scrollTo({ top: c.y, behavior: "instant" });
+    smoothTo(c.id, !jumped && boots === 1);
   });
 
   /* ── ⌘K / Ctrl+K ────────────────────────────────────────────────── */
@@ -362,6 +368,7 @@
 
   function boot() {
     revealHash();
+    boots++;
     var article = document.querySelector(".md-content__inner");
     if (!article) return;
     if (article.querySelector(".dg-factsheet")) {
