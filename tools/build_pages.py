@@ -329,18 +329,29 @@ def tldr(body: str) -> str:
 
 _ADMONITION = re.compile(r'^( *)(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
 _TAB = re.compile(r'^( *)===\+?\s+"([^"]*)"\s*$')
-_FENCE = re.compile(r"^ *(```|~~~)")  # tab / admonition markers inside code fences are content
+_FENCE = re.compile(r"^ *(`{3,}|~{3,})")  # tab / admonition markers inside code fences are content
+
+
+def fence_step(line: str, fence: str) -> str:
+    """Open fence marker after this line ("" when outside); a fence closes only on the same char, at least as long."""
+    m = _FENCE.match(line)
+    if not m:
+        return fence
+    mark = m.group(1)
+    if not fence:
+        return mark
+    closes = mark[0] == fence[0] and len(mark) >= len(fence) and not line.strip()[len(mark):].strip()
+    return "" if closes else fence
 
 
 def untab(body: str) -> str:
     """Content tabs → a bold label followed by the tab body, dedented, so nothing reads as an indented code block."""
-    out, tabs, fence = [], [], False  # body indents of the open tabs, innermost last
+    out, tabs, fence = [], [], ""  # body indents of the open tabs, innermost last
     for line in body.splitlines():
         while tabs and line.strip() and not line.startswith(tabs[-1]):
             tabs.pop()
         shift = 4 * len(tabs)
-        if _FENCE.match(line):
-            fence = not fence
+        fence = fence_step(line, fence)
         m = None if fence else _TAB.match(line)
         if m:
             out.append(f"{m.group(1)[shift:]}**{m.group(2)}**")
@@ -388,13 +399,12 @@ def llm_text(body: str) -> str:
 
     body = re.sub(r"<figure.*?</figure>", figure, body, flags=re.S)
     body = untab(re.sub(r"\{\s*[.#:][^}\n]*\}", "", body))
-    out, block, fence = [], [], False  # indents of the open admonitions, innermost last
+    out, block, fence = [], [], ""  # indents of the open admonitions, innermost last
     for line in body.splitlines():
         while block and line.strip() and not line.startswith(block[-1]):
             block.pop()
         shift = 4 * len(block)
-        if _FENCE.match(line):
-            fence = not fence
+        fence = fence_step(line, fence)
         m = None if fence else _ADMONITION.match(line)
         if m:
             out.append(f"{m.group(1)[shift:]}**{m.group(3) or m.group(2)}**")
