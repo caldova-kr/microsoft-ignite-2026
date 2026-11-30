@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/67297ad2-a05f-44b5-96dd-
 source_basis: ["catalog", "video", "slides"]
 description: "같은 품질 기준을 유지하면서 업무 건당 비용을 낮추는 모델 선택, 프롬프트 캐시, 처리 옵션, 예약 용량과 예산 제어를 정리합니다."
 tags: ["foundry", "finops", "prompt-caching", "model-routing"]
-status: "draft"
+status: "done"
 last_updated: 2026-11-30
 ---
 
