@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-
 source_basis: ["catalog", "video", "slides"]
 description: "Microsoft Foundry 의 오픈웨이트 모델과 hosted agent 를 기존 AKS 클러스터와 엣지(Flex nodes)에 배포·격리·통제하는 통합 경로와 관리형·직접 관리 선택 기준."
 tags: ["aks", "aks-ai-manager", "foundry", "hosted-agents", "flex-nodes", "agent-grid", "open-weight"]
-status: "review"
+status: "done"
 last_updated: 2026-11-30
 ---
 
@@ -64,7 +64,7 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 
 세션 Q&A 에서는 관리형과 직접 관리 런타임을 양자택일이 아닌 **슬라이더(continuum)** 로 설명했습니다.
 
-- **Foundry managed compute (서버리스)**: 초기 도입이나 간헐적 호출에 맞습니다. 모델을 상시 띄워 둘 필요 없이 토큰 단위로 쓰고 끝냅니다.
+- **서버리스 모델 API (토큰 과금)**: 초기 도입이나 간헐적 호출에 맞습니다. 모델을 상시 띄워 둘 필요 없이 필요한 토큰만 쓰고 끝냅니다.
 - **BYO AKS (자체 관리 GPU)**: 호출량이 임계치를 넘어 상시 서빙 비중이 커지면 유리합니다. 기존 AKS GPU 풀에 Reserved Instances · Savings Plans 나 자체 하드웨어(Flex nodes)를 결합해 월별 비용을 예측 가능하게 통제합니다. 같은 모델과 배포 흐름으로 두 모드를 오갈 수 있습니다.
 - **엣지 로컬 전처리**: 공장에서 소형 비전 모델로 영상을 먼저 텍스트로 바꿉니다. 민감한 원본 영상이 외부로 나가지 않고, 네트워크 전송량과 상위 LLM 처리 비용도 함께 줄어듭니다.
 
@@ -91,12 +91,12 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
 
 <figure markdown="span">
 
-  ![Microsoft Foundry 에서 개발 · 평가 · 튜닝한 모델과 에이전트를 관리형(Foundry managed compute)으로 두거나, AKS AI Manager for Foundry(Announcing)를 거쳐 고객 소유 AKS 클러스터의 Foundry models on AKS(Limited Public Preview)와 Hosted agents on AKS(Limited Public Preview)로 배포하는 흐름도. 에이전트는 모델을 호출하고 Agent Grid 가 샌드박스 밖에서 아웃바운드와 MCP 를 통제하며, Flex nodes for AKS(Public Preview)는 온프레미스 · 엣지 머신을 AKS 워커 노드로 편입함](BRK420-deploy-run-microsoft-foundry-models-agents-aks/foundry-aks-flow.svg)
+  ![Microsoft Foundry 에서 개발 · 평가 · 튜닝한 모델과 에이전트를 관리형(Foundry managed compute)에 위임하거나, AKS AI Manager for Foundry(Announcing)를 거쳐 고객 소유 AKS 클러스터의 Foundry models on AKS(Limited Public Preview)와 Hosted agents on AKS(Limited Public Preview)로 배포하는 흐름도. 에이전트는 모델을 호출하고 Agent Grid 가 샌드박스 밖에서 아웃바운드와 MCP 를 통제하며, Flex nodes for AKS(Public Preview)는 온프레미스 · 엣지 머신을 AKS 워커 노드로 편입함](BRK420-deploy-run-microsoft-foundry-models-agents-aks/foundry-aks-flow.svg)
 
   <figcaption>슬라이드 #7 · #13 · #14–#16 을 바탕으로 다시 그린 흐름</figcaption>
 </figure>
 
-항목 이름을 누르면 공식 발표 글 또는 Microsoft Learn 문서로 이동합니다.
+표의 상태는 세션 발표 기준이며(현재 제공 상태는 아래 보충 블록 참고), 항목 이름을 누르면 공식 발표 글 또는 Microsoft Learn 문서로 이동합니다.
 
 | 항목 | 상태 | 설명 |
 |------|------|------|
@@ -119,6 +119,7 @@ Microsoft Azure 의 클라우드 네이티브 · Kubernetes · 오픈소스 · A
     - **Flex nodes 지원 호스트 · 인증**: [What are flex nodes for AKS? (preview)](https://learn.microsoft.com/en-us/azure/aks/flex-nodes-for-aks-overview)(Learn) 기준 오픈소스 `AKSFlexNode` 에이전트가 `amd64` · `arm64` 호스트를 지원하며, Azure Arc 관리 ID · Azure VM 관리 ID · 서비스 주체 중 환경에 맞는 인증을 씁니다.
     - **Agent Grid 상태 · 기능**: [What is Azure Agent Grid? (limited preview)](https://learn.microsoft.com/en-us/azure/agent-grid/overview)(Learn, 2026-11-18 갱신) · [Introducing Agent Grid](https://techcommunity.microsoft.com/blog/AzureNetworkingBlog/introducing-agent-grid/4573407)(2026-11-17) 기준 ACI AI 샌드박스와 AKS 대상으로 **Limited Preview**([aka.ms/AG_RequestAccess](https://aka.ms/AG_RequestAccess)) 진행 중입니다. SPIFFE X.509 워크로드 신원(SVID) · mTLS, FQDN/URL/MCP 정책, TLS 검사, 자체 Azure AI Content Safety 기반 Prompt Shields 를 제공합니다.
     - **함께 공개된 AKS 확장**: Apps on Azure 블로그에서 [Agent Sandbox extension for AKS](https://learn.microsoft.com/en-us/azure/aks/agent-sandbox-cluster-extension)(Preview — Kubernetes Agent Sandbox 기반 Kata microVM 또는 서버리스 ACI 런타임)와 [Pod Snapshot cluster extension](https://learn.microsoft.com/en-us/azure/aks/pod-snapshot-cluster-extension)(Preview — Blob Storage 기반 Pod 메모리 · 프로세스 스냅숏 복원)도 함께 발표됐습니다.
+    - **Foundry 관리형 배포 과금 구분**: [Managed compute in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/managed-compute-overview)(Learn, 2026-11-17 갱신) 기준 토큰 과금(Standard pay-per-token)은 Azure 직접 판매 모델에 적용되고, 오픈소스 모델용 **Managed compute** 는 전용 GPU 의 accelerator 패밀리별 **시간 과금**입니다. 세션 Q&A 에서는 관리형 서버리스 토큰 호출과 자체 GPU(AKS) 운영을 대비해 설명했습니다.
 
 ## Architecture
 
@@ -177,7 +178,6 @@ Caldova 데모에서 실무에 그대로 가져갈 만한 패턴은 네 가지�
 
 ## Caveats & open questions
 
-- **GA 일정 미언급**: 주요 기능 모두 Announcing(`AKS AI Manager for Foundry`), Limited Public Preview(`Foundry models on AKS` · `Hosted agents on AKS`), Public Preview(`Flex nodes for AKS`) 단계이며 GA 시점은 나오지 않았습니다.
 - **Flex nodes 관리 수수료**: 로컬 컴퓨트 코어는 Azure 가 과금하지 않지만 Azure 측 관리 수수료(management fee)가 있습니다. 구체적인 단가와 과금 기준은 공개되지 않았습니다.
 - **파인튜닝 "70% 개선"의 범위**: 구두로는 "70% improvement" 라고 설명했지만 화면 지표는 학습 **Loss 0.43(↓ 70%)** 이었습니다. 별도 평가 데이터셋이나 운영 정확도 수치는 나오지 않았습니다.
 - **가상 시나리오 데모**: Caldova Pharmaceuticals(수 시간 → 4분)는 가상 제약사 시나리오입니다. 실제 고객사(Harvey AI)의 AKS 에이전트 사례는 후속 세션 `BRK422` 에서 다룹니다.

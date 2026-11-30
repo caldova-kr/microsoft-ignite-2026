@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 19 · 🔍 검토 중 1 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 913
+진행: ✅ 완료 20 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 913
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -284,7 +284,7 @@
 | ✅ | [BRK417](https://ignite.microsoft.com/en-US/sessions/BRK417) | [Scale operations, not toil, with your AI SRE teammate](../docs/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate.md) | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/63ebe7f8-f6b8-4a42-8bc8-5951587b9382) [🖼](https://medius.microsoft.com/video/asset/PPT/63ebe7f8-f6b8-4a42-8bc8-5951587b9382) 📝 |
 | · | [BRK418](https://ignite.microsoft.com/en-US/sessions/BRK418) | What’s new and what’s next for Windows Server | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/5a982e8f-61dc-4407-a2fa-8331f31f2f2c) [🖼](https://medius.microsoft.com/video/asset/PPT/5a982e8f-61dc-4407-a2fa-8331f31f2f2c) 📝 |
 | · | [BRK419](https://ignite.microsoft.com/en-US/sessions/BRK419) | From VMware to Hyper-V: Hyperscale virtualization in your datacenter | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/c09ceede-0143-431a-8149-dd365e96e154) [🖼](https://medius.microsoft.com/video/asset/PPT/c09ceede-0143-431a-8149-dd365e96e154) 📝 |
-| 🔍 | [BRK420](https://ignite.microsoft.com/en-US/sessions/BRK420) | [Deploy and run Microsoft Foundry models and agents on AKS](../docs/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks.md) | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916) [🖼](https://medius.microsoft.com/video/asset/PPT/43846ccd-0d47-48cd-a0b0-b02bb589c916) 📝 |
+| ✅ | [BRK420](https://ignite.microsoft.com/en-US/sessions/BRK420) | [Deploy and run Microsoft Foundry models and agents on AKS](../docs/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks.md) | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916) [🖼](https://medius.microsoft.com/video/asset/PPT/43846ccd-0d47-48cd-a0b0-b02bb589c916) 📝 |
 | · | [BRK421](https://ignite.microsoft.com/en-US/sessions/BRK421) | Operate a global AKS fleet across regions, edge, and sovereign clouds​ | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/bdb93726-0ed2-4677-8484-4dc663a74587) [🖼](https://medius.microsoft.com/video/asset/PPT/bdb93726-0ed2-4677-8484-4dc663a74587) 📝 |
 | · | [BRK422](https://ignite.microsoft.com/en-US/sessions/BRK422) | Run open-weight models, post-training, and agents on AKS | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/4ee8e26b-9898-4cdf-b934-b87ed106a553) [🖼](https://medius.microsoft.com/video/asset/PPT/4ee8e26b-9898-4cdf-b934-b87ed106a553) 📝 |
 | · | [BRK423](https://ignite.microsoft.com/en-US/sessions/BRK423) | Build AI-native with Azure's agentic application platform | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/f34f767f-e1de-40df-b136-1ca9ee519f59) 📝 |
