@@ -333,22 +333,17 @@ _TAB = re.compile(r'^( *)===\+?\s+"([^"]*)"\s*$')
 
 def untab(body: str) -> str:
     """Content tabs → a bold label followed by the tab body, dedented, so nothing reads as an indented code block."""
-    out, indent = [], None
+    out, tabs = [], []  # body indents of the open tabs, innermost last
     for line in body.splitlines():
+        while tabs and line.strip() and not line.startswith(tabs[-1]):
+            tabs.pop()
+        shift = 4 * len(tabs)
         m = _TAB.match(line)
         if m:
-            out.append(f"{m.group(1)}**{m.group(2)}**")
-            indent = " " * (len(m.group(1)) + 4)
+            out.append(f"{m.group(1)[shift:]}**{m.group(2)}**")
+            tabs.append(" " * (len(m.group(1)) + 4))
             continue
-        if indent is not None:
-            if line.startswith(indent):
-                out.append(line[4:])
-                continue
-            if not line.strip():
-                out.append(line)
-                continue
-            indent = None
-        out.append(line)
+        out.append(line[shift:] if line.startswith(" " * shift) else line)
     return "\n".join(out)
 
 

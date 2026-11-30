@@ -46,8 +46,9 @@ GitHub 에서 AI controls 를 만드는 Amrita Yellepeddy(PM)와 Greg Padak 이,
 
 <figure markdown="span">
   ![관리자(회색) · 개발자(파랑) 영역으로 나눈 모델 설정 관계. 관리자의 모델 정책(Configure models)과 엔터프라이즈 팀(Models 탭, Preview, 모델 정책에서 Delegate)이 쓸 수 있는 모델(엔터프라이즈 공통 모델 + 속한 팀들이 연 모델)을 정하고, 개발자는 그 안에서 Model picker 로 모델을 직접 고르거나 Copilot Fusion 을 고름. 쓸 수 있는 모델과 Managed settings 로 지정하는 새 세션 기본 모델(세션 안에서는 바꿀 수 있음, 데모는 Fusion High)은 관리자가 정하고 개발자가 그 안에서 쓰는 부분으로 회색 · 파랑 반반으로 표시. 관리자의 Fusion 후보(Configure Copilot Fusion models)가 Copilot Fusion 이 고를 모델을 정함](BRK290-humans-agents-game-plan-ai-governance-github-enterprise/model-settings.svg)
-  <figcaption>▶ 영상 15:00 – 20:00 · 26:30 데모를 바탕으로 다시 그린 관계</figcaption>
+  <figcaption>▶ 영상 데모를 바탕으로 다시 그린 모델 설정 관계</figcaption>
 </figure>
+<!-- 근거: 영상 15:00–20:00(모델 정책 · 엔터프라이즈 팀 · Fusion 후보 데모), 26:30(managed settings 기본 모델 데모) -->
 
 === "관리자라면"
 
