@@ -112,6 +112,7 @@ nav:
       - "Agent Platform":
           - "BRK243 — How much should you own? Choosing the right agent architecture": sessions/BRK243-how-much-should-you-own-choosing-right-agent.md
           - "BRK244 — Voice agents in Microsoft Foundry: Prototype to production in 45 mins": sessions/BRK244-voice-agents-microsoft-foundry-prototype-production-45-mins.md
+          - "BRK245 — Trusted agents need Document Intelligence & Content Understanding": sessions/BRK245-trusted-agents-need-document-intelligence-content-understanding.md
           - "BRK247 — Token economics: Get more from your production AI budget": sessions/BRK247-token-economics-get-more-from-production-ai-budget.md
           - "BRK249 — From traces to better agents: The Foundry improvement loop": sessions/BRK249-from-traces-better-agents-foundry-improvement-loop.md
           - "BRK251 — Agents in production: Observe, evaluate, and optimize with Foundry": sessions/BRK251-agents-production-observe-evaluate-optimize-foundry.md
