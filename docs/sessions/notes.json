@@ -147,6 +147,31 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/d0c333e4-ff00-44c0-b014-18b69ba12acf",
   "y": "Breakout"
  },
+ "BRK252": {
+  "d": 45,
+  "ds": "Foundry에서 SFT·DPO·강화학습을 고르는 기준과, 업무 피드백을 학습·평가에 활용해 품질과 추론 비용을 비교하는 방법을 정리합니다.",
+  "k": "https://medius.microsoft.com/video/asset/PPT/6562c56a-541a-4cd0-9446-59046e0d658a",
+  "l": 200,
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "s": [
+   "Vijay Aski",
+   "Meng Tang",
+   "Shengtao Ma",
+   "Simon Zhao"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK252",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/6562c56a-541a-4cd0-9446-59046e0d658a",
+  "y": "Breakout"
+ },
  "BRK253": {
   "d": 45,
   "ds": "두 은행 에이전트의 시연으로 Foundry의 구독 운영, AI Gateway의 트래픽·비용 제어, Agent 365의 테넌트 정책이 어떻게 이어지는지 살펴봅니다.",
