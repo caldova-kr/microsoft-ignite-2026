@@ -71,12 +71,23 @@
  "BRK245": {
   "d": 45,
   "ds": "복합 문서를 파싱·분류·추출하고, 필드별 신뢰도와 원문 위치를 활용해 자동 처리와 사람 검토를 나누는 방법을 정리합니다.",
+  "h": [
+   "Legora: 계약 검토 결과에서 원문으로 돌아가는 법률 에이전트"
+  ],
+  "im": "BRK245-trusted-agents-need-document-intelligence-content-understanding/field-evidence.svg",
   "k": "https://medius.microsoft.com/video/asset/PPT/c2f9cb06-24b9-42ad-988f-4214759a1c28",
   "l": 200,
+  "n": "BRK245-trusted-agents-need-document-intelligence-content-understanding",
   "p": [
    "Agent Platform"
   ],
   "pr": "done",
+  "rel": {
+   "LAB664": {
+    "d": 75,
+    "y": "Lab"
+   }
+  },
   "s": [
    "Chu Lahlou",
    "Krishna Doss Mohan",
@@ -87,6 +98,7 @@
    "video",
    "slides"
   ],
+  "t": "Trusted agents need Document Intelligence & Content Understanding",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK245",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/c2f9cb06-24b9-42ad-988f-4214759a1c28",
@@ -220,8 +232,14 @@
  "BRK252": {
   "d": 45,
   "ds": "Foundry에서 SFT·DPO·강화학습을 고르는 기준과, 업무 피드백을 학습·평가에 활용해 품질과 추론 비용을 비교하는 방법을 정리합니다.",
+  "h": [
+   "Docusign: 필드의 성격에 따라 SFT와 RFT 선택",
+   "Heidi Health: 합성 데이터로 학습하고 실제 질문으로 검증"
+  ],
+  "im": "BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/continuous-improvement.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/6562c56a-541a-4cd0-9446-59046e0d658a",
   "l": 200,
+  "n": "BRK252-turn-data-into-ai-advantage-training-microsoft-foundry",
   "p": [
    "Agent Platform"
   ],
@@ -237,6 +255,7 @@
    "video",
    "slides"
   ],
+  "t": "Turn your data into AI advantage with Training in Microsoft Foundry",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK252",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/6562c56a-541a-4cd0-9446-59046e0d658a",
@@ -404,12 +423,24 @@
  "BRK300": {
   "d": 45,
   "ds": "검색 쿼리 분해와 재검색을 직접 구현하는 방식과 Foundry IQ Auto를 비교하고, 질문 유형별 근거·지연·비용의 차이를 정리합니다.",
+  "h": [
+   "Cocoarynth의 질문 유형별 검색 경로",
+   "같은 질문으로 비교한 지연과 비용"
+  ],
+  "im": "BRK300-building-agentic-retrieval-from-diy-foundry-iq/retrieval-ownership.jpg",
   "k": "https://medius.microsoft.com/video/asset/PPT/b575c273-cf0d-44d5-b578-3d7e52783cfb",
   "l": 200,
+  "n": "BRK300-building-agentic-retrieval-from-diy-foundry-iq",
   "p": [
    "Microsoft IQ"
   ],
   "pr": "done",
+  "rel": {
+   "LAB673": {
+    "d": 75,
+    "y": "Lab"
+   }
+  },
   "s": [
    "Pamela Fox",
    "Matt Gotteiner"
@@ -419,6 +450,7 @@
    "video",
    "slides"
   ],
+  "t": "Building agentic retrieval: From DIY to Foundry IQ",
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK300",
   "up": "2026-11-30",
   "v": "https://medius.microsoft.com/Embed/video-nc/b575c273-cf0d-44d5-b578-3d7e52783cfb",
