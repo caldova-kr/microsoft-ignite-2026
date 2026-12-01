@@ -7647,7 +7647,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK338",
   "video": "https://medius.microsoft.com/Embed/video-nc/4f1cdfbc-a5c3-4e3e-accc-bfc4b5f03792",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/4f1cdfbc-a5c3-4e3e-accc-bfc4b5f03792",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/4f1cdfbc-a5c3-4e3e-accc-bfc4b5f03792",
   "resources": [
    {
     "label": "Agent 365 webpage",
@@ -26421,6 +26421,35 @@
   "online": true
  },
  {
+  "code": "LIVE119",
+  "title": "Securing What's Next: Real Stories from the AI Security Era​",
+  "type": "Broadcast Stage",
+  "topics": [],
+  "tags": [],
+  "level": null,
+  "audiences": [],
+  "industries": [],
+  "delivery": [
+   "Online"
+  ],
+  "speakers": [
+   "Naseem Tuffaha",
+   "Maryann Okonkwo"
+  ],
+  "duration_min": null,
+  "recorded": [],
+  "url": "https://ignite.microsoft.com/en-US/sessions/LIVE119",
+  "video": "https://medius.microsoft.com/Embed/video-nc/d11ed318-2616-4469-8971-11927b0bcd11",
+  "transcript": "",
+  "slides": "",
+  "resources": [],
+  "description": "What does it take to secure the AI era? Join Microsoft security leaders for a behind-the-scenes look at Securing What's Next, a documentary series exploring how organizations are navigating today's evolving cyberthreats. Watch an exclusive preview, then hear why these customer stories matter, what they reveal about the changing security landscape, and how organizations can prepare for what's next.​",
+  "has_ai_summary": true,
+  "catalog_id": "1793674239625001Ay4x",
+  "slots": [],
+  "online": true
+ },
+ {
   "code": "LIVE120",
   "title": "How Accenture Keeps AI Costs Predictable and Connects Spend to Outcomes",
   "type": "Broadcast Stage",
@@ -27120,7 +27149,7 @@
  },
  {
   "code": "LIVE76",
-  "title": "Building Trusted Industrial AI: An  Automation Q&A (confirm)",
+  "title": "Building Trusted Industrial AI: An  Automation Q&A",
   "type": "Broadcast Stage",
   "topics": [],
   "tags": [],
@@ -27229,7 +27258,7 @@
   "transcript": "",
   "slides": "",
   "resources": [],
-  "description": "Agentic retrieval moved quickly this year. Agents no longer run a single search and hope for the best. They plan their queries, search across sources, and check their own results before they answer. In this segment, Noah talks with Pablo Castro, who leads the Foundry IQ team, about where the space is going next. Pablo shares the one idea he thinks most builders haven't caught on to yet. He also explains where he expects the next big jump in retrieval quality to come from, drawing on his team's work this year on knowledge graphs and Microsoft-Retriever-1, Microsoft's own retrieval model.",
+  "description": "Agentic retrieval moved quickly this year. Agents no longer run a single search and hope for the best. They plan their queries, search across sources, and check their own results before they answer. In this segment, Noah talks with Vinod Valloppillil, about where the space is going next. Vinod shares the one idea he thinks most builders haven't caught on to yet. He also explains where he expects the next big jump in retrieval quality to come from, drawing on his team's work this year on knowledge graphs and Microsoft-Retriever-1, Microsoft's own retrieval model.",
   "has_ai_summary": true,
   "catalog_id": "1793673565230001FIua",
   "slots": [],
@@ -52339,8 +52368,6 @@
   ],
   "speakers": [
    "Yunus Mohammed",
-   "Ravi Rao",
-   "Shawn Bass",
    "Kireeti Valicherla"
   ],
   "duration_min": 25,
