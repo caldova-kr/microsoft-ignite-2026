@@ -57,6 +57,8 @@ hide:
 >
 > — Satya Nadella, 오프닝 키노트 · [Ignite 2026: Building the frontier ecosystem](https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/) (Official Microsoft Blog, 2026-11-17)
 
+[세션 제목에 가장 많이 나온 단어는? 숫자로 보는 Ignite 2026 →](numbers.md){ .dg-button .dg-button--text }
+
 </div>
 
 <div class="dg-pillar dg-pillar--ambition" markdown="1">

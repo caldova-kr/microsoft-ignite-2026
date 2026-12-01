@@ -92,10 +92,12 @@ extra_css:
   - stylesheets/home.css        # home page
   - stylesheets/notes.css       # session notes · notes index
   - stylesheets/catalog.css     # catalog explorer
+  - stylesheets/numbers.css     # Ignite in numbers (bubbles · bars)
   - stylesheets/motion.css      # scroll reveal
   - stylesheets/chat.css        # site Agent panel · home view switch
 
 extra_javascript:
+  - javascripts/numbers.js      # before catalog.js: shares IgniteTitleWords; loads vendor/d3-* only on the numbers page
   - javascripts/catalog.js
   - javascripts/site.js
   - javascripts/chat-agent.js
@@ -133,6 +135,7 @@ nav:
           - "BRK300 — Building agentic retrieval: From DIY to Foundry IQ": sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq.md
           - "BRK310 — The evaluation loop for Microsoft IQ": sessions/BRK310-evaluation-loop-microsoft-iq.md
   - 세션 카탈로그: catalog/index.md
+  - 숫자로 보기: numbers.md
   - 사이트 안내:
       - 사이트 기술: site.md
       - Agent 구조: agent.md

@@ -238,6 +238,7 @@ def explorer_json(sessions: list[dict]) -> str:
             "l": s["level"], "s": s["speakers"], "d": s["duration_min"],
             "at": s["slots"][0]["start"] if s["slots"] else "", "u": s["url"], "v": s["video"],
             "k": s["slides"], "tr": bool(s["transcript"]), "o": s["online"], "x": s["description"], "pr": s["progress"],
+            "i": s["industries"],
             "n": f"sessions/{s['note_path'].stem}/" if s["note_path"] else "",
         })
     return json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "\n"
@@ -335,6 +336,7 @@ def mkdocs_nav(sessions: list[dict], text: str) -> str:
     # Pages about the site itself (not Ignite content) live under one menu. Themes stay reachable by link only.
     lines += [
         "  - 세션 카탈로그: catalog/index.md",
+        "  - 숫자로 보기: numbers.md",
         "  - 사이트 안내:",
         "      - 사이트 기술: site.md",
         "      - Agent 구조: agent.md",
