@@ -261,10 +261,13 @@
       var box = svg.getBoundingClientRect();
       return [(ev.clientX - box.left) * W / box.width, (ev.clientY - box.top) * H / box.height];
     }
+    // Linked bubbles are wrapped in <a>; the highlight goes on the bubble itself.
+    var bubbles = gs.map(function (g) { return g.classList.contains("dg-num-bubble") ? g : g.querySelector(".dg-num-bubble"); });
     gs.forEach(function (g, i) {
-      var d = nodes[i];
+      var d = nodes[i], bubble = bubbles[i], lastPointer = "";
       g.addEventListener("pointerdown", function (ev) {
-        // Touch scrolls the page; on touch a tap only highlights the bubble.
+        lastPointer = ev.pointerType;
+        // Touch scrolls the page, so touch never drags.
         if (reduced || ev.pointerType === "touch" || ev.button !== 0) return;
         ev.preventDefault();
         g.setPointerCapture(ev.pointerId);
@@ -289,13 +292,15 @@
       g.addEventListener("pointerup", release);
       g.addEventListener("pointercancel", release);
       g.addEventListener("click", function (ev) {
-        var swallow = swallowClick === g;
+        var swallow = swallowClick === g, touch = lastPointer === "touch";
         swallowClick = null;
+        lastPointer = "";
         if (swallow) { ev.preventDefault(); return; }
-        if (!d.href) {
-          gs.forEach(function (o) { if (o !== g) o.classList.remove("is-active"); });
-          g.classList.toggle("is-active");
-        }
+        // On touch the first tap highlights (there is no hover); tapping the highlighted bubble again follows the link.
+        if (d.href && !(touch && !bubble.classList.contains("is-active"))) return;
+        if (d.href) ev.preventDefault();
+        bubbles.forEach(function (o) { if (o !== bubble) o.classList.remove("is-active"); });
+        bubble.classList.toggle("is-active");
       });
     });
 
