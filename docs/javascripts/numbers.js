@@ -334,6 +334,7 @@
       current = drawBubbles(d3, host, items, layout[bucket], label);
     }
     draw();
+    if (!host.isConnected) return; // the page changed while data or D3 was loading
     if ("ResizeObserver" in window) {
       observer = new ResizeObserver(draw);
       observer.observe(host);
@@ -367,6 +368,7 @@
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (rows) {
+      if (!root.isConnected) return;
       var c = count(rows);
       status.hidden = true;
       var topicItems = c.topics.map(function (t) {
@@ -378,6 +380,7 @@
       table(chart("keywords"), c.keywords, "단어");
       table(chart("topics"), topicItems, "토픽");
       d3req.then(function (d3) {
+        if (!root.isConnected) return;
         bubbleChart(d3, chart("keywords"), c.keywords, LAYOUT.keywords, "세션 제목에 많이 나온 단어. 원의 크기가 세션 수이고, 같은 숫자를 표로 보기에서 볼 수 있습니다.");
         bubbleChart(d3, chart("topics"), topicItems, LAYOUT.topics, "토픽별 세션 수. 원의 크기가 세션 수이고, 같은 숫자를 표로 보기에서 볼 수 있습니다.");
       }).catch(function () {

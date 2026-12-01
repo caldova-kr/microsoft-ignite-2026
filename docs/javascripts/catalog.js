@@ -149,9 +149,14 @@
       cards.hidden = view !== "cards";
     }
 
+    // Options come from the scope the page opened with, so a link with ?scope=all can restore
+    // values that only offline sessions have (e.g. type=Lab); otherwise that filter is dropped.
+    var openScope = new URLSearchParams(location.search).get("scope") || "";
+    function inOpenScope(r) { return openScope === "all" || (openScope === "offline" ? !r.o : r.o); }
+
     function counts(getter) {
       var m = {};
-      rows.forEach(function (r) { if (!r.o) return; [].concat(getter(r)).forEach(function (v) { if (v !== "" && v != null) m[v] = (m[v] || 0) + 1; }); });
+      rows.forEach(function (r) { if (!inOpenScope(r)) return; [].concat(getter(r)).forEach(function (v) { if (v !== "" && v != null) m[v] = (m[v] || 0) + 1; }); });
       return Object.keys(m).map(function (k) { return [k, m[k]]; });
     }
 
