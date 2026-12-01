@@ -19,7 +19,7 @@
     "outlook", "onenote", "autopilot", "horizondb", "perception", "marketplace"]);
   var LAYOUT = { // viewBox per width bucket; the SVG scales to the column
     keywords: { wide: [960, 540], narrow: [480, 600] },
-    topics: { wide: [960, 400], narrow: [480, 520] }
+    topics: { wide: [960, 440], narrow: [480, 520] }
   };
   var WIDE_MIN = 640;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -221,8 +221,6 @@
     function place() {
       if (!svg.isConnected) { sim.stop(); return; }
       nodes.forEach(function (d, i) {
-        d.x = Math.max(d.r, Math.min(W - d.r, d.x));
-        d.y = Math.max(d.r, Math.min(H - d.r, d.y));
         gs[i].setAttribute("transform", "translate(" + d.x.toFixed(1) + "," + d.y.toFixed(1) + ")");
       });
     }
@@ -231,11 +229,18 @@
       .force("x", d3.forceX(W / 2).strength(0.05 * H / W))
       .force("y", d3.forceY(H / 2).strength(0.05))
       .force("collide", d3.forceCollide(function (d) { return d.r + 2.5; }).iterations(3))
+      .force("frame", function () { // keep every bubble inside the picture, inside each tick so collide can settle it
+        nodes.forEach(function (d) {
+          d.x = Math.max(d.r, Math.min(W - d.r, d.x));
+          d.y = Math.max(d.r, Math.min(H - d.r, d.y));
+        });
+      })
       .alphaDecay(0.03)
       .on("tick", place)
       .stop();
 
-    var drag = null, dragged = false;
+    // swallowClick: the bubble whose next click ends a real drag, so it neither navigates nor toggles.
+    var drag = null, swallowClick = null;
     function point(ev) {
       var box = svg.getBoundingClientRect();
       return [(ev.clientX - box.left) * W / box.width, (ev.clientY - box.top) * H / box.height];
@@ -247,19 +252,20 @@
         if (reduced || ev.pointerType === "touch" || ev.button !== 0) return;
         ev.preventDefault();
         g.setPointerCapture(ev.pointerId);
-        drag = { d: d, x: ev.clientX, y: ev.clientY };
-        dragged = false;
+        drag = { d: d, x: ev.clientX, y: ev.clientY, moved: false };
+        swallowClick = null;
         d.fx = d.x; d.fy = d.y;
         sim.alphaTarget(0.3).restart();
       });
       g.addEventListener("pointermove", function (ev) {
         if (!drag || drag.d !== d) return;
-        if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) > 4) dragged = true;
+        if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) > 4) drag.moved = true;
         var p = point(ev);
         d.fx = p[0]; d.fy = p[1];
       });
-      function release() {
+      function release(ev) {
         if (!drag || drag.d !== d) return;
+        swallowClick = ev.type === "pointerup" && drag.moved ? g : null;
         d.fx = null; d.fy = null;
         drag = null;
         sim.alphaTarget(0);
@@ -267,7 +273,9 @@
       g.addEventListener("pointerup", release);
       g.addEventListener("pointercancel", release);
       g.addEventListener("click", function (ev) {
-        if (dragged) { ev.preventDefault(); dragged = false; return; }
+        var swallow = swallowClick === g;
+        swallowClick = null;
+        if (swallow) { ev.preventDefault(); return; }
         if (!d.href) {
           gs.forEach(function (o) { if (o !== g) o.classList.remove("is-active"); });
           g.classList.toggle("is-active");
@@ -275,14 +283,26 @@
       });
     });
 
-    if (reduced) {
+    var started = false;
+    // Final layout at once: with reduced motion, or when printing before the chart has settled or been scrolled to.
+    function settle() {
+      if (!svg.isConnected) { window.removeEventListener("beforeprint", settle); return; }
+      started = true;
+      host.classList.add("is-in");
+      if (sim.alpha() <= sim.alphaMin()) return;
+      sim.stop();
       sim.tick(300);
       place();
-      host.classList.add("is-in");
-      return sim;
     }
+    if (reduced) { settle(); return sim; }
     place();
-    whenVisible(host, function () { host.classList.add("is-in"); sim.alpha(1).restart(); });
+    window.addEventListener("beforeprint", settle);
+    whenVisible(host, function () {
+      if (started) return;
+      started = true;
+      host.classList.add("is-in");
+      sim.alpha(1).restart();
+    });
     return sim;
   }
 

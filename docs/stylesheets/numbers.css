@@ -303,6 +303,7 @@ a .dg-num-bubble {
   }
 
   .dg-num-bar-fill {
+    width: max(var(--w), 2px);
     transition: none;
   }
 }

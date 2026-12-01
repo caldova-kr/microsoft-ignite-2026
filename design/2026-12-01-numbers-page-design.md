@@ -78,4 +78,5 @@
 
 - `python3 tools/build_pages.py && python3 tools/validate.py && python3 tools/build_pages.py --check && mkdocs build --strict`
 - 기존 테스트: `node --test "tests/*.test.mjs"`, `python3 -m pytest -q tests`
+- 세기 규칙은 표 · 버블끼리 비교하지 않고, 같은 규칙을 Python 으로 따로 구현해 카탈로그를 다시 센 값과 "표로 보기" 의 숫자를 비교해 확인한다(제목 안 중복 · 단복수 · 제외어 · 반복 항목이 어긋나면 드러남).
 - `mkdocs serve` 에서 홈 → 숫자로 보기 instant 이동, 다크 모드, 모바일 폭, 원끼리 겹치지 않는지, 끌기 · 터치, 움직임 줄이기 설정, 다른 페이지에서 D3 파일을 받지 않는지(네트워크 탭), "표로 보기" 숫자가 버블과 같은지
