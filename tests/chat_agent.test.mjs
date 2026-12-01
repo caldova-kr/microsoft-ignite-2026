@@ -243,11 +243,11 @@ test("the answer round renders sources before returning valid follow-ups, indepe
   const response = await A.runAgent({
     fetchImpl, token: "t", model: "m", knowledge, history: [{ role: "user", content: "..." }],
     guide: { guide, target: "demo-highlights", questions: [{ id: "demo-highlights" }] },
-    onToolEnd: (e) => events.push(e.name)
+    onToolEnd: (e) => events.push({ name: e.name, urls: e.result.items.map((item) => item.url) })
   });
   assert.equal(seen.length, 1);
   assert.deepEqual(response, { text: "세션의 기능 흐름입니다.", followups: ["customer-example", "tldr"] });
-  assert.deepEqual(events, ["show_sources"]);
+  assert.deepEqual(events, [{ name: "show_sources", urls: [`${ROOT}${path}#session-summary`] }]);
   const spec = seen[0].body.tools.find((t) => t.function.name === "select_followups");
   assert.ok(!spec.function.parameters.properties.ids.items.enum.includes("demo-highlights"));
 });
@@ -322,7 +322,7 @@ test("an unedited guide question supplies its exact section and returns a deep s
   assert.deepEqual(displayed, [result.text]);
 });
 
-test("a recommendation-only reply recovers the answer without offering the recommendation tool again", async () => {
+test("a recommendation-only reply discards premature choices and recovers the answer", async () => {
   const { knowledge, guide } = guideFixture();
   const seen = [];
   const opts = {
@@ -335,6 +335,7 @@ test("a recommendation-only reply recovers the answer without offering the recom
     [say("먼저 기능을 설정한 뒤 데모의 순서대로 진행합니다.")]
   ], seen) });
   assert.match(r.text, /데모의 순서대로/);
+  assert.deepEqual(r.followups, ["customer-example"]);
   assert.equal(seen.length, 3);
   assert.ok(!seen[2].body.tools.some((t) => t.function.name === "select_followups"));
 

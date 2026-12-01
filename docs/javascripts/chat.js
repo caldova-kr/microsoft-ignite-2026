@@ -515,14 +515,16 @@
     var article = identity && pageArticle();
     if (!article) { guidePage = null; return; }
     if (guidePage && isCurrentGuidePage(guidePage)) return;
-    if (!guidePage || guidePage.identity.path !== identity.path) {
-      guidePage = { identity: identity, target: "", guide: null, request: null };
-    }
-    guidePage.article = article;
-    guidePage.headingNodes = new Map();
+    var previous = guidePage && guidePage.identity.path === identity.path ? guidePage : null;
+    guidePage = { identity: identity, article: article, headingNodes: new Map(), guide: null, request: null };
     Array.prototype.forEach.call(article.querySelectorAll("h2[id], h3[id], h4[id], h5[id], h6[id]"), function (node) {
       guidePage.headingNodes.set(node.id, node);
     });
+    if (previous) {
+      guidePage.topic = previous.topic;
+      guidePage.target = guidePage.headingNodes.has(previous.target) ? previous.target : "";
+      guidePage.autoAttempted = previous.autoAttempted;
+    }
   }
 
   function resolveGuide(k, page) {
@@ -873,14 +875,19 @@
     var oldGuidePage = guidePage;
     homeMount = document.getElementById("icn-chat-home");
     captureGuidePage();
+    var samePath = oldGuidePage && guidePage && oldGuidePage.identity.path === guidePage.identity.path;
     if (guideDraft && guideDraft.page !== guidePage) {
-      if (input.value === guideDraft.text) input.value = "";
-      guideDraft = null;
+      if (samePath && guideDraft.page === oldGuidePage && (!guideDraft.anchor || guidePage.headingNodes.has(guideDraft.anchor))) {
+        guideDraft.page = guidePage;
+      } else {
+        if (input.value === guideDraft.text) input.value = "";
+        guideDraft = null;
+      }
     }
     if (oldGuidePage !== guidePage || (wasHome && !homeMount)) {
       clearFollowups();
       renderGuide();
-      if (automaticallyOpened) {
+      if (automaticallyOpened && !samePath) {
         automaticallyOpened = false;
         toggle(false, false, false);
       }

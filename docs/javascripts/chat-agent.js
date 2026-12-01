@@ -781,7 +781,7 @@
         messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(forModel) });
       }
       // Only text from this round can complete an answer with display tools.
-      if (onlyRender && r.content.trim()) {
+      if (onlyRender && (r.content || "").trim()) {
         return finish(shown.replace(/\n\n$/, ""), choices);
       }
       if (onlyFollowups) {
