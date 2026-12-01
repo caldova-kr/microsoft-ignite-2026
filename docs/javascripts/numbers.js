@@ -49,21 +49,31 @@
     return Array.from(map.entries()).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
   }
 
+  // The words a title counts for: [{ key, form }], each key once. The catalog's "제목 단어" filter uses this too,
+  // so a keyword bubble and the catalog it links to always agree.
+  function titleWords(title) {
+    var seen = new Set(), out = [];
+    (String(title).match(/[A-Za-z][A-Za-z0-9+#.\-]*/g) || []).forEach(function (raw) {
+      var form = raw.replace(/[.\-]+$/, ""), low = form.toLowerCase();
+      if (low.length < 2 || STOP.has(low)) return;
+      var key = MERGE[low] || low;
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ key: key, form: form });
+    });
+    return out;
+  }
+  window.IgniteTitleWords = titleWords;
+
   // Every catalog entry counts once, repeats and overflow rooms included; a word counts once per title.
   function count(rows) {
     var words = new Map(), topics = new Map(), types = new Map(), industries = new Map(), tagged = 0;
     rows.forEach(function (r) {
-      var seen = new Set();
-      (r.t.match(/[A-Za-z][A-Za-z0-9+#.\-]*/g) || []).forEach(function (raw) {
-        var form = raw.replace(/[.\-]+$/, ""), low = form.toLowerCase();
-        if (low.length < 2 || STOP.has(low)) return;
-        var key = MERGE[low] || low;
-        if (seen.has(key)) return;
-        seen.add(key);
-        var w = words.get(key) || { n: 0, forms: new Map() };
+      titleWords(r.t).forEach(function (t) {
+        var w = words.get(t.key) || { n: 0, forms: new Map() };
         w.n += 1;
-        inc(w.forms, form);
-        words.set(key, w);
+        inc(w.forms, t.form);
+        words.set(t.key, w);
       });
       (r.p || []).forEach(function (t) { inc(topics, t); });
       if (r.y) inc(types, r.y);
@@ -377,6 +387,7 @@
       bars(chart("types"), c.types, filter("type"));
       bars(chart("industries"), c.industries);
       root.querySelector('[data-chart="industries"] .dg-num-note').textContent = "산업 태그가 붙은 세션 " + fmt(c.tagged) + "개만 셉니다.";
+      c.keywords.forEach(function (k) { k.href = filter("word")(k.key); });
       table(chart("keywords"), c.keywords, "단어");
       table(chart("topics"), topicItems, "토픽");
       d3req.then(function (d3) {

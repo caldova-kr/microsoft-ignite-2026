@@ -162,7 +162,28 @@
   margin: 0.8rem 0 0.5rem;
 }
 
-.dg-cat-toolbar .dg-cat-summary { margin: 0; }
+.dg-cat-toolbar .dg-cat-summary { margin: 0 auto 0 0; }
+
+/* ?word= filter from a keyword bubble on the numbers page; click to drop it */
+.dg-cat-word {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--dg-accent);
+  border-radius: 999px;
+  background: var(--dg-accent-soft);
+  color: var(--dg-accent);
+  font-family: var(--md-text-font-family);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.dg-cat-word[hidden] {
+  display: none;
+}
+
+.dg-cat-word:focus-visible {
+  outline: 2px solid var(--dg-accent);
+  outline-offset: 2px;
+}
 
 .dg-cat-view {
   display: flex;

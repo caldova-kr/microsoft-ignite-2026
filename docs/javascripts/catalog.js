@@ -48,6 +48,17 @@
     var siteRoot = (typeof __md_scope !== "undefined") ? __md_scope : new URL("../", location.href);
     var rows = [], shown = PAGE, sortKey = "c", sortDir = 1;
     var repo = (root.dataset.repo || "").replace(/\/$/, "");
+    // ?word= comes from a keyword bubble on the numbers page: titles containing that word, split by the same
+    // rules (window.IgniteTitleWords, numbers.js) so the count here matches the bubble.
+    var word = (new URLSearchParams(location.search).get("word") || "").toLowerCase();
+    var wordChip = el("button", { type: "button", class: "dg-cat-word" });
+    summary.parentNode.insertBefore(wordChip, summary);
+    wordChip.addEventListener("click", function () { word = ""; update(); });
+
+    function titleHasWord(r) {
+      if (!r.w) r.w = new Set(window.IgniteTitleWords(r.t).map(function (t) { return t.key; }));
+      return r.w.has(word);
+    }
 
     function readState() {
       var p = new URLSearchParams(location.search);
@@ -69,6 +80,7 @@
       if (view === "cards") p.set("view", "cards"); else p.delete("view");
       if (favOnly) p.set("fav", "1"); else p.delete("fav");
       if (sortKey !== "c" || sortDir !== 1) p.set("sort", (sortDir < 0 ? "-" : "") + sortKey); else p.delete("sort");
+      if (word) p.set("word", word); else p.delete("word");
       var qs = p.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     }
@@ -142,6 +154,9 @@
           c.setAttribute("aria-pressed", String(c.dataset.value === v));
         });
       });
+      wordChip.hidden = !word;
+      wordChip.textContent = "제목 단어: " + word + " ✕";
+      wordChip.setAttribute("aria-label", "제목 단어 " + word + " 필터 해제");
       favBtn.setAttribute("aria-pressed", String(favOnly));
       favBtn.textContent = (favOnly ? "★" : "☆") + " 즐겨찾기만" + (favs.size ? " (" + favs.size + ")" : "");
       viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === view)); });
@@ -198,6 +213,7 @@
           (r.iss ? " @" + r.iss.a.join(" @") : "")).toLowerCase();
         if (!q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; })) return false;
       }
+      if (word && window.IgniteTitleWords && !titleHasWord(r)) return false;
       if (!f.scope.value && !r.o) return false;
       if (f.scope.value === "offline" && r.o) return false;
       if (f.type.value && r.y !== f.type.value) return false;
@@ -354,7 +370,7 @@
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
-    root.querySelector(".dg-cat-reset").addEventListener("click", function () { form.reset(); sortKey = "c"; sortDir = 1; favOnly = false; update(); });
+    root.querySelector(".dg-cat-reset").addEventListener("click", function () { form.reset(); sortKey = "c"; sortDir = 1; favOnly = false; word = ""; update(); });
     favBtn.addEventListener("click", function () { favOnly = !favOnly; update(); });
     viewBtns.forEach(function (b) { b.addEventListener("click", function () { view = b.dataset.view; writeState(); render(); }); });
     more.addEventListener("click", function () { shown += PAGE * 2; render(); });

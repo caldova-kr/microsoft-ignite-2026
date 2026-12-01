@@ -91,7 +91,7 @@ a .dg-num-bubble {
 }
 
 .dg-num-bubble circle {
-  transition: opacity 160ms ease, stroke-width 160ms ease;
+  transition: stroke-width 160ms ease;
   stroke-width: 1;
 }
 
@@ -156,16 +156,10 @@ a .dg-num-bubble {
   fill: var(--dg-text);
 }
 
-/* pointing at one bubble fades the rest */
-.dg-num-svg:hover .dg-num-bubble circle,
-.dg-num-svg:has(.is-active) .dg-num-bubble circle {
-  opacity: 0.5;
-}
-
+/* the bubble being pointed at or tapped gets an outline; the rest stay as they are, keeping text contrast */
 .dg-num-svg .dg-num-bubble:hover circle,
 .dg-num-svg .dg-num-bubble:focus-within circle,
 .dg-num-svg .dg-num-bubble.is-active circle {
-  opacity: 1;
   stroke: var(--dg-accent);
   stroke-width: 3;
 }
