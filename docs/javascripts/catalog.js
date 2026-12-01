@@ -149,15 +149,44 @@
       cards.hidden = view !== "cards";
     }
 
-    // Options come from the scope the page opened with, so a link with ?scope=all can restore
-    // values that only offline sessions have (e.g. type=Lab); otherwise that filter is dropped.
-    var openScope = new URLSearchParams(location.search).get("scope") || "";
-    function inOpenScope(r) { return openScope === "all" || (openScope === "offline" ? !r.o : r.o); }
+    // Options hold every value in the catalog, so a URL filter such as ?scope=all&type=Lab (offline only) is
+    // restored; refreshCounts() then shows the counts for the current scope and hides values it has none of.
+    var GETTERS = {
+      type: function (r) { return r.y; }, topic: function (r) { return r.p; },
+      level: function (r) { return r.l ? String(r.l) : ""; }, tag: function (r) { return r.g; },
+      progress: function (r) { return r.pr; }
+    };
 
-    function counts(getter) {
+    function inScope(r, scope) { return scope === "all" || (scope === "offline" ? !r.o : r.o); }
+
+    function counts(getter, scope) {
       var m = {};
-      rows.forEach(function (r) { if (!inOpenScope(r)) return; [].concat(getter(r)).forEach(function (v) { if (v !== "" && v != null) m[v] = (m[v] || 0) + 1; }); });
+      rows.forEach(function (r) {
+        if (scope != null && !inScope(r, scope)) return;
+        [].concat(getter(r)).forEach(function (v) { if (v !== "" && v != null) m[v] = (m[v] || 0) + 1; });
+      });
       return Object.keys(m).map(function (k) { return [k, m[k]]; });
+    }
+
+    function refreshCounts() {
+      var scope = form.elements.scope.value;
+      Object.keys(GETTERS).forEach(function (name) {
+        var sel = form.elements[name], n = {};
+        counts(GETTERS[name], scope).forEach(function (v) { n[v[0]] = v[1]; });
+        Array.prototype.forEach.call(sel.options, function (o) {
+          if (!o.value) return;
+          var c = n[o.value] || 0, off = !c && o.value !== sel.value;
+          o.dataset.count = c;
+          o.textContent = o.dataset.label + "  (" + c + ")";
+          o.hidden = o.disabled = off;
+        });
+        root.querySelectorAll('[data-chips="' + name + '"] .dg-filter-chip').forEach(function (chip) {
+          if (!chip.dataset.value) return;
+          var c = n[chip.dataset.value] || 0, small = chip.querySelector("small");
+          if (small) small.textContent = c.toLocaleString();
+          chip.hidden = !c && chip.dataset.value !== sel.value;
+        });
+      });
     }
 
     function matches(r) {
@@ -257,6 +286,7 @@
     }
 
     function render() {
+      refreshCounts();
       var list = rows.filter(matches).sort(cmp);
       syncControls();
       tbody.textContent = "";
@@ -310,11 +340,11 @@
         if (r.iss && ["todo", "hold", "skip"].indexOf(r.pr) >= 0) r.pr = r.iss.a.length ? "claimed" : "proposed";
       });
       rows = data;
-      fillSelect("type", counts(function (r) { return r.y; }).sort(function (a, b) { return b[1] - a[1]; }));
-      fillSelect("topic", counts(function (r) { return r.p; }).sort(function (a, b) { return b[1] - a[1]; }));
-      fillSelect("level", counts(function (r) { return r.l ? String(r.l) : ""; }).sort());
-      fillSelect("tag", counts(function (r) { return r.g; }).sort(function (a, b) { return a[0].localeCompare(b[0]); }));
-      fillSelect("progress", counts(function (r) { return r.pr; }).sort(function (a, b) {
+      fillSelect("type", counts(GETTERS.type).sort(function (a, b) { return b[1] - a[1]; }));
+      fillSelect("topic", counts(GETTERS.topic).sort(function (a, b) { return b[1] - a[1]; }));
+      fillSelect("level", counts(GETTERS.level).sort());
+      fillSelect("tag", counts(GETTERS.tag).sort(function (a, b) { return a[0].localeCompare(b[0]); }));
+      fillSelect("progress", counts(GETTERS.progress).sort(function (a, b) {
         return PROGRESS_ORDER.indexOf(a[0]) - PROGRESS_ORDER.indexOf(b[0]);
       }), function (k) { return PROGRESS[k].join(" "); });
       buildChips();

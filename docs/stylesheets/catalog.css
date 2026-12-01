@@ -115,6 +115,11 @@
   cursor: pointer;
 }
 
+/* values with no session in the current scope (catalog.js refreshCounts) */
+.dg-cat-controls .dg-filter-chip[hidden] {
+  display: none;
+}
+
 .dg-cat-controls .dg-filter-chip small {
   margin-inline-start: 0.3rem;
   color: var(--dg-muted);
