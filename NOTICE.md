@@ -35,6 +35,15 @@ transcripts, and slide decks themselves are **not** redistributed here;
 notes link to the official sources instead. Images are not covered by
 the CC BY 4.0 license of this repository.
 
+## Third-party code
+
+The numbers page (`docs/numbers.md`) draws its bubble charts with
+[D3](https://d3js.org/) modules `d3-force`, `d3-dispatch`, `d3-quadtree`
+and `d3-timer`, copied unmodified into `docs/javascripts/vendor/`.
+They are © Mike Bostock and licensed under the **ISC License**
+(see [`docs/javascripts/vendor/LICENSE-d3`](docs/javascripts/vendor/LICENSE-d3)),
+not under the CC BY 4.0 license above.
+
 ## Trademarks
 
 "Microsoft", "Azure", "Microsoft Ignite", "GitHub", and other product names
