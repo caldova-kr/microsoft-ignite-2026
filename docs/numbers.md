@@ -21,7 +21,7 @@ Ignite 2026 공식 세션 카탈로그를 세어 봤습니다. 원과 막대의 
 </div>
 
 <div class="dg-numbers" data-src="../catalog/sessions.json" data-vendor="../javascripts/vendor/" markdown="0">
-  <p class="dg-num-status" role="status">카탈로그를 불러오는 중…</p>
+  <p class="dg-num-status" role="status" hidden>카탈로그를 불러오는 중…</p>
   <noscript><p class="dg-num-status">이 페이지의 그래프는 JavaScript 로 그립니다. 세션 목록은 <a href="../catalog/">세션 카탈로그</a>에서 볼 수 있습니다.</p></noscript>
   <section class="dg-num-block dg-num-block--wide" data-chart="keywords">
     <h2>세션 제목에 많이 나온 단어</h2>

@@ -368,6 +368,7 @@
     var catalog = new URL("./", src);
     var vendor = new URL(root.dataset.vendor, location.href);
     var status = root.querySelector(".dg-num-status");
+    status.hidden = false; // hidden in the markup so a page without JS shows only the <noscript> note
     var chart = function (name) { return root.querySelector('[data-chart="' + name + '"] .dg-num-chart'); };
     var filter = function (key) {
       return function (value) {
