@@ -229,7 +229,7 @@ test("page identity treats the site root as a whole directory segment", () => {
   assert.equal(G.pageIdentity(root, "sessions/KEY01-opening/").code, "KEY01");
 });
 
-test("follow-up IDs from the answer round stop after sources without repeating an asked or cited question", async () => {
+test("the answer round renders sources before returning valid follow-ups, independent of tool order", async () => {
   const { knowledge, guide, path } = guideFixture();
   const seen = [];
   const events = [];
@@ -237,8 +237,8 @@ test("follow-up IDs from the answer round stop after sources without repeating a
     say("세션의 기능 흐름입니다."),
     call("f1", "select_followups", { ids: ["session-summary", "demo-highlights"] }),
     call("f2", "select_followups", { ids: ["unknown", "customer-example"] }, 1),
-    call("f3", "select_followups", { ids: ["tldr", "customer-example"] }, 2),
-    call("s1", "show_sources", { urls: [`${ROOT}${path}#session-summary`] }, 3)
+    call("s1", "show_sources", { urls: [`${ROOT}${path}#session-summary`] }, 2),
+    call("f3", "select_followups", { ids: ["tldr", "customer-example"] }, 3)
   ]], seen);
   const response = await A.runAgent({
     fetchImpl, token: "t", model: "m", knowledge, history: [{ role: "user", content: "..." }],
@@ -248,6 +248,19 @@ test("follow-up IDs from the answer round stop after sources without repeating a
   assert.equal(seen.length, 1);
   assert.deepEqual(response, { text: "세션의 기능 흐름입니다.", followups: ["customer-example", "tldr"] });
   assert.deepEqual(events, ["show_sources"]);
+  const spec = seen[0].body.tools.find((t) => t.function.name === "select_followups");
+  assert.ok(!spec.function.parameters.properties.ids.items.enum.includes("demo-highlights"));
+});
+
+test("model choices cannot repeat the selected target when it differs from the answer anchor", async () => {
+  const { knowledge, guide } = guideFixture();
+  const seen = [];
+  const result = await A.runAgent({
+    fetchImpl: fakeFetch([[say("고객 사례를 정리했습니다."), call("f1", "select_followups", { ids: ["demo-highlights", "tldr"] })]], seen),
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "고객 사례가 궁금해" }],
+    guide: { guide, target: "demo-highlights", anchor: "customer-example", questions: [] }
+  });
+  assert.deepEqual(result.followups, ["tldr"]);
   const spec = seen[0].body.tools.find((t) => t.function.name === "select_followups");
   assert.ok(!spec.function.parameters.properties.ids.items.enum.includes("demo-highlights"));
 });
@@ -317,12 +330,13 @@ test("a recommendation-only reply recovers the answer without offering the recom
     guide: { guide, target: "demo-highlights", questions: [] }
   };
   const r = await A.runAgent({ ...opts, fetchImpl: fakeFetch([
+    [say("먼저 검색해 보겠습니다."), call("s1", "search_notes", { query: "Foundry" })],
     [call("f1", "select_followups", { ids: ["tldr"] })],
     [say("먼저 기능을 설정한 뒤 데모의 순서대로 진행합니다.")]
   ], seen) });
   assert.match(r.text, /데모의 순서대로/);
-  assert.equal(seen.length, 2);
-  assert.ok(!seen[1].body.tools.some((t) => t.function.name === "select_followups"));
+  assert.equal(seen.length, 3);
+  assert.ok(!seen[2].body.tools.some((t) => t.function.name === "select_followups"));
 
   const controller = new AbortController();
   await assert.rejects(A.runAgent({

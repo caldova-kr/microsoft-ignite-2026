@@ -670,7 +670,7 @@
     var k = opts.knowledge;
     var extra = opts.extraTools || null;
     var guide = G && opts.guide;
-    var available = guide ? G.available(guide.guide, guide.questions, guide.anchor) : [];
+    var available = guide ? G.available(guide.guide, guide.questions, guide.anchor, guide.target) : [];
     var topicSections = guide && guide.topic ? guide.guide.candidates.filter(function (c) {
       return guide.topic.items.indexOf(c.id) !== -1 && k.sectionByKey[guide.guide.path + "#" + c.id];
     }) : [];
@@ -780,8 +780,8 @@
         if (opts.onToolEnd) opts.onToolEnd({ id: tc.id, name: name, args: args, kind: kind, result: result });
         messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(forModel) });
       }
-      // Text already written and only display components called → the answer is complete.
-      if (onlyRender && (r.content || (onlyFollowups && shown.trim()))) {
+      // Only text from this round can complete an answer with display tools.
+      if (onlyRender && r.content.trim()) {
         return finish(shown.replace(/\n\n$/, ""), choices);
       }
       if (onlyFollowups) {

@@ -157,10 +157,10 @@
     });
   }
 
-  function available(guide, questions, anchor) {
+  function available(guide, questions, anchor, target) {
     var selected = guide.candidates.find(function (c) { return c.id === anchor; });
     return guide.candidates.filter(function (c) {
-      return c.id !== anchor && (!selected || !selected.next || selected.next.indexOf(c.key) !== -1) && !isAsked(c, questions);
+      return c.id !== anchor && c.id !== target && (!selected || !selected.next || selected.next.indexOf(c.key) !== -1) && !isAsked(c, questions);
     });
   }
 
@@ -179,7 +179,7 @@
 
   function followups(context, base, choices, urls) {
     var guide = context.guide;
-    var relevant = available(guide, context.questions, context.anchor).filter(function (c) {
+    var relevant = available(guide, context.questions, context.anchor, context.target).filter(function (c) {
       return !context.topic || context.topic.items.indexOf(c.id) !== -1;
     });
     var cited = sourceIds(guide, base, urls);
@@ -193,7 +193,7 @@
     var citedGroups = new Set(guide.candidates.filter(function (c) { return cited.has(c.id); }).map(function (c) { return c.group; }));
     var selected = guide.candidates.find(function (c) { return c.id === context.target; });
     return relevant.filter(function (c) {
-      return c !== selected && !cited.has(c.id) && (context.topic || citedGroups.has(c.group) || (selected && c.group === selected.group));
+      return !cited.has(c.id) && (context.topic || citedGroups.has(c.group) || (selected && c.group === selected.group));
     }).sort(function (a, b) {
       return Number(citedGroups.has(b.group)) - Number(citedGroups.has(a.group));
     }).slice(0, 2).map(function (c) { return c.id; });
