@@ -24,6 +24,7 @@
   var WIDE_MIN = 640;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var d3Request = null;
+  var live = []; // bubble charts on screen: { host, dispose } — disposed when instant navigation swaps the page
 
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
@@ -98,17 +99,20 @@
     return d3Request;
   }
 
+  // Runs fn once host scrolls into view; returns a function that stops waiting.
   function whenVisible(host, fn) {
-    if (reduced || !("IntersectionObserver" in window)) { fn(); return; }
+    if (reduced || !("IntersectionObserver" in window)) { fn(); return function () {}; }
     var io = new IntersectionObserver(function (entries) {
       if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
     }, { threshold: 0.2 });
     io.observe(host);
+    return function () { io.disconnect(); };
   }
 
   function table(host, list, head) {
     var tbody = el("tbody", {}, list.map(function (d) {
-      return el("tr", {}, [el("td", { text: d.label }), el("td", { text: fmt(d.n) })]);
+      var name = d.href ? el("a", { href: d.href, text: d.label }) : d.label;
+      return el("tr", {}, [el("td", {}, [name]), el("td", { text: fmt(d.n) })]);
     }));
     host.appendChild(el("details", { class: "dg-num-table" }, [
       el("summary", { text: "표로 보기" }),
@@ -210,7 +214,9 @@
       return { label: d.label, n: d.n, kind: d.kind, href: d.href, r: k * Math.sqrt(d.n),
         x: W / 2 + (rand() - 0.5) * W * 0.25, y: H / 2 + (rand() - 0.5) * H * 0.25 };
     });
-    var svg = svgEl("svg", { class: "dg-num-svg", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": label });
+    // With links inside, "img" would hide them from screen readers; a labelled group keeps each link reachable.
+    var linked = items.some(function (d) { return d.href; });
+    var svg = svgEl("svg", { class: "dg-num-svg", viewBox: "0 0 " + W + " " + H, role: linked ? "group" : "img", "aria-label": label });
     var gs = nodes.map(function (d, i) {
       var g = bubble(d, i * 22);
       svg.appendChild(g);
@@ -294,32 +300,45 @@
       sim.tick(300);
       place();
     }
-    if (reduced) { settle(); return sim; }
+    var unwatch = function () {};
+    var dispose = function () { sim.stop(); unwatch(); window.removeEventListener("beforeprint", settle); };
+    if (reduced) { settle(); return dispose; }
     place();
     window.addEventListener("beforeprint", settle);
-    whenVisible(host, function () {
-      if (started) return;
+    unwatch = whenVisible(host, function () {
+      if (started || !svg.isConnected) return;
       started = true;
       host.classList.add("is-in");
       sim.alpha(1).restart();
     });
-    return sim;
+    return dispose;
   }
 
   // Redraw only when the column crosses the wide/narrow line, so a bubble picture stays put while resizing.
   function bubbleChart(d3, host, items, layout, label) {
-    var bucket = null, sim = null;
+    var bucket = null, current = null, observer = null;
+    function dispose() {
+      if (observer) observer.disconnect();
+      if (current) current();
+      observer = current = null;
+    }
     function draw() {
+      if (!host.isConnected) { dispose(); return; }
+      if (!host.clientWidth) return;
       var next = host.clientWidth >= WIDE_MIN ? "wide" : "narrow";
       if (next === bucket) return;
       bucket = next;
-      if (sim) sim.stop();
+      if (current) current();
       Array.from(host.querySelectorAll(".dg-num-svg")).forEach(function (n) { n.remove(); });
       host.classList.remove("is-in");
-      sim = drawBubbles(d3, host, items, layout[bucket], label);
+      current = drawBubbles(d3, host, items, layout[bucket], label);
     }
     draw();
-    if ("ResizeObserver" in window) new ResizeObserver(draw).observe(host);
+    if ("ResizeObserver" in window) {
+      observer = new ResizeObserver(draw);
+      observer.observe(host);
+    }
+    live.push({ host: host, dispose: dispose });
   }
 
   function failText(text, catalogUrl) {
@@ -372,6 +391,13 @@
     });
   }
 
-  function boot() { document.querySelectorAll(".dg-numbers").forEach(init); }
+  function boot() {
+    live = live.filter(function (c) {
+      if (c.host.isConnected) return true;
+      c.dispose();
+      return false;
+    });
+    document.querySelectorAll(".dg-numbers").forEach(init);
+  }
   if (typeof document$ !== "undefined") document$.subscribe(boot); else document.addEventListener("DOMContentLoaded", boot);
 })();
