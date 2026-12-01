@@ -158,19 +158,22 @@ a .dg-num-bubble {
 
 /* the bubble being pointed at or tapped gets an outline; the rest stay as they are, keeping text contrast */
 .dg-num-svg .dg-num-bubble:hover circle,
-.dg-num-svg .dg-num-bubble:focus-within circle,
+.dg-num-svg a:focus-visible .dg-num-bubble circle,
 .dg-num-svg .dg-num-bubble.is-active circle {
   stroke: var(--dg-accent);
   stroke-width: 3;
 }
 
-.dg-num-svg a:focus-visible {
-  outline: none;
+/* product bubbles are filled with the accent colour, so their outline uses the text colour */
+.dg-num-svg .dg-num-bubble--product:hover circle,
+.dg-num-svg a:focus-visible .dg-num-bubble--product circle,
+.dg-num-svg .dg-num-bubble--product.is-active circle {
+  stroke: var(--dg-text);
 }
 
-.dg-num-svg a:focus-visible circle {
-  stroke: var(--dg-accent);
-  stroke-width: 3;
+.dg-num-svg a:focus-visible {
+  outline: 2px solid var(--dg-accent);
+  outline-offset: 3px;
 }
 
 /* pop in, biggest first, once the chart scrolls into view */

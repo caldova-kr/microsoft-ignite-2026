@@ -213,7 +213,8 @@
           (r.iss ? " @" + r.iss.a.join(" @") : "")).toLowerCase();
         if (!q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; })) return false;
       }
-      if (word && window.IgniteTitleWords && !titleHasWord(r)) return false;
+      // Without the shared splitter (numbers.js) show nothing rather than an unfiltered list that looks filtered.
+      if (word && (!window.IgniteTitleWords || !titleHasWord(r))) return false;
       if (!f.scope.value && !r.o) return false;
       if (f.scope.value === "offline" && r.o) return false;
       if (f.type.value && r.y !== f.type.value) return false;

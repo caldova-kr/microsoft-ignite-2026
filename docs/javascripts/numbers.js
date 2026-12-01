@@ -283,6 +283,7 @@
         d.fx = p[0]; d.fy = p[1];
       });
       function release(ev) {
+        if (ev.type === "pointercancel") lastPointer = ""; // e.g. a touch that turned into a scroll
         if (!drag || drag.d !== d) return;
         swallowClick = ev.type === "pointerup" && drag.moved ? g : null;
         d.fx = null; d.fy = null;
@@ -292,7 +293,8 @@
       g.addEventListener("pointerup", release);
       g.addEventListener("pointercancel", release);
       g.addEventListener("click", function (ev) {
-        var swallow = swallowClick === g, touch = lastPointer === "touch";
+        // detail is 0 for a click from the keyboard, which is never a touch tap
+        var swallow = swallowClick === g, touch = lastPointer === "touch" && ev.detail > 0;
         swallowClick = null;
         lastPointer = "";
         if (swallow) { ev.preventDefault(); return; }
