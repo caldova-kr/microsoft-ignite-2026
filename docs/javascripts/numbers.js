@@ -24,7 +24,7 @@
   var WIDE_MIN = 640;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var d3Request = null;
-  var live = []; // bubble charts on screen: { host, dispose } — disposed when instant navigation swaps the page
+  var live = []; // charts on screen: { host, dispose } — disposed when instant navigation swaps the page
 
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
@@ -130,7 +130,7 @@
         el("b", { class: "dg-num-bar-value", text: fmt(d[1]) })
       ]);
     })));
-    whenVisible(host, function () { host.classList.add("is-in"); });
+    live.push({ host: host, dispose: whenVisible(host, function () { host.classList.add("is-in"); }) });
   }
 
   function splitLabel(label) {
