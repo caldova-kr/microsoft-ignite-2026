@@ -166,6 +166,8 @@
     return mid;
   }
 
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
   function seeded(seed) { // mulberry32 — same start, same picture on every load
     return function () {
       seed |= 0; seed = seed + 0x6D2B79F5 | 0;
@@ -245,10 +247,14 @@
       .force("x", d3.forceX(W / 2).strength(0.05 * H / W))
       .force("y", d3.forceY(H / 2).strength(0.05))
       .force("collide", d3.forceCollide(function (d) { return d.r + 2.5; }).iterations(3))
-      .force("frame", function () { // keep every bubble inside the picture, inside each tick so collide can settle it
+      // Keep every bubble inside the picture. D3 adds velocity to the position after the forces run, so limit the
+      // next position (x + vx) here rather than x alone; collide then settles the bubbles against the edge.
+      .force("frame", function () {
         nodes.forEach(function (d) {
-          d.x = Math.max(d.r, Math.min(W - d.r, d.x));
-          d.y = Math.max(d.r, Math.min(H - d.r, d.y));
+          d.x = clamp(d.x, d.r, W - d.r);
+          d.y = clamp(d.y, d.r, H - d.r);
+          d.vx = clamp(d.x + d.vx, d.r, W - d.r) - d.x;
+          d.vy = clamp(d.y + d.vy, d.r, H - d.r) - d.y;
         });
       })
       .alphaDecay(0.03)
@@ -280,7 +286,7 @@
         if (!drag || drag.d !== d) return;
         if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) > 4) drag.moved = true;
         var p = point(ev);
-        d.fx = p[0]; d.fy = p[1];
+        d.fx = clamp(p[0], d.r, W - d.r); d.fy = clamp(p[1], d.r, H - d.r);
       });
       function release(ev) {
         if (ev.type === "pointercancel") lastPointer = ""; // e.g. a touch that turned into a scroll
