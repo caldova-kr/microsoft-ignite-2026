@@ -14,6 +14,9 @@
 | 홈에 숫자 블록 (`gen:` 블록) | 그래프로 보여 주려는 요구에 맞춰 별도 페이지로 변경 |
 | 빌드 때 SVG 를 그려 두기 | 유지 비용은 가장 적지만 애니메이션이 없음 → 브라우저에서 그리기로 결정 |
 | 숫자용 작은 JSON (gzip 약 33 KB) | 생성물이 하나 늘어 `--check` · 지침의 생성물 목록을 늘려야 함 → 카탈로그 JSON 재사용 (gzip 약 310 KB, 카탈로그를 먼저 본 사용자는 캐시) |
+| 라이브러리 없이 직접 배치 (나선 배치) | 사이트 관례(모든 JS 가 의존성 없음)에는 맞지만 원 사이가 성기고, 버블끼리 밀어내는 물리 효과를 직접 짜기 어려움 → D3 force 채택 |
+| D3 를 CDN 으로 | 사이트에 외부 스크립트가 아직 없고, 외부 서비스 가용성에 기대게 됨 → 저장소에 넣어(vendor) 같은 출처에서 제공 |
+| Chart.js · ECharts | Chart.js bubble chart 는 x·y 축 산점도라 뭉친 버블이 안 되고, ECharts 는 무거움 |
 
 ## 무엇을 보여 주나
 
@@ -38,27 +41,37 @@
 
 ## 그리기
 
-- vanilla JS, 라이브러리 없음. SVG 를 페이지 안에 직접 그려 사이트 CSS 변수로 색을 준다(다크 모드 자동).
-- 버블 배치: 큰 원부터 나선을 따라 겹치지 않는 첫 자리에 둔다. 시드 고정 → 새로고침해도 같은 모양. 컨테이너가 좁으면 덜 납작한 비율로 다시 배치(폭 구간이 바뀔 때만).
-- 움직임: 화면에 들어올 때 버블은 큰 것부터 차례로 커지고, 막대는 왼쪽에서 자란다. hover 시 강조 + 이름 · 개수 툴팁(`<title>`). `prefers-reduced-motion: reduce` 면 바로 표시.
+- 버블은 **D3 force** 로, 막대 · 표는 라이브러리 없이 그린다. SVG 를 페이지 안에 직접 만들고 색은 사이트 CSS 변수로 준다(다크 모드 자동).
+- D3 는 필요한 모듈만 저장소에 넣는다: `d3-force` 와 그 의존 모듈 `d3-dispatch` · `d3-quadtree` · `d3-timer` (npm 패키지의 `dist/*.min.js` UMD 빌드 — d3-force 3.0.1, d3-dispatch · d3-quadtree · d3-timer 3.0.2 로 고정, 각각 ISC 라이선스, 2026-12-01 확인). DOM 조작에는 `d3-selection` 을 쓰지 않는다.
+- D3 는 `extra_javascript` 에 넣지 않는다. 모든 페이지가 받게 되기 때문이다. `numbers.js` 가 이 페이지의 그래프 자리를 찾았을 때만 vendor 파일을 동적으로 불러온다(한 번만).
+- 버블 배치: 반지름 ∝ √개수. 원끼리 겹치지 않게 하는 collide 힘 + 가운데로 모으는 힘 + 가로로 넓게 퍼지는 비율. 초기 위치를 시드 고정 값으로 줘서 새로고침해도 비슷한 모양으로 자리 잡는다. 컨테이너 폭에 맞춰 퍼지는 비율을 정하고, 폭 구간이 바뀔 때만 다시 배치한다.
+- 움직임
+  - 화면에 들어오면(IntersectionObserver) 시뮬레이션을 시작해 버블이 서로 밀어내며 자리를 잡는다. 막대는 왼쪽에서 자란다.
+  - 마우스를 올리면 그 버블이 강조되고 이름 · 개수 툴팁(`<title>`)이 뜬다.
+  - 버블을 끌면(포인터 이벤트, 터치 포함) 주변 버블이 밀려나고, 놓으면 다시 자리를 잡는다.
+  - 화면 밖으로 나가거나 시뮬레이션이 멈추면 타이머를 멈춘다.
+  - `prefers-reduced-motion: reduce` 면 시뮬레이션을 미리 끝까지 돌린 결과(`tick(n)`)를 바로 그리고, 끌기는 두지 않는다.
 - 접근성: 그래프마다 `<details>` "표로 보기" 에 같은 숫자의 표. SVG 에 `role="img"` · `aria-label`.
-- 실패: 데이터를 못 받으면 "카탈로그를 불러오지 못했습니다" + 카탈로그 링크. JS 가 꺼져 있으면 `<noscript>` 로 같은 안내.
+- 실패: 데이터나 D3 를 못 받으면 "그래프를 불러오지 못했습니다" + 카탈로그 링크, "표로 보기" 는 데이터만 있으면 그대로 보인다. JS 가 꺼져 있으면 `<noscript>` 로 안내.
 
 ## 파일
 
 | 파일 | 변경 |
 |---|---|
 | `docs/numbers.md` | 새 페이지 — 제목, 한 줄 설명, 그래프 자리 4개(`markdown="0"`), 출처 줄 |
-| `docs/javascripts/numbers.js` | 세기 · 배치는 순수 함수, `module.exports` 로 내보냄(`chat-agent.js` 방식). 그리기는 `document$.subscribe` 로 instant navigation 대응 |
+| `docs/javascripts/numbers.js` | 세기 · 그리기, D3 동적 로드. `document$.subscribe` 로 instant navigation 대응(페이지를 떠나면 시뮬레이션 정지) |
+| `docs/javascripts/vendor/d3-*.min.js` · `docs/javascripts/vendor/LICENSE-d3` | D3 모듈 4개와 라이선스 |
 | `docs/stylesheets/numbers.css` | 페이지 스타일 |
-| `mkdocs.yml` | `extra_css` · `extra_javascript` 에 각 1줄. theme · plugins · markdown_extensions 는 그대로 |
+| `mkdocs.yml` | `extra_css` · `extra_javascript` 에 각 1줄(`numbers.js`, vendor 는 넣지 않음). theme · plugins · markdown_extensions 는 그대로 |
 | `tools/build_pages.py` | `explorer_json` 에 산업 필드 `"i"`, nav 에 "숫자로 보기" |
 | `docs/index.md` | 인용문 아래 링크 한 줄 |
-| `docs/site.md` | CSS · JS 개수 갱신 |
-| `tests/numbers.test.mjs` | 동작만: 제목 중복 제거, 제목당 한 번, 기능어 제외, 단복수 합치기, 배치한 원끼리 겹치지 않음. 숫자 고정값 비교 없음 |
+| `docs/site.md` | CSS · JS 개수 갱신, 빌드 · 콘텐츠 표에 D3(이 페이지에서만, 저장소에 포함) 한 줄 |
+| `NOTICE.md` | Third-party 항목에 D3(ISC) 한 줄 |
+
+새 테스트는 두지 않는다. 세기 · 배치는 아래 "확인" 의 브라우저 확인으로 본다.
 
 ## 확인
 
 - `python3 tools/build_pages.py && python3 tools/validate.py && python3 tools/build_pages.py --check && mkdocs build --strict`
-- `node --test "tests/*.test.mjs"`, `python3 -m pytest -q tests`
-- `mkdocs serve` 에서 홈 → 숫자로 보기 instant 이동, 다크 모드, 모바일 폭
+- 기존 테스트: `node --test "tests/*.test.mjs"`, `python3 -m pytest -q tests`
+- `mkdocs serve` 에서 홈 → 숫자로 보기 instant 이동, 다크 모드, 모바일 폭, 원끼리 겹치지 않는지, 끌기 · 터치, 움직임 줄이기 설정, 다른 페이지에서 D3 파일을 받지 않는지(네트워크 탭), "표로 보기" 숫자가 버블과 같은지
