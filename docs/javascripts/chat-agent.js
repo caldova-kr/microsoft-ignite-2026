@@ -2,10 +2,9 @@
  * Knowledge is limited to this site's own build outputs (search/search_index.json, catalog/sessions.json).
  * The model is the visitor's own GitHub Copilot, called straight from the browser with their token. */
 (function (root, factory) {
-  var api = factory();
-  if (typeof module === "object" && module.exports) module.exports = api;
-  else root.IgniteChatAgent = api;
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./chat-guide.js"));
+  else root.IgniteChatAgent = factory(root.IgniteChatGuide);
+})(typeof self !== "undefined" ? self : this, function (G) {
   "use strict";
 
   var COPILOT_API = "https://api.githubcopilot.com";
@@ -592,7 +591,7 @@
 
   async function streamCompletion(opts) {
     var body = { model: opts.model, messages: opts.messages, stream: true };
-    if (opts.tools) { body.tools = opts.tools; body.tool_choice = "auto"; }
+    if (opts.tools && opts.tools.length) { body.tools = opts.tools; body.tool_choice = "auto"; }
     var headers = authHeaders(opts.token);
     headers["Content-Type"] = "application/json";
     headers.Accept = "text/event-stream";
@@ -634,6 +633,35 @@
     if (name === "show_sources") used.shown = true;
   }
 
+  var FOLLOWUP_TOOL = "select_followups";
+  function followupSpec(candidates) {
+    return {
+      type: "function",
+      function: {
+        name: FOLLOWUP_TOOL,
+        description: "최종 답변과 같은 호출에서, 답변을 마친 뒤 이어서 물어볼 만한 질문 ID를 선택합니다. 본문에 질문을 반복하지 않습니다.",
+        parameters: {
+          type: "object",
+          properties: { ids: { type: "array", items: { type: "string", enum: candidates.map(function (c) { return c.id; }) }, maxItems: 2 } },
+          required: ["ids"]
+        }
+      }
+    };
+  }
+
+  function answerLinks(text, base) {
+    return Array.from(renderMarkdown(text, base).matchAll(/<a href="([^"]+)"/g), function (m) {
+      return m[1].replace(/&amp;/g, "&");
+    });
+  }
+
+  function keepNoteTerms(text, terms) {
+    return terms.reduce(function (answer, term) {
+      if (!/^[A-Z0-9]+$/.test(term)) return answer;
+      return answer.replace(new RegExp("\\b" + term + "(\\*{0,2})\\s*\\([A-Za-z][A-Za-z -]*\\)", "g"), term + "$1");
+    }, text);
+  }
+
   // history: [{role: "user"|"assistant", content}] — tool traffic stays inside one turn.
   // Events (CopilotKit-style tool rendering): onToolStart/onToolEnd({id, name, args, kind, result}),
   // onInteract({id, name, args, signal}) → Promise<result> for human-in-the-loop components.
@@ -641,36 +669,90 @@
   async function runAgent(opts) {
     var k = opts.knowledge;
     var extra = opts.extraTools || null;
-    var messages = [{ role: "system", content: systemPrompt(k, opts.page, extra && extra.prompt) }].concat(opts.history);
+    var guide = G && opts.guide;
+    var available = guide ? G.available(guide.guide, guide.questions, guide.anchor, guide.target) : [];
+    var topicSections = guide && guide.topic ? guide.guide.candidates.filter(function (c) {
+      return guide.topic.items.indexOf(c.id) !== -1 && k.sectionByKey[guide.guide.path + "#" + c.id];
+    }) : [];
+    if (topicSections.length) available = available.filter(function (c) { return topicSections.indexOf(c) !== -1; });
+    var system = systemPrompt(k, opts.page, extra && extra.prompt);
     var tools = TOOL_SPECS.concat(COMPONENT_SPECS, extra ? extra.specs : []);
+    var selected = guide && guide.guide.candidates.find(function (c) { return c.id === guide.target; });
+    var excerpt = selected && selected.id === guide.anchor && k.sectionByKey[guide.guide.path + "#" + selected.id];
+    var keepTerms = excerpt && selected.keepTerms && selected.keepTerms.length ? selected.keepTerms : null;
+    if (excerpt) {
+      tools = [];
+      system += "\n- 이전 답변이 아니라 아래 노트 섹션만 근거로, 현재 질문에 해당하는 내용만 짧게 답합니다. 재검색하지 않습니다. 노트에 없는 기능, 과정, 효과 또는 보장을 덧붙이지 않습니다. 제품명과 약어는 노트 표기를 그대로 쓰고, 노트에 없는 약어 풀이는 쓰지 않습니다. 수치에는 문서에 명시된 기준과 조건을 함께 적습니다." +
+        "\n현재 질문의 근거 URL: " + selected.url + "\n노트 섹션:\n" + excerpt.text.slice(0, 5500);
+    } else if (topicSections.length) {
+      tools = [];
+      system += "\n- 아래 노트 섹션만 근거로 이 분야에서 소개한 내용을 최대 세 항목으로 짧게 정리합니다. 항목당 제품·사례 이름과 무엇을 소개했는지 한 문장만 적습니다. 이전 답변을 근거로 삼거나 재검색하지 않습니다. 고객 사례는 발표와 구분합니다. 이 개요에는 수치, 성능 비교, GA·Preview 상태를 넣지 않습니다.\n" +
+        topicSections.map(function (c) {
+          return c.label + " (" + c.url + ")\n" + k.sectionByKey[guide.guide.path + "#" + c.id].text.slice(0, 3200);
+        }).join("\n\n");
+    } else if (selected) {
+      system += "\n- 사용자가 고른 섹션: " + selected.url + " (현재 질문과 관련 있을 때만 참고하세요.)";
+    }
+    if (available.length) {
+      tools.push(followupSpec(available));
+      system += "\n- 최종 답변에 바로 이어 물을 만한 질문이 있으면 같은 응답에서만 " + FOLLOWUP_TOOL +
+        " 도구로 최대 2개를 선택하세요. 이미 물었거나 답한 내용, 관련 없는 질문은 제외하고, 적절한 질문이 없으면 이 도구를 호출하지 마세요." +
+        "\n후속 질문 후보 (ID → 질문): " + JSON.stringify(available.map(function (c) { return [c.id, c.question]; }));
+    }
+    var messages = [{ role: "system", content: system }].concat(opts.history);
     var shown = "";
     var used = { read: {}, hits: [], shown: false };
-    function finish(text) {
+    var citedUrls = [];
+    function finish(text, choices) {
+      if (opts.signal && opts.signal.aborted) throw new DOMException("중지됨", "AbortError");
+      if (keepTerms) {
+        text = keepNoteTerms(text, keepTerms);
+        if (text && opts.onText) opts.onText(text);
+      }
       var urls = used.shown ? [] : autoSourceUrls(used);
+      var recommendationSources = urls;
+      if (topicSections.length && text.trim()) urls = topicSections.slice(0, 4).map(function (c) { return c.url; });
+      if (excerpt && text.trim() && citedUrls.indexOf(selected.url) === -1) {
+        var noteUrl = k.base + guide.guide.path;
+        urls = [selected.url].concat(urls.filter(function (url) { return url !== selected.url && url !== noteUrl; })).slice(0, 4);
+      }
       if (urls.length) {
         var ev = { id: "auto_sources", name: "show_sources", args: { urls: urls }, kind: "render", auto: true };
         if (opts.onToolStart) opts.onToolStart(ev);
         if (opts.onToolEnd) opts.onToolEnd({ id: ev.id, name: ev.name, args: ev.args, kind: ev.kind, auto: true, result: resolveSources(k, ev.args) });
       }
-      return { text: text };
+      return guide && text.trim() ? {
+        text: text,
+        followups: G.followups(guide, k.base, choices, citedUrls.concat(recommendationSources, answerLinks(text, k.base)))
+      } : { text: text };
     }
     for (var round = 0; round <= MAX_TOOL_ROUNDS; round++) {
       var allowTools = round < MAX_TOOL_ROUNDS;
       var r = await streamCompletion({
         fetchImpl: opts.fetchImpl, token: opts.token, model: opts.model, messages: messages,
         tools: allowTools ? tools : null, signal: opts.signal,
-        onText: function (t) { shown += t; if (opts.onText) opts.onText(t); }
+        onText: function (t) { shown += t; if (!keepTerms && opts.onText) opts.onText(t); }
       });
       if (!allowTools || !r.toolCalls.length) return finish(shown);
       if (r.content) shown += "\n\n";
       messages.push({ role: "assistant", content: r.content || null, tool_calls: r.toolCalls });
       var onlyRender = true;
+      var onlyFollowups = true;
+      var choices = [];
       for (var i = 0; i < r.toolCalls.length; i++) {
         var tc = r.toolCalls[i];
         var name = tc.function.name;
         var kind = COMPONENT_KIND[name] || (extra && extra.has(name) ? "page" : "tool");
         var args = {};
         try { args = JSON.parse(tc.function.arguments || "{}"); } catch (e) { args = {}; }
+        // This is output metadata, not an immediate card or another reason to call the model.
+        // Deferring it keeps it after sources and lets the UI reject stale and cancelled turns.
+        if (name === FOLLOWUP_TOOL) {
+          if (available.length && args && Array.isArray(args.ids)) choices = choices.concat(args.ids.slice(0, 2));
+          messages.push({ role: "tool", tool_call_id: tc.id, content: "{}" });
+          continue;
+        }
+        onlyFollowups = false;
         if (kind !== "render") onlyRender = false;
         if (kind === "interactive") args = choiceArgs(args);
         var ev = { id: tc.id, name: name, args: args, kind: kind };
@@ -692,11 +774,21 @@
           forModel = result;
         }
         noteSourcesUsed(used, name, result);
+        if (guide && name === "show_sources" && result.items) {
+          citedUrls = citedUrls.concat(result.items.map(function (item) { return item.url; }));
+        }
         if (opts.onToolEnd) opts.onToolEnd({ id: tc.id, name: name, args: args, kind: kind, result: result });
         messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(forModel) });
       }
-      // Text already written and only display components called → the answer is complete.
-      if (onlyRender && r.content) return finish(shown.replace(/\n\n$/, ""));
+      // Only text from this round can complete an answer with display tools.
+      if (onlyRender && (r.content || "").trim()) {
+        return finish(shown.replace(/\n\n$/, ""), choices);
+      }
+      if (onlyFollowups) {
+        // A tool-only reply still owes the reader an answer, not more recommendations.
+        tools = tools.filter(function (tool) { return tool.function.name !== FOLLOWUP_TOOL; });
+        messages.push({ role: "user", content: "후속 질문 대신 원래 질문에 먼저 답해 주세요." });
+      }
     }
     return finish(shown);
   }

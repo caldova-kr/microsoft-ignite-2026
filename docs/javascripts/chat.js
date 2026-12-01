@@ -3,13 +3,19 @@
   "use strict";
 
   var A = window.IgniteChatAgent;
+  var G = window.IgniteChatGuide;
   if (!A || !window.fetch || !window.ReadableStream || !window.TextDecoder) return;
 
   var script = document.currentScript;
   var SITE_ROOT = new URL("..", script && script.src ? script.src : location.href).href;
-  var K = { auth: "icn-chat-auth", legacyToken: "icn-chat-token", profile: "icn-chat-profile", history: "icn-chat-history", open: "icn-chat-open", model: "icn-chat-model" };
+  var KEYNOTE_URL = new URL("sessions/KEY01-microsoft-ignite-opening-keynote/", SITE_ROOT);
+  var K = { auth: "icn-chat-auth", legacyToken: "icn-chat-token", profile: "icn-chat-profile", history: "icn-chat-history", open: "icn-chat-open", model: "icn-chat-model", welcome: "icn-chat-welcome" };
   var HISTORY_LIMIT = 12;
   var homeMount = document.getElementById("icn-chat-home");
+  var guidePage = null;
+  var guideDraft = null;
+  var currentSuggestions = null;
+  var automaticallyOpened = false;
   function suggestions() { return document.getElementById("icn-chat-home") ? HOME_SUGGESTIONS : PAGE_SUGGESTIONS; }
   var HOME_SUGGESTIONS = ["키노트의 핵심 의제가 뭐야?", "노트가 정리된 세션은 어떤 게 있어?", "키노트 노트의 GA 섹션 보여 줘", "Security 토픽 Breakout 을 카탈로그에서 보여 줘"];
   var PAGE_SUGGESTIONS = ["이 페이지 내용을 요약해 줘", "지금 보는 섹션 설명해 줘", "이 노트와 관련된 세션을 카탈로그에서 보여 줘"];
@@ -36,7 +42,11 @@
     del("sessionStorage", K.auth);
     del("sessionStorage", K.profile);
     del("sessionStorage", K.history);
+    del("sessionStorage", K.welcome);
     history = [];
+    welcome = null;
+    guideDraft = null;
+    clearFollowups();
   }
 
   // The relay URL comes from agent.json, written at deploy time from the repository variable
@@ -66,6 +76,11 @@
 
   var history = getJson("sessionStorage", K.history, []);
   function saveHistory() { set("sessionStorage", K.history, JSON.stringify(history.slice(-HISTORY_LIMIT * 2))); }
+  var welcome = get("sessionStorage", K.welcome);
+  function finishWelcome(result) {
+    welcome = result;
+    set("sessionStorage", K.welcome, result);
+  }
 
   // ---------- DOM ----------
 
@@ -88,6 +103,7 @@
   var newBtn = el("button", { class: "icn-chat__icon", type: "button", title: "새 대화", "aria-label": "새 대화", text: "↺", onclick: function () { resetChat(); } });
   var closeBtn = el("button", { class: "icn-chat__icon", type: "button", title: "닫기", "aria-label": "닫기", text: "✕", onclick: function () { toggle(false); } });
   var body = el("div", { class: "icn-chat__body", "aria-live": "polite" });
+  var guideHost = el("section", { class: "icn-chat-guide", "aria-label": "세션 읽기 가이드", hidden: "" });
   var modelSel = el("select", { class: "icn-chat__model", "aria-label": "모델 선택", onchange: function () { set("localStorage", K.model, modelSel.value); } });
   var input = el("textarea", { class: "icn-chat__input", rows: "2", placeholder: "이 사이트 노트에 대해 물어보세요 (Enter 전송 · Shift+Enter 줄바꿈)", "aria-label": "질문" });
   var sendBtn = el("button", { class: "icn-chat__send", type: "button", text: "보내기", onclick: function () { busy ? stop() : submit(); } });
@@ -104,13 +120,14 @@
       el("div", { class: "icn-chat__title" }, [el("strong", { text: "노트 Agent" }), el("span", { text: "Ignite 2026 Session Notes" })]),
       userBox, newBtn, closeBtn
     ]),
-    body,
+    guideHost, body,
     foot
   ]);
 
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
   });
+  input.addEventListener("input", function () { guideDraft = null; });
   panel.addEventListener("keydown", function (e) { if (e.key === "Escape" && !inline) toggle(false); });
 
   // ---------- state ----------
@@ -136,14 +153,22 @@
     return ownKnowledge;
   }
 
-  function toggle(open) {
+  function toggle(open, focus, remember) {
     if (inline) return;
     var show = open === undefined ? panel.hidden : open;
     panel.hidden = !show;
     fab.setAttribute("aria-expanded", String(show));
     fab.classList.toggle("icn-chat-fab--open", show);
-    set("sessionStorage", K.open, show ? "1" : "");
-    if (show) { render(); setTimeout(function () { (token() ? input : body.querySelector("button, a") || closeBtn).focus(); }, 0); }
+    if (remember !== false) {
+      automaticallyOpened = false;
+      if (guidePage) guidePage.autoAttempted = true;
+      set("sessionStorage", K.open, show ? "1" : "");
+    }
+    if (show) {
+      loadGuide();
+      render();
+      if (focus !== false) setTimeout(function () { (token() ? input : body.querySelector("button, a") || closeBtn).focus(); }, 0);
+    }
   }
 
   function render() {
@@ -185,6 +210,7 @@
     if (login) { login.abort(); login = null; }
     setupBox([
       el("p", { text: "이 사이트에 정리된 노트·카탈로그만 근거로 답하는 Agent 입니다. 모델은 여러분의 GitHub Copilot 을 씁니다." }),
+      homeMount ? el("p", { text: "GitHub Copilot과 함께 Ignite 2026의 주요 발표를 더 깊이 살펴보세요!" }) : null,
       el("button", { class: "icn-chat__send icn-chat__login", type: "button", onclick: function () { startLogin(); } }, [el("span", { text: "GitHub 로 로그인" })]),
       el("p", { class: "icn-chat__error", role: "alert", text: error || "" }),
       el("p", { class: "icn-chat__fine", text: "VS Code 처럼 GitHub 에서 코드를 입력해 승인합니다. 토큰을 복사·붙여 넣을 필요가 없고, 로그인은 이 탭을 닫으면 사라집니다. 대화마다 본인 Copilot premium requests 가 차감됩니다." })
@@ -265,6 +291,7 @@
     turnId++;
     stop();
     history = [];
+    clearFollowups();
     saveHistory();
     renderHistory();
     input.focus();
@@ -427,6 +454,7 @@
         draw(i);
       },
       ask: function (ev, resolve) { draw(find(ev.id), function (o) { resolve({ chosen: o }); }); },
+      followups: function (card) { root.appendChild(card); },
       settle: function () {
         parts.forEach(function (p, i) {
           if (p.t !== "ui" || p.done) return;
@@ -453,24 +481,202 @@
     };
   }
 
+  function renderWelcome() {
+    if (welcome === "declined") {
+      body.appendChild(el("p", { class: "icn-chat__status", text: "궁금한 점이 있으면 언제든 물어봐 주세요!" }));
+      return;
+    }
+    body.appendChild(el("div", { class: "icn-gen icn-gen--choice" }, [
+      el("p", { class: "icn-gen__title", text: "안녕하세요! caldova-kr에 오신 것을 환영해요. Microsoft Ignite 2026의 주요 발표와 세션을 함께 살펴볼 수 있어요. 오프닝 키노트부터 볼까요?" }),
+      el("div", { class: "icn-chat__chips" }, [
+        el("a", { class: "icn-chat__chip", href: KEYNOTE_URL.href, text: "예, 키노트 보기", onclick: function () {
+          finishWelcome("done");
+          automaticallyOpened = false;
+          set("sessionStorage", K.open, "1");
+        } }),
+        el("button", { class: "icn-chat__chip", type: "button", text: "아니요, 괜찮아요", onclick: function () {
+          finishWelcome("declined");
+          renderHistory();
+          input.focus();
+        } })
+      ])
+    ]));
+  }
+
+  function pageArticle() { return document.querySelector("article.md-content__inner"); }
+
+  function isCurrentGuidePage(page) {
+    var identity = G && G.pageIdentity(SITE_ROOT, location.href);
+    return !!(page && page === guidePage && identity && identity.path === page.identity.path && page.article === pageArticle());
+  }
+
+  function captureGuidePage() {
+    var identity = G && G.pageIdentity(SITE_ROOT, location.href);
+    var article = identity && pageArticle();
+    if (!article) { guidePage = null; return; }
+    if (guidePage && isCurrentGuidePage(guidePage)) return;
+    var previous = guidePage && guidePage.identity.path === identity.path ? guidePage : null;
+    guidePage = { identity: identity, article: article, headingNodes: new Map(), guide: null, request: null };
+    Array.prototype.forEach.call(article.querySelectorAll("h2[id], h3[id], h4[id], h5[id], h6[id]"), function (node) {
+      guidePage.headingNodes.set(node.id, node);
+    });
+    if (previous) {
+      guidePage.topic = previous.topic;
+      guidePage.target = guidePage.headingNodes.has(previous.target) ? previous.target : "";
+      guidePage.autoAttempted = previous.autoAttempted;
+    }
+  }
+
+  function resolveGuide(k, page) {
+    return G.build(k, page.identity, Array.from(page.headingNodes.values()).filter(function (node) {
+      return page.article.contains(node);
+    }).map(function (node) {
+      return { id: node.id, level: Number(node.tagName.slice(1)) };
+    }));
+  }
+
+  function loadGuide() {
+    var page = guidePage;
+    if (!page || page.request) return;
+    page.request = loadKnowledge().then(function (k) {
+      if (!isCurrentGuidePage(page)) return;
+      page.guide = resolveGuide(k, page);
+      renderGuide();
+      if (page.guide && !page.autoAttempted && panel.hidden && G.autoOpen(page.identity) && token()) {
+        page.autoAttempted = true;
+        automaticallyOpened = true;
+        toggle(true, false, false);
+      }
+    }, function () { page.request = null; });
+  }
+
+  function draftGuideQuestion(page, question, status, anchor, topic) {
+    if (busy || !isCurrentGuidePage(page)) return;
+    if (input.value && input.value !== question && (!guideDraft || input.value !== guideDraft.text)) {
+      status.textContent = "작성 중인 질문을 먼저 보내거나 지워 주세요.";
+      input.focus({ preventScroll: true });
+      return;
+    }
+    input.value = question;
+    guideDraft = { page: page, text: question, anchor: anchor, topic: topic };
+    status.textContent = token() ? "" : "로그인하면 이 질문을 보낼 수 있어요.";
+    if (token() && profile) input.focus({ preventScroll: true });
+  }
+
+  function renderGuide() {
+    var page = guidePage;
+    var guide = page && page.guide;
+    guideHost.textContent = "";
+    guideHost.hidden = !guide;
+    var examples = body.querySelector(".icn-chat__examples");
+    if (examples) examples.hidden = !!guide;
+    if (!guide) return;
+    guideHost.dataset.note = page.identity.code;
+    var row = el("div", { class: "icn-chat__chips" });
+    var starter = el("div", { class: "icn-chat-guide__starter" });
+    var topicStatus = el("p", { class: "icn-chat__fine", role: "status" });
+
+    function select(topic, target) {
+      page.topic = topic.id;
+      page.target = target || "";
+      Array.prototype.forEach.call(row.children, function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.topic === topic.id));
+      });
+      starter.textContent = "";
+      starter.appendChild(el("details", { class: "icn-chat__fine" }, [
+        el("summary", { text: topic.items.length > 1 ? "발표·사례별로 보기" : "본문에서 보기" }),
+        el("div", { class: "icn-chat__chips" }, topic.items.map(function (id) {
+          var item = guide.candidates.find(function (c) { return c.id === id; });
+          return el("button", { type: "button", class: "icn-chat__chip", "aria-pressed": String(id === target), text: item.label,
+            onclick: function () { select(topic, id); moveTo(id); }
+          });
+        }))
+      ]));
+      starter.querySelector("details").open = !!target;
+      var c = guide.candidates.find(function (item) { return item.id === target; });
+      if (!c) return;
+      var status = el("p", { class: "icn-chat__fine", role: "status" });
+      starter.appendChild(el("p", { class: "icn-chat__fine", text: c.summary }));
+      var related = c.next && c.next.length ? G.available(guide, [], c.id).slice(0, 1) : [];
+      starter.appendChild(el("div", { class: "icn-chat__chips" }, [c].concat(related).map(function (item) {
+        return el("button", { type: "button", class: "icn-chat__chip", text: item.question,
+          onclick: function () { draftGuideQuestion(page, item.question, status, item.id); }
+        });
+      })));
+      starter.appendChild(status);
+    }
+
+    function moveTo(target) {
+      if (!isCurrentGuidePage(page) || !page.headingNodes.has(target)) return;
+      location.hash = encodeURIComponent(target);
+    }
+
+    guide.topics.forEach(function (topic) {
+      row.appendChild(el("button", {
+        type: "button", class: "icn-chat__chip", "aria-pressed": "false", "data-topic": topic.id, text: topic.label,
+        onclick: function () {
+          select(topic, "");
+          draftGuideQuestion(page, topic.question, topicStatus,
+            topic.items.length === 1 ? topic.items[0] : "", topic.items.length > 1 ? topic.id : "");
+        }
+      }));
+    });
+    if (guide.intro) guideHost.appendChild(el("p", { class: "icn-chat__fine", text: guide.intro }));
+    guideHost.appendChild(el("p", { class: "icn-gen__title", text: guide.title }));
+    guideHost.appendChild(row);
+    guideHost.appendChild(topicStatus);
+    guideHost.appendChild(starter);
+    var topic = guide.topics.find(function (item) { return item.id === page.topic; });
+    if (topic) select(topic, page.target);
+  }
+
+  function clearFollowups() {
+    currentSuggestions = null;
+    var card = body.querySelector(".icn-chat-followups");
+    if (card) card.remove();
+  }
+
+  function showFollowups(turn, record) {
+    var state = currentSuggestions;
+    if (!state || record !== state.record || !isCurrentGuidePage(state.page)) return;
+    var status = el("p", { class: "icn-chat__fine", role: "status" });
+    var chips = state.ids.filter(function (id) {
+      return state.page.article.contains(state.page.headingNodes.get(id));
+    }).map(function (id) {
+      var c = state.guide.candidates.find(function (item) { return item.id === id; });
+      return el("button", { class: "icn-chat__chip", type: "button", "data-candidate": id, text: c.question,
+        onclick: function () { draftGuideQuestion(state.page, c.question, status, c.id); } });
+    });
+    if (!chips.length) return;
+    turn.followups(el("div", { class: "icn-gen icn-chat-followups", role: "group", "aria-label": "이어서 물어보기" }, [
+      el("p", { class: "icn-gen__title", text: "이어서 물어보기" }),
+      el("div", { class: "icn-chat__chips" }, chips), status
+    ]));
+  }
+
   function renderHistory() {
     body.textContent = "";
     panel.classList.toggle("icn-chat--empty", !history.length);
     if (!history.length) {
-      if (inline) {
-        body.appendChild(el("h2", { class: "icn-chat__hello", text: "Ignite 2026 노트에 무엇이든 물어보세요" }));
-        body.appendChild(el("p", { class: "icn-chat__status", text: "이 사이트에 정리된 노트·카탈로그만 근거로 답합니다." }));
-      } else {
-        body.appendChild(el("p", { class: "icn-chat__status", text: "예를 들어 이렇게 물어보세요." }));
+      if (homeMount && token() && profile && welcome !== "done") {
+        renderWelcome();
+        return;
       }
-      body.appendChild(el("div", { class: "icn-chat__chips" }, suggestions().map(function (s) {
-        return el("button", { type: "button", class: "icn-chat__chip", text: s, onclick: function () { input.value = s; submit(); } });
-      })));
+      var heading = inline ? el("h2", { class: "icn-chat__hello", text: "Ignite 2026 노트에 무엇이든 물어보세요" }) : null;
+      var note = inline ? "이 사이트에 정리된 노트·카탈로그만 근거로 답합니다." : "예를 들어 이렇게 물어보세요.";
+      var examples = el("div", { class: "icn-chat__examples" }, [
+        heading, el("p", { class: "icn-chat__status", text: note }),
+        el("div", { class: "icn-chat__chips" }, suggestions().map(function (s) {
+          return el("button", { type: "button", class: "icn-chat__chip", text: s, onclick: function () { input.value = s; submit(); } });
+        }))
+      ]);
+      examples.hidden = !!(guidePage && guidePage.guide);
+      body.appendChild(examples);
       return;
     }
     history.forEach(function (m) {
       if (m.role === "user") body.appendChild(el("div", { class: "icn-chat__msg icn-chat__msg--user", text: m.content }));
-      else Turn(m.parts || [{ t: "text", v: m.content }]);
+      else showFollowups(Turn(m.parts || [{ t: "text", v: m.content }]), m);
     });
     scroll();
   }
@@ -514,10 +720,18 @@
     var text = input.value.trim();
     var t = token();
     if (!text || busy || !t || !profile) return;
+    if (homeMount && welcome !== "done") finishWelcome("done");
+    clearFollowups();
     if (!history.length) body.textContent = "";
     panel.classList.remove("icn-chat--empty");
+    var page = isCurrentGuidePage(guidePage) ? guidePage : null;
+    var draft = guideDraft && guideDraft.page === page && guideDraft.text === text ? guideDraft : null;
+    var anchor = draft && draft.anchor;
     input.value = "";
-    history.push({ role: "user", content: text });
+    guideDraft = null;
+    var target = anchor || (page && page.target);
+    var turnPage = { title: document.title, url: location.href.split("#")[0] };
+    history.push({ role: "user", content: text, guidePath: page && page.identity.path });
     saveHistory();
     body.appendChild(el("div", { class: "icn-chat__msg icn-chat__msg--user", text: text }));
     var turn = Turn([]);
@@ -526,14 +740,24 @@
     function current() { return id === turnId; }
     turn.wait(true);
     controller = new AbortController();
+    var signal = controller.signal;
+    var turnGuide = null;
     setBusy(true);
     scroll();
     Promise.all([loadKnowledge(), freshToken()]).then(function (ready) {
+      if (signal.aborted) throw new DOMException("중지됨", "AbortError");
       var k = ready[0];
+      turnGuide = page && resolveGuide(k, page);
       return A.runAgent({
         fetchImpl: fetch.bind(window), token: ready[1], model: modelSel.value, knowledge: k,
-        history: recentHistory(), signal: controller.signal,
-        page: { title: document.title, url: location.href.split("#")[0] },
+        history: recentHistory(), signal: signal, page: turnPage,
+        guide: turnGuide ? {
+          guide: turnGuide, target: target, anchor: anchor,
+          topic: draft && turnGuide.topics.find(function (topic) { return topic.id === draft.topic; }),
+          questions: history.filter(function (m) {
+            return m.role === "user" && m.guidePath === turnGuide.path;
+          }).map(function (m) { return { text: m.content }; })
+        } : null,
         onText: function (d) { turn.text(d); scroll(); },
         onToolStart: function (ev) { turn.start(ev); scroll(); },
         onToolEnd: function (ev) { turn.end(ev); scroll(); },
@@ -550,8 +774,14 @@
       });
     }).then(function (r) {
       if (!current()) return;
+      if (signal.aborted) throw new DOMException("중지됨", "AbortError");
       if (!turn.parts.length) turn.text("(빈 응답)");
-      history.push({ role: "assistant", content: memoryOf(r.text || textOf(turn.parts) || "(빈 응답)", turn.parts), parts: turn.parts });
+      var record = { role: "assistant", content: memoryOf(r.text || textOf(turn.parts) || "(빈 응답)", turn.parts), parts: turn.parts };
+      history.push(record);
+      if (!pendingNav && isCurrentGuidePage(page) && r.followups && r.followups.length) {
+        currentSuggestions = { page: page, record: record, guide: turnGuide, ids: r.followups };
+        showFollowups(turn, record);
+      }
       if (pendingNav) { saveHistory(); turn.navigate(pendingNav); }
     }).catch(function (e) {
       turn.settle();
@@ -579,13 +809,14 @@
 
   // ---------- home page: landing (floating panel) or ChatGPT-style chat view ----------
 
-  // The notes landing is the default; the chat view is an opt-in for this tab only.
+  // The notes landing starts with the floating chat open; the inline view is opt-in.
   var HOME_MODE = "icn-home-view";
   del("localStorage", HOME_MODE);
   var modeButtons = {};
 
   function applyHomeMode(mode, stage, byUser) {
     inline = mode === "chat";
+    automaticallyOpened = false;
     set("sessionStorage", HOME_MODE, mode);
     document.body.classList.toggle("icn-home--chat", inline);
     panel.classList.toggle("icn-chat--inline", inline);
@@ -601,7 +832,9 @@
       fab.hidden = false;
       // Switching views by hand starts with the floating panel closed.
       if (byUser) set("sessionStorage", K.open, "");
-      panel.hidden = !get("sessionStorage", K.open);
+      var open = get("sessionStorage", K.open);
+      automaticallyOpened = open === null;
+      panel.hidden = open === "";
       fab.setAttribute("aria-expanded", String(!panel.hidden));
       fab.classList.toggle("icn-chat-fab--open", !panel.hidden);
     }
@@ -638,7 +871,27 @@
   // Instant navigation swaps the page content but keeps <body>, so the panel (and a running
   // agent turn) survives. Re-place it whenever a new page arrives.
   function onPage() {
+    var wasHome = !!homeMount;
+    var oldGuidePage = guidePage;
     homeMount = document.getElementById("icn-chat-home");
+    captureGuidePage();
+    var samePath = oldGuidePage && guidePage && oldGuidePage.identity.path === guidePage.identity.path;
+    if (guideDraft && guideDraft.page !== guidePage) {
+      if (samePath && guideDraft.page === oldGuidePage && (!guideDraft.anchor || guidePage.headingNodes.has(guideDraft.anchor))) {
+        guideDraft.page = guidePage;
+      } else {
+        if (input.value === guideDraft.text) input.value = "";
+        guideDraft = null;
+      }
+    }
+    if (oldGuidePage !== guidePage || (wasHome && !homeMount)) {
+      clearFollowups();
+      renderGuide();
+      if (automaticallyOpened && !samePath) {
+        automaticallyOpened = false;
+        toggle(false, false, false);
+      }
+    }
     if (homeMount) {
       if (!homeMount.firstChild) mountHome();
       return;
@@ -651,15 +904,19 @@
       panel.setAttribute("role", "dialog");
       document.body.appendChild(panel);
       fab.hidden = false;
-      if (wasInline) { set("sessionStorage", K.open, "1"); panel.hidden = true; toggle(true); }
+      if (wasInline) { panel.hidden = true; toggle(true, !(G && G.autoOpen(guidePage && guidePage.identity))); }
       else render();
+    } else if (wasHome && !history.length && token() && profile && !panel.hidden) {
+      render();
     }
+    if (!panel.hidden || (token() && G && G.autoOpen(guidePage && guidePage.identity))) loadGuide();
   }
 
   // Other scripts hand over a question (site.js: a note's Related sessions). It is only filled in:
   // sending it is the reader's call, since the answer spends their Copilot requests.
   window.IgniteChat = { ask: function (text) {
     toggle(true);
+    guideDraft = null;
     input.value = text;
     if (token()) setTimeout(function () { input.focus(); }, 0);
   } };
@@ -667,7 +924,9 @@
 
   document.body.appendChild(fab);
   document.body.appendChild(panel);
+  captureGuidePage();
   if (homeMount) mountHome();
   else if (get("sessionStorage", K.open)) toggle(true);
+  else if (token() && G && G.autoOpen(guidePage && guidePage.identity)) loadGuide();
   if (window.document$ && typeof window.document$.subscribe === "function") window.document$.subscribe(onPage);
 })();

@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
-const A = createRequire(import.meta.url)("../docs/javascripts/chat-agent.js");
+const require = createRequire(import.meta.url);
+const A = require("../docs/javascripts/chat-agent.js");
+const G = require("../docs/javascripts/chat-guide.js");
 const ROOT = "https://caldova-kr.github.io/microsoft-ignite-2026/";
 
 const INDEX = {
@@ -166,8 +168,183 @@ test("device-flow errors and refresh go through the relay", async () => {
   await assert.rejects(A.refreshLogin(one({}), { refresh: "" }), (e) => e.kind === "auth");
 });
 
-const call = (id, name, args) => ({ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id, function: { name, arguments: JSON.stringify(args) } }] } }] });
+const call = (id, name, args, index = 0) => ({ choices: [{ index: 0, delta: { tool_calls: [{ index, id, function: { name, arguments: JSON.stringify(args) } }] } }] });
 const say = (text) => ({ choices: [{ index: 0, delta: { content: text } }] });
+
+function guideFixture() {
+  const slug = "BRK251-foundry";
+  const path = `sessions/${slug}/`;
+  const headings = [
+    { id: "session-summary", level: 2 },
+    { id: "workflow-detail", level: 3 },
+    { id: "demo-highlights", level: 2 },
+    { id: "customer-scenarios", level: 2 },
+    { id: "customer-example", level: 3 },
+    { id: "tldr", level: 2 },
+    { id: "architecture", level: 2 } // exists in the DOM but not in the index
+  ];
+  const index = { docs: [
+    ...INDEX.docs,
+    { location: path, title: "Foundry", text: "Introduction" },
+    ...headings.slice(0, -1).map(({ id }) => ({
+      location: `${path}#${id}`, title: id, text: id === "customer-scenarios" ? "" : `Section text for ${id}`
+    })),
+    { location: `${path}#code-samples`, title: "Indexed only", text: "Missing DOM heading" }
+  ] };
+  const knowledge = A.buildKnowledge(index, CATALOG, ROOT, {
+    BRK251: { n: slug, pr: "review" },
+    KEY01: { n: "KEY01-keynote", pr: "done" }
+  });
+  const page = G.pageIdentity(ROOT, `${ROOT}${path}index.html?view=landing#demo-highlights`);
+  const guide = G.build(knowledge, page, headings);
+  return { knowledge, page, headings, guide, path };
+}
+
+test("page guide uses stable note identity and only targets real indexed headings in reviewed notes", () => {
+  const { knowledge, page, headings, guide, path } = guideFixture();
+  assert.equal(page.path, path);
+  assert.equal(G.pageIdentity(ROOT, `https://elsewhere.example/${path}`), null);
+  assert.deepEqual(guide.topics.flatMap((x) => x.items), ["session-summary", "demo-highlights", "customer-example", "tldr"]);
+  assert.equal(G.autoOpen(page), false);
+  const keynote = G.pageIdentity(ROOT, ROOT + "sessions/KEY01-keynote/");
+  assert.equal(G.autoOpen(keynote), true);
+  assert.deepEqual(G.build(knowledge, keynote, [{ id: "tldr", level: 2 }]).topics.map((x) => x.id), ["overview"]);
+  const itemAnchors = ["decision-1-1", "foundry", "alaska-airlines-foundry-eval"];
+  for (const id of itemAnchors) {
+    knowledge.sectionByKey[keynote.path + "#" + id] = { anchor: id, text: `Evidence for ${id}` };
+  }
+  const keynoteGuide = G.build(knowledge, keynote, itemAnchors.map(id => ({ id, level: 3 })));
+  assert.match(keynoteGuide.intro, /Human Ambition · Intelligence · Trust/);
+  assert.equal(guide.intro, undefined);
+  assert.deepEqual(keynoteGuide.topics[0].items, itemAnchors);
+  assert.match(keynoteGuide.candidates.find(c => c.id === "foundry").summary, /배포할지는 사람이/);
+  knowledge.notesMeta.BRK251.pr = "draft";
+  assert.equal(G.build(knowledge, page, headings), null);
+});
+
+test("page identity treats the site root as a whole directory segment", () => {
+  const root = "https://example.test/docs";
+  assert.equal(G.pageIdentity(root, "https://example.test/docssessions/KEY01-opening/"), null);
+  assert.equal(G.pageIdentity(root, "https://example.test/docs/sessions/KEY01-opening/").code, "KEY01");
+  assert.equal(G.pageIdentity(root, "sessions/KEY01-opening/").code, "KEY01");
+});
+
+test("the answer round renders sources before returning valid follow-ups, independent of tool order", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const seen = [];
+  const events = [];
+  const fetchImpl = fakeFetch([[
+    say("세션의 기능 흐름입니다."),
+    call("f1", "select_followups", { ids: ["session-summary", "demo-highlights"] }),
+    call("f2", "select_followups", { ids: ["unknown", "customer-example"] }, 1),
+    call("s1", "show_sources", { urls: [`${ROOT}${path}#session-summary`] }, 2),
+    call("f3", "select_followups", { ids: ["tldr", "customer-example"] }, 3)
+  ]], seen);
+  const response = await A.runAgent({
+    fetchImpl, token: "t", model: "m", knowledge, history: [{ role: "user", content: "..." }],
+    guide: { guide, target: "demo-highlights", questions: [{ id: "demo-highlights" }] },
+    onToolEnd: (e) => events.push({ name: e.name, urls: e.result.items.map((item) => item.url) })
+  });
+  assert.equal(seen.length, 1);
+  assert.deepEqual(response, { text: "세션의 기능 흐름입니다.", followups: ["customer-example", "tldr"] });
+  assert.deepEqual(events, [{ name: "show_sources", urls: [`${ROOT}${path}#session-summary`] }]);
+  const spec = seen[0].body.tools.find((t) => t.function.name === "select_followups");
+  assert.ok(!spec.function.parameters.properties.ids.items.enum.includes("demo-highlights"));
+});
+
+test("model choices cannot repeat the selected target when it differs from the answer anchor", async () => {
+  const { knowledge, guide } = guideFixture();
+  const seen = [];
+  const result = await A.runAgent({
+    fetchImpl: fakeFetch([[say("고객 사례를 정리했습니다."), call("f1", "select_followups", { ids: ["demo-highlights", "tldr"] })]], seen),
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "고객 사례가 궁금해" }],
+    guide: { guide, target: "demo-highlights", anchor: "customer-example", questions: [] }
+  });
+  assert.deepEqual(result.followups, ["tldr"]);
+  const spec = seen[0].body.tools.find((t) => t.function.name === "select_followups");
+  assert.ok(!spec.function.parameters.properties.ids.items.enum.includes("demo-highlights"));
+});
+
+test("a topic question uses only that topic's sections and recommends an item within it", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const topic = { items: ["session-summary", "demo-highlights"] };
+  const seen = [];
+  const sources = [];
+  const result = await A.runAgent({
+    fetchImpl: fakeFetch([[say("기능의 사용 흐름과 데모를 소개했습니다.")]], seen),
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "이 분야에서 무엇을 소개했어?" }],
+    guide: { guide, topic, questions: [] },
+    onToolEnd: (e) => sources.push(...e.result.items.map((item) => item.url))
+  });
+  const system = seen[0].body.messages[0].content;
+  assert.match(system, /Section text for session-summary/);
+  assert.match(system, /Section text for demo-highlights/);
+  assert.doesNotMatch(system, /Section text for customer-example/);
+  assert.deepEqual(sources, topic.items.map((id) => ROOT + path + "#" + id));
+  assert.deepEqual(result.followups, topic.items);
+  assert.equal(seen.length, 1);
+});
+
+test("follow-up fallback requires a recognized citation or selection and skips an equivalent starter", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const run = (text, target = "") => A.runAgent({
+    fetchImpl: fakeFetch([[say(text)]], []), token: "t", model: "m", knowledge,
+    history: [{ role: "user", content: "..." }],
+    guide: {
+      guide, target, questions: [{ text: "이 세션의 데모에서 어떤 작업 흐름을 보여 줬어!" }]
+    }
+  });
+  assert.deepEqual((await run("기능은 [기능 흐름](#workflow-detail)을 참고하세요.")).followups, ["customer-example"]);
+  assert.deepEqual((await run("기능 흐름입니다.", "demo-highlights")).followups, ["session-summary", "customer-example"]);
+  assert.deepEqual((await run(`다른 페이지의 [링크](https://elsewhere.example/${path}#session-summary)입니다.`)).followups, []);
+});
+
+test("an unedited guide question supplies its exact section and returns a deep source link", async () => {
+  const { knowledge, guide, path } = guideFixture();
+  const seen = [];
+  const sources = [];
+  const target = "customer-example";
+  const displayed = [];
+  guide.candidates.find((candidate) => candidate.id === target).keepTerms = ["RFT"];
+  const result = await A.runAgent({
+    fetchImpl: fakeFetch([[say("RFT (Resilient Fine Tuning)를 적용했습니다.")]], seen),
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "고객 사례가 궁금해" }],
+    guide: { guide, target, anchor: target, questions: guide.candidates.map((candidate) => ({ id: candidate.id })) },
+    onText: (text) => displayed.push(text),
+    onToolEnd: (e) => sources.push(...e.result.items.map((item) => item.url))
+  });
+  const system = seen[0].body.messages[0].content;
+  assert.ok(system.includes(knowledge.sectionByKey[`${path}#${target}`].text));
+  assert.ok(!system.includes(knowledge.sectionByKey[`${path}#demo-highlights`].text));
+  assert.deepEqual(sources, [ROOT + path + "#" + target]);
+  assert.ok(!Object.hasOwn(seen[0].body, "tool_choice"));
+  assert.equal(result.text, "RFT를 적용했습니다.");
+  assert.deepEqual(displayed, [result.text]);
+});
+
+test("a recommendation-only reply discards premature choices and recovers the answer", async () => {
+  const { knowledge, guide } = guideFixture();
+  const seen = [];
+  const opts = {
+    token: "t", model: "m", knowledge, history: [{ role: "user", content: "..." }],
+    guide: { guide, target: "demo-highlights", questions: [] }
+  };
+  const r = await A.runAgent({ ...opts, fetchImpl: fakeFetch([
+    [say("먼저 검색해 보겠습니다."), call("s1", "search_notes", { query: "Foundry" })],
+    [call("f1", "select_followups", { ids: ["tldr"] })],
+    [say("먼저 기능을 설정한 뒤 데모의 순서대로 진행합니다.")]
+  ], seen) });
+  assert.match(r.text, /데모의 순서대로/);
+  assert.deepEqual(r.followups, ["customer-example"]);
+  assert.equal(seen.length, 3);
+  assert.ok(!seen[2].body.tools.some((t) => t.function.name === "select_followups"));
+
+  const controller = new AbortController();
+  await assert.rejects(A.runAgent({
+    ...opts, signal: controller.signal, onText: () => controller.abort(),
+    fetchImpl: fakeFetch([[say("답변."), call("f1", "select_followups", { ids: ["tldr"] })]], [])
+  }), { name: "AbortError" });
+});
 
 test("component tools render from site data and end the turn once text was written", async () => {
   const seen = [];
