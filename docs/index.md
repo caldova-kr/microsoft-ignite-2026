@@ -121,7 +121,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-intelligence -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Microsoft%20IQ">Microsoft IQ<small>44</small></a><a href="catalog/?topic=Agent%20Platform">Agent Platform<small>136</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Microsoft%20IQ">Microsoft IQ<small>43</small></a><a href="catalog/?topic=Agent%20Platform">Agent Platform<small>133</small></a></p>
 <!-- /gen:pillar-intelligence -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/) · [Microsoft Foundry](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609) · [Microsoft-Decision-1.1 GA](https://commandline.microsoft.com/microsoft-decision-model-ga/) · [신규 MAI 모델](https://microsoft.ai/news/microsoft-ignite-2026/)</p>
