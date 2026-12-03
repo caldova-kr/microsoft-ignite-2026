@@ -86,7 +86,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-ambition -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Copilot">Copilot<small>92</small></a><a href="catalog/?topic=Agentic%20Business%20Applications">Agentic Business Applications<small>87</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Copilot">Copilot<small>91</small></a><a href="catalog/?topic=Agentic%20Business%20Applications">Agentic Business Applications<small>87</small></a></p>
 <!-- /gen:pillar-ambition -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Copilot at Microsoft Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/) · [Salesforce in Copilot](https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/)</p>

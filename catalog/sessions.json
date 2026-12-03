@@ -1685,7 +1685,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK232",
   "video": "https://medius.microsoft.com/Embed/video-nc/e5c84392-90f0-405c-98d5-59255ed73b22",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/e5c84392-90f0-405c-98d5-59255ed73b22",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/e5c84392-90f0-405c-98d5-59255ed73b22",
   "resources": [],
   "description": "Organizations are moving beyond AI experimentation to transform how work gets done. Microsoft and customers will showcase functional solutions built on Microsoft Copilot that redesign workflows, accelerate decisions, and drive business outcomes across legal, finance and more. Learn how leaders identify high-value opportunities, align AI to strategy, and scale repeatable solutions across teams.",
   "has_ai_summary": true,
@@ -1785,7 +1785,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK234",
   "video": "https://medius.microsoft.com/Embed/video-nc/b996ddba-c550-4e0e-9d21-8d9a3d50e5f6",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/b996ddba-c550-4e0e-9d21-8d9a3d50e5f6",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/b996ddba-c550-4e0e-9d21-8d9a3d50e5f6",
   "resources": [],
   "description": "Stop managing work. Start accelerating it. Join this session to see how AI agents can intelligently connect people, data, and applications to move business processes forward with less friction and fewer delays. Explore what the next era of business applications looks like and how it can help your organization make faster decisions, free up valuable resources, and achieve more with every team.",
   "has_ai_summary": true,
@@ -21431,8 +21431,8 @@
    "Will be recorded"
   ],
   "url": "https://ignite.microsoft.com/en-US/sessions/BRKSP627",
-  "video": "https://medius.microsoft.com/Embed/video-nc/053c70b1-df25-41eb-8e96-5b70d0040dfa",
-  "transcript": "https://medius.microsoft.com/video/asset/Transcript/053c70b1-df25-41eb-8e96-5b70d0040dfa",
+  "video": "",
+  "transcript": "",
   "slides": "",
   "resources": [],
   "description": "Leading financial institutions are turning AI ambition into measurable business outcomes. Through real-world examples and live demos, discover how banks and insurers are using AI to transform compliance and risk, improve customer and employee experiences, enhance decision-making, and increase operational efficiency. Hear lessons learned from organizations at the forefront of AI adoption and walk away with practical insights for scaling AI in highly regulated environments.",
@@ -25389,44 +25389,6 @@
   "online": false
  },
  {
-  "code": "LAB741D",
-  "title": "Digital Lab: From AI ambition to business advantage",
-  "type": "Digital Lab",
-  "topics": [
-   "Frontier Transformation",
-   "Copilot"
-  ],
-  "tags": [
-   "Microsoft Copilot",
-   "Skills",
-   "AI Transformation"
-  ],
-  "level": 100,
-  "audiences": [
-   "Business Decision Maker",
-   "Technical Decision Maker"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB741D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Turn AI ambition into business advantage. In this hands-on executive workshop, use Microsoft Copilot to redesign critical work and create a focused 90-day experiment with a clear owner, success measure, evidence gate and first action.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792446400536001yQwF",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LABSP830",
   "title": "Cut AI token costs with AMD GPUs and open-source decision models",
   "type": "Lab",
@@ -27641,7 +27603,7 @@
  },
  {
   "code": "LIVESP157",
-  "title": "From service management to frontier transformation",
+  "title": "Intelligence to impact: How AI Is redefining the marketing function",
   "type": "Pre-recorded",
   "topics": [
    "Frontier Transformation"
@@ -27662,7 +27624,7 @@
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/dccd1c07-11b0-495d-a4fa-67418b3e31ab",
   "slides": "",
   "resources": [],
-  "description": "Organizations everywhere are experimenting with AI, but few have figured out how to scale it into meaningful business impact. Join Patrick McNulty of Newell Brands and Charlie Doubek of NTT DATA as they share how Newell moved from a focused AI-powered MVP to governed multi-agent operations by reimagining service management around employee and business outcomes.",
+  "description": "How can organizations move beyond AI adoption to fundamentally transform the way marketing operates and drives business growth? Join Mona, Chief Marketing Officer of NTT DATA Inc., as she shares how NTT DATA, in collaboration with Microsoft, is reimagining its global marketing operating model through its AI-powered Marketing Collaboration Center. This orchestration layer connects strategy, planning, content creation, campaign activation and performance insights to drive greater speed, scope and scale. Discover how AI can reduce operational friction, enable more relevant customer engagement and empower marketing teams to focus on creativity, strategic thinking and stronger client relationships. Grounded in NTT DATA's Intelligence to Impact philosophy, the conversation explores how human intelligence and artificial intelligence come together to turn technology into meaningful business outcomes.",
   "has_ai_summary": true,
   "catalog_id": "1787855009314001tMvg",
   "slots": [],
@@ -27801,7 +27763,7 @@
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/2bc4912e-dc4b-41be-a77f-f1e1b5773763",
   "slides": "",
   "resources": [],
-  "description": "Organizations are building agents faster as their complexity grows. Enterprise agents must work across processes, data, and people. Hear from BSanjay Jethva, VP, Business AI at SAP, on how SAP and Microsoft are delivering the shared business context, open ecosystems, identity layer, and joint data estate needed to build value-driven enterprise agents. See how SAP Joule and Microsoft 365 Copilot integration brings it all together in the flow of work.",
+  "description": "Organizations are building agents faster as their complexity grows. Enterprise agents must work across processes, data, and people. Hear from Sanjay Jethva, VP of AI and Joule Marketing at SAP, on how SAP and Microsoft are delivering the shared business context, open ecosystems, identity layer, and joint data estate needed to build value-driven enterprise agents. See how SAP Joule and Microsoft 365 Copilot integration brings it all together in the flow of work.",
   "has_ai_summary": true,
   "catalog_id": "1787855010350001tlHC",
   "slots": [],
@@ -44502,7 +44464,7 @@
   ],
   "url": "https://ignite.microsoft.com/en-US/sessions/THR1040",
   "video": "https://medius.microsoft.com/Embed/video-nc/e730b613-d10d-449d-bb26-bf2aa538a1c5",
-  "transcript": "",
+  "transcript": "https://medius.microsoft.com/video/asset/Transcript/e730b613-d10d-449d-bb26-bf2aa538a1c5",
   "slides": "",
   "resources": [],
   "description": "We'll reveal 10 overlooked Partner Center features, settings, and best practices that can help partners drive more incentives, improve co-sell readiness, strengthen performance, and uncover hidden growth opportunities. This will help you and your organization improve profitability, visibility, and operational efficiency within your Microsoft partnership. From referrals and business profiles to benefits, analytics, and incentive programs, gain new insights from Partner Center.",
@@ -44625,7 +44587,7 @@
   ],
   "url": "https://ignite.microsoft.com/en-US/sessions/THR1047",
   "video": "https://medius.microsoft.com/Embed/video-nc/403ef01e-f206-42a7-be08-79831cd3760e",
-  "transcript": "",
+  "transcript": "https://medius.microsoft.com/video/asset/Transcript/403ef01e-f206-42a7-be08-79831cd3760e",
   "slides": "",
   "resources": [],
   "description": "For software companies, one of the fastest ways to scale profitably and globally is to sell through channel partners. For services companies, reselling software products through Marketplace increases sales and retention with existing clients. In this intimate group session, software and services companies work through the partner-to-partner motion in real-time and leave with a concrete action plan to start theirs.",
