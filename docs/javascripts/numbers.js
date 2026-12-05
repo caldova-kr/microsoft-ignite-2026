@@ -416,6 +416,7 @@
     }).catch(function () {
       status.textContent = "";
       failText("카탈로그를 불러오지 못했습니다.", catalog.href).forEach(function (n) { status.append(n); });
+      status.hidden = false; // drawing may have failed after the loading note was hidden
     });
   }
 
