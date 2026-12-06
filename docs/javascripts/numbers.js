@@ -237,18 +237,22 @@
     reveal(host);
   }
 
-  // Two shares per row, pulling in opposite directions from the label in the middle.
+  // Two shares per row, pulling in opposite directions from the label in the middle. Each share shows its session
+  // count and each label the row's total, so a big share of a small topic does not read as many sessions.
   function diverging(host, heads, rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return Math.max(r.left, r.right); }).concat(1));
-    var side = function (v, cls) {
+    var side = function (v, n, cls) {
       return el("span", { class: "dg-num-div-side dg-num-div-side--" + cls }, [
-        el("span", { class: "dg-num-div-bar", style: "--w:" + (v / max * 100).toFixed(2) + "%" }), el("b", { text: v + "%" })
+        el("span", { class: "dg-num-div-bar", style: "--w:" + (v / max * 100).toFixed(2) + "%" }),
+        el("span", { class: "dg-num-div-value" }, [el("b", { text: v + "%" }), el("small", { text: fmt(n) + "개" })])
       ]);
     };
     host.appendChild(el("div", { class: "dg-num-div" }, [
       el("div", { class: "dg-num-div-head", "aria-hidden": "true" }, [el("span", { text: heads[0] }), el("span"), el("span", { text: heads[1] })]),
       el("ol", {}, rows.map(function (r) {
-        return el("li", {}, [side(r.left, "left"), el("a", { class: "dg-num-div-label", href: r.href, text: r.label }), side(r.right, "right")]);
+        return el("li", {}, [side(r.left, r.leftN, "left"),
+          el("a", { class: "dg-num-div-label", href: r.href }, [r.label, el("small", { text: "세션 " + fmt(r.n) + "개" })]),
+          side(r.right, r.rightN, "right")]);
       }))
     ]));
     reveal(host);
@@ -567,7 +571,7 @@
       var names = function (list) { return list.map(function (t) { return t.label; }).join(" · "); };
       finding("depth", ["기술 깊이를 원하면 ", names(named.slice(0, 3)), " 세션부터, 개념부터 잡으려면 ", names(named.slice(-2).reverse()), " 세션부터 보면 됩니다."]);
       diverging(chart("depth"), ["← L100 입문 비율", "L300 이상 비율 →"], leveled.map(function (t) {
-        return { label: t.label, href: filter("topic")(t.label), left: t.intro, right: t.deep };
+        return { label: t.label, href: filter("topic")(t.label), n: t.leveled, left: t.intro, right: t.deep, leftN: t.lv[0], rightN: t.lv[2] + t.lv[3] };
       }));
       table(chart("depth"), ["토픽"].concat(LEVELS.map(function (l) { return "L" + l; }), ["L100", "L300+"]), leveled.map(function (t) {
         return [el("a", { href: filter("topic")(t.label), text: t.label })].concat(t.lv.map(fmt), [t.intro + "%", t.deep + "%"]);
@@ -591,7 +595,8 @@
       }
       rings(chart("audiences"), c.audiences, c.audienced);
       if (share(c.tagged, c.total) < 20) {
-        finding("industries", ["산업 특화 세션은 소수입니다 — 산업 태그가 붙은 세션은 전체의 ", share(c.tagged, c.total), "% 입니다."]);
+        // The tag undercounts: some industry sessions (insurance, manufacturing, healthcare …) carry no industry tag.
+        finding("industries", ["산업 태그는 전체 세션의 ", share(c.tagged, c.total), "%에만 붙어 있어, 이 그래프는 산업별 세션의 일부만 보여 줍니다."]);
       }
       bars(chart("industries"), c.industries);
       d3req.then(function (d3) {

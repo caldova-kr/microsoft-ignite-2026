@@ -433,6 +433,25 @@ a .dg-num-bubble {
   line-height: 1.25;
 }
 
+.md-typeset .dg-num-div-label small,
+.dg-num-div-value small {
+  display: block;
+  color: var(--dg-muted);
+  font-size: 0.56rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.dg-num-div-value {
+  min-width: 2.4em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-num-div-side--left .dg-num-div-value {
+  text-align: right;
+}
+
 .dg-num-div-side {
   display: flex;
   align-items: center;
@@ -443,14 +462,7 @@ a .dg-num-bubble {
   flex-direction: row-reverse;
 }
 
-.dg-num-div-side b {
-  min-width: 2.2em;
-  font-variant-numeric: tabular-nums;
-}
 
-.dg-num-div-side--left b {
-  text-align: right;
-}
 
 .dg-num-div-bar {
   display: block;
