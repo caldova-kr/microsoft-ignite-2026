@@ -137,6 +137,7 @@ nav:
       - "Microsoft IQ":
           - "BRK297 — The shift from RAG to context: Grounding agents with Foundry IQ": sessions/BRK297-shift-from-rag-context-grounding-agents-foundry-iq.md
           - "BRK300 — Building agentic retrieval: From DIY to Foundry IQ": sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq.md
+          - "BRK306 — Fabric IQ: Trusted business context for enterprise AI": sessions/BRK306-fabric-iq-trusted-business-context-enterprise-ai.md
           - "BRK307 — Foundry IQ: Knowledge graphs for better enterprise context": sessions/BRK307-foundry-iq-knowledge-graphs-better-enterprise-context.md
           - "BRK310 — The evaluation loop for Microsoft IQ": sessions/BRK310-evaluation-loop-microsoft-iq.md
   - 세션 카탈로그: catalog/index.md

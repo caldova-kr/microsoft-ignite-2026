@@ -583,6 +583,61 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/b575c273-cf0d-44d5-b578-3d7e52783cfb",
   "y": "Breakout"
  },
+ "BRK306": {
+  "d": 45,
+  "ds": "Power BI 시맨틱 모델과 Fabric IQ 온톨로지, OptiGuide로 에이전트에 신뢰할 업무 컨텍스트를 연결하는 구조와 Toyota 사례를 정리합니다.",
+  "h": [
+   "Toyota — \"아무도 적어 두지 않은 컨텍스트\"를 학습하는 차량 내 AI 에이전트",
+   "McKinsey — EcliptOS 플랫폼의 산업 전문성 코드화"
+  ],
+  "im": "BRK306-fabric-iq-trusted-business-context-enterprise-ai/fabric-iq-stack.png",
+  "k": "https://medius.microsoft.com/video/asset/PPT/51a2ee7e-cb8c-4710-a7cd-24aeccd14e6d",
+  "l": 200,
+  "n": "BRK306-fabric-iq-trusted-business-context-enterprise-ai",
+  "p": [
+   "Microsoft IQ"
+  ],
+  "pr": "review",
+  "rel": {
+   "BRK240": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK298": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK360": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "INV641": {
+    "d": 60,
+    "y": "Innovation Session"
+   },
+   "LAB670": {
+    "d": 75,
+    "y": "Lab"
+   }
+  },
+  "s": [
+   "Bogdan Crivat",
+   "Chafia Aouissi",
+   "Sara Vredevoogd",
+   "Hiroaki Kimura"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "transcript",
+   "slides"
+  ],
+  "t": "Fabric IQ: Trusted business context for enterprise AI",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK306",
+  "up": "2026-12-06",
+  "v": "https://medius.microsoft.com/Embed/video-nc/51a2ee7e-cb8c-4710-a7cd-24aeccd14e6d",
+  "y": "Breakout"
+ },
  "BRK307": {
   "d": 45,
   "ds": "Foundry IQ의 Entity Graph와 Topic Graph 아키텍처, 질문 유형별 선택 기준, SEC·실적 발표 평가 수치, Private Preview 도입 팁을 정리합니다.",
