@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 20 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 909
+진행: ✅ 완료 21 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 908
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -131,7 +131,7 @@
 | · | [BRK281](https://ignite.microsoft.com/en-US/sessions/BRK281) | Securing coding agents and their code | Agent Platform | 300 | Github Copilot, GitHub, Model customization, Observability and evaluation … | [▶](https://medius.microsoft.com/Embed/video-nc/b20544dd-c9fb-4b7e-a119-03982aa5f50d) [🖼](https://medius.microsoft.com/video/asset/PPT/b20544dd-c9fb-4b7e-a119-03982aa5f50d) 📝 |
 | · | [BRK282](https://ignite.microsoft.com/en-US/sessions/BRK282) | Always-on agentic security platform for code security | Agent Platform | 300 | Security, Governance, GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/1d66acc7-c506-46ae-8406-577bba4e7411) [🖼](https://medius.microsoft.com/video/asset/PPT/1d66acc7-c506-46ae-8406-577bba4e7411) 📝 |
 | · | [BRK283](https://ignite.microsoft.com/en-US/sessions/BRK283) | The backlog problem gets worse with AI. Here's how to fix it. | Agent Platform | 300 | Security, GitHub, Get Ready for AI, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/9c287d12-2ba8-49ea-b42d-b772471701db) [🖼](https://medius.microsoft.com/video/asset/PPT/9c287d12-2ba8-49ea-b42d-b772471701db) 📝 |
-| · | [BRK284](https://ignite.microsoft.com/en-US/sessions/BRK284) | Production-ready Microsoft Foundry agents with Azure AI Landing Zones | Agent Platform | 300 | Microsoft Foundry, Foundry IQ | [▶](https://medius.microsoft.com/Embed/video-nc/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec) [🖼](https://medius.microsoft.com/video/asset/PPT/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec) 📝 |
+| ✅ | [BRK284](https://ignite.microsoft.com/en-US/sessions/BRK284) | [Production-ready Microsoft Foundry agents with Azure AI Landing Zones](../docs/sessions/BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing.md) | Agent Platform | 300 | Microsoft Foundry, Foundry IQ | [▶](https://medius.microsoft.com/Embed/video-nc/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec) [🖼](https://medius.microsoft.com/video/asset/PPT/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec) 📝 |
 | · | [BRK285](https://ignite.microsoft.com/en-US/sessions/BRK285) | Your agent works. Now make it enterprise-ready. | Agent Platform | 200 | Dynamics 365, MCP, Copilot studio, Power Platform | [▶](https://medius.microsoft.com/Embed/video-nc/048e7075-9b0a-458d-b28b-3fa6113f248b) [🖼](https://medius.microsoft.com/video/asset/PPT/048e7075-9b0a-458d-b28b-3fa6113f248b) 📝 |
 | · | [BRK286](https://ignite.microsoft.com/en-US/sessions/BRK286) | Secure the CI pipeline: Practical defenses for GitHub Actions | Agent Platform | 300 | Security, GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/4ba88e4f-5c6c-4e41-bda9-5f9891326739) [🖼](https://medius.microsoft.com/video/asset/PPT/4ba88e4f-5c6c-4e41-bda9-5f9891326739) 📝 |
 | · | [BRK287](https://ignite.microsoft.com/en-US/sessions/BRK287) | Trusted code at scale, from legacy to AI | Agent Platform | 200 | Security, Governance, GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/23d5af02-b07a-47b0-80d4-f38879618cb5) [🖼](https://medius.microsoft.com/video/asset/PPT/23d5af02-b07a-47b0-80d4-f38879618cb5) 📝 |

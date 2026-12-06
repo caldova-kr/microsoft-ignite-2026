@@ -376,6 +376,49 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff",
   "y": "Breakout"
  },
+ "BRK284": {
+  "d": 45,
+  "ds": "Microsoft Foundry 에이전트를 POC에서 프로덕션으로 옮기기 위한 Azure AI Landing Zones의 6대 설계 결정, 두 참조 아키텍처, 현장 Q&A 실무 판단을 정리합니다.",
+  "h": [
+   "Foundry 구조 — 사업부·환경별 분리와 Regulated Enclave",
+   "Agent 데이터 — Standard Setup과 변경 불가 제약",
+   "네트워크 — 자체 VNet과 위임 서브넷으로 프라이빗 격리"
+  ],
+  "im": "BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing/ai-landing-zones-overview.png",
+  "k": "https://medius.microsoft.com/video/asset/PPT/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec",
+  "l": 300,
+  "n": "BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing",
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK425": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK433": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Ofek Ben Eliezer",
+   "Vlad Borys",
+   "Ben Brauer",
+   "Paulo Lacerda"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "t": "Production-ready Microsoft Foundry agents with Azure AI Landing Zones",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK284",
+  "up": "2026-12-06",
+  "v": "https://medius.microsoft.com/Embed/video-nc/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec",
+  "y": "Breakout"
+ },
  "BRK290": {
   "d": 45,
   "ds": "GitHub Enterprise 관리자가 Copilot · 에이전트를 어디서 무엇으로 관리하는지와, 그 범위 안에서 개발자가 쓰는 Copilot Fusion · 팀 plugin · sandbox · policy diagnostics.",
