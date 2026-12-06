@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 21 · 🔍 검토 중 1 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 907
+진행: ✅ 완료 22 · 🔍 검토 중 0 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 907
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -105,7 +105,7 @@
 | · | [BRK261O](https://ignite.microsoft.com/en-US/sessions/BRK261O) | From tool to teammate: Persistent agents for shared processes in Copilot Studio (Overflow Viewing) | Agent Platform | 200 |  |  |
 | · | [BRK262](https://ignite.microsoft.com/en-US/sessions/BRK262) | Scale agents, not risk: Governance and FinOps for the enterprise | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/eb1012b8-4ac4-4a62-a5dc-f09b915b8886) [🖼](https://medius.microsoft.com/video/asset/PPT/eb1012b8-4ac4-4a62-a5dc-f09b915b8886) 📝 |
 | · | [BRK262O](https://ignite.microsoft.com/en-US/sessions/BRK262O) | Scale agents, not risk: Governance and FinOps for the enterprise (Overflow Viewing) | Agent Platform | 200 |  |  |
-| 🔍 | [BRK263](https://ignite.microsoft.com/en-US/sessions/BRK263) | [Master AI spend management with Agent 365: Govern your AI budget](../docs/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai.md) | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/a479496f-2a14-4c93-8b8a-492f1664e2a9) 📝 |
+| ✅ | [BRK263](https://ignite.microsoft.com/en-US/sessions/BRK263) | [Master AI spend management with Agent 365: Govern your AI budget](../docs/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai.md) | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/a479496f-2a14-4c93-8b8a-492f1664e2a9) 📝 |
 | · | [BRK264](https://ignite.microsoft.com/en-US/sessions/BRK264) | Pick the right harness to build your agents with using Copilot Studio | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/840f0781-2aae-4992-a99e-1c0e984a71c0) [🖼](https://medius.microsoft.com/video/asset/PPT/840f0781-2aae-4992-a99e-1c0e984a71c0) 📝 |
 | · | [BRK264O](https://ignite.microsoft.com/en-US/sessions/BRK264O) | Pick the right harness to build your agents with using Copilot Studio (Overflow Viewing) | Agent Platform | 200 |  |  |
 | · | [BRK265](https://ignite.microsoft.com/en-US/sessions/BRK265) | Apps and agents: Business process transformation in Copilot Studio | Agent Platform | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/8d0d9425-456a-4e32-95df-ad46ce72395a) [🖼](https://medius.microsoft.com/video/asset/PPT/8d0d9425-456a-4e32-95df-ad46ce72395a) 📝 |

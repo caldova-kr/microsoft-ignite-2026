@@ -877,7 +877,7 @@ fal 의 설명을 모은 표이고, 속도 · 비용 수치는 조건 없이 든
 
 - URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai/
 - Session: BRK263 · Breakout · Shilpi Sinha, Caroline Stanford · https://ignite.microsoft.com/en-US/sessions/BRK263
-- Status: review · Sources: catalog, video, transcript · Updated: 2026-12-06
+- Status: done · Sources: catalog, video, transcript · Updated: 2026-12-06
 
 ## TL;DR
 

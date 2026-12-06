@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/a479496f-2a14-4c93-8b8a-
 source_basis: ["catalog", "video", "transcript"]
 description: "Agent 365로 Microsoft·외부 AI 지출을 통합 관측하고, 계층형 위임·모델 템플릿·Action Center와 Business Analytics 앱으로 예산과 가치를 관리하는 방법을 정리합니다."
 tags: ["agent-365", "finops", "business-analytics", "governance", "multi-tenant"]
-status: "review"
+status: "done"
 last_updated: 2026-12-06
 ---
 
