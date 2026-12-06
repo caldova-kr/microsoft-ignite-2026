@@ -90,7 +90,7 @@
   function count(all) {
     var rows = all.filter(function (r) { return !OVERFLOW.test(r.t); });
     var words = new Map(), topics = new Map(), types = new Map(), industries = new Map(), audiences = new Map();
-    var speakers = new Map();
+    var speakers = new Map(), themed = new Map(); // themed: per count() call — THEMES is shared across page visits
     var c = { rows: rows, total: rows.length, overflow: all.length - rows.length, video: 0, slides: 0,
       tagged: 0, audienced: 0, topiced: 0, timed: 0, short: 0 };
     rows.forEach(function (r) {
@@ -102,7 +102,7 @@
         words.set(t.key, w);
       });
       THEMES.forEach(function (th) {
-        if (tw.some(function (t) { return th.words.indexOf(t.key) >= 0; })) th.n = (th.n || 0) + 1;
+        if (tw.some(function (t) { return th.words.indexOf(t.key) >= 0; })) inc(themed, th.kind);
       });
       if (r.p && r.p.length) c.topiced += 1;
       (r.p || []).forEach(function (t) {
@@ -142,7 +142,7 @@
     }).sort(function (a, b) { return b.n - a.n; });
     c.industries = ranked(industries);
     c.audiences = ranked(audiences);
-    c.themes = THEMES.map(function (th) { return { kind: th.kind, label: th.label, n: th.n || 0 }; })
+    c.themes = THEMES.map(function (th) { return { kind: th.kind, label: th.label, n: themed.get(th.kind) || 0 }; })
       .sort(function (a, b) { return b.n - a.n; });
     c.speakers = speakers.size;
     c.repeatSpeakers = Array.from(speakers.values()).filter(function (n) { return n > 1; }).length;
@@ -538,7 +538,7 @@
       // A takeaway line goes only where the data says something the chart does not show by itself.
       var times = function (a, b) { return Math.round(a / b * 10) / 10; };
       var th = c.themes;
-      finding("keywords", ["AI · 에이전트와 제품 이름을 빼면 ", th[0].label, " 단어가 세션 제목의 ", share(th[0].n, c.total), "%, ", th[1].label,
+      if (th[1] && th[1].n) finding("keywords", ["AI · 에이전트와 제품 이름을 빼면 ", th[0].label, " 단어가 세션 제목의 ", share(th[0].n, c.total), "%, ", th[1].label,
         " 단어가 ", share(th[1].n, c.total), "%에 나옵니다"].concat(th[0].kind === "scale" && th[1].kind === "trust" ?
         [" — 기업 규모로 안전하게 운영하는 이야기가 많습니다."] : ["."]));
       c.keywords.forEach(function (k) { k.href = filter("word")(k.key); });
@@ -547,8 +547,10 @@
       var topicPct = function (n) { return share(n, c.topiced); };
       var top3 = c.topics.slice(0, 3).map(function (t) { return t.label; });
       var inTop3 = c.rows.filter(function (r) { return (r.p || []).some(function (t) { return top3.indexOf(t) >= 0; }); }).length;
-      finding("topics", ["세 토픽이 행사의 절반을 덮습니다 — 토픽이 붙은 세션의 ", topicPct(inTop3), "% 에 ", top3.join(" · "),
-        " 중 하나가 붙어 있습니다."]);
+      if (topicPct(inTop3) >= 50) {
+        finding("topics", ["세 토픽이 행사의 절반을 덮습니다 — 토픽이 붙은 세션의 ", topicPct(inTop3), "% 에 ", top3.join(" · "),
+          " 중 하나가 붙어 있습니다."]);
+      }
       var topicItems = c.topics.map(function (t) {
         var r = t.n / c.topics[0].n;
         return { label: t.label, n: t.n, sub: topicPct(t.n) + "%", kind: r > 0.6 ? "hi" : r > 0.3 ? "mid" : "lo", href: filter("topic")(t.label) };
@@ -581,12 +583,15 @@
           parts: [{ kind: kind, label: t.minutes ? t.minutes + "분" : "길이 없음", n: t.n }] };
       }), false);
 
-      var aud = c.audiences[0], bdm = c.audiences.filter(function (a) { return a[0] === "Business Decision Maker"; })[0];
-      if (bdm && aud[1] > bdm[1]) {
-        finding("audiences", ["직접 만들고 운영하는 사람을 향한 세션이 중심입니다 — ", aud[0], " 대상이 ", bdm[0], " 대상의 ", times(aud[1], bdm[1]), "배입니다."]);
+      var audience = function (name) { return c.audiences.filter(function (a) { return a[0] === name; })[0]; };
+      var tp = audience("Technical Practitioner"), bdm = audience("Business Decision Maker");
+      if (tp && bdm && tp === c.audiences[0] && tp[1] > bdm[1]) {
+        finding("audiences", ["직접 만들고 운영하는 사람을 향한 세션이 중심입니다 — ", tp[0], " 대상이 ", bdm[0], " 대상의 ", times(tp[1], bdm[1]), "배입니다."]);
       }
       rings(chart("audiences"), c.audiences, c.audienced);
-      finding("industries", ["산업 특화 세션은 소수입니다 — 산업 태그가 붙은 세션은 전체의 ", share(c.tagged, c.total), "% 입니다."]);
+      if (share(c.tagged, c.total) < 20) {
+        finding("industries", ["산업 특화 세션은 소수입니다 — 산업 태그가 붙은 세션은 전체의 ", share(c.tagged, c.total), "% 입니다."]);
+      }
       bars(chart("industries"), c.industries);
       d3req.then(function (d3) {
         if (!root.isConnected) return;
