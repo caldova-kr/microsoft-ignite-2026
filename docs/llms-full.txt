@@ -1047,7 +1047,7 @@ AI Landing Zones는 기존 Azure Landing Zone을 대체하는 별도 플랫폼�
 - **기업 규모가 아니라 환경 복잡도가 기준**: 규모가 작은 조직이라도 5~6개 POC에서 20개 에이전트 배포로 확장할 때는, 별도 네트워크 격리 없이 퍼블릭 엔드포인트로 연결해 시험하던 POC 환경만으로는 쿼터·관측성·거버넌스·보안 컴플라이언스를 감당할 수 없어 랜딩 존이 필요합니다.
 - **과잉 데이터 연결과 비용 가시성 부족**: PDF 몇 개만 필요한 에이전트에 SharePoint 전체나 Fabric 전체를 연결해 버리는 사례가 흔하며, 프로덕션 전환 전부터 APIM · MCP Gateway · Prompt Caching 등으로 비용 단위와 사용량을 관측·통제해야 합니다.
 
-- **의미**: 이미 Azure Landing Zone을 운영 중인 조직이라면, 워크로드 팀이 매번 네트워크·보안 체크리스트를 반복하지 않도록 AI Landing Zone을 "정책이 상속되는 기본 실행 구역"으로 먼저 표준화하는 편이 프로덕션 전환 기간을 가장 크게 줄여 줍니다.
+- **의미**: 이미 Azure Landing Zone을 운영 중인 조직이라면, 워크로드 팀이 매번 네트워크·보안 체크리스트를 반복하지 않도록 AI Landing Zone을 "정책이 상속되는 기본 실행 구역"으로 먼저 표준화해 두는 편이 프로덕션 전환 마찰을 줄이는 데 유리합니다.
 
 ## Customer scenarios
 
@@ -1088,7 +1088,7 @@ Foundry Agent Service가 생성하는 대화 스레드·파일·벡터 스토어
 (이미지: Platform Hub의 Firewall·Private DNS·Bastion과 Agent Spoke의 App Gateway+WAF·Container Apps·위임 에이전트 서브넷·Private Endpoint 서브넷, 그리고 Public access가 차단된 Foundry 및 데이터 리소스 연결 구조입니다. — 슬라이드 #21 — Private from day one: why the landing zone brings its own network)
 
 - **Managed Network 대신 자체 VNet을 쓰는 이유**: Foundry 관리형 네트워크가 구성은 간편하지만, 현재 **커스텀 방화벽 연동과 아웃바운드 트래픽 로깅을 지원하지 않습니다.** 엔터프라이즈 송신 검사와 감사가 필요하면 자체 VNet(BYO VNet)을 선택해야 합니다.
-- **허브-스포크 격리 흐름**: Foundry 계정과 모든 데이터 의존성(AI Search · Cosmos DB · Storage · Key Vault · Container Registry)은 **Public access를 차단**하고 Private Endpoint 서브넷을 통해서만 통신합니다. 에이전트는 위임 서브넷(delegated agent subnet)에 주입되어 동작하며, 모든 아웃바운드 트래픽은 피어링된 Platform Hub의 **Azure Firewall**과 **Private DNS zones**를 거칩니다.
+- **허브-스포크 격리 흐름**: Foundry 계정과 모든 데이터 의존성(AI Search · Cosmos DB · Storage · Key Vault · Container Registry)은 **Public access를 차단**하고 Private Endpoint 서브넷을 통해서만 통신합니다. 에이전트는 위임 서브넷(delegated agent subnet)에 주입되어 동작하며, 아웃바운드 트래픽은 피어링된 Platform Hub의 **Azure Firewall**을 경유해 검사·로깅되고 프라이빗 이름 해석은 허브의 **Private DNS zones**가 담당합니다.
 - **생성 시점 확정**: 에이전트 위임 서브넷은 Foundry 생성 시점에 지정해야 합니다.
 
 **세션 외 보충 · Microsoft Learn (확인 2026-11-30)**
@@ -1136,9 +1136,9 @@ AI Gateway는 **호출자 인증 · 토큰 제한 및 쿼터 강제 · 멀티 �
 단일 사업부나 유스케이스에 배포되는 워크로드 스포크 구조이며, 그림의 6가지 설계 포인트를 중심으로 봐야 합니다.
 
 1. **이중 채널 진입**: 같은 에이전트를 Foundry에서 바로 **Teams · Microsoft 365 Copilot**으로 게시하거나, **Application Gateway(WAF)** 뒤의 **Container Apps** 웹 UI로 노출합니다.
-2. **Hosted Agent 오케스트레이터**: Agent Framework 기반 메인 오케스트레이터가 Foundry Agent Service의 Hosted Agent로 실행되며, 세션마다 격리된 샌드박스가 위임 에이전트 서브넷에 연결됩니다.
-3. **계정 스코프 모델과 로컬 게이트웨이**: Public access를 끈 Foundry 계정 수준에 모델을 배포해 하위 프로젝트들이 공유하고, 각 프로젝트는 자체 연결과 평가를 유지합니다. 이 단독 스포크 구성에서는 자체 서브넷의 APIM이 로컬 AI Gateway 역할을 맡습니다.
-4. **지식 계층(Foundry IQ)**: Azure AI Search 위 Foundry IQ 지식 베이스가 Blob Storage·기존 검색 인덱스 등을 묶어 그라운딩을 제공합니다(워크로드 요구와 격리 조건에 따라 웹·Microsoft IQ 소스 선택).
+2. **오케스트레이터 배치**: 설계 결정 4의 Hosted Agent로 Agent Framework 기반 메인 오케스트레이터를 두고, 세션별 격리 샌드박스를 스포크의 위임 에이전트 서브넷에 연결합니다.
+3. **계정·프로젝트 경계와 로컬 게이트웨이**: 모델은 계정 수준에서 공유하고 연결·평가는 프로젝트별로 유지하며, 단독 스포크 단계에서는 설계 결정 6의 로컬 APIM을 스포크 서브넷에 배치합니다.
+4. **지식 계층 연결**: 설계 결정 5의 Foundry IQ 지식 베이스를 기존 Blob Storage·검색 인덱스 위에 배치하며, 네트워크 격리 조건을 충족하는 범위에서 웹·Microsoft IQ 소스를 선택적으로 연결합니다.
 5. **의존성의 의도적 분리(Separate dependencies)**: 그림에서 Key Vault · Azure Storage · AI Search가 두 곳에 따로 등장하는 것이 핵심 설계입니다. Foundry Agent Service 전용 Cosmos DB · Storage · AI Search · Key Vault를 앱 및 지식 계층과 물리적으로 분리해, **애플리케이션 변경이나 실수 삭제가 Agent Service 런타임을 망가뜨리지 않도록** 격리했습니다.
 6. **폐쇄망 배포와 기존 보안 도구 연동**: 모든 서비스가 Private Endpoint와 Managed Identity를 사용하며, 운영자는 Platform Hub의 Bastion을 거쳐 스포크 내 Jumpbox에 접근합니다. Public access가 꺼져 있으므로 CI/CD **Build Agent VM을 스포크 VNet 내부**에 배치해 배포가 끊기지 않게 했습니다. 그림 하단의 Agent 365 · Defender for Cloud · Entra ID · Purview(톱니바퀴 표시)는 템플릿 밖에서 기존 엔터프라이즈 설정과 별도로 연결해 사용합니다.
 
@@ -1166,7 +1166,7 @@ AI Gateway는 **호출자 인증 · 토큰 제한 및 쿼터 강제 · 멀티 �
 - **공유 vs 전용 Foundry 배포 기준**: 무조건 "팀당 1개 Foundry 계정"이 아니라 **워크로드 성격과 격리 요구**가 기준입니다. 모델이 Foundry 계정 스코프에 배포되기 때문에 여러 팀이 한 계정을 프로젝트로 나눠 쓰면 다른 팀의 모델 쿼터를 잠식할 위험이 있습니다. 따라서 공유 계정을 쓸 때도 **최소 Local Gateway**를 앞단에 둬서 소비·토큰·비용을 통제하거나, 완전 격리가 필요하면 별도 Foundry 계정과 스포크로 분리해야 합니다.
 - **APIM 기반 AI Gateway vs Ignite에서 GA된 신규 AI Gateway 리소스**: 세션의 참조 아키텍처는 현재 APIM(`Standard v2` 등)을 사용합니다. 발표자는 신규 AI Gateway 리소스가 모델 · 에이전트 도구 · 토큰 소비 · 재시도 로직 등 생성형 AI 워크로드에 초점을 맞춘 기능 집합이라면, **커스텀 API 정책과 라이선스·API 제한이 추가로 필요할 때는 APIM 자체를 선택**해야 한다고 구분했습니다. 또한 신규 AI Gateway를 Agent/AI Gateway Landing Zone에 통합할 계획은 있으나, Content Safety 정책 등 일부 기능이 아직 Preview 단계여서 엔터프라이즈 GA 이후 반영할 예정이라고 밝혔습니다.
 - **기존 공유 APIM 재사용과 다수 사업부 차지백**: 이미 비-AI 워크로드용 공유 APIM을 운영 중이라면 중앙 게이트웨이로 시작하되, 거버넌스 계층을 추가하려면 프록시 접근 방식을 검토할 수 있습니다. 다수 사업부(질문 예시: 13개 BU) 대상 차지백은 APIM 게이트웨이의 로그와 메트릭을 수집해 부서별 사용량으로 정산하는 구조로 설계합니다.
-- **기존 Platform Hub와 AI Gateway Hub 역할 및 구독 배치**: 기존 Platform Hub의 방화벽 · WAF · Private DNS · Bastion은 그대로 재사용합니다. AI Gateway Hub에는 중앙 통제·모니터링이 필요한 공유 모델과 게이트웨이를 두고, 에이전트와 워크로드별 자원은 각 Agent Spoke에 배치합니다. 이때 스포크마다 반드시 별도 Azure 구독을 만들 필요는 없으며, **Prod / Non-prod 구독 안에서 여러 워크로드 스포크를 운영**할 수 있습니다.
+- **워크로드 스포크의 구독 배치**: 기존 Platform Hub에 AI Gateway Hub를 덧붙이는 구조(위 `Architecture` 참고)에서도 스포크마다 별도 Azure 구독을 강제하지 않습니다. **Prod / Non-prod 구독 안에서 여러 워크로드 스포크를 함께 운영**할 수 있습니다.
 
 **세션 외 보충 · Azure Integration Services 공식 블로그 (2026-11-17)**
 Q&A에서 언급된 신규 리소스는 Ignite 2026에서 독립 Azure 서비스로 GA 발표된 **Azure AI Gateway**입니다([What's new in Azure API Management at Microsoft Ignite 2026](https://techcommunity.microsoft.com/blog/integrationsonazureblog/whats-new-in-azure-api-management-at-microsoft-ignite-2026/4574194)). 이전에는 Azure API Management의 AI Gateway 티어(Preview)로 제공되었으며, 이번 발표로 모델·MCP 도구 통합 관리, Agent 365 연동(GA), 구독당 월 10,000건 무료 요청 등이 함께 공개됐습니다. 같은 글에서 APIM v2 SKU의 Unified Model API(GA)와 Applications 기능(Public Preview)도 발표되었습니다.
