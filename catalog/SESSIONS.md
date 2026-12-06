@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 22 · 🔍 검토 중 1 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 906
+진행: ✅ 완료 23 · 🔍 검토 중 1 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 905
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -154,7 +154,7 @@
 | · | [BRK305](https://ignite.microsoft.com/en-US/sessions/BRK305) | Microsoft IQ: Build trusted AI agents that know your business | Microsoft IQ | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/f8adfb34-a6c4-44d8-a1ea-1b79302983d4) [🖼](https://medius.microsoft.com/video/asset/PPT/f8adfb34-a6c4-44d8-a1ea-1b79302983d4) 📝 |
 | · | [BRK305O](https://ignite.microsoft.com/en-US/sessions/BRK305O) | Microsoft IQ: Build trusted AI agents that know your business (Overflow Viewing) | Microsoft IQ | 100 |  |  |
 | · | [BRK306](https://ignite.microsoft.com/en-US/sessions/BRK306) | Fabric IQ: Trusted business context for enterprise AI | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/51a2ee7e-cb8c-4710-a7cd-24aeccd14e6d) [🖼](https://medius.microsoft.com/video/asset/PPT/51a2ee7e-cb8c-4710-a7cd-24aeccd14e6d) 📝 |
-| · | [BRK307](https://ignite.microsoft.com/en-US/sessions/BRK307) | Foundry IQ: Knowledge graphs for better enterprise context | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/95336c31-5288-4a05-87fd-5a92c6dffc40) [🖼](https://medius.microsoft.com/video/asset/PPT/95336c31-5288-4a05-87fd-5a92c6dffc40) 📝 |
+| ✅ | [BRK307](https://ignite.microsoft.com/en-US/sessions/BRK307) | [Foundry IQ: Knowledge graphs for better enterprise context](../docs/sessions/BRK307-foundry-iq-knowledge-graphs-better-enterprise-context.md) | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/95336c31-5288-4a05-87fd-5a92c6dffc40) [🖼](https://medius.microsoft.com/video/asset/PPT/95336c31-5288-4a05-87fd-5a92c6dffc40) 📝 |
 | · | [BRK308](https://ignite.microsoft.com/en-US/sessions/BRK308) | How Microsoft IQ shapes the cost of enterprise AI | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/82198f4d-55c9-4c6d-8351-cd3095fcc33d) [🖼](https://medius.microsoft.com/video/asset/PPT/82198f4d-55c9-4c6d-8351-cd3095fcc33d) 📝 |
 | · | [BRK309](https://ignite.microsoft.com/en-US/sessions/BRK309) | Optimizing AI agents to meet your goals: Grounding with Web IQ | Microsoft IQ | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/fb505202-b890-4eda-967f-8d05a3675ff6) [🖼](https://medius.microsoft.com/video/asset/PPT/fb505202-b890-4eda-967f-8d05a3675ff6) 📝 |
 | ✅ | [BRK310](https://ignite.microsoft.com/en-US/sessions/BRK310) | [The evaluation loop for Microsoft IQ](../docs/sessions/BRK310-evaluation-loop-microsoft-iq.md) | Microsoft IQ | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/5206a819-5758-4701-ab12-d0f0ef80068f) [🖼](https://medius.microsoft.com/video/asset/PPT/5206a819-5758-4701-ab12-d0f0ef80068f) 📝 |
