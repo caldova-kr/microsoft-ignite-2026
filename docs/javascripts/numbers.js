@@ -630,7 +630,8 @@
       var top3 = c.topics.slice(0, 3).map(function (t) { return t.label; });
       var inTop3 = c.rows.filter(function (r) { return (r.p || []).some(function (t) { return top3.indexOf(t) >= 0; }); }).length;
       if (topicPct(inTop3) >= 50) {
-        finding("topics", ["세 토픽이 행사의 절반을 덮습니다 — 토픽이 붙은 세션의 ", topicPct(inTop3), "% 에 ", top3.join(" · "),
+        // topicPct counts only sessions with a topic, so the claim is about those, not the whole event.
+        finding("topics", ["토픽이 붙은 세션의 절반이 세 토픽에 몰려 있습니다 — ", topicPct(inTop3), "% 에 ", top3.join(" · "),
           " 중 하나가 붙어 있습니다."]);
       }
       var topicItems = c.topics.map(function (t) {
@@ -666,6 +667,7 @@
         var m = t.minutes, mins = m.map(function (e) { return +e[0]; });
         var sub = !m.length ? "길이 없음" : m.length === 1 && !t.length.untimed ? m[0][0] + "분"
           : m[0][1] / t.n >= 0.75 ? "대부분 " + m[0][0] + "분" : Math.min.apply(null, mins) + "–" + Math.max.apply(null, mins) + "분";
+        if (m.length && t.length.untimed) sub += " · 길이 없음 " + fmt(t.length.untimed);
         return { label: t.label, href: filter("type")(t.label), total: t.n, value: fmt(t.n), sub: sub,
           parts: LENGTHS.map(function (l) { return { kind: l.kind, label: l.label, n: t.length[l.kind] }; }) };
       }), false);
