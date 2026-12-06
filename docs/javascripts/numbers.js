@@ -602,13 +602,14 @@
     var d3req = loadD3(vendor); // in parallel with the data
     d3req.catch(function () {});
 
+    var loaded = false; // the catalog arrived, so a later failure is in drawing, not loading
     fetch(src).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (rows) {
       if (!root.isConnected) return;
+      loaded = true;
       var c = count(rows);
-      status.hidden = true;
       var link = function (params) { return catalog.href + "?" + new URLSearchParams(params).toString(); };
       stats(chart("stats"), [
         { label: "세션", n: c.total, sub: "다른 방 중계 " + fmt(c.overflow) + "개 제외", href: link({ scope: "all" }) },
@@ -682,6 +683,8 @@
         finding("industries", ["산업 태그는 전체 세션의 ", share(c.tagged, c.total), "%에만 붙어 있어, 이 그래프는 산업별 세션의 일부만 보여 줍니다."]);
       }
       bars(chart("industries"), c.industries);
+      // Hidden only once everything drawn without D3 is in place, so a failure above leaves the note (and its error) visible.
+      status.hidden = true;
       d3req.then(function (d3) {
         if (!root.isConnected) return;
         bubbleChart(d3, chart("topics"), topicItems, LAYOUT.topics, "토픽 비중. 원의 크기가 세션 수, 숫자가 토픽이 붙은 세션 중 비율이고, 같은 숫자를 표로 보기에서 볼 수 있습니다.");
@@ -697,7 +700,7 @@
       });
     }).catch(function () {
       status.textContent = "";
-      failText("카탈로그를 불러오지 못했습니다.", catalog.href).forEach(function (n) { status.append(n); });
+      failText(loaded ? "그래프를 그리지 못했습니다." : "카탈로그를 불러오지 못했습니다.", catalog.href).forEach(function (n) { status.append(n); });
     });
   }
 
