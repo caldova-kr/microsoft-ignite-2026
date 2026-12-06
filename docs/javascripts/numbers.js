@@ -258,7 +258,8 @@
   function rings(host, items, denom) {
     var C = 2 * Math.PI * 34;
     host.appendChild(el("ul", { class: "dg-num-rings" }, items.map(function (d) {
-      var pct = share(d[1], denom), svg = svgEl("svg", { viewBox: "0 0 80 80", "aria-hidden": "true" });
+      // The percentage lives only in the SVG, so the SVG carries it (with the audience) for screen readers.
+      var pct = share(d[1], denom), svg = svgEl("svg", { viewBox: "0 0 80 80", role: "img", "aria-label": d[0] + " " + pct + "%" });
       svg.appendChild(svgEl("circle", { class: "dg-num-ring-track", cx: 40, cy: 40, r: 34 }));
       svg.appendChild(svgEl("circle", { class: "dg-num-ring-arc", cx: 40, cy: 40, r: 34, transform: "rotate(-90 40 40)",
         "stroke-dasharray": C.toFixed(2), style: "--off:" + (C * (1 - pct / 100)).toFixed(2) + ";--full:" + C.toFixed(2) }));
@@ -573,7 +574,7 @@
       }));
 
       var withSlides = c.types.filter(function (t) { return t.slides; });
-      if (withSlides.length === 1) {
+      if (withSlides.length === 1 && withSlides[0].slides === c.slides) {
         finding("formats", ["슬라이드까지 받아 보려면 ", withSlides[0].label, " 세션이어야 합니다 — 공개 슬라이드 ", fmt(c.slides), "개가 모두 ",
           withSlides[0].label, " 입니다."]);
       }
