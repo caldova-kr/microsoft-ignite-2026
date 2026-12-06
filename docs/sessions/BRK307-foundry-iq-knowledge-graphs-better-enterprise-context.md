@@ -76,7 +76,7 @@ Foundry IQ는 데이터 연결, 인증·권한, 자동 변환과 임베딩을 �
     - **현재 제공 상태**: [Ignite 2026 공식 발표 블로그](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683)(2026-11-17) 및 Microsoft Learn ([Knowledge graph features overview](https://learn.microsoft.com/en-us/azure/search/knowledge-graph-features-overview)) 기준 Entity Graph와 Topic Graph 모두 **Public Preview**입니다.
     - **API·도구 및 과금**: REST API `2026-11-01-preview`와 preview SDK(.NET · Python · Java · JavaScript)로 제공되며, Azure Portal과 Microsoft Foundry Portal UI는 아직 지원하지 않는 API 전용 릴리스입니다(시각 탐색 UI는 Foundry IQ Skills Plugin에 포함). 프리뷰 기간 중 Entity Graph 기능 자체의 별도 추가 과금은 없으며, 사용된 모델 토큰 비용이 청구됩니다.
     - **Entity Graph 프리뷰 제약** ([Create and query an entity graph](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-entity-graph)): 새 Knowledge Base가 필요하며 기존 Knowledge Base에는 활성화할 수 없습니다. 현재 텍스트가 담긴 Azure Blob Storage 소스 기준이며 ADLS Gen2, ACL, 민감도 레이블 인제스천은 미지원입니다. 첫 인덱싱 전 Native Blob soft delete를 켜고 Blob versioning을 꺼야 하며, 사후 온톨로지 변경은 소스 생성 시 재처리 가능 캐시를 구성한 경우에만 지원됩니다. Learn 문서는 `gpt-5.6-luna`와 `low` retrieval reasoning effort 조합을 권장합니다.
-    - **Topic Graph 프리뷰 제약** ([Configure topic graph retrieval](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-topic-graph) · [Diversify vector query results with a topic graph](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-topic-graph)): 프리뷰에서는 Knowledge Base가 질문의 다양성 필요 여부를 자동 판별하지 않으므로 요청 시 `topicGraph.kind`를 `diverse`로 지정해야 합니다(`balanced`는 `diversityFactor` `0.2` 고정, `diverse`는 `0`~`1` 지정, `minDiversityPoolSize` 기본 `1000`). 콘텐츠·토픽 인덱스 모두 문서 수준 접근 제어(document-level access control)는 미지원입니다.
+    - **Topic Graph 프리뷰 제약** ([Configure topic graph retrieval](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-topic-graph) · [Diversify vector query results with a topic graph](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-topic-graph)): 프리뷰에서는 Knowledge Base가 질문의 다양성 필요 여부를 자동 판별하지 않습니다. 소스 기본값으로 저장한 `balanced` 설정을 그대로 조회에 쓸 수 있으며, 다양성이 필요한 질의에 한해 요청별로 `topicGraph.kind`를 `diverse`로 재정의해야 합니다(`balanced`는 `diversityFactor` `0.2` 고정, `diverse`는 `0`~`1` 지정, `minDiversityPoolSize` 기본 `1000`). 콘텐츠·토픽 인덱스 모두 문서 수준 접근 제어(document-level access control)는 미지원입니다.
 
 ### 평가 결과: 정답률 · 근거 재현율 · 토큰 효율
 
@@ -105,7 +105,7 @@ Foundry IQ는 데이터 연결, 인증·권한, 자동 변환과 임베딩을 �
     [평가 상세 블로그](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663)(`aka.ms/FoundryIQ-KG-Evals`)에는 세션에 요약된 수치의 비교 조건과 추가 결과가 공개돼 있습니다.
 
     - **비교 기준과 단순 조회 질문**: SEC 공시 6개 유형 평가는 하이브리드 검색과 시맨틱 랭커를 적용한 단일 콘텐츠 인덱스(RAG)와 Entity 지식 소스를 `gpt-5.6-luna`로 비교했습니다. 본문에 답이 직접 적힌 단순 사실 조회·타임라인·인수·기업 구조 질문에서는 Entities **98%** 대 RAG **96%** 로 정확도가 비슷했지만, RAG가 토큰을 **3.1배** 더 사용했습니다.
-    - **Topic Graph 6개 데이터셋 평가**: Customer, FDA, DAYI, Leukemia Papers, MIML, SEC 6개 데이터셋의 주제형 질문에서 Topic Graph는 Classic Vector Search 대비 Evidence Recall을 질의 가중 평균 **+7.8%p** (71.2% → 79.1%, 데이터셋별 +3.6~+13.2%p) 높였습니다. 3개 데이터셋 비교에서는 MMR 대비 **+16.3%p** 앞섰고, 동일 상위 50개 청크 예산에서 고유 원본 문서 수를 19.8%~43.1% 더 넓게 가져왔습니다.
+    - **Topic Graph 6개 데이터셋 평가**: Customer, FDA, DAYI, Leukemia Papers, MIML, SEC 6개 데이터셋의 주제형 질문에서 Topic Graph는 Classic Vector Search 대비 Evidence Recall을 질의 가중 평균 **+7.8%p** (블로그 원표 표기: 71.2% → 79.1%, 데이터셋별 +3.6~+13.2%p) 높였습니다. 3개 데이터셋 비교에서는 MMR 대비 **+16.3%p** 앞섰고, 동일 상위 50개 청크 예산에서 고유 원본 문서 수를 19.8%~43.1% 더 넓게 가져왔습니다.
     - **온톨로지 정제 효과**: SEC 공시에서 Topic Graph로 자동 생성한 초기 온톨로지(엔티티 38종 · 관계 78종 · 고유 사실 5,474.6건)를 1차 정제(43종 · 100종 · 7,235.2건)하는 것만으로 최종 온톨로지(49종 · 134종 · 7,656.2건)까지 확보된 고유 사실 증가분의 **81%** 를 얻었습니다(5회 추출 평균).
 
 ### Private Preview 도입 팁
@@ -153,8 +153,6 @@ Topic Graph는 코퍼스 전체의 **목차(table of contents / sitemap)** 역�
   <figcaption>슬라이드 #22 — Using topics to form ontologies</figcaption>
 </figure>
 
-- **온톨로지 부트스트랩의 이중 역할**: 도메인을 잘 모르는 데이터(예: HR 문서)로 Entity Graph를 만들 때 가장 어려운 작업이 온톨로지 설계입니다. Topic Graph를 먼저 돌리면 코퍼스 주제를 파악할 수 있고, 에이전트와 피드백을 주고받으며 온톨로지 초안을 다듬어 Entity Graph 구축으로 이어 갈 수 있습니다.
-
 ## Demo highlights
 
 세션의 세 가지 데모에서 실무에 바로 가져갈 패턴만 추렸습니다.
@@ -168,7 +166,7 @@ Topic Graph는 코퍼스 전체의 **목차(table of contents / sitemap)** 역�
 ## Caveats & open questions
 
 - **선행 구축 비용 대비 효과 검증 필요**: 엔티티·관계 추출에 LLM 출력 토큰이 크게 들어가므로, 단순 사실 조회 비중이 높은 서비스라면 기존 하이브리드 검색이나 Agentic Retrieval(BRK300)만으로 충분한지 먼저 비교해야 합니다.
-- **내부 평가 수치의 일반화 주의**: SEC 공시 6개 유형(93.5% vs 26.1%)과 24개 필수 사실 기준(92% vs 64%, 토큰 52% 절감)은 Microsoft 내부 평가 코퍼스와 고난도 질문 세트 기준입니다. 실제 도입 시에는 자체 온톨로지 완성도와 도메인 질문 세트로 별도 기준선을 잡아야 합니다.
+- **내부 평가 수치의 일반화 주의**: 앞서 소개한 SEC 공시와 실적 발표 평가는 Microsoft 내부 평가 코퍼스와 고난도 질문 세트 기준입니다. 실제 도입 시에는 자체 온톨로지 완성도와 도메인 질문 세트로 별도 기준선을 잡아야 합니다.
 - **권한 승계·증분 갱신 지원 범위 확인**: 세션은 프로덕션 핵심 요건으로 원본 권한 승계와 증분 갱신을 강조했습니다. 실제 워크로드에 적용하기 전에는 사용할 데이터 소스의 ACL·민감도 레이블 지원 여부와 온톨로지 변경 시 재처리 요건을 공식 문서에서 최신 상태로 확인해야 합니다.
 
 ## Resources
