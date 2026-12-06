@@ -37,9 +37,9 @@ the CC BY 4.0 license of this repository.
 
 ## Third-party code
 
-The numbers page (`docs/numbers.md`) draws its bubble charts with
-[D3](https://d3js.org/) modules `d3-force`, `d3-dispatch`, `d3-quadtree`
-and `d3-timer`, copied unmodified into `docs/javascripts/vendor/`.
+The numbers page (`docs/numbers.md`) draws its charts with
+[D3](https://d3js.org/) v7 (the official bundle `dist/d3.min.js`),
+copied unmodified into `docs/javascripts/vendor/d3.min.js`.
 They are © Mike Bostock and licensed under the **ISC License**
 (see [`docs/javascripts/vendor/LICENSE-d3`](docs/javascripts/vendor/LICENSE-d3)),
 not under the CC BY 4.0 license above.

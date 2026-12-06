@@ -45,7 +45,7 @@ description: Ignite 2026 Session Notes 를 만드는 기술 — GitHub Pages · 
 | [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR) | 한글 본문 글꼴 | 본문 · 제목 |
 | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | 코드용 고정폭 글꼴 | 코드 · 세션 코드 · 파일명 |
 | Vanilla JavaScript | 프레임워크·번들러 없이 브라우저 기본 API 만 사용 | 카탈로그 탐색기, 노트 보강, Agent |
-| [D3 force](https://d3js.org/d3-force) | 원끼리 밀어내며 자리를 잡게 하는 물리 시뮬레이션 (ISC 라이선스) | [숫자로 보기](numbers.md)의 버블. 필요한 모듈 4개만 [`docs/javascripts/vendor/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/javascripts/vendor) 에 넣고, 그 페이지에서만 불러옵니다 |
+| [D3](https://d3js.org/) | 데이터 시각화 라이브러리 (ISC 라이선스) | [숫자로 보기](numbers.md)의 버블(force) · 산점도(scale · axis) · 링(arc). 공식 번들 하나를 [`docs/javascripts/vendor/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/javascripts/vendor) 에 넣고, 그 페이지에서만 불러옵니다 |
 | [View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) · [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) | 화면이 바뀌거나 블록이 화면에 들어올 때 브라우저가 전환을 그려 주는 기본 API | 홈의 소개 · 대화 화면 전환, 홈 · 세션 노트를 내릴 때 블록이 떠오르는 효과. "동작 줄이기" 설정에서는 꺼집니다 |
 
 ## 데이터 · 도구

@@ -238,7 +238,7 @@ def explorer_json(sessions: list[dict]) -> str:
             "l": s["level"], "s": s["speakers"], "d": s["duration_min"],
             "at": s["slots"][0]["start"] if s["slots"] else "", "u": s["url"], "v": s["video"],
             "k": s["slides"], "tr": bool(s["transcript"]), "o": s["online"], "x": s["description"], "pr": s["progress"],
-            "i": s["industries"],
+            "i": s["industries"], "a": s["audiences"],
             "n": f"sessions/{s['note_path'].stem}/" if s["note_path"] else "",
         })
     return json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "\n"
