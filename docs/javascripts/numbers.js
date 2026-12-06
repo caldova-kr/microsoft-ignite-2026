@@ -1,12 +1,12 @@
 /* Ignite in numbers — counts docs/catalog/sessions.json (generated) and draws the stat strip, keyword and topic bubbles,
-   diverging bars, bars and rings.
+   a topic scatter, bars and rings.
    Bubbles use D3 force from docs/javascripts/vendor/ (ISC, see LICENSE-d3), loaded only when this page is shown. */
 (function () {
   "use strict";
 
   var SVG_NS = "http://www.w3.org/2000/svg";
   var TOP_KEYWORDS = 30;
-  var D3_FILES = ["d3-dispatch", "d3-quadtree", "d3-timer", "d3-force"];
+  var D3_FILE = "d3.min.js"; // D3 v7 bundle in docs/javascripts/vendor/
   // Function words, generic verbs and filler, and catalog labels such as "(Overflow Viewing)" are not topics.
   var STOP = new Set(("a an the and or of for to in on with your you how what why from by is are be at as it its into that this " +
     "can we our their them more new using use get make build building built vs via not no do does up out across over about " +
@@ -112,10 +112,11 @@
         topics.set(t, d);
       });
       if (r.y) {
-        var y = types.get(r.y) || { n: 0, slides: 0, minutes: new Map() };
+        var y = types.get(r.y) || { n: 0, slides: 0, minutes: new Map(), length: { short: 0, long: 0, untimed: 0 } };
         y.n += 1;
         if (r.k) y.slides += 1;
         if (r.d) inc(y.minutes, r.d);
+        y.length[!r.d ? "untimed" : r.d <= SHORT_MIN ? "short" : "long"] += 1;
         types.set(r.y, y);
       }
       if (r.i && r.i.length) { c.tagged += 1; r.i.forEach(function (t) { inc(industries, t); }); }
@@ -138,7 +139,7 @@
     }).sort(function (a, b) { return b.n - a.n; });
     c.types = Array.from(types.entries()).map(function (e) {
       var d = e[1];
-      return { label: e[0], n: d.n, slides: d.slides, minutes: d.minutes.size ? ranked(d.minutes)[0][0] : 0 };
+      return { label: e[0], n: d.n, slides: d.slides, length: d.length, minutes: ranked(d.minutes) };
     }).sort(function (a, b) { return b.n - a.n; });
     c.industries = ranked(industries);
     c.audiences = ranked(audiences);
@@ -160,11 +161,9 @@
   }
 
   function loadD3(base) {
-    if (window.d3 && window.d3.forceSimulation) return Promise.resolve(window.d3);
+    if (window.d3 && window.d3.forceSimulation && window.d3.scaleLinear) return Promise.resolve(window.d3);
     if (!d3Request) {
-      d3Request = D3_FILES.reduce(function (p, f) {
-        return p.then(function () { return loadScript(new URL(f + ".min.js", base).href); });
-      }, Promise.resolve()).then(function () { return window.d3; });
+      d3Request = loadScript(new URL(D3_FILE, base).href).then(function () { return window.d3; });
       d3Request.catch(function () { d3Request = null; });
     }
     return d3Request;
@@ -237,42 +236,120 @@
     reveal(host);
   }
 
-  // Two shares per row, pulling in opposite directions from the label in the middle. Each share shows its session
-  // count and each label the row's total, so a big share of a small topic does not read as many sessions.
-  function diverging(host, heads, rows) {
-    var max = Math.max.apply(null, rows.map(function (r) { return Math.max(r.left, r.right); }).concat(1));
-    var side = function (v, n, cls) {
-      return el("span", { class: "dg-num-div-side dg-num-div-side--" + cls }, [
-        el("span", { class: "dg-num-div-bar", style: "--w:" + (v / max * 100).toFixed(2) + "%" }),
-        el("span", { class: "dg-num-div-value" }, [el("b", { text: v + "%" }), el("small", { text: fmt(n) + "개" })])
-      ]);
-    };
-    host.appendChild(el("div", { class: "dg-num-div" }, [
-      el("div", { class: "dg-num-div-head", "aria-hidden": "true" }, [el("span", { text: heads[0] }), el("span"), el("span", { text: heads[1] })]),
-      el("ol", {}, rows.map(function (r) {
-        return el("li", {}, [side(r.left, r.leftN, "left"),
-          el("a", { class: "dg-num-div-label", href: r.href }, [r.label, el("small", { text: "세션 " + fmt(r.n) + "개" })]),
-          side(r.right, r.rightN, "right")]);
-      }))
-    ]));
+  // Topics placed by their L100 share (x) and L300+ share (y); the circle area is the topic's session count, so a
+  // large share of a small topic stays a small circle. D3 scales, axes and a data join; redrawn only when the column
+  // crosses the wide/narrow line.
+  function scatter(d3, host, items, axes, label) {
+    var bucket = null, observer = null, svg = null;
+    function draw() {
+      if (!host.isConnected) { if (observer) observer.disconnect(); return; }
+      if (!host.clientWidth) return;
+      var next = host.clientWidth >= WIDE_MIN ? "wide" : "narrow";
+      if (next === bucket) return;
+      bucket = next;
+      if (svg) svg.remove();
+      var wide = next === "wide", W = wide ? 960 : 480, H = wide ? 430 : 460, fs = wide ? 13 : 12;
+      var m = { l: 44, r: wide ? 20 : 12, t: 14, b: 42 };
+      var x = d3.scaleLinear([0, d3.max(items, function (d) { return d.x; }) + 4], [m.l, W - m.r]).nice();
+      var y = d3.scaleLinear([0, d3.max(items, function (d) { return d.y; }) + 4], [H - m.b, m.t]).nice();
+      var r = d3.scaleSqrt([0, d3.max(items, function (d) { return d.n; })], [0, wide ? 30 : 20]);
+      var pct = function (v) { return v + "%"; };
+      var root = d3.create("svg").attr("class", "dg-num-svg dg-num-scatter").attr("viewBox", [0, 0, W, H].join(" "))
+        .attr("role", "group").attr("aria-label", label);
+      var grid = function (g) { g.attr("font-size", fs - 1).attr("font-family", null).call(function (a) { a.select(".domain").remove(); }); };
+      root.append("g").attr("class", "dg-num-axis-g").attr("aria-hidden", "true").attr("transform", "translate(0," + (H - m.b) + ")")
+        .call(d3.axisBottom(x).ticks(wide ? 10 : 5).tickFormat(pct).tickSize(-(H - m.t - m.b)).tickPadding(8)).call(grid);
+      root.append("g").attr("class", "dg-num-axis-g").attr("aria-hidden", "true").attr("transform", "translate(" + m.l + ",0)")
+        .call(d3.axisLeft(y).ticks(5).tickFormat(pct).tickSize(-(W - m.l - m.r)).tickPadding(6)).call(grid);
+      root.append("text").attr("class", "dg-num-axis").attr("aria-hidden", "true").attr("x", W - m.r).attr("y", H - 6)
+        .attr("text-anchor", "end").attr("font-size", fs).text(axes[0]);
+      root.append("text").attr("class", "dg-num-axis").attr("aria-hidden", "true").attr("x", m.l + 6).attr("y", m.t + fs)
+        .attr("font-size", fs).text(axes[1]);
+
+      var pts = items.map(function (d) {
+        return { d: d, cx: x(d.x), cy: y(d.y), r: Math.max(4, r(d.n)), w: d.label.length * fs * 0.56 + 2 };
+      });
+      placeLabels(pts, fs, [m.l, m.t, W - m.r, H - m.b]);
+      var a = root.append("g").selectAll("a").data(pts).join("a")
+        .attr("class", "dg-num-point").attr("href", function (p) { return p.d.href; })
+        .attr("style", function (p, i) { return "--d:" + i * 40 + "ms"; });
+      a.append("title").text(function (p) { return p.d.title; });
+      a.filter(function (p) { return p.leader; }).append("line").attr("class", "dg-num-leader")
+        .attr("x1", function (p) { return p.leader[0]; }).attr("y1", function (p) { return p.leader[1]; })
+        .attr("x2", function (p) { return p.leader[2]; }).attr("y2", function (p) { return p.leader[3]; });
+      a.append("circle").attr("cx", function (p) { return p.cx; }).attr("cy", function (p) { return p.cy; }).attr("r", function (p) { return p.r; });
+      a.append("text").attr("x", function (p) { return p.lx; }).attr("y", function (p) { return p.ly; }).attr("font-size", fs)
+        .text(function (p) { return p.d.label; });
+      svg = root.node();
+      host.insertBefore(svg, host.firstChild);
+    }
+    draw();
+    if (!host.isConnected) return; // the page changed while data or D3 was loading
+    if ("ResizeObserver" in window) {
+      observer = new ResizeObserver(draw);
+      observer.observe(host);
+      live.push({ host: host, dispose: function () { observer.disconnect(); } });
+    }
     reveal(host);
   }
 
+  // D3 has no rectangle label layout, so each label takes the first spot beside its circle — right, left, above,
+  // below, then the diagonals, a little further each round — that clears every circle, every placed label and the frame.
+  function placeLabels(pts, fs, frame) {
+    var boxes = [], hh = fs * 1.1, g = 4, dirs = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
+    var hitsCircle = function (b) {
+      return pts.some(function (p) {
+        var nx = clamp(p.cx, b[0], b[2]), ny = clamp(p.cy, b[1], b[3]);
+        return (nx - p.cx) * (nx - p.cx) + (ny - p.cy) * (ny - p.cy) < p.r * p.r;
+      });
+    };
+    var hitsBox = function (b) { return boxes.some(function (o) { return b[0] < o[2] && o[0] < b[2] && b[1] < o[3] && o[1] < b[3]; }); };
+    pts.slice().sort(function (a, b) { return b.d.n - a.d.n; }).forEach(function (p) {
+      var pick = null, step;
+      for (step = 0; step < 8 && !pick; step++) {
+        dirs.some(function (dv) {
+          var dist = p.r + g + step * hh * 0.7, ax = p.cx + dv[0] * dist, ay = p.cy + dv[1] * dist;
+          var x0 = dv[0] > 0 ? ax : dv[0] < 0 ? ax - p.w : ax - p.w / 2, y0 = dv[1] > 0 ? ay : dv[1] < 0 ? ay - hh : ay - hh / 2;
+          var b = [x0, y0, x0 + p.w, y0 + hh];
+          if (b[0] < frame[0] || b[2] > frame[2] || b[1] < frame[1] || b[3] > frame[3] || hitsCircle(b) || hitsBox(b)) return false;
+          pick = b;
+          return true;
+        });
+      }
+      pick = pick || [p.cx + p.r + g, p.cy - hh / 2, p.cx + p.r + g + p.w, p.cy + hh / 2];
+      boxes.push(pick);
+      p.lx = pick[0];
+      p.ly = pick[1] + hh * 0.78;
+      // A label pushed away from its circle gets a leader line from the circle edge to the nearest point of the label.
+      p.leader = null;
+      if (step > 1) {
+        var nx = clamp(p.cx, pick[0], pick[2]), ny = clamp(p.cy, pick[1], pick[3]), dx = nx - p.cx, dy = ny - p.cy, len = Math.hypot(dx, dy) || 1;
+        p.leader = [p.cx + dx / len * p.r, p.cy + dy / len * p.r, nx - dx / len * 2, ny - dy / len * 2];
+      }
+    });
+  }
+
   // One ring per value; a session may count in several, so each ring is its own share, not a slice of a pie.
-  function rings(host, items, denom) {
-    var C = 2 * Math.PI * 34;
-    host.appendChild(el("ul", { class: "dg-num-rings" }, items.map(function (d) {
-      // The percentage lives only in the SVG, so the SVG carries it (with the audience) for screen readers.
-      var pct = share(d[1], denom), svg = svgEl("svg", { viewBox: "0 0 80 80", role: "img", "aria-label": d[0] + " " + pct + "%" });
-      svg.appendChild(svgEl("circle", { class: "dg-num-ring-track", cx: 40, cy: 40, r: 34 }));
-      svg.appendChild(svgEl("circle", { class: "dg-num-ring-arc", cx: 40, cy: 40, r: 34, transform: "rotate(-90 40 40)",
-        "stroke-dasharray": C.toFixed(2), style: "--off:" + (C * (1 - pct / 100)).toFixed(2) + ";--full:" + C.toFixed(2) }));
-      var t = svgEl("text", { class: "dg-num-ring-pct", x: 40, y: 46 });
-      t.textContent = pct + "%";
-      svg.appendChild(t);
-      return el("li", {}, [svg, el("span", { class: "dg-num-ring-label", text: d[0] }), el("small", { text: fmt(d[1]) + "개" })]);
-    })));
-    reveal(host);
+  // d3.arc draws the ring; the arc sweeps in with a D3 transition once the chart scrolls into view.
+  function rings(d3, host, items, denom) {
+    var arc = d3.arc().innerRadius(29).outerRadius(38).cornerRadius(4.5), full = 2 * Math.PI;
+    var list = d3.select(host).append("ul").attr("class", "dg-num-rings");
+    var li = list.selectAll("li").data(items).join("li");
+    var svg = li.append("svg").attr("viewBox", "-40 -40 80 80").attr("role", "img")
+      .attr("aria-label", function (d) { return d[0] + " " + share(d[1], denom) + "%"; });
+    svg.append("path").attr("class", "dg-num-ring-track").attr("d", arc({ startAngle: 0, endAngle: full }));
+    var value = svg.append("path").attr("class", "dg-num-ring-arc")
+      .attr("d", function (d) { return arc({ startAngle: 0, endAngle: reduced ? share(d[1], denom) / 100 * full : 0 }); });
+    svg.append("text").attr("class", "dg-num-ring-pct").attr("y", 6).text(function (d) { return share(d[1], denom) + "%"; });
+    li.append("span").attr("class", "dg-num-ring-label").text(function (d) { return d[0]; });
+    li.append("small").text(function (d) { return fmt(d[1]) + "개"; });
+    live.push({ host: host, dispose: whenVisible(host, function () {
+      if (reduced) return;
+      value.transition().duration(900).ease(d3.easeCubicOut).attrTween("d", function (d) {
+        var to = share(d[1], denom) / 100 * full;
+        return function (t) { return arc({ startAngle: 0, endAngle: to * t }); };
+      });
+    }) });
   }
 
   function splitLabel(label) {
@@ -564,15 +641,16 @@
         return [el("a", { href: filter("topic")(t.label), text: t.label }), fmt(t.n), topicPct(t.n) + "%"];
       }));
 
-      // "Other" is a catch-all topic, so it is left out of the sentence (it stays in the chart). Rows run from the
-      // topics leaning deepest to those leaning most introductory.
+      // "Other" is a catch-all topic, so it is left out of the sentence (it stays in the chart). Sorted from the topics
+      // leaning deepest to those leaning most introductory.
       var leveled = c.topics.filter(function (t) { return t.leveled; }).sort(function (a, b) { return (b.deep - b.intro) - (a.deep - a.intro); });
       var named = leveled.filter(function (t) { return t.label !== "Other"; });
       var names = function (list) { return list.map(function (t) { return t.label; }).join(" · "); };
       finding("depth", ["기술 깊이를 원하면 ", names(named.slice(0, 3)), " 세션부터, 개념부터 잡으려면 ", names(named.slice(-2).reverse()), " 세션부터 보면 됩니다."]);
-      diverging(chart("depth"), ["← L100 입문 비율", "L300 이상 비율 →"], leveled.map(function (t) {
-        return { label: t.label, href: filter("topic")(t.label), n: t.leveled, left: t.intro, right: t.deep, leftN: t.lv[0], rightN: t.lv[2] + t.lv[3] };
-      }));
+      var depthItems = leveled.map(function (t) {
+        return { label: t.label, href: filter("topic")(t.label), n: t.leveled, x: t.intro, y: t.deep,
+          title: t.label + " · 레벨 있는 세션 " + fmt(t.leveled) + "개 · L100 " + t.intro + "% · L300 이상 " + t.deep + "%" };
+      });
       table(chart("depth"), ["토픽"].concat(LEVELS.map(function (l) { return "L" + l; }), ["L100", "L300+"]), leveled.map(function (t) {
         return [el("a", { href: filter("topic")(t.label), text: t.label })].concat(t.lv.map(fmt), [t.intro + "%", t.deep + "%"]);
       }));
@@ -582,10 +660,14 @@
         finding("formats", ["슬라이드까지 받아 보려면 ", withSlides[0].label, " 세션이어야 합니다 — 공개 슬라이드 ", fmt(c.slides), "개가 모두 ",
           withSlides[0].label, " 입니다."]);
       }
+      // Each session falls in its own length band; the label names one length only when every session shares it.
+      var LENGTHS = [{ kind: "short", label: SHORT_MIN + "분 이하" }, { kind: "long", label: "그보다 긴 세션" }, { kind: "untimed", label: "길이 없음" }];
       stackRows(chart("formats"), c.types.map(function (t) {
-        var kind = !t.minutes ? "untimed" : t.minutes <= SHORT_MIN ? "short" : "long";
-        return { label: t.label, href: filter("type")(t.label), total: t.n, value: fmt(t.n), sub: t.minutes ? t.minutes + "분" : "길이 없음",
-          parts: [{ kind: kind, label: t.minutes ? t.minutes + "분" : "길이 없음", n: t.n }] };
+        var m = t.minutes, mins = m.map(function (e) { return +e[0]; });
+        var sub = !m.length ? "길이 없음" : m.length === 1 && !t.length.untimed ? m[0][0] + "분"
+          : m[0][1] / t.n >= 0.75 ? "대부분 " + m[0][0] + "분" : Math.min.apply(null, mins) + "–" + Math.max.apply(null, mins) + "분";
+        return { label: t.label, href: filter("type")(t.label), total: t.n, value: fmt(t.n), sub: sub,
+          parts: LENGTHS.map(function (l) { return { kind: l.kind, label: l.label, n: t.length[l.kind] }; }) };
       }), false);
 
       var audience = function (name) { return c.audiences.filter(function (a) { return a[0] === name; })[0]; };
@@ -593,7 +675,6 @@
       if (tp && bdm && tp === c.audiences[0] && tp[1] > bdm[1]) {
         finding("audiences", ["직접 만들고 운영하는 사람을 향한 세션이 중심입니다 — ", tp[0], " 대상이 ", bdm[0], " 대상의 ", times(tp[1], bdm[1]), "배입니다."]);
       }
-      rings(chart("audiences"), c.audiences, c.audienced);
       if (share(c.tagged, c.total) < 20) {
         // The tag undercounts: some industry sessions (insurance, manufacturing, healthcare …) carry no industry tag.
         finding("industries", ["산업 태그는 전체 세션의 ", share(c.tagged, c.total), "%에만 붙어 있어, 이 그래프는 산업별 세션의 일부만 보여 줍니다."]);
@@ -603,10 +684,14 @@
         if (!root.isConnected) return;
         bubbleChart(d3, chart("topics"), topicItems, LAYOUT.topics, "토픽 비중. 원의 크기가 세션 수, 숫자가 토픽이 붙은 세션 중 비율이고, 같은 숫자를 표로 보기에서 볼 수 있습니다.");
         bubbleChart(d3, chart("keywords"), c.keywords, LAYOUT.keywords, "세션 제목에 많이 나온 단어. 원의 크기가 세션 수이고, 같은 숫자를 표로 보기에서 볼 수 있습니다.");
+        scatter(d3, chart("depth"), depthItems, ["L100 입문 비율 →", "↑ L300 이상 심화 비율"],
+          "토픽별 입문 · 심화 비율. 오른쪽일수록 입문, 위쪽일수록 심화 세션 비율이 높고, 원의 크기가 세션 수입니다. 같은 숫자를 표로 보기에서 볼 수 있습니다.");
+        rings(d3, chart("audiences"), c.audiences, c.audienced);
       }).catch(function () {
-        ["keywords", "topics"].forEach(function (n) {
+        ["keywords", "topics", "depth"].forEach(function (n) {
           chart(n).prepend(el("p", { class: "dg-num-status" }, failText("그래프를 불러오지 못했습니다. 숫자는 표로 보기에 있고,", catalog.href)));
         });
+        bars(chart("audiences"), c.audiences); // the rings need D3; the same numbers as plain bars
       });
     }).catch(function () {
       status.textContent = "";

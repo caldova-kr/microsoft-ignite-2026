@@ -45,7 +45,7 @@
 ## 그리기
 
 - 버블은 **D3 force** 로, 막대 · 표는 라이브러리 없이 그린다. SVG 를 페이지 안에 직접 만들고 색은 사이트 CSS 변수로 준다(다크 모드 자동).
-- D3 는 필요한 모듈만 저장소에 넣는다: `d3-force` 와 그 의존 모듈 `d3-dispatch` · `d3-quadtree` · `d3-timer` (npm 패키지의 `dist/*.min.js` UMD 빌드 — d3-force 3.0.1, d3-dispatch · d3-quadtree · d3-timer 3.0.2 로 고정, 각각 ISC 라이선스, 2026-12-01 확인). DOM 조작에는 `d3-selection` 을 쓰지 않는다.
+- ~~D3 는 필요한 모듈(d3-force 와 의존 모듈 3개)만~~ → 2026-12-06 개편에서 **D3 v7 공식 번들 하나**(`d3.min.js`, 7.9.2, ISC, gzip 약 93 KB)로 바꿨다. 그래프는 직접 그리기보다 잘 알려진 라이브러리를 쓴다는 방침에 따라 버블(force) · 산점도(scale · axis · selection) · 링(arc · transition)을 D3 로 그린다. 막대와 숫자 카드는 HTML 목록이라 라이브러리 없이 그리고, D3 를 못 받아도 보인다.
 - D3 는 `extra_javascript` 에 넣지 않는다. 모든 페이지가 받게 되기 때문이다. `numbers.js` 가 이 페이지의 그래프 자리를 찾았을 때만 vendor 파일을 동적으로 불러온다(한 번만).
 - 버블 배치: 반지름 ∝ √개수. 원끼리 겹치지 않게 하는 collide 힘 + 가운데로 모으는 힘 + 가로로 넓게 퍼지는 비율. 초기 위치를 시드 고정 값으로 줘서 새로고침해도 비슷한 모양으로 자리 잡는다. 컨테이너 폭에 맞춰 퍼지는 비율을 정하고, 폭 구간이 바뀔 때만 다시 배치한다.
 - 움직임
@@ -64,7 +64,7 @@
 |---|---|
 | `docs/numbers.md` | 새 페이지 — 제목, 한 줄 설명, 그래프 자리 4개(`markdown="0"`), 출처 줄 |
 | `docs/javascripts/numbers.js` | 세기 · 그리기, D3 동적 로드. `document$.subscribe` 로 instant navigation 대응(페이지를 떠나면 시뮬레이션 정지) |
-| `docs/javascripts/vendor/d3-*.min.js` · `docs/javascripts/vendor/LICENSE-d3` | D3 모듈 4개와 라이선스 |
+| `docs/javascripts/vendor/d3.min.js` · `docs/javascripts/vendor/LICENSE-d3` | D3 v7 번들과 라이선스 (2026-12-06 개편 — 처음에는 모듈 4개) |
 | `docs/stylesheets/numbers.css` | 페이지 스타일 |
 | `mkdocs.yml` | `extra_css` · `extra_javascript` 에 각 1줄(`numbers.js`, vendor 는 넣지 않음). theme · plugins · markdown_extensions 는 그대로 |
 | `tools/build_pages.py` | `explorer_json` 에 산업 필드 `"i"`, nav 에 "숫자로 보기" |
@@ -93,8 +93,8 @@
 | 한눈에 보기 | 숫자 카드 | 없음 — 세션 · 발표자(2개 이상 세션 발표자 수) · 다시보기 영상 · 공개 슬라이드 |
 | 세션 제목의 단어 | 버블 (D3 force), 주제 묶음별 색 | AI · 에이전트 계열 단어와 제품 이름은 그래프에서 뺀다(누구나 예상하는 단어라 그 뒤의 주제가 가려짐 — 카탈로그의 단어 필터는 그대로). 남은 단어를 "규모 · 운영 / 보안 · 신뢰 / 비즈니스 가치" 로 묶어 색을 주고(`THEMES`), 묶음마다 그 단어가 들어간 세션 비율로 한 줄 |
 | 토픽 비중 | 버블 (D3 force), 원 안 숫자는 비중 % | 상위 세 토픽 중 하나가 붙은 세션 비율 (그래프에 없는 합집합) — 50% 이상일 때만 |
-| 토픽별 입문 · 심화 비율 | 좌우로 갈라지는 막대 (L100 ← → L300+), 비율마다 세션 수와 토픽의 레벨 있는 세션 수 — 작은 토픽(Other 41개)의 큰 비율이 많은 세션으로 읽히지 않게 | 깊이를 원하면 / 개념부터라면 어느 토픽부터. "Other" 는 그래프에 두되 문장에서는 뺀다 |
-| 세션 형식과 길이 | 막대, 25분 이하 형식을 강조 | 공개 슬라이드가 한 형식에만 있으면 그 형식 |
+| 토픽별 입문 · 심화 비율 | 산점도 (D3) — 가로 L100 비율, 세로 L300+ 비율, 원 넓이 = 레벨 있는 세션 수. 작은 토픽(Other 41개)의 큰 비율이 작은 원으로 보인다. 처음엔 갈라지는 막대였으나 세션 수를 글자로 더하니 복잡해 바꿨다. 라벨은 원 · 다른 라벨과 겹치지 않는 자리에 둔다(D3 에 사각형 라벨 배치가 없어 `placeLabels`) | 깊이를 원하면 / 개념부터라면 어느 토픽부터. "Other" 는 그래프에 두되 문장에서는 뺀다 |
+| 세션 형식과 길이 | 막대, 세션마다 길이 구간(25분 이하 / 그보다 김 / 길이 없음)으로 나눠 색 | 공개 슬라이드가 한 형식에만 있으면 그 형식 |
 | 대상 청중 | 링 (값마다 독립 비율 — 한 세션에 여럿이라 파이가 아님) | Technical Practitioner 대상이 Business Decision Maker 대상의 몇 배인지 — Technical Practitioner 가 가장 많을 때만 |
 | 산업 | 막대 | 산업 태그가 전체 세션의 몇 %에만 붙어 있어 그래프가 산업별 세션의 일부만 보여 준다는 점 — 20% 미만일 때만. "산업 특화 세션" 으로 쓰지 않는다: 태그 없이 제목만 산업 특화인 세션(예: BRKSP602 insurance, BRKSP618 manufacturing, BRKSP621 healthcare)이 있다. 공식 API 의 `industry` 가 산업을 담는 유일한 필드다 (2026-12-07 확인: 1,378개 중 98개, 7.1%) |
 

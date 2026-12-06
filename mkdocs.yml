@@ -97,7 +97,7 @@ extra_css:
   - stylesheets/chat.css        # site Agent panel · home view switch
 
 extra_javascript:
-  - javascripts/numbers.js      # before catalog.js: shares IgniteTitleWords; loads vendor/d3-* only on the numbers page
+  - javascripts/numbers.js      # before catalog.js: shares IgniteTitleWords; loads vendor/d3.min.js only on the numbers page
   - javascripts/catalog.js
   - javascripts/site.js
   - javascripts/chat-guide.js
