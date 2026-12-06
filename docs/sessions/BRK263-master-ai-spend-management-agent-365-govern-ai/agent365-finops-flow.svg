@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="brk263-flow-title brk263-flow-desc" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <title id="brk263-flow-title">Agent 365 AI 비용 관리 흐름 — 예산 제어·위임과 가시성·가치 측정</title>
+  <desc id="brk263-flow-desc">Microsoft 플랫폼과 Connected Platforms로 연동된 외부 AI 플랫폼 데이터가 공통 Agent 365 Observability 레이어로 모이고, 이를 기반으로 왼쪽의 조직 예산 제어 및 위임 영역(IT Admin)과 오른쪽의 가시성·가치 측정·비즈니스 리더 포털 영역이 동작하며, 중앙 IT의 Spend Policy Groups 가드레일이 비즈니스 리더 포털로 위임되는 구조.</desc>
+  <defs>
+    <marker id="brk263-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#566578"/>
+    </marker>
+    <marker id="brk263-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1759c0"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="999" height="539" rx="12" fill="#ffffff" stroke="#dbe2eb"/>
+
+  <!-- Top sources -->
+  <rect x="40" y="24" width="436" height="64" rx="8" fill="#ffffff" stroke="#182230" stroke-width="1.4"/>
+  <text x="58" y="49" fill="#182230" font-size="14" font-weight="700">Microsoft AI 플랫폼</text>
+  <rect x="358" y="34" width="102" height="18" rx="4" fill="#eaf1fb" stroke="#1759c0"/>
+  <text x="409" y="46.5" fill="#1759c0" font-size="10" font-weight="700" text-anchor="middle">한도 도달 시 차단</text>
+  <text x="58" y="72" fill="#566578" font-size="11.5">Copilot · Cowork · Copilot Studio · Foundry</text>
+
+  <rect x="524" y="24" width="436" height="64" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.4"/>
+  <text x="542" y="49" fill="#182230" font-size="14" font-weight="700">Connected Platforms (외부)</text>
+  <rect x="868" y="34" width="76" height="18" rx="4" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="906" y="46.5" fill="#566578" font-size="10" font-weight="700" text-anchor="middle">알림 전용</text>
+  <text x="542" y="72" fill="#566578" font-size="11.5">Databricks · Google · Anthropic · Oracle · Salesforce 등</text>
+
+  <!-- Connectors: sources -> observability bus -->
+  <line x1="258" y1="88" x2="258" y2="118" stroke="#566578" stroke-width="1.5" marker-end="url(#brk263-arrow)"/>
+  <line x1="742" y1="88" x2="742" y2="118" stroke="#566578" stroke-width="1.5" marker-end="url(#brk263-arrow)"/>
+
+  <!-- Shared Observability Bus -->
+  <rect x="40" y="120" width="920" height="50" rx="8" fill="#e8eef8" stroke="#1759c0" stroke-width="1.4"/>
+  <text x="60" y="143" fill="#182230" font-size="14.5" font-weight="700">Agent 365 Observability</text>
+  <text x="260" y="143" fill="#1759c0" font-size="12" font-weight="700">IT · 비즈니스 리더 공통 데이터 레이어</text>
+  <text x="60" y="161" fill="#566578" font-size="11.5">통합 레지스트리 · 미터링 · O*NET/BLS (약 6,900개 직무) 분류 · Task Completion 평가</text>
+
+  <!-- Two Zones: Control & Delegation and Visibility & Business Value -->
+  <rect x="40" y="202" width="436" height="270" rx="10" fill="#eef2f7" stroke="#dbe2eb"/>
+  <text x="58" y="226" fill="#1759c0" font-size="12" font-weight="700" letter-spacing="0.02em">① 조직 예산 제어 · 위임 (IT Admin · M365 Admin Center)</text>
+
+  <rect x="524" y="202" width="436" height="270" rx="10" fill="#eef2f7" stroke="#dbe2eb"/>
+  <text x="542" y="226" fill="#1759c0" font-size="12" font-weight="700" letter-spacing="0.02em">② 가시성 · 가치 측정 · 비즈니스 리더 포털</text>
+
+  <!-- Connectors: bus -> two zones -->
+  <line x1="258" y1="170" x2="258" y2="200" stroke="#566578" stroke-width="1.5" marker-end="url(#brk263-arrow)"/>
+  <line x1="742" y1="170" x2="742" y2="200" stroke="#566578" stroke-width="1.5" marker-end="url(#brk263-arrow)"/>
+
+  <!-- Control & Delegation cards (2x2 grid: width 192 each, height 94 each) -->
+  <!-- B1: Spending Policy -->
+  <rect x="58" y="242" width="192" height="94" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.2"/>
+  <text x="70" y="276" fill="#182230" font-size="13.5" font-weight="700">Spending Policy</text>
+  <text x="70" y="298" fill="#566578" font-size="11">한도 · 알림 · 부서 Chargeback</text>
+
+  <!-- B2: Spend Policy Groups & Model Templates -->
+  <rect x="266" y="242" width="192" height="94" rx="8" fill="#eaf1fb" stroke="#1759c0" stroke-width="1.6"/>
+  <rect x="278" y="252" width="108" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="332" y="263.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">신규 · 모델 PREVIEW</text>
+  <text x="278" y="288" fill="#182230" font-size="13" font-weight="700">Delegation · 모델 템플릿</text>
+  <text x="278" y="308" fill="#566578" font-size="11">부모-자식 위임 · 모델 3종 제어</text>
+
+  <!-- B3: Action Center -->
+  <rect x="58" y="362" width="192" height="94" rx="8" fill="#eaf1fb" stroke="#1759c0" stroke-width="1.6"/>
+  <rect x="70" y="372" width="98" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="119" y="383.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">12월/1월 순차 출시</text>
+  <text x="70" y="408" fill="#182230" font-size="13.5" font-weight="700">Action Center</text>
+  <text x="70" y="428" fill="#566578" font-size="11">급증·드리프트 · 저가치 완화</text>
+
+  <!-- B4: Multi-tenant -->
+  <rect x="266" y="362" width="192" height="94" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.2"/>
+  <rect x="278" y="372" width="88" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="322" y="383.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">PUBLIC PREVIEW</text>
+  <text x="278" y="408" fill="#182230" font-size="13" font-weight="700">Multi-tenant 관리</text>
+  <text x="278" y="428" fill="#566578" font-size="11">부모-자식 테넌트 통합 관리</text>
+
+  <!-- Visibility & Business Value cards -->
+  <!-- C1: IT Overview & Registry -->
+  <rect x="542" y="242" width="192" height="94" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.2"/>
+  <text x="554" y="276" fill="#182230" font-size="13.5" font-weight="700">통합 Cost &amp; Value</text>
+  <text x="554" y="298" fill="#566578" font-size="11">MS·외부 지출 · 예측 · 모델 분해</text>
+
+  <!-- C2: Value Methodology -->
+  <rect x="750" y="242" width="192" height="94" rx="8" fill="#ffffff" stroke="#c9d3df" stroke-width="1.2"/>
+  <text x="762" y="276" fill="#182230" font-size="13.5" font-weight="700">O*NET 가치 산정</text>
+  <text x="762" y="298" fill="#566578" font-size="11">직무 분류 · 시간/임금 배수 조정</text>
+
+  <!-- C3: Business Analytics App -->
+  <rect x="542" y="362" width="400" height="94" rx="8" fill="#eaf1fb" stroke="#1759c0" stroke-width="1.6"/>
+  <rect x="556" y="372" width="104" height="16" rx="3" fill="#ffffff" stroke="#8a94a6"/>
+  <text x="608" y="383.5" fill="#566578" font-size="9" font-weight="700" text-anchor="middle">PREVIEW · FRONTIER</text>
+  <text x="556" y="408" fill="#182230" font-size="14" font-weight="700">Agent 365 Business Analytics 앱</text>
+  <text x="556" y="428" fill="#566578" font-size="11.5">비즈니스 리더 · 위임자 전용 포털 · O*NET 4단계 분류 · 예산·가치 관리</text>
+
+  <!-- Delegation bridge arrow: B2 -> C3 cleanly through central channel x=500 -->
+  <path d="M 458,289 H 494 Q 500,289 500,295 V 403 Q 500,409 506,409 H 540" fill="none" stroke="#1759c0" stroke-width="2" marker-end="url(#brk263-arrow-accent)"/>
+  <rect x="467" y="339" width="66" height="20" rx="4" fill="#ffffff" stroke="#1759c0" stroke-width="1"/>
+  <text x="500" y="352.5" fill="#1759c0" font-size="10.5" font-weight="700" text-anchor="middle">가드레일 위임</text>
+
+  <!-- Legend -->
+  <line x1="40" y1="494" x2="960" y2="494" stroke="#dbe2eb" stroke-width="1"/>
+  <text x="40" y="520" fill="#566578" font-size="10" font-weight="700" letter-spacing="0.12em">LEGEND</text>
+  <rect x="112" y="508" width="16" height="16" rx="3" fill="#eaf1fb" stroke="#1759c0" stroke-width="1.5"/>
+  <text x="136" y="520" fill="#566578" font-size="11">Ignite 2026 신규 발표 · 핵심 확장</text>
+  <line x1="340" y1="516" x2="376" y2="516" stroke="#566578" stroke-width="1.5" marker-end="url(#brk263-arrow)"/>
+  <text x="384" y="520" fill="#566578" font-size="11">관측 · 비용 데이터 흐름</text>
+  <line x1="544" y1="516" x2="580" y2="516" stroke="#1759c0" stroke-width="2" marker-end="url(#brk263-arrow-accent)"/>
+  <text x="588" y="520" fill="#566578" font-size="11">중앙 IT → 사업부 예산·모델 가드레일 위임</text>
+</svg>
