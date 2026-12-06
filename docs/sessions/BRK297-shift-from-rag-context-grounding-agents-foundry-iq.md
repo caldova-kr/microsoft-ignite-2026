@@ -26,7 +26,7 @@ Microsoft CVP 겸 Distinguished Engineer인 Pablo Castro가 개별 앱별 RAG에
 
 ## TL;DR
 
-> **에이전트와 컨텍스트를 분리하고, 질문 성격에 맞는 검색 표현(텍스트·벡터·그래프)과 전용 검색 모델을 결합하는 것이 핵심입니다.** Foundry IQ는 12월 Serverless GA와 Foundry 프로젝트 내장 관리형 Knowledge Base로 시작 장벽을 낮추고, Entity·Topic Knowledge Graphs와 1초 미만의 Microsoft Retriever 1, SharePoint·Entra 문서 권한 전파로 엔터프라이즈 그라운딩을 확장했습니다.
+> **에이전트와 컨텍스트를 분리하고, 질문 성격에 맞는 검색 표현(텍스트·벡터·그래프)과 전용 검색 모델을 결합하는 것이 핵심입니다.** Foundry IQ는 Entity·Topic Knowledge Graphs와 1초 미만의 Microsoft Retriever 1(Public Preview), SharePoint·Entra 문서 권한 전파(GA)를 제공하며, 12월에는 Foundry IQ Serverless GA와 Foundry 프로젝트 내장 관리형 Knowledge Base(Public Preview)를 선보일 예정입니다.
 
 <figure markdown="span">
 
@@ -138,7 +138,7 @@ Microsoft CVP 겸 Distinguished Engineer인 Pablo Castro가 개별 앱별 RAG에
 </figure>
 
 - 질문 의도는 전체 도입 고객 수가 아니라 **트랜스크립트에서 실제로 언급된 조직 수**였습니다. Passages 단독 경로는 관련 문구 하나를 골라 질문 의도와 어긋난 전체 수치를 답한 반면, Knowledge Graph 경로는 내부적으로 Query Planner가 비정형 검색을 먼저 수행한 뒤 그래프 쿼리를 생성·실행하고 Answer Synthesis로 종합해 출처 포인터가 달린 목록을 돌려줬습니다.
-- **Query Planner 맥락**: 세션에서는 Query Planner의 내부 구조나 세부 동작을 구체적으로 설명하지 않고 데모 실행 이력에서 짧게 언급했습니다. 발표 맥락상 Knowledge Base에 자연어 질의가 들어왔을 때 일반 검색 인덱스와 그래프 중 어떤 경로를 쓸지 고르고, 필요한 비정형 검색과 그래프 쿼리를 자동 생성해 실행 순서를 계획하는 내부 단계를 뜻합니다.
+- **Query Planner 언급 범위**: 세션에서는 Query Planner의 내부 구조나 별도 설정을 다루지 않고 데모 실행 이력에서만 짧게 보여 줬습니다. 발표자는 자연어로 질의하면 Knowledge Base가 일반 검색 인덱스와 그래프 중 경로를 선택하고 그래프 쿼리를 자동 생성·실행하는 흐름을 내부에서 처리한다고 설명했습니다.
 
 ### 대화형 인덱스 검색에서의 700ms 미만 재검색
 
