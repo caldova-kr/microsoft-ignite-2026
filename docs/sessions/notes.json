@@ -342,6 +342,46 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/cd099c8b-eee0-43e9-a94b-470e9b9c52df",
   "y": "Breakout"
  },
+ "BRK263": {
+  "d": 45,
+  "ds": "Agent 365로 Microsoft·외부 AI 지출을 통합 관측하고, 계층형 위임·모델 템플릿·Action Center와 Business Analytics 앱으로 예산과 가치를 관리하는 방법을 정리합니다.",
+  "h": [
+   "조직 예산 제어 · 위임 — IT Admin",
+   "가시성 · 가치 측정 · 리더 포털 — IT · 비즈니스 리더"
+  ],
+  "im": "BRK263-master-ai-spend-management-agent-365-govern-ai/plan-control-optimize.png",
+  "k": "",
+  "l": 200,
+  "n": "BRK263-master-ai-spend-management-agent-365-govern-ai",
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK260": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK345": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Shilpi Sinha",
+   "Caroline Stanford"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "transcript"
+  ],
+  "t": "Master AI spend management with Agent 365: Govern your AI budget",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK263",
+  "up": "2026-12-06",
+  "v": "https://medius.microsoft.com/Embed/video-nc/a479496f-2a14-4c93-8b8a-492f1664e2a9",
+  "y": "Breakout"
+ },
  "BRK278": {
   "d": 45,
   "ds": "Copilot code review 가 diff 밖 컨텍스트(연결 issue · skills · Dreaming · 다른 repo · MCP)를 읽고, 여러 에이전트로 리뷰한 뒤 verdict 와 승인까지 내는 방법.",
@@ -374,6 +414,49 @@
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK278",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff",
+  "y": "Breakout"
+ },
+ "BRK284": {
+  "d": 45,
+  "ds": "Microsoft Foundry 에이전트를 POC에서 프로덕션으로 옮기기 위한 Azure AI Landing Zones의 6대 설계 결정, 두 참조 아키텍처, 현장 Q&A 실무 판단을 정리합니다.",
+  "h": [
+   "Foundry 구조 — 사업부·환경별 분리와 Regulated Enclave",
+   "Agent 데이터 — Standard Setup과 변경 불가 제약",
+   "네트워크 — 자체 VNet과 위임 서브넷으로 프라이빗 격리"
+  ],
+  "im": "BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing/ai-landing-zones-overview.png",
+  "k": "https://medius.microsoft.com/video/asset/PPT/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec",
+  "l": 300,
+  "n": "BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing",
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK425": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK433": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Ofek Ben Eliezer",
+   "Vlad Borys",
+   "Ben Brauer",
+   "Paulo Lacerda"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "slides"
+  ],
+  "t": "Production-ready Microsoft Foundry agents with Azure AI Landing Zones",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK284",
+  "up": "2026-12-06",
+  "v": "https://medius.microsoft.com/Embed/video-nc/2121bda7-fb7d-4c71-a23e-e5ab0fc37bec",
   "y": "Breakout"
  },
  "BRK290": {
