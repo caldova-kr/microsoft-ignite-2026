@@ -881,8 +881,6 @@ fal 의 설명을 모은 표이고, 속도 · 비용 수치는 조건 없이 든
 
 ## TL;DR
 
-**Caroline Stanford**(GM Agent 365 Product Marketing)가 AI 비용 관리의 배경을 짚고, **Shilpi Sinha**(Partner Director Product Management Agent 365)가 IT 관리자와 비즈니스 리더 두 관점의 제품 데모를 이끌었습니다.
-
 > **AI 비용 관리는 무조건 지출을 줄이는 일이 아니라, 한 곳에서 관측하고 중앙 IT 가드레일 아래 사업부에 예산을 위임해 지출 대비 비즈니스 가치를 최적화하는 일입니다.** Agent 365는 Microsoft와 외부 AI 플랫폼을 하나의 관측 레이어로 묶어, IT의 정책·이상 탐지·위임 제어와 비즈니스 리더의 O\*NET 기반 가치 분석을 같은 데이터 위에서 연결합니다.
 
 (이미지: Core jobs to be done to drive business value 슬라이드. Plan(수요·예산 예측) → Control(정책·한도·알림 설정) → Optimize(지출과 성과 연결) 순환이 중앙의 Better business outcomes를 둘러싼 구조 — ▶ 영상 — Core jobs to be done to drive business value)
@@ -914,7 +912,7 @@ fal 의 설명을 모은 표이고, 속도 · 비용 수치는 조건 없이 든
 | [Spending Policy & Chargeback](https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits) | 미언급 | 환경 전체(예: Copilot Studio 환경)나 개별 에이전트, Microsoft Foundry 에이전트, 외부 플랫폼 단위로 월 한도와 임계치 알림(예: 80%)을 설정합니다. Microsoft 플랫폼은 한도에 도달하면 관리자가 크레딧을 추가할 때까지 사용이 **강제 차단(binding)** 되지만, 외부 플랫폼은 알림만 보내고 과금·사용은 해당 플랫폼 정책을 따릅니다. Billing Method에서 사업부 Azure 구독을 지정해 직접 Chargeback할 수 있습니다. |
 | [Delegation & Spend Policy Groups](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Announced | 일부 고객은 Spending Policy만 9,000개 이상 운영할 정도로 중앙 IT 부담이 큽니다. 조직 계층을 반영한 부모-자식 정책 그룹을 만들어 중앙 IT가 총 예산 상한, 위임 역할(Reader · Policy Creator · 재위임 가능한 Delegator), 사업부 자체 구독 연결 강제 여부, 허용 제품 범위를 가드레일로 고정하고 하위 정책 관리를 사업부에 넘깁니다. |
 | [Model Templates](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Preview | 조직이나 위임 대상별로 노출할 모델 묶음을 제한해 단순 업무에 고가 모델이 남용되지 않도록 돕습니다. 기본으로 **Balanced(default)**, **Cost-optimized**, **Advanced reasoning** 세 템플릿을 제공하며, 위임자가 허용 목록에서 고르게 하거나 단일 템플릿으로 고정할 수 있습니다. |
-| [Action Center](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Announced (12월/1월 순차 출시) | 수천~수만 개 에이전트 가운데 주의가 필요한 대상만 먼저 골라 보여 줍니다. 24시간 전일 대비 10%(설정 가능) 이상 급증한 에이전트를 80% 예산 경고 전에 포착해 사용량 증가와 모델 드리프트를 구분하고 소유자에게 바로 연락하게 해 줍니다. 또한 지출 대비 가치가 낮은 에이전트를 추려 모델 하향, 지식 정리, 실패 도구 수정, 활용 확대, 종료 같은 완화 조치를 제안합니다. |
+| [Action Center](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Announced (12월/1월 순차 출시) | 수천~수만 개 에이전트 가운데 비용 급증이나 저가치로 주의가 필요한 대상만 먼저 추려 대응 우선순위를 제시합니다. 세부 탐지 기준과 완화 조치는 아래 [Demo highlights](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai/#demo-highlights) 에서 다룹니다. |
 | [Multi-tenant AI management](https://techcommunity.microsoft.com/blog/microsoft_365blog/multi-tenant-management-tenants-agents-and-ai-spend-in-one-place/4573372) | Public Preview | 자회사·지역별 등으로 여러 Microsoft 365 테넌트를 운영하는 조직이 부모-자식 테넌트 매핑을 완료하면, Microsoft 365 Admin Center 한곳에서 여러 테넌트의 에이전트와 관련 비용을 함께 관리합니다. |
 
 **세션 외 보충 · Ignite 2026 공식 블로그 · Microsoft Learn (확인 2026-12-06)**
@@ -922,7 +920,7 @@ fal 의 설명을 모은 표이고, 속도 · 비용 수치는 조건 없이 든
 
 - **Multi-tenant**: 테넌트 전환은 **GA**, 에이전트·AI 비용 관리는 **Public Preview** 이며, 파트너는 GDAP · 기업은 Entra Tenant Governance 기반으로 동작합니다.
 - **12월 확대**: Action Center(Preview)와 Business Analytics 내 위임 정책 생성·수정이 12월 예정입니다.
-- **정책 운영**: 월 한도 도달 시 매월 1일 초기화까지 이용이 중단되며, [Graph API `spendingPolicy`](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create) 로 자동화할 수 있습니다.
+- **정책 운영**: 월 한도 도달 시 매월 1일 초기화까지 이용이 중단되며, 동일 유형 정책이 겹칠 때는 한도를 합산하지 않고 가장 높은 한도의 정책만 적용됩니다([Copilot Studio 비용 관리 Learn](https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-studio-costs#understand-policy-hierarchy)). [Graph API `spendingPolicy`](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create) 는 `/beta` API로 변경될 수 있으며 프로덕션 사용은 지원되지 않습니다.
 
 ### 2. 가시성 · 가치 측정 · 리더 포털 — IT · 비즈니스 리더
 
@@ -947,7 +945,6 @@ Microsoft와 외부 플랫폼의 AI 자산·지출을 한 화면에 모으고, �
 (이미지: Across your entire AI estate 슬라이드. Agent 365 observability 기반 위에 왼쪽 Microsoft services(Copilot, Copilot Studio, Foundry, GitHub)와 오른쪽 External services(Anthropic, Amazon Bedrock, Google, Databricks)가 나란히 놓인 구조 — ▶ 영상 — Across your entire AI estate)
 
 - **관측 플랫폼의 4번째 축 — Business Value**: Agent 365는 **Management(무엇이 있는가)** → **Governance(무엇을 하는가)** → **Security(리스크를 어떻게 막는가)** 에 이어 **Business Value(얼마를 쓰고 어떤 가치를 얻는가)** 를 완성하는 단일 관측 플랫폼으로 설계됐습니다.
-- **실행 시점 제어 경계(Microsoft vs 외부 플랫폼)**: Microsoft가 런타임을 직접 제어하는 서비스(Copilot Studio, Foundry, Cowork 등)는 Spending Policy 한도가 강제 차단으로 작동합니다. 반대로 Connected Platforms로 연동한 외부 플랫폼은 관측·비용·가치 가시성과 임계치 알림을 통합하되 실제 과금 중단은 외부 플랫폼 정책에 맡깁니다.
 - **단일 데이터 레이어, 역할별 분리 경험**: IT 관리자(M365 Admin Center)와 비즈니스 리더(Business Analytics 앱)가 따로 데이터를 추출·재가공하지 않고 동일한 Agent 365 Observability 백엔드와 O\*NET 가치 프레임워크(Microsoft 제공 AI인 Chat · Cowork · Code · Autopilot과 자체 구축 에이전트에 동일 적용)를 각자 권한 범위 안에서 공유합니다.
 
 ## Demo highlights
@@ -960,7 +957,7 @@ Microsoft와 외부 플랫폼의 AI 자산·지출을 한 화면에 모으고, �
 
 (이미지: M365 Admin Center Cost management 화면. R&D Operations 부모 정책 그룹 아래 Discovery Research, Clinical Operations, Engineering 자식 정책이 계층으로 배치되고 상단에 Model templates (Preview) 탭이 표시된 모습 — ▶ 영상 — 계층형 Spend Policy Groups와 Model templates (Preview))
 
-중앙 IT가 조직 계층에 맞춰 부모 Spend Policy Group을 만들고 총 예산 상한·위임자·허용 제품을 고정한 뒤, 하위 사업부가 자체 Azure 구독을 연결해 세부 정책을 나눠 운영하는 흐름을 보여 줬습니다. 복수 정책이 겹치면 **가장 높은 한도가 우선 적용**되므로, 공용 환경 전체 상한과 개별 에이전트 상한을 함께 두고 핵심 에이전트만 증액하는 이중화도 가능합니다. 상단 `Model templates (Preview)` 에서 위임자에게 노출할 모델 묶음(Balanced · Cost-optimized · Advanced reasoning)을 제한하면 단순 업무의 고가 모델 남용을 막을 수 있습니다.
+중앙 IT가 조직 계층에 맞춰 부모 Spend Policy Group을 만들고 총 예산 상한·위임자·허용 제품을 고정한 뒤, 하위 사업부가 자체 Azure 구독을 연결해 세부 정책을 나눠 운영하는 흐름을 보여 줬습니다. 복수 정책이 겹칠 때는 **가장 높은 한도의 정책이 우선 적용**되므로, 환경 정책으로 기본 상한을 둔 상태에서 특정 에이전트만 더 큰 한도의 개별 정책을 따로 부여해 증액할 수 있습니다. 상단 `Model templates (Preview)` 에서 위임자에게 노출할 모델 묶음(Balanced · Cost-optimized · Advanced reasoning)을 제한하면 단순 업무의 고가 모델 남용을 막을 수 있습니다.
 
 **24시간 비용 급증과 모델 드리프트 조기 차단**
 
@@ -984,9 +981,7 @@ M365 Admin Center 접근 권한을 열지 않고도 사업부 리더가 자기 �
 
 ## Caveats & open questions
 
-- **외부 플랫폼의 제어 한계**: Connected Platforms로 연동한 비-Microsoft 플랫폼은 Agent 365에서 비용·가치 가시성과 알림까지만 지원합니다. 실제 사용 차단과 과금 한도는 각 외부 플랫폼에서 별도로 걸어야 합니다.
 - **가치 산정의 전제 조건**: O\*NET/BLS 기반 생성 가치는 공개 직무 데이터와 Task Completion 평가를 바탕으로 계산하는 추정 모델입니다. 조직의 실제 업무 시간과 임금 배수를 커스터마이징하지 않으면 현장 체감과 차이가 날 수 있습니다.
-- **출시 일정과 GA 미확정**: Action Center는 12월/1월부터 순차 출시 예정이며, Agent 365 Business Analytics(Frontier Preview), Model Templates(Preview), Multi-tenant AI management(Public Preview)의 정식 출시(GA) 일정은 세션에서 언급되지 않았습니다.
 - **시연 수치의 성격**: 데모 화면에 나타난 예산($300, $350,000 등)과 절감 추정치는 기능 설명용 모의 데이터이므로 실제 단가나 고객 실측 근거로 사용하지 않습니다.
 
 ## Resources
