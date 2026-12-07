@@ -202,6 +202,7 @@
 
     function stopTrain() {
       cancelAnimationFrame(st.raf);
+      clearTimeout(st.trainEnd);
       train.classList.remove("is-running");
     }
 
@@ -216,7 +217,7 @@
         train.setAttribute("cx", round(p.x));
         train.setAttribute("cy", round(p.y));
         if (t < 1) st.raf = requestAnimationFrame(step);
-        else st.timers.push(setTimeout(stopTrain, 500));
+        else st.trainEnd = setTimeout(stopTrain, 500);
       })(t0);
     }
 
@@ -254,11 +255,8 @@
       if (!p) return;
       var story = n.dataset.i != null ? p.stories[Number(n.dataset.i)] : null;
       st.panel.go(key, story ? story.li : null);
-      if (story) kit.pick(story.li);
-      if (keyboard) {
-        var h = p.block.querySelector("h3");
-        if (h) h.focus({ preventScroll: true });
-      }
+      if (story) kit.pick(story.li, false);
+      if (keyboard) kit.focusOn(story ? story.li : p.block.querySelector("h3"));
     }
 
     var PRESS = ".dg-mt-st, .dg-mt-end, .dg-mt-core, .dg-mt-hit, .dg-mt-label";

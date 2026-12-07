@@ -530,7 +530,8 @@
     });
     // Tabbing to a link that is outside the sheet's window: bring it in.
     body.addEventListener("focusin", function (e) {
-      if (!st.wide) return;
+      // a go() is already on its way there (a press moved focus in with it)
+      if (!st.wide || st.lock) return;
       var r = e.target.getBoundingClientRect(), v = view.getBoundingClientRect();
       if (r.top >= v.top && r.bottom <= v.bottom) return;
       var p = blockOf(e.target);
@@ -641,11 +642,13 @@
     aim(state);
   }
 
-  function pick(li) {
+  // Flash a story's line; scroll to it too unless the caller already moves there (the sheet's go()).
+  function pick(li, scroll) {
     li.classList.remove("is-picked");
     void li.offsetWidth;
     li.classList.add("is-picked");
     setTimeout(function () { li.classList.remove("is-picked"); }, 1800);
+    if (scroll === false) return;
     var r = li.getBoundingClientRect();
     if (r.top < 60 || r.bottom > window.innerHeight) {
       li.scrollIntoView({ behavior: matchMedia(REDUCED).matches ? "auto" : "smooth", block: "center" });
@@ -655,6 +658,13 @@
   function hot(story, on) {
     story.li.classList.toggle("is-hot", on);
     if (story.arc) story.arc.classList.toggle("is-hot", on);
+  }
+
+  // Keyboard presses move focus into the sheet: the story's line, or the pillar's heading.
+  function focusOn(node) {
+    if (!node) return;
+    if (!node.hasAttribute("tabindex")) node.tabIndex = -1;
+    node.focus({ preventScroll: true });
   }
 
   // A press on the drawing goes to that step: the centre to the keynote card, a ring or the band to its
@@ -670,11 +680,8 @@
     var p = state.byKey[key];
     if (!p) return;
     state.panel.go(key, story ? story.li : null);
-    if (story) pick(story.li);
-    if (keyboard) {
-      var h = p.block.querySelector("h3");
-      if (h) h.focus({ preventScroll: true });
-    }
+    if (story) pick(story.li, false);
+    if (keyboard) focusOn(story ? story.li : p.block.querySelector("h3"));
   }
 
   function wire(state) {
@@ -803,7 +810,7 @@
 
   var KIT = {
     el: el, svg: svg, round: round, clamp: clamp, ease: ease, wrap: wrap, pick: pick,
-    readPillars: readPillars, panelSteps: panelSteps, loadScript: loadScript, WIDE: WIDE, REDUCED: REDUCED
+    readPillars: readPillars, panelSteps: panelSteps, focusOn: focusOn, loadScript: loadScript, WIDE: WIDE, REDUCED: REDUCED
   };
   window.IgniteHome = window.IgniteHome || { concepts: {} };
   window.IgniteHome.kit = KIT;

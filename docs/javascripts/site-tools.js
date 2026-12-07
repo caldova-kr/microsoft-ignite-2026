@@ -66,6 +66,7 @@
   function visibleAnchor() {
     var current = "";
     [].some.call(article().querySelectorAll("h2[id], h3[id]"), function (h) {
+      if (!h.getClientRects().length) return false;  // not rendered (e.g. a closed home view)
       if (h.getBoundingClientRect().top > 120) return true;
       current = h.id;
       return false;

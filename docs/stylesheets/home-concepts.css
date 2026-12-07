@@ -620,6 +620,11 @@
   .dg-sc-steps .dg-pillar {
     margin-bottom: 26vh;
   }
+
+  /* a jump (press, #anchor, Agent) lands below the pinned sky */
+  .dg-sc-steps :is(.dg-pillar, [id]) {
+    scroll-margin-top: calc(2.9rem + 40vh + 1rem);
+  }
 }
 
 /* ═════════ 벤토 · bento grid + container transform ═════════ */

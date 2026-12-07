@@ -739,6 +739,15 @@
   transition: opacity 300ms ease, transform 420ms var(--bp-ease), visibility 0s linear 420ms;
 }
 
+/* "reduce motion": the drawing and the sheet change place at once */
+@media (prefers-reduced-motion: reduce) {
+  .dg-bp-plane,
+  .dg-bp-stage > .dg-panel,
+  .dg-blueprint:not(.is-open) .dg-bp-stage > .dg-panel {
+    transition: none;
+  }
+}
+
 .dg-panel-bar {
   flex: none;
   display: flex;
