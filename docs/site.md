@@ -72,7 +72,7 @@ description: Ignite 2026 Session Notes 를 만드는 기술 — GitHub Pages · 
 | `project-board` | 이슈 · PR 변경, 매시 | [Project 보드](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects) 상태를 이슈 · PR 상태에서 계산하므로 손으로 옮기지 않습니다. |
 
 - [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token) 으로 만든 push · assignee 변경은 다른 워크플로를 깨우지 않습니다. 그래서 `refresh-catalog` 와 `claim` 이 끝에서 배포 · 보드 동기화를 직접 실행합니다.
-- `project-board` 는 [`pull_request_target`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request_target) 으로 기본 브랜치 코드만 실행해, fork PR 에서도 비밀 값이 PR 코드에 닿지 않습니다.
+- `project-board` 는 [`pull_request`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request) 로 돌지만 PR 코드가 아니라 기본 브랜치 코드만 체크아웃해, 비밀 값이 PR 코드에 닿지 않습니다. fork PR 은 비밀 값을 받지 못해 건너뛰고 매시 동기화가 맞춥니다. (`pull_request_target` 은 공개 저장소에서 기본으로 막혀 있습니다.)
 - 배포 때만 만드는 파일(`issues.json`, Agent 의 `agent.json`)은 커밋하지 않습니다.
 
 ## 원칙

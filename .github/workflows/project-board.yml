@@ -7,8 +7,11 @@ name: Project board
 on:
   issues:
     types: [opened, reopened, closed, assigned, unassigned, transferred]
-  # Base-branch code only — PR code is never checked out, so fork PRs are safe and get the secret.
-  pull_request_target:
+  # `pull_request`, not `pull_request_target`: GitHub blocks the latter on public repositories by default
+  # (https://gh.io/securely-using-pull_request_target). The job still runs base-branch code only (checkout
+  # below), so a PR's own changes never run with the token. Fork PRs get no secrets here — they are skipped
+  # and the hourly reconcile picks them up.
+  pull_request:
     types: [opened, reopened, closed, edited, ready_for_review, converted_to_draft]
   schedule:
     - cron: "17 * * * *"   # reconcile: Development-sidebar links and missed events don't emit triggers
@@ -31,6 +34,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # the default branch's tools, never the PR's (empty for events without it → the event's ref)
+          ref: ${{ github.event.repository.default_branch }}
           sparse-checkout: |
             tools/project_board.py
             .github/project-board.json
@@ -45,7 +50,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::PROJECT_TOKEN secret is not set — project board not synced"
+            if [ -n "$PR" ]; then
+              echo "::notice::No secrets for this PR (fork) — the hourly reconcile syncs the board"
+            else
+              echo "::warning::PROJECT_TOKEN secret is not set — project board not synced"
+            fi
             exit 0
           fi
           if [ -n "$PR" ]; then
