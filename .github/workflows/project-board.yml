@@ -45,8 +45,10 @@ jobs:
           EVENT: ${{ github.event_name }}
           ACTION: ${{ github.event.action }}
           ISSUE: ${{ github.event.issue.number || inputs.issue }}
-          # set by project-board-pr.yml's run-name, but that file can be edited in the PR: only "PR #<digits>" counts
+          # set by project-board-pr.yml's run-name, but that file can be edited in the PR: only "PR #<digits>"
+          # whose head is the commit that ran counts (pull_requests[] is empty for forks, so it can't be used)
           RUN_TITLE: ${{ github.event.workflow_run.display_title }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           if [ -z "$GH_TOKEN" ]; then
@@ -55,10 +57,11 @@ jobs:
           fi
           PR=""
           if [ "$EVENT" = workflow_run ]; then
-            if [[ "$RUN_TITLE" =~ ^PR\ \#([0-9]+)$ ]]; then
+            if [[ "$RUN_TITLE" =~ ^PR\ \#([0-9]+)$ ]] \
+              && [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" --jq .head.sha 2>/dev/null)" = "$RUN_SHA" ]; then
               PR="${BASH_REMATCH[1]}"
             else
-              echo "::warning::Unexpected PR run name — left to the hourly reconcile"
+              echo "::warning::PR run name doesn't match the PR that ran — left to the hourly reconcile"
               exit 0
             fi
           fi
