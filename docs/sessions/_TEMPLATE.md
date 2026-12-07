@@ -89,11 +89,13 @@ last_updated: 2026-11-20
 
 -
 
-## Demo highlights  <!-- [해당 시] 데모 장면마다 캡처 + 무엇을 했는지 한 줄 -->
+## Demo highlights  <!-- [해당 시] 시간순 나열 대신 가져갈 패턴 중심 — 패턴 / 모델 · 서비스 조합 / 쓸 곳. 캡션 · 본문에 시점(MM:SS)은 쓰지 않는다 -->
 
 <!-- figure -->
 
-- ⏱️ MM:SS —
+| 패턴 | 구성 | 쓸 곳 |
+|---|---|---|
+|  |  |  |
 
 ## Code & samples  <!-- [해당 시] 세션에 등장한 코드/공식 샘플. 코드가 화면에만 있으면 캡처 -->
 
@@ -114,6 +116,7 @@ last_updated: 2026-11-20
 
 ## Related sessions  <!-- [권장] 카탈로그에 실재하는 Ignite 2026 세션만. 노트가 있으면 노트, 없으면 세션 페이지 링크 -->
 
-<!-- - [BRKxxx — Title](BRKxxx-slug.md) · - [BRKxxx — Title](https://ignite.microsoft.com/en-US/sessions/BRKxxx) -->
+<!-- - [BRKxxx — Title](BRKxxx-slug.md) · - [BRKxxx — Title](https://ignite.microsoft.com/en-US/sessions/BRKxxx)
+     링크 뒤에 ` — 왜 이어지는지` 를 한 줄 붙이면 사이트의 카드에 함께 보인다 -->
 
 -

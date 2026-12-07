@@ -1,0 +1,23 @@
+# 발표자 툴팁에 손으로 더하는 것 — 노트 상단에서 발표자 이름에 직함 · 소속 툴팁을 붙입니다.
+#
+# 툴팁이 붙는 사람은 두 부류뿐이고, 그 밖의 발표자는 이름만 보입니다.
+#   1. C-level 직함(CEO · CTO · CISO, Chief … Officer 등)인 노트 발표자 — speakers.json 이 자동으로 채웁니다.
+#   2. 이 파일에 적은 사람 — 직함이 C-level 은 아니지만 널리 알려진 발표자.
+#      기준: Wikipedia 에 문서가 있고, 그 문서가 같은 사람인지 직접 읽어 확인한 경우.
+#      이름이 같은 다른 사람의 문서가 훨씬 많으므로 이름만 보고 넣지 않습니다.
+# 1 의 사람에게 Microsoft 공식 프로필 링크를 붙일 때도 여기에 적습니다(profile 만).
+#
+#   <카탈로그의 발표자 이름>:
+#     title: <직함>            # Ignite 2026 공식 발표자 정보에 적힌 그대로 (speakers.json 에 있는 사람은 생략)
+#     company: <소속>          # 〃
+#     profile: <URL>           # (선택) Microsoft 공식 프로필이 있을 때만
+#
+# 넣지 않는 것: 소개 글(bio), 사진, 연락처, SNS 링크, Wikipedia 등 Microsoft 밖 링크.
+#
+# 수정 후 `python tools/build_pages.py`. 이름 · 항목 · 링크는 CI(tools/validate.py)가 확인합니다.
+
+Satya Nadella:
+  profile: https://news.microsoft.com/source/exec/satya-nadella/
+
+Judson Althoff:
+  profile: https://news.microsoft.com/source/exec/judson-althoff/

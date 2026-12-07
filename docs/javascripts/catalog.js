@@ -48,6 +48,17 @@
     var siteRoot = (typeof __md_scope !== "undefined") ? __md_scope : new URL("../", location.href);
     var rows = [], shown = PAGE, sortKey = "c", sortDir = 1;
     var repo = (root.dataset.repo || "").replace(/\/$/, "");
+    // ?word= comes from a keyword bubble on the numbers page: titles containing that word, split by the same
+    // rules (window.IgniteTitleWords, numbers.js) so the count here matches the bubble.
+    var word = (new URLSearchParams(location.search).get("word") || "").toLowerCase();
+    var wordChip = el("button", { type: "button", class: "dg-cat-word" });
+    summary.parentNode.insertBefore(wordChip, summary);
+    wordChip.addEventListener("click", function () { word = ""; update(); });
+
+    function titleHasWord(r) {
+      if (!r.w) r.w = new Set(window.IgniteTitleWords(r.t).map(function (t) { return t.key; }));
+      return r.w.has(word);
+    }
 
     function readState() {
       var p = new URLSearchParams(location.search);
@@ -69,6 +80,7 @@
       if (view === "cards") p.set("view", "cards"); else p.delete("view");
       if (favOnly) p.set("fav", "1"); else p.delete("fav");
       if (sortKey !== "c" || sortDir !== 1) p.set("sort", (sortDir < 0 ? "-" : "") + sortKey); else p.delete("sort");
+      if (word) p.set("word", word); else p.delete("word");
       var qs = p.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     }
@@ -142,6 +154,9 @@
           c.setAttribute("aria-pressed", String(c.dataset.value === v));
         });
       });
+      wordChip.hidden = !word;
+      wordChip.textContent = "제목 단어: " + word + " ✕";
+      wordChip.setAttribute("aria-label", "제목 단어 " + word + " 필터 해제");
       favBtn.setAttribute("aria-pressed", String(favOnly));
       favBtn.textContent = (favOnly ? "★" : "☆") + " 즐겨찾기만" + (favs.size ? " (" + favs.size + ")" : "");
       viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === view)); });
@@ -149,10 +164,44 @@
       cards.hidden = view !== "cards";
     }
 
-    function counts(getter) {
+    // Options hold every value in the catalog, so a URL filter such as ?scope=all&type=Lab (offline only) is
+    // restored; refreshCounts() then shows the counts for the current scope and hides values it has none of.
+    var GETTERS = {
+      type: function (r) { return r.y; }, topic: function (r) { return r.p; },
+      level: function (r) { return r.l ? String(r.l) : ""; }, tag: function (r) { return r.g; },
+      progress: function (r) { return r.pr; }
+    };
+
+    function inScope(r, scope) { return scope === "all" || (scope === "offline" ? !r.o : r.o); }
+
+    function counts(getter, scope) {
       var m = {};
-      rows.forEach(function (r) { if (!r.o) return; [].concat(getter(r)).forEach(function (v) { if (v !== "" && v != null) m[v] = (m[v] || 0) + 1; }); });
+      rows.forEach(function (r) {
+        if (scope != null && !inScope(r, scope)) return;
+        [].concat(getter(r)).forEach(function (v) { if (v !== "" && v != null) m[v] = (m[v] || 0) + 1; });
+      });
       return Object.keys(m).map(function (k) { return [k, m[k]]; });
+    }
+
+    function refreshCounts() {
+      var scope = form.elements.scope.value;
+      Object.keys(GETTERS).forEach(function (name) {
+        var sel = form.elements[name], n = {};
+        counts(GETTERS[name], scope).forEach(function (v) { n[v[0]] = v[1]; });
+        Array.prototype.forEach.call(sel.options, function (o) {
+          if (!o.value) return;
+          var c = n[o.value] || 0, off = !c && o.value !== sel.value;
+          o.dataset.count = c;
+          o.textContent = o.dataset.label + "  (" + c + ")";
+          o.hidden = o.disabled = off;
+        });
+        root.querySelectorAll('[data-chips="' + name + '"] .dg-filter-chip').forEach(function (chip) {
+          if (!chip.dataset.value) return;
+          var c = n[chip.dataset.value] || 0, small = chip.querySelector("small");
+          if (small) small.textContent = c.toLocaleString();
+          chip.hidden = !c && chip.dataset.value !== sel.value;
+        });
+      });
     }
 
     function matches(r) {
@@ -164,6 +213,8 @@
           (r.iss ? " @" + r.iss.a.join(" @") : "")).toLowerCase();
         if (!q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; })) return false;
       }
+      // Without the shared splitter (numbers.js) show nothing rather than an unfiltered list that looks filtered.
+      if (word && (!window.IgniteTitleWords || !titleHasWord(r))) return false;
       if (!f.scope.value && !r.o) return false;
       if (f.scope.value === "offline" && r.o) return false;
       if (f.type.value && r.y !== f.type.value) return false;
@@ -252,6 +303,7 @@
     }
 
     function render() {
+      refreshCounts();
       var list = rows.filter(matches).sort(cmp);
       syncControls();
       tbody.textContent = "";
@@ -305,11 +357,11 @@
         if (r.iss && ["todo", "hold", "skip"].indexOf(r.pr) >= 0) r.pr = r.iss.a.length ? "claimed" : "proposed";
       });
       rows = data;
-      fillSelect("type", counts(function (r) { return r.y; }).sort(function (a, b) { return b[1] - a[1]; }));
-      fillSelect("topic", counts(function (r) { return r.p; }).sort(function (a, b) { return b[1] - a[1]; }));
-      fillSelect("level", counts(function (r) { return r.l ? String(r.l) : ""; }).sort());
-      fillSelect("tag", counts(function (r) { return r.g; }).sort(function (a, b) { return a[0].localeCompare(b[0]); }));
-      fillSelect("progress", counts(function (r) { return r.pr; }).sort(function (a, b) {
+      fillSelect("type", counts(GETTERS.type).sort(function (a, b) { return b[1] - a[1]; }));
+      fillSelect("topic", counts(GETTERS.topic).sort(function (a, b) { return b[1] - a[1]; }));
+      fillSelect("level", counts(GETTERS.level).sort());
+      fillSelect("tag", counts(GETTERS.tag).sort(function (a, b) { return a[0].localeCompare(b[0]); }));
+      fillSelect("progress", counts(GETTERS.progress).sort(function (a, b) {
         return PROGRESS_ORDER.indexOf(a[0]) - PROGRESS_ORDER.indexOf(b[0]);
       }), function (k) { return PROGRESS[k].join(" "); });
       buildChips();
@@ -319,7 +371,7 @@
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
-    root.querySelector(".dg-cat-reset").addEventListener("click", function () { form.reset(); sortKey = "c"; sortDir = 1; favOnly = false; update(); });
+    root.querySelector(".dg-cat-reset").addEventListener("click", function () { form.reset(); sortKey = "c"; sortDir = 1; favOnly = false; word = ""; update(); });
     favBtn.addEventListener("click", function () { favOnly = !favOnly; update(); });
     viewBtns.forEach(function (b) { b.addEventListener("click", function () { view = b.dataset.view; writeState(); render(); }); });
     more.addEventListener("click", function () { shown += PAGE * 2; render(); });

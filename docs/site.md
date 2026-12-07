@@ -40,11 +40,13 @@ description: Ignite 2026 Session Notes 를 만드는 기술 — GitHub Pages · 
 
 | 기술 | 무엇인가 | 이 사이트에서 |
 |---|---|---|
-| [Material 사용자 지정](https://squidfunk.github.io/mkdocs-material/customization/) | 테마는 그대로 두고 `extra_css` · `extra_javascript` 로 덧붙이는 방식 | `extra.css` · `chat.css`, JS 5개 |
+| [Material 사용자 지정](https://squidfunk.github.io/mkdocs-material/customization/) | 테마는 그대로 두고 `extra_css` · `extra_javascript` 로 덧붙이는 방식 | [`docs/stylesheets/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/stylesheets) 의 CSS 11개(토큰 → 테마 → 본문 → 컴포넌트 → 페이지별), JS 11개. Sass 같은 전처리기 없이 plain CSS |
 | CSS 변수 토큰 | 색·간격을 변수로 두고 라이트/다크에서 값만 바꾸는 방식 | `--dg-*` · `--ig-*`, SVG 다이어그램도 같은 변수 |
 | [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR) | 한글 본문 글꼴 | 본문 · 제목 |
 | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | 코드용 고정폭 글꼴 | 코드 · 세션 코드 · 파일명 |
 | Vanilla JavaScript | 프레임워크·번들러 없이 브라우저 기본 API 만 사용 | 카탈로그 탐색기, 노트 보강, Agent |
+| [D3](https://d3js.org/) | 데이터 시각화 라이브러리 (ISC 라이선스) | [숫자로 보기](numbers.md)의 버블(force) · 산점도(scale · axis) · 링(arc), 홈 도면의 zoomable sunburst(hierarchy partition · arc). 공식 번들 하나를 [`docs/javascripts/vendor/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/javascripts/vendor) 에 넣고, 그 페이지 · 홈이 도면을 보여 줄 때만 불러옵니다. 홈은 새로 열 때마다 도면 · 노선도 · 별자리 · 벤토를 번갈아 보여 줍니다(사이트 안에서 이동해 돌아오면 보던 화면 그대로) |
+| [View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) · [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) | 화면이 바뀌거나 블록이 화면에 들어올 때 브라우저가 전환을 그려 주는 기본 API | 홈의 소개 · 대화 화면 전환, 홈 도면이 처음 펼쳐지는 효과 · 벤토 타일이 상세로 커지는 효과, 홈 · 세션 노트를 내릴 때 블록이 떠오르는 효과. "동작 줄이기" 설정에서는 꺼집니다 |
 
 ## 데이터 · 도구
 
@@ -70,7 +72,7 @@ description: Ignite 2026 Session Notes 를 만드는 기술 — GitHub Pages · 
 | `project-board` | 이슈 · PR 변경, 매시 | [Project 보드](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects) 상태를 이슈 · PR 상태에서 계산하므로 손으로 옮기지 않습니다. |
 
 - [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token) 으로 만든 push · assignee 변경은 다른 워크플로를 깨우지 않습니다. 그래서 `refresh-catalog` 와 `claim` 이 끝에서 배포 · 보드 동기화를 직접 실행합니다.
-- `project-board` 는 [`pull_request_target`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request_target) 으로 기본 브랜치 코드만 실행해, fork PR 에서도 비밀 값이 PR 코드에 닿지 않습니다.
+- PR 변경은 두 단계로 보드에 반영합니다. `project-board-pr` 가 [`pull_request`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request) 로 돌며 권한 · 비밀 값 없이 실행 이름에 PR 번호만 남기고, `project-board` 가 [`workflow_run`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) 으로 **기본 브랜치의 워크플로**에서 그 번호(숫자만 받음)를 동기화합니다. `pull_request` 는 PR 이 고친 워크플로를 그대로 실행하므로 비밀 값을 쓰는 단계를 두지 않고, `pull_request_target` 은 공개 저장소에서 기본으로 막혀 있습니다.
 - 배포 때만 만드는 파일(`issues.json`, Agent 의 `agent.json`)은 커밋하지 않습니다.
 
 ## 원칙
@@ -78,7 +80,7 @@ description: Ignite 2026 Session Notes 를 만드는 기술 — GitHub Pages · 
 - **hooks · 서드파티 플러그인 · 테마 override 를 쓰지 않습니다.** 나중에 [Zensical](https://zensical.org/)(Material for MkDocs 팀의 차세대 생성기)로 옮길 수 있게 하기 위해서입니다.
 - **생성물은 손으로 고치지 않습니다.** 카탈로그 표 · 인덱스 · nav · `llms.txt` 는 `tools/build_pages.py` 가 만들고, CI 가 `--check` 로 어긋남을 막습니다.
 - **빌드 단계를 늘리지 않습니다.** 번들러 · npm 빌드가 없어 배포물은 MkDocs 결과 그대로입니다.
-- **디자인은 색과 글꼴만 가져옵니다.** Ignite 2026 Breakout Design Guide 의 Magenta-Blue-Green 테마를 따르고, 브랜드 아트는 쓰지 않습니다.
+- **디자인은 담백한 문서 스타일입니다.** 중립 회색과 차분한 링크색 하나만 쓰고, 구조는 글자 크기 · 여백 · 가는 선으로 나눕니다(글 중심 기술 블로그의 구성을 참고, 색은 따라 하지 않음). 브랜드 아트는 쓰지 않습니다.
 
 ## 로컬 개발
 

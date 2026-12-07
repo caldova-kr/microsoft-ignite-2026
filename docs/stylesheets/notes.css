@@ -1,0 +1,948 @@
+/* Session notes and the notes index.
+   Note-page rules are scoped by the catalog fact sheet line every note starts with (.dg-factsheet). */
+
+/* ───────── fact sheet → meta card (site.js, from sessions/notes.json) ───────── */
+
+.md-typeset .dg-factsheet {
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+}
+
+/* catalog fact sheet = row of chips */
+.md-typeset .dg-factsheet code {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--dg-text);
+  font-weight: 500;
+}
+
+.md-typeset .dg-factsheet--replaced {
+  display: none;
+}
+
+.md-typeset .dg-meta-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  margin: 0.4rem 0 1.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--dg-border);
+  border-inline-start: 3px solid var(--dg-accent);
+  border-radius: 0.6rem;
+  background: var(--dg-accent-soft);
+}
+
+.md-typeset .dg-meta-main {
+  display: grid;
+  gap: 0.35rem;
+  min-width: min(100%, 16rem);
+  flex: 1;
+}
+
+.md-typeset .dg-meta-main p {
+  margin: 0;
+  font-size: 0.66rem;
+  color: var(--dg-muted);
+}
+
+.md-typeset .dg-meta-main strong {
+  color: var(--dg-text);
+}
+
+.md-typeset .dg-meta-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.68rem;
+}
+
+.md-typeset .dg-meta-type {
+  padding: 0.02rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--dg-accent);
+  color: var(--dg-on-accent);
+  font-weight: 600;
+}
+
+.md-typeset .dg-meta-status { font-weight: 700; }
+.md-typeset .dg-meta-status--review { color: var(--dg-review); }
+.md-typeset .dg-meta-status--draft { color: var(--dg-draft); }
+
+.md-typeset .dg-meta-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.md-typeset .dg-meta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.md-typeset a.dg-meta-btn {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 999px;
+  color: var(--dg-text);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.md-typeset a.dg-meta-btn:hover {
+  border-color: var(--dg-accent);
+  color: var(--dg-accent);
+}
+
+.md-typeset a.dg-meta-btn--primary {
+  border-color: transparent;
+  background: var(--dg-accent);
+  color: var(--dg-on-accent);
+}
+
+.md-typeset a.dg-meta-btn--primary:hover {
+  color: var(--dg-on-accent);
+  filter: brightness(1.15);
+}
+
+/* speakers with a C-level title or on the hand-kept list: title, company, official profile on hover or focus (site.js) */
+.md-typeset .dg-who {
+  position: relative;
+  display: inline-block;
+}
+
+.md-typeset .dg-who-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted var(--dg-strong-border);
+  text-underline-offset: 0.25em;
+  cursor: help;
+}
+
+.md-typeset .dg-who:not(.dg-who--off):is(:hover, :focus-within) .dg-who-name {
+  color: var(--dg-text);
+  text-decoration-color: currentColor;
+}
+
+.md-typeset .dg-who-name:focus-visible {
+  outline: 2px solid var(--dg-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.md-typeset .dg-tip {
+  position: absolute;
+  z-index: 3;
+  top: 100%;
+  left: calc(0px - var(--dg-tip-shift, 0px));
+  /* out of the layout while it is not up: a hidden bubble near the edge must not widen the page */
+  display: none;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: min(22rem, 100vw - 3rem);
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--dg-strong-border);
+  border-radius: 0.5rem;
+  background: var(--dg-surface);
+  box-shadow: 0 1rem 2.4rem -1rem rgb(0 0 0 / 0.45);
+  color: var(--dg-muted);
+  font-size: 0.64rem;
+  line-height: 1.55;
+}
+
+/* keeps it open while the pointer crosses from the name */
+.md-typeset .dg-tip::before {
+  content: "";
+  position: absolute;
+  inset: -0.45rem 0 auto;
+  height: 0.45rem;
+}
+
+/* Escape puts it away until the pointer or focus comes back (site.js: dg-who--off) */
+.md-typeset .dg-who:not(.dg-who--off):is(:hover, :focus-within) .dg-tip {
+  display: grid;
+  animation: dg-tip-in 160ms ease;
+}
+
+@keyframes dg-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+
+.md-typeset .dg-tip strong {
+  font-size: 0.72rem;
+}
+
+.md-typeset .dg-tip-role {
+  color: var(--dg-text);
+  font-weight: 500;
+}
+
+.md-typeset .dg-tip-link {
+  justify-self: start;
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .dg-who:not(.dg-who--off):is(:hover, :focus-within) .dg-tip {
+    animation: none;
+  }
+}
+
+/* ───────── reading rhythm ───────── */
+
+/* Notes are long. Running text steps back a little so the bold lead-ins and headings carry the eye,
+   headings stand further out, and blocks sit further apart. */
+.md-content__inner:has(.dg-factsheet) {
+  color: color-mix(in srgb, var(--dg-text) 82%, var(--dg-bg));
+}
+
+.md-content__inner:has(.dg-factsheet) :is(p, li, td) strong {
+  color: var(--dg-text);
+}
+
+.md-content__inner:has(.dg-factsheet) > h2 {
+  margin-top: 2.8rem;
+  font-size: 1.12rem;
+}
+
+.md-content__inner:has(.dg-factsheet) h3 {
+  font-size: 0.9rem;
+}
+
+.md-content__inner:has(.dg-factsheet) > :is(ul, ol) > li {
+  margin-bottom: 0.75em;
+}
+
+/* Text that only separates two parts of a line ("A — B", "term: text"): kept for copying, search and
+   the Agent, not drawn once site.js has laid the parts out apart. */
+.md-typeset .dg-sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "### Intelligence ① Product — what it means": label, name, and the point on a line below (site.js) */
+.md-content__inner:has(.dg-factsheet) h3.dg-head {
+  margin-top: 2.6rem;
+  line-height: 1.35;
+}
+
+.md-typeset .dg-head-kicker {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--dg-accent);
+  font-family: var(--md-code-font-family);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.md-typeset .dg-head-title {
+  font-size: 1.04rem;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset .dg-head-deck {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--dg-muted);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+/* "term: explanation" bullets (site.js). A long one in a mixed list: the term on a line of its own. */
+.md-typeset .dg-term {
+  display: block;
+  margin-bottom: 0.1rem;
+  color: var(--dg-text);
+}
+
+/* a list made only of them: term in one column, explanation in the other, a hairline between rows */
+.md-typeset ul.dg-spec {
+  margin: 1rem 0 1.4rem;
+  border-bottom: 1px solid var(--dg-border);
+  list-style: none;
+}
+
+.md-typeset ul.dg-spec > li {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--dg-border);
+}
+
+.md-typeset .dg-spec .dg-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.1rem 1.1rem;
+}
+
+.md-typeset :is(.dg-spec, .dg-steps) p.dg-row {
+  margin: 0;
+}
+
+.md-typeset .dg-spec .dg-term {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+/* a numbered list of them: steps */
+.md-typeset ol.dg-steps {
+  margin: 1rem 0 1.4rem;
+  list-style: none;
+  counter-reset: dg-step;
+}
+
+.md-typeset ol.dg-steps > li {
+  position: relative;
+  margin: 0 0 0.9rem;
+  padding-inline-start: 2.1rem;
+  counter-increment: dg-step;
+}
+
+.md-typeset ol.dg-steps > li::before {
+  content: counter(dg-step);
+  position: absolute;
+  top: 0.12rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--dg-accent);
+  color: var(--dg-on-accent);
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+/* the line that joins the steps */
+.md-typeset ol.dg-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.7rem;
+  bottom: -0.7rem;
+  left: 0.67rem;
+  width: 1px;
+  background: var(--dg-border);
+}
+
+/* "**의미**: …" — the so-what of a section, as a box that closes it */
+.md-typeset ul > li.dg-takeaway,
+.md-typeset ol > li.dg-takeaway {
+  margin: 0.9rem 0 0.4rem -0.625em;
+  padding: 0.7rem 0.9rem 0.75rem;
+  border-inline-start: 3px solid var(--dg-accent);
+  border-radius: 0.4rem;
+  background: var(--dg-accent-soft);
+  color: var(--dg-text);
+  list-style: none;
+}
+
+.md-typeset .dg-takeaway > p {
+  margin: 0;
+}
+
+.md-typeset .dg-takeaway .dg-term {
+  margin-bottom: 0.25rem;
+  color: var(--dg-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .md-typeset .dg-spec .dg-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* a 상태 column as badges (site.js) */
+.md-typeset .dg-status {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--dg-st-other);
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.md-typeset .dg-status--ga { background: var(--dg-st-ga); }
+.md-typeset .dg-status--preview { background: var(--dg-st-preview); }
+.md-typeset .dg-status--preview-private { background: var(--dg-st-private); }
+.md-typeset .dg-status--limited,
+.md-typeset .dg-status--roadmap { background: var(--dg-st-limited); }
+
+/* ───────── TL;DR · headings · tables ───────── */
+
+/* Keep the Ignite accent on session summaries without changing the editorial page chrome. */
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote {
+  margin: 0.6rem 0 1.2rem;
+  padding: 0 1rem 0.8rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.6rem;
+  background: var(--dg-surface);
+  box-shadow: 0 0.8rem 2rem -1.4rem rgb(0 0 0 / 0.35);
+  color: var(--dg-text);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+}
+
+/* The summary is the one thing to read on the page: set like a standfirst, a step above the body.
+   A bold opening sentence is the note's claim and gets its own line (site.js). */
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote > p:first-of-type {
+  margin-top: 0.9rem;
+}
+
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote .dg-tldr-claim {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 1.06rem;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote::before {
+  content: "KEY TAKEAWAYS";
+  display: block;
+  margin-inline: -1rem;
+  padding: 0.22rem 1rem;
+  background: linear-gradient(#0005, #0005), var(--ig-gradient);
+  color: #fff;
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset:has(.dg-factsheet) h2#tldr + blockquote strong {
+  color: var(--dg-text);
+  font-weight: 600;
+}
+
+/* a hairline above each section heading except the first */
+.md-content__inner:has(.dg-factsheet) h2 {
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--dg-border);
+}
+
+.md-content__inner:has(.dg-factsheet) h2#tldr {
+  border-top: 0;
+}
+
+.md-content__inner:has(.dg-factsheet) h3 {
+  margin-top: 1.8rem;
+}
+
+/* outlined, with a soft header row */
+.md-content__inner:has(.dg-factsheet) table:not([class]) {
+  border: 1px solid var(--dg-border);
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+.md-content__inner:has(.dg-factsheet) table:not([class]) thead th {
+  background: var(--dg-soft);
+  color: var(--dg-text);
+  border-bottom: 1px solid var(--dg-strong-border);
+}
+
+/* ───────── Key announcements as status cards (site.js) ───────── */
+
+.md-typeset .dg-announce-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.7rem;
+  margin: 0.8rem 0 1.2rem;
+}
+
+.md-typeset .dg-announce {
+  --dg-bug: var(--dg-st-other);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--dg-border);
+  border-top: 3px solid var(--dg-bug);
+  border-radius: 0.5rem;
+  background: var(--dg-surface);
+}
+
+.md-typeset .dg-announce--ga { --dg-bug: var(--dg-st-ga); }
+.md-typeset .dg-announce--preview { --dg-bug: var(--dg-st-preview); }
+.md-typeset .dg-announce--preview-private { --dg-bug: var(--dg-st-private); }
+.md-typeset .dg-announce--limited,
+.md-typeset .dg-announce--roadmap { --dg-bug: var(--dg-st-limited); }
+
+.md-typeset .dg-announce-badge {
+  align-self: flex-start;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--dg-bug);
+  color: #ffffff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.md-typeset .dg-announce-title {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.md-typeset .dg-announce p {
+  margin: 0;
+  font-size: 0.64rem;
+  line-height: 1.55;
+}
+
+.md-typeset .dg-announce-basis {
+  color: var(--dg-muted);
+  font-style: italic;
+}
+
+.md-typeset .dg-announce-basis::before {
+  content: "근거 · ";
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ───────── Related sessions as teaser cards (site.js) ───────── */
+
+.md-typeset ul.dg-next-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset ul.dg-next-list > li {
+  margin: 0;
+}
+
+.md-typeset .dg-next {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.5rem;
+  background: var(--dg-surface);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+/* a note on this site: the whole card leads into it */
+.md-typeset .dg-next--note {
+  border-inline-start: 3px solid var(--dg-accent);
+}
+
+.md-typeset .dg-next--note:is(:hover, :focus-within) {
+  border-color: var(--dg-accent);
+  box-shadow: 0 0.6rem 1.6rem -1rem rgb(0 0 0 / 0.35);
+  transform: translateY(-2px);
+}
+
+.md-typeset .dg-next-thumb {
+  flex: 0 0 8.5rem;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.35rem;
+  background: #000000;
+  overflow: hidden;
+}
+
+.md-typeset .dg-next-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 300ms ease;
+}
+
+.md-typeset .dg-next--note:is(:hover, :focus-within) .dg-next-thumb img {
+  transform: scale(1.05);
+}
+
+.md-typeset .dg-next-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.md-typeset .dg-next p {
+  margin: 0;
+}
+
+.md-typeset .dg-next-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--dg-muted);
+  font-size: 0.6rem;
+}
+
+.md-typeset .dg-next-tag {
+  color: var(--dg-done);
+  font-weight: 600;
+}
+
+.md-typeset a.dg-next-title {
+  color: var(--dg-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.md-typeset .dg-next--session a.dg-next-title {
+  font-size: 0.76rem;
+}
+
+.md-typeset .dg-next--session a.dg-next-title::after {
+  content: " ↗";
+  color: var(--dg-muted);
+  font-weight: 400;
+}
+
+.md-typeset .dg-next--session a.dg-next-title:hover {
+  color: var(--dg-accent);
+}
+
+/* the title link covers the card; the other links sit above it */
+.md-typeset .dg-next--note a.dg-next-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.md-typeset .dg-next :is(.dg-next-ext, .dg-next-why a) {
+  position: relative;
+  z-index: 1;
+}
+
+.md-typeset .dg-next-hook {
+  color: var(--dg-muted);
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+.md-typeset .dg-next-name {
+  color: var(--dg-muted);
+  font-size: 0.62rem;
+}
+
+/* why the author listed it */
+.md-typeset .dg-next-why {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid var(--dg-strong-border);
+  font-size: 0.66rem;
+  line-height: 1.6;
+}
+
+/* what the note covers: opens on hover or focus; always open where there is no hover */
+.md-typeset .dg-next-more {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.md-typeset .dg-next-points {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.md-typeset .dg-next-points li {
+  position: relative;
+  margin: 0;
+  padding: 0.22rem 0 0.22rem 0.95rem;
+  border-top: 1px solid var(--dg-border);
+  color: var(--dg-muted);
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+
+.md-typeset .dg-next-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0.2rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--dg-accent);
+}
+
+@media (hover: hover) {
+  .md-typeset .dg-next-more {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 260ms ease, opacity 260ms ease;
+  }
+
+  .md-typeset .dg-next:is(:hover, :focus-within) .dg-next-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+.md-typeset .dg-next-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.15rem;
+  font-size: 0.64rem;
+}
+
+.md-typeset .dg-next-cta {
+  color: var(--dg-accent);
+  font-weight: 600;
+}
+
+.md-typeset .dg-next-cta span {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+.md-typeset .dg-next:is(:hover, :focus-within) .dg-next-cta span {
+  transform: translateX(0.25rem);
+}
+
+.md-typeset a.dg-next-ext {
+  color: var(--dg-muted);
+  text-decoration: none;
+}
+
+.md-typeset a.dg-next-ext:hover {
+  color: var(--dg-accent);
+}
+
+/* hand the question to the site Agent (chat.js) */
+.md-typeset .dg-next-ask {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 1px dashed var(--dg-strong-border);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--dg-muted);
+  font: inherit;
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.md-typeset .dg-next-ask:is(:hover, :focus-visible) {
+  border-color: var(--dg-accent);
+  color: var(--dg-accent);
+}
+
+@media (max-width: 600px) {
+  .md-typeset .dg-next {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .md-typeset .dg-next-thumb {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset :is(.dg-next, .dg-next-thumb img, .dg-next-more, .dg-next-cta span) {
+    transition: none;
+  }
+}
+
+@media print {
+  .md-typeset .dg-next-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .md-typeset .dg-next-ask-row {
+    display: none;
+  }
+}
+
+/* ───────── reading progress bar ───────── */
+
+/* scroll-driven, no JS; no-op where unsupported */
+@supports (animation-timeline: scroll()) {
+  body:has(.dg-factsheet) .md-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: var(--dg-text);
+    transform-origin: 0 50%;
+    animation: dg-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes dg-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* ───────── notes index ───────── */
+
+/* one row per note — thumbnail beside what the note covers and who spoke */
+.dg-note-list {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.md-typeset a.dg-note-card {
+  --dg-card-accent: var(--dg-accent);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 1rem;
+  border: 1px solid var(--dg-border);
+  border-top: 3px solid var(--dg-card-accent);
+  border-radius: 0.5rem;
+  background: var(--dg-surface);
+  color: var(--dg-text);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.md-typeset a.dg-note-card:hover {
+  border-color: var(--dg-card-accent);
+  transform: translateY(-2px);
+}
+
+.dg-note-card--done { --dg-card-accent: var(--dg-done) !important; }
+.dg-note-card--review { --dg-card-accent: var(--dg-review) !important; }
+.dg-note-card--draft { --dg-card-accent: var(--dg-draft) !important; }
+
+.md-typeset .dg-note-thumb {
+  flex: 0 0 11.5rem;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.35rem;
+  background: #000000;
+  overflow: hidden;
+}
+
+.md-typeset .dg-note-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 300ms ease;
+}
+
+.md-typeset a.dg-note-card:hover .dg-note-thumb img {
+  transform: scale(1.04);
+}
+
+.md-typeset .dg-note-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.dg-note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--dg-muted);
+  font-size: 0.6rem;
+}
+
+.md-typeset .dg-note-card strong {
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.md-typeset .dg-note-excerpt {
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+.md-typeset .dg-note-points {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--dg-border);
+}
+
+.md-typeset .dg-note-points > span {
+  position: relative;
+  padding: 0.32rem 0 0.32rem 0.95rem;
+  border-bottom: 1px solid var(--dg-border);
+  color: var(--dg-muted);
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+
+.md-typeset .dg-note-points > span::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--dg-strong-border);
+}
+
+.md-typeset .dg-note-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  padding-top: 0.2rem;
+  color: var(--dg-muted);
+  font-size: 0.6rem;
+}
+
+@media (max-width: 760px) {
+  .md-typeset a.dg-note-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .md-typeset .dg-note-thumb {
+    flex: none;
+  }
+}
