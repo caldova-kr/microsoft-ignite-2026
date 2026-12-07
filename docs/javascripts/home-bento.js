@@ -164,6 +164,7 @@
         var story = byKey[s.dataset.key].stories[Number(s.dataset.i)], keyboard = e.detail === 0;
         expand(s.dataset.key).then(function () {
           st.timers.push(setTimeout(function () {
+            if (st.open !== s.dataset.key || detail.hidden) return;  // closed (Escape, 전체 보기) meanwhile
             kit.pick(story.li);
             if (keyboard) kit.focusOn(story.li);
           }, 60));

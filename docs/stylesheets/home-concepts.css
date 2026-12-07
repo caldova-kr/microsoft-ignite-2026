@@ -962,6 +962,14 @@
   object-position: top center;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(dg-bento),
+  ::view-transition-old(dg-bento),
+  ::view-transition-new(dg-bento) {
+    animation: none;
+  }
+}
+
 @media (max-width: 55.99em) {
   .dg-bt-grid {
     grid-template-columns: minmax(0, 1fr);
