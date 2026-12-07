@@ -1010,8 +1010,8 @@
     display: none;
   }
 
-  .dg-panel-body > .dg-pillar {
-    /* home.js measures the pinned drawing (--bp-stage-h) */
+  /* home.js measures the pinned drawing (--bp-stage-h); .md-typeset outranks content.css's heading anchors */
+  .md-typeset .dg-panel-body :is(.dg-pillar, li, [id]) {
     scroll-margin-top: calc(var(--bp-stage-h, 46vh) + 3.2rem);
   }
 

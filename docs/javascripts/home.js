@@ -506,7 +506,8 @@
         var pinnedAt = bp.getBoundingClientRect().top + window.scrollY - pinTop();
         window.scrollTo({ top: pinnedAt + want, behavior: behavior });
       } else {
-        target.scrollIntoView({ behavior: behavior, block: target === p.block ? "start" : "center" });
+        // the drawing is pinned on top: line up under it (scroll-margin in home.css), not mid-screen
+        target.scrollIntoView({ behavior: behavior, block: "start" });
       }
       clearTimeout(st.quiet);
       st.quiet = setTimeout(release, behavior === "smooth" ? 400 : 60);

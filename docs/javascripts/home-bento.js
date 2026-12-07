@@ -161,9 +161,12 @@
     grid.addEventListener("click", function (e) {
       var s = e.target.closest(".dg-bt-story");
       if (s) {
-        var story = byKey[s.dataset.key].stories[Number(s.dataset.i)];
-        expand(s.dataset.key, { focus: e.detail === 0 }).then(function () {
-          st.timers.push(setTimeout(function () { kit.pick(story.li); }, 60));
+        var story = byKey[s.dataset.key].stories[Number(s.dataset.i)], keyboard = e.detail === 0;
+        expand(s.dataset.key).then(function () {
+          st.timers.push(setTimeout(function () {
+            kit.pick(story.li);
+            if (keyboard) kit.focusOn(story.li);
+          }, 60));
         });
         return;
       }

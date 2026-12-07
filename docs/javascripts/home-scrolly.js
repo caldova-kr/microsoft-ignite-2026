@@ -225,13 +225,25 @@
     function go(n) {
       var key = n.dataset.key, p = byKey[key];
       if (!p) return;
-      var target = n.dataset.i != null ? p.stories[Number(n.dataset.i)].li : p.block;
-      target.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: n.dataset.i != null ? "center" : "start" });
-      if (n.dataset.i != null) kit.pick(target);
+      var story = n.dataset.i != null, target = story ? p.stories[Number(n.dataset.i)].li : p.block;
+      // narrow: the sky is pinned on top, so a story lines up under it (scroll-margin) rather than mid-screen
+      var block = story && matchMedia(kit.WIDE).matches ? "center" : "start";
+      target.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: block });
+      if (story) kit.pick(target, false);
     }
     graphic.addEventListener("click", function (e) {
       var n = e.target.closest(".dg-sc-star, .dg-sc-node, .dg-sc-core");
       if (n) go(n);
+    });
+    // Tab can reach stars the camera has left out of view: look at the focused one's pillar meanwhile.
+    graphic.addEventListener("focusin", function (e) {
+      var n = e.target.closest(".dg-sc-star, .dg-sc-node, .dg-sc-core");
+      if (!n) return;
+      var r = n.getBoundingClientRect(), v = graphic.getBoundingClientRect();
+      if (r.left < v.left || r.right > v.right || r.top < v.top || r.bottom > v.bottom) aim(n.dataset.key || "all");
+    });
+    graphic.addEventListener("focusout", function (e) {
+      if (!graphic.contains(e.relatedTarget)) aim(st.step);
     });
     graphic.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" && e.key !== " ") return;

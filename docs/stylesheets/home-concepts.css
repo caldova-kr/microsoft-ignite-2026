@@ -500,7 +500,8 @@
 }
 
 .dg-sc-star:focus-visible circle,
-.dg-sc-node:focus-visible circle {
+.dg-sc-node:focus-visible circle,
+.dg-sc-core:focus-visible .dg-sc-sun {
   stroke: #fff;
   stroke-width: 2;
 }
@@ -613,17 +614,17 @@
 .dg-sc-steps .dg-pillar {
   margin-bottom: 40vh;
   padding-top: 1.1rem;
-  border-top: 3px solid var(--dg-pillar);
+  border-top: 3px solid var(--dg-border);
   scroll-margin-top: 4rem;
-  transition: opacity 500ms ease;
+  transition: border-top-color 500ms ease;
 }
 
 .dg-sc-steps .dg-pillar:last-child {
   margin-bottom: 0;
 }
 
-.dg-sc-steps .dg-pillar:not(.is-current) {
-  opacity: 0.5;
+.dg-sc-steps .dg-pillar.is-current {
+  border-top-color: var(--dg-pillar);
 }
 
 @media (max-width: 55.99em) {
@@ -647,12 +648,12 @@
     margin-bottom: 26vh;
   }
 
-  /* a jump (press, #anchor, Agent) lands below the pinned sky */
   /* the sky is small here: bigger star labels */
   .dg-sc-star-n { font-size: 17px; }
   .dg-sc-star-t { font-size: 14px; }
 
-  .dg-sc-steps :is(.dg-pillar, [id]) {
+  /* a jump (press, #anchor, Agent) lands below the pinned sky */
+  .md-typeset .dg-sc-steps :is(.dg-pillar, li, [id]) {
     scroll-margin-top: calc(2.9rem + 40vh + 1rem);
   }
 }
