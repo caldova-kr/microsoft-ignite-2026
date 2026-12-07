@@ -7,12 +7,12 @@ name: Project board
 on:
   issues:
     types: [opened, reopened, closed, assigned, unassigned, transferred]
-  # `pull_request`, not `pull_request_target`: GitHub blocks the latter on public repositories by default
-  # (https://gh.io/securely-using-pull_request_target). The job still runs base-branch code only (checkout
-  # below), so a PR's own changes never run with the token. Fork PRs get no secrets here — they are skipped
-  # and the hourly reconcile picks them up.
-  pull_request:
-    types: [opened, reopened, closed, edited, ready_for_review, converted_to_draft]
+  # PR changes arrive through project-board-pr.yml: GitHub blocks `pull_request_target` on public repositories
+  # by default (https://gh.io/securely-using-pull_request_target), and a `pull_request` run takes its workflow
+  # from the PR, so it must not hold the token. `workflow_run` always runs this file from the default branch.
+  workflow_run:
+    workflows: ["Project board · PR"]
+    types: [completed]
   schedule:
     - cron: "17 * * * *"   # reconcile: Development-sidebar links and missed events don't emit triggers
   workflow_dispatch:
@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: project-board-${{ github.event.issue.number || github.event.pull_request.number || inputs.issue || 'all' }}
+  group: project-board-${{ github.event.issue.number || github.event.workflow_run.display_title || inputs.issue || 'all' }}
   cancel-in-progress: false
 
 jobs:
@@ -34,8 +34,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # the default branch's tools, never the PR's (empty for events without it → the event's ref)
-          ref: ${{ github.event.repository.default_branch }}
           sparse-checkout: |
             tools/project_board.py
             .github/project-board.json
@@ -44,18 +42,25 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
           ACTION: ${{ github.event.action }}
           ISSUE: ${{ github.event.issue.number || inputs.issue }}
-          PR: ${{ github.event.pull_request.number }}
+          # set by project-board-pr.yml's run-name, but that file can be edited in the PR: only "PR #<digits>" counts
+          RUN_TITLE: ${{ github.event.workflow_run.display_title }}
         run: |
           set -euo pipefail
           if [ -z "$GH_TOKEN" ]; then
-            if [ -n "$PR" ]; then
-              echo "::notice::No secrets for this PR (fork) — the hourly reconcile syncs the board"
-            else
-              echo "::warning::PROJECT_TOKEN secret is not set — project board not synced"
-            fi
+            echo "::warning::PROJECT_TOKEN secret is not set — project board not synced"
             exit 0
+          fi
+          PR=""
+          if [ "$EVENT" = workflow_run ]; then
+            if [[ "$RUN_TITLE" =~ ^PR\ \#([0-9]+)$ ]]; then
+              PR="${BASH_REMATCH[1]}"
+            else
+              echo "::warning::Unexpected PR run name — left to the hourly reconcile"
+              exit 0
+            fi
           fi
           if [ -n "$PR" ]; then
             python3 tools/project_board.py sync --pr "$PR"
