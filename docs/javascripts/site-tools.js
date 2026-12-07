@@ -74,7 +74,9 @@
   }
 
   function flash(target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    // A section inside the home view: the view brings it in (and may scroll there itself).
+    var shown = window.IgniteBlueprint && window.IgniteBlueprint.reveal(target);
+    if (!shown) target.scrollIntoView({ behavior: "smooth", block: "start" });
     target.classList.remove("icn-flash");
     void target.offsetWidth;
     target.classList.add("icn-flash");

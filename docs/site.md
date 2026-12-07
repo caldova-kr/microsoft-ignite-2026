@@ -40,13 +40,13 @@ description: Ignite 2026 Session Notes 를 만드는 기술 — GitHub Pages · 
 
 | 기술 | 무엇인가 | 이 사이트에서 |
 |---|---|---|
-| [Material 사용자 지정](https://squidfunk.github.io/mkdocs-material/customization/) | 테마는 그대로 두고 `extra_css` · `extra_javascript` 로 덧붙이는 방식 | [`docs/stylesheets/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/stylesheets) 의 CSS 10개(토큰 → 테마 → 본문 → 컴포넌트 → 페이지별), JS 6개. Sass 같은 전처리기 없이 plain CSS |
+| [Material 사용자 지정](https://squidfunk.github.io/mkdocs-material/customization/) | 테마는 그대로 두고 `extra_css` · `extra_javascript` 로 덧붙이는 방식 | [`docs/stylesheets/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/stylesheets) 의 CSS 11개(토큰 → 테마 → 본문 → 컴포넌트 → 페이지별), JS 11개. Sass 같은 전처리기 없이 plain CSS |
 | CSS 변수 토큰 | 색·간격을 변수로 두고 라이트/다크에서 값만 바꾸는 방식 | `--dg-*` · `--ig-*`, SVG 다이어그램도 같은 변수 |
 | [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR) | 한글 본문 글꼴 | 본문 · 제목 |
 | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | 코드용 고정폭 글꼴 | 코드 · 세션 코드 · 파일명 |
 | Vanilla JavaScript | 프레임워크·번들러 없이 브라우저 기본 API 만 사용 | 카탈로그 탐색기, 노트 보강, Agent |
-| [D3](https://d3js.org/) | 데이터 시각화 라이브러리 (ISC 라이선스) | [숫자로 보기](numbers.md)의 버블(force) · 산점도(scale · axis) · 링(arc). 공식 번들 하나를 [`docs/javascripts/vendor/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/javascripts/vendor) 에 넣고, 그 페이지에서만 불러옵니다 |
-| [View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) · [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) | 화면이 바뀌거나 블록이 화면에 들어올 때 브라우저가 전환을 그려 주는 기본 API | 홈의 소개 · 대화 화면 전환, 홈 · 세션 노트를 내릴 때 블록이 떠오르는 효과. "동작 줄이기" 설정에서는 꺼집니다 |
+| [D3](https://d3js.org/) | 데이터 시각화 라이브러리 (ISC 라이선스) | [숫자로 보기](numbers.md)의 버블(force) · 산점도(scale · axis) · 링(arc), 홈 도면의 zoomable sunburst(hierarchy partition · arc). 공식 번들 하나를 [`docs/javascripts/vendor/`](https://github.com/caldova-kr/microsoft-ignite-2026/tree/main/docs/javascripts/vendor) 에 넣고, 그 페이지 · 홈이 도면을 보여 줄 때만 불러옵니다. 홈은 들어올 때마다 도면 · 노선도 · 별자리 · 벤토를 번갈아 보여 줍니다 |
+| [View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) · [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) | 화면이 바뀌거나 블록이 화면에 들어올 때 브라우저가 전환을 그려 주는 기본 API | 홈의 소개 · 대화 화면 전환, 홈 도면이 처음 펼쳐지는 효과 · 벤토 타일이 상세로 커지는 효과, 홈 · 세션 노트를 내릴 때 블록이 떠오르는 효과. "동작 줄이기" 설정에서는 꺼집니다 |
 
 ## 데이터 · 도구
 

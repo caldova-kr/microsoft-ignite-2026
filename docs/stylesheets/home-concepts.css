@@ -1,0 +1,937 @@
+/* Home views besides the drawing (home.css): the transit map, the constellation scroll and the bento board.
+   home.js shows one view per page load, taking turns, and loads that view's script (home-<name>.js). */
+
+/* ═════════ 노선도 · transit map ═════════ */
+
+.dg-concept--metro {
+  --mt-paper: #fbfaf6;
+  --mt-ink: #1b2330;
+  --mt-muted: #5c6677;
+  --mt-dot: rgb(27 35 48 / 0.08);
+  --mt-loop: #7d8a9c;
+  --bp-paper: var(--mt-paper);
+  background-color: var(--mt-paper);
+  background-image: radial-gradient(var(--mt-dot) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+[data-md-color-scheme="slate"] .dg-concept--metro {
+  --mt-paper: #15181d;
+  --mt-ink: #e9edf3;
+  --mt-muted: #9aa5b5;
+  --mt-dot: rgb(255 255 255 / 0.06);
+  --mt-loop: #8794a8;
+}
+
+.dg-mt-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--md-text-font-family);
+}
+
+.dg-mt-g {
+  transition: opacity 320ms ease;
+}
+
+.dg-mt-g.is-dim {
+  opacity: 0.18;
+}
+
+.dg-mt-line {
+  fill: none;
+  stroke: var(--dg-pillar);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-width 240ms ease;
+}
+
+.dg-mt-g.is-on .dg-mt-line {
+  stroke-width: 15;
+}
+
+.dg-mt-line--loop {
+  stroke: var(--mt-loop);
+  stroke-width: 13;
+}
+
+.dg-mt-loop-core {
+  fill: none;
+  stroke: var(--mt-paper);
+  stroke-width: 3;
+  stroke-dasharray: 12 9;
+  pointer-events: none;
+}
+
+.dg-mt-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 34;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.dg-mt-st,
+.dg-mt-end,
+.dg-mt-core {
+  cursor: pointer;
+  outline: none;
+}
+
+.dg-mt-st circle {
+  fill: var(--mt-paper);
+  stroke: var(--mt-ink);
+  stroke-width: 3.5;
+  transition: fill 160ms ease;
+}
+
+.dg-mt-st-n {
+  fill: var(--mt-ink);
+  font-family: var(--md-code-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.dg-mt-st:hover circle,
+.dg-mt-st:focus-visible circle,
+.dg-mt-st.is-hot circle {
+  fill: var(--dg-pillar);
+}
+
+.dg-mt-st:hover .dg-mt-st-n,
+.dg-mt-st:focus-visible .dg-mt-st-n,
+.dg-mt-st.is-hot .dg-mt-st-n {
+  fill: var(--mt-paper);
+}
+
+.dg-mt-st:focus-visible circle {
+  stroke-width: 5;
+}
+
+.dg-mt-label {
+  fill: var(--mt-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  paint-order: stroke;
+  stroke: var(--mt-paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: fill 160ms ease;
+}
+
+.dg-mt-st:hover .dg-mt-label,
+.dg-mt-st.is-hot .dg-mt-label {
+  fill: var(--dg-pillar);
+}
+
+.dg-mt-badge {
+  fill: var(--dg-pillar);
+  stroke: var(--mt-paper);
+  stroke-width: 4;
+  transition: stroke 160ms ease;
+}
+
+.dg-mt-end:hover .dg-mt-badge,
+.dg-mt-end:focus-visible .dg-mt-badge {
+  stroke: var(--mt-ink);
+}
+
+.dg-mt-badge-n {
+  fill: var(--mt-paper);
+  font-family: var(--md-code-font-family);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.dg-mt-end-k {
+  fill: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.dg-mt-end-t {
+  fill: var(--mt-ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.dg-mt-core rect {
+  fill: var(--mt-paper);
+  stroke: var(--mt-ink);
+  stroke-width: 5;
+  transition: fill 200ms ease;
+}
+
+.dg-mt-core-k {
+  fill: var(--mt-ink);
+  font-family: var(--md-code-font-family);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.dg-mt-core-s {
+  fill: var(--mt-muted);
+  font-family: var(--md-code-font-family);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.dg-mt-core:hover rect,
+.dg-mt-core:focus-visible rect,
+.dg-mt-core.is-on rect {
+  fill: var(--mt-ink);
+}
+
+.dg-mt-core:hover text,
+.dg-mt-core:focus-visible text,
+.dg-mt-core.is-on text {
+  fill: var(--mt-paper);
+}
+
+.dg-mt-train {
+  fill: var(--mt-ink);
+  stroke: var(--mt-paper);
+  stroke-width: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.dg-mt-train.is-running {
+  opacity: 1;
+}
+
+.dg-mt-legend {
+  position: absolute;
+  left: calc(36 / 1200 * 100%);
+  bottom: calc(36 / 800 * 100%);
+  display: grid;
+  gap: 0.35em;
+  padding: 0.85em 1em;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.5rem;
+  background: var(--mt-paper);
+  color: var(--mt-muted);
+  font-size: clamp(8px, 0.9cqw, 11.5px);
+  line-height: 1.3;
+  transition: opacity 320ms ease;
+}
+
+.dg-mt-legend-title {
+  margin-bottom: 0.25em;
+  color: var(--mt-ink);
+  font-family: var(--md-code-font-family);
+  letter-spacing: 0.08em;
+}
+
+.dg-mt-legend-row,
+.dg-mt-legend-sym {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.dg-mt-legend-row i {
+  flex: none;
+  width: 2.2em;
+  height: 0.5em;
+  border-radius: 99px;
+  background: var(--dg-pillar);
+}
+
+.dg-mt-legend-row i.is-loop {
+  background: var(--mt-loop);
+}
+
+.dg-mt-legend-sym i {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  margin-inline: 0.6em;
+  border: 2px solid var(--mt-ink);
+  border-radius: 50%;
+  background: var(--mt-paper);
+}
+
+.dg-mt-legend-sym i.is-hub {
+  width: 2em;
+  margin-inline: 0.1em;
+  border-radius: 99px;
+}
+
+
+
+.dg-blueprint.is-open .dg-mt-legend {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* lines leave the interchange, then the stations come in one by one */
+.dg-mt-anim .dg-mt-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.dg-mt-anim :is(.dg-mt-loop-core, .dg-mt-st, .dg-mt-end, .dg-mt-core) {
+  opacity: 0;
+}
+
+.dg-mt-anim.is-drawn .dg-mt-core {
+  animation: dg-bp-fade 500ms ease forwards;
+}
+
+.dg-mt-anim.is-drawn .dg-mt-line {
+  animation: dg-mt-draw 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms forwards;
+}
+
+.dg-mt-anim.is-drawn .dg-mt-loop-core {
+  animation: dg-bp-fade 500ms ease 1100ms forwards;
+}
+
+.dg-mt-anim.is-drawn .dg-mt-st {
+  animation: dg-bp-fade 380ms ease forwards;
+  animation-delay: calc(560ms + var(--i, 0) * 180ms);
+}
+
+.dg-mt-anim.is-drawn .dg-mt-end {
+  animation: dg-bp-fade 500ms ease 1200ms forwards;
+}
+
+@keyframes dg-mt-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 55.99em) {
+  .dg-concept--metro .dg-bp-stage {
+    aspect-ratio: 3 / 2;
+  }
+
+  .dg-mt-label,
+  .dg-mt-end-t,
+  .dg-mt-legend,
+  .dg-mt-core-s {
+    display: none;
+  }
+
+  .dg-mt-st-n { font-size: 22px; }
+  .dg-mt-badge-n { font-size: 20px; }
+  .dg-mt-end-k { font-size: 24px; }
+  .dg-mt-core-k { font-size: 24px; }
+}
+
+/* ═════════ 별자리 스크롤 · scrollytelling ═════════ */
+
+.dg-concept--scrolly {
+  margin-top: 0.6rem;
+}
+
+.dg-sc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.6rem;
+  align-items: start;
+}
+
+.dg-sc-graphic {
+  position: sticky;
+  top: 3.4rem;
+  height: min(calc(100vh - 4.8rem), 46rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: radial-gradient(120% 90% at 50% 42%, #16306a 0%, #0a1634 45%, #050817 100%);
+  box-shadow: 0 2rem 3rem -2.2rem rgb(5 8 23 / 0.7);
+}
+
+.dg-sc-graphic .dg-pillar--core { --sc-c: #fff6e0; }
+.dg-sc-graphic .dg-pillar--ambition { --sc-c: #f6a3cf; }
+.dg-sc-graphic .dg-pillar--intelligence { --sc-c: #9fd3f0; }
+.dg-sc-graphic .dg-pillar--trust { --sc-c: #a3e39f; }
+.dg-sc-graphic .dg-pillar--infra { --sc-c: #c6d3e8; }
+
+.dg-sc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--md-code-font-family);
+}
+
+.dg-sc-cam,
+.dg-sc-field {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dg-sc-field circle {
+  fill: #dfe8ff;
+}
+
+.dg-sc-field .is-twinkle {
+  animation: dg-sc-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes dg-sc-twinkle {
+  50% { opacity: 0.08; }
+}
+
+.dg-sc-g {
+  opacity: 0.14;
+  transition: opacity 600ms ease;
+}
+
+.dg-sc-g.is-lit {
+  opacity: 0.5;
+}
+
+/* the centre stays bright once reading has started: everything leaves from it */
+.dg-sc-core.is-lit {
+  opacity: 0.9;
+}
+
+.dg-sc-g.is-active,
+.dg-sc-graphic[data-step="intro"] .dg-sc-g,
+.dg-sc-graphic[data-step="all"] .dg-sc-g {
+  opacity: 1;
+}
+
+.dg-sc-spoke {
+  stroke: var(--sc-c);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1000ms ease;
+}
+
+.dg-sc-g:is(.is-lit, .is-active) .dg-sc-spoke,
+.dg-sc-graphic:is([data-step="intro"], [data-step="all"]) .dg-sc-spoke {
+  stroke-dashoffset: 0;
+}
+
+.dg-sc-link {
+  stroke: var(--sc-c);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.dg-sc-link--chain {
+  stroke-dasharray: 3 4;
+}
+
+.dg-sc-orbit {
+  fill: none;
+  stroke: var(--sc-c);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 6;
+}
+
+.dg-sc-star,
+.dg-sc-node,
+.dg-sc-core {
+  cursor: pointer;
+  outline: none;
+}
+
+.dg-sc-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dg-sc-star circle {
+  fill: var(--sc-c);
+}
+
+.dg-sc-star-n {
+  fill: var(--sc-c);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  opacity: 0.85;
+}
+
+.dg-sc-star:is(:hover, :focus-visible, .is-near, .is-hot) {
+  transform: scale(1.5);
+}
+
+.dg-sc-star.is-hot circle {
+  animation: dg-sc-pulse 1.4s ease-in-out infinite;
+}
+
+.dg-sc-star:focus-visible circle,
+.dg-sc-node:focus-visible circle {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+@keyframes dg-sc-pulse {
+  50% { opacity: 0.5; }
+}
+
+.dg-sc-node circle {
+  fill: #0a1634;
+  stroke: var(--sc-c);
+  stroke-width: 2.5;
+}
+
+.dg-sc-node-n {
+  fill: var(--sc-c);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.dg-sc-label {
+  fill: var(--sc-c);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #070d22;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.dg-sc-label--ring {
+  font-size: 10px;
+}
+
+.dg-sc-halo {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.3;
+  stroke-dasharray: 1 5;
+}
+
+.dg-sc-sun {
+  fill: #fff6e0;
+}
+
+.dg-sc-core-k {
+  fill: #0a1634;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.dg-sc-hud {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #cfd9ee;
+  font-family: var(--md-code-font-family);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.dg-sc-hud-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.dg-sc-hud-dots i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid #cfd9ee;
+  border-radius: 50%;
+  transition: background-color 300ms ease, transform 300ms ease;
+}
+
+.dg-sc-hud-dots i.is-past {
+  background: rgb(207 217 238 / 0.4);
+}
+
+.dg-sc-hud-dots i.is-on {
+  border-color: var(--sc-c);
+  background: var(--sc-c);
+  transform: scale(1.35);
+}
+
+.dg-sc-graphic.is-still :is(.dg-sc-cam, .dg-sc-field, .dg-sc-g, .dg-sc-spoke) {
+  transition: none;
+}
+
+.dg-sc-graphic.is-still :is(.is-twinkle, .dg-sc-star.is-hot circle) {
+  animation: none;
+}
+
+/* the steps: the pillar blocks as they are, paced so one reads at a time */
+.dg-sc-steps {
+  padding-block: 14vh 24vh;
+}
+
+.dg-sc-steps .dg-pillar {
+  margin-bottom: 40vh;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--dg-pillar);
+  scroll-margin-top: 4rem;
+  transition: opacity 500ms ease;
+}
+
+.dg-sc-steps .dg-pillar:last-child {
+  margin-bottom: 0;
+}
+
+.dg-sc-steps .dg-pillar:not(.is-current) {
+  opacity: 0.5;
+}
+
+@media (max-width: 55.99em) {
+  .dg-sc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .dg-sc-graphic {
+    z-index: 2;
+    top: 2.9rem;
+    height: 40vh;
+    border-radius: 0.7rem;
+  }
+
+  .dg-sc-steps {
+    padding-block: 3vh 20vh;
+  }
+
+  .dg-sc-steps .dg-pillar {
+    margin-bottom: 26vh;
+  }
+}
+
+/* ═════════ 벤토 · bento grid + container transform ═════════ */
+
+.dg-concept--bento {
+  margin-top: 0.6rem;
+  scroll-margin-top: 3rem;
+}
+
+.dg-bt-grid[hidden],
+.dg-bt-detail[hidden] {
+  display: none;
+}
+
+.dg-bt-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    "a a a c c c c c c i i i"
+    "a a a c c c c c c i i i"
+    "t t t t t t t f f f f f";
+  grid-auto-rows: minmax(10.5rem, auto);
+  gap: 0.75rem;
+}
+
+.dg-bt-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1.1rem 1.15rem 1rem;
+  overflow: hidden;
+  border: 1px solid var(--dg-border);
+  border-radius: 1rem;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--dg-pillar) 12%, var(--dg-surface)) 0%, var(--dg-surface) 62%);
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.dg-bt-tile:hover,
+.dg-bt-tile:focus-within {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--dg-pillar) 55%, var(--dg-border));
+  box-shadow: 0 1.2rem 2rem -1.4rem rgb(0 0 0 / 0.4);
+}
+
+.dg-bt-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dg-bt-open:focus-visible {
+  outline: 2px solid var(--dg-pillar);
+  outline-offset: -3px;
+}
+
+.dg-bt-num {
+  position: absolute;
+  right: 0.6rem;
+  bottom: -1.3rem;
+  color: color-mix(in srgb, var(--dg-pillar) 16%, transparent);
+  font-family: var(--md-code-font-family);
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+
+.md-typeset .dg-bt-tile > p,
+.dg-bt-more {
+  position: relative;
+}
+
+.md-typeset .dg-bt-k {
+  margin: 0;
+  color: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.md-typeset .dg-bt-t {
+  margin: 0;
+  color: var(--dg-text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset .dg-bt-stories {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .dg-bt-grid .dg-bt-stories li {
+  margin: 0;
+}
+
+.dg-bt-story {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.35rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--dg-muted);
+  font: inherit;
+  font-size: 0.66rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dg-bt-story:hover,
+.dg-bt-story:focus-visible {
+  background: color-mix(in srgb, var(--dg-pillar) 11%, transparent);
+  color: var(--dg-text);
+  outline: none;
+}
+
+.dg-bt-story-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--dg-pillar);
+  border-radius: 50%;
+  color: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+.dg-bt-more {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--dg-pillar);
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.dg-bt-more::after {
+  content: " →";
+}
+
+/* the keynote tile: its slide behind the quote */
+.dg-bt-tile.dg-pillar--core {
+  justify-content: flex-end;
+  border-color: transparent;
+  background: #050721;
+}
+
+.dg-bt-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 62%);
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 62%);
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dg-bt-tile.dg-pillar--core:hover .dg-bt-bg {
+  transform: scale(1.03);
+}
+
+.md-typeset .dg-pillar--core .dg-bt-k,
+.dg-pillar--core .dg-bt-more {
+  color: #8dc8e8;
+}
+
+/* the keynote's words sit low, under the slide */
+.md-typeset .dg-pillar--core .dg-bt-k {
+  margin-top: auto;
+}
+
+.dg-pillar--core .dg-bt-more {
+  margin-top: 0.3rem;
+}
+
+.md-typeset .dg-pillar--core .dg-bt-t {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.md-typeset .dg-bt-quote {
+  position: relative;
+  max-width: 34rem;
+  margin: 0.2rem 0 0;
+  color: #dfe6f3;
+  font-size: 0.74rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.dg-pillar--core .dg-bt-num {
+  color: rgb(255 255 255 / 0.1);
+}
+
+/* the opened tile */
+.dg-bt-detail {
+  overflow: hidden;
+  border: 1px solid var(--dg-border);
+  border-top: 4px solid var(--dg-pillar);
+  border-radius: 1rem;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--dg-pillar) 7%, var(--dg-surface)) 0%, var(--dg-surface) 40%);
+}
+
+.dg-bt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--dg-border);
+}
+
+.dg-bt-back {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 99px;
+  background: var(--dg-surface);
+  color: var(--dg-text);
+  font: inherit;
+  font-size: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dg-bt-back:hover {
+  border-color: var(--dg-pillar);
+}
+
+.dg-bt-body {
+  padding: 1.3rem 1.5rem 1.5rem;
+}
+
+.dg-concept--bento .dg-pillar {
+  display: none;
+}
+
+.dg-concept--bento .dg-pillar.is-active {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas: "head story" "foot story";
+  grid-template-rows: auto 1fr;
+  gap: 1rem 2.6rem;
+}
+
+.dg-concept--bento .dg-pillar-head { grid-area: head; }
+.dg-concept--bento .dg-pillar-story { grid-area: story; }
+.dg-concept--bento .dg-pillar-foot { grid-area: foot; }
+
+.md-typeset .dg-concept--bento .dg-pillar-story {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-concept--bento.is-expanded .dg-pillar.is-active {
+    animation: dg-bp-unfold 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms backwards;
+  }
+}
+
+::view-transition-group(dg-bento) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+::view-transition-old(dg-bento),
+::view-transition-new(dg-bento) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 55.99em) {
+  .dg-bt-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "c" "a" "i" "t" "f";
+    grid-auto-rows: auto;
+  }
+
+  .dg-bt-tile.dg-pillar--core {
+    min-height: 15rem;
+  }
+
+  .dg-concept--bento .dg-pillar.is-active {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "story" "foot";
+    grid-template-rows: auto;
+  }
+
+  .dg-bt-body {
+    padding: 1rem 1rem 1.2rem;
+  }
+}

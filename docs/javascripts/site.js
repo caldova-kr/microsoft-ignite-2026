@@ -528,8 +528,8 @@
   /* ── scroll reveal ──────────────────────────────────────────────── */
   // Blocks fade up each time they scroll in from below. A block is only ever hidden while it is off
   // screen, so nothing that has already painted flickers; without JS or with reduced motion nothing is hidden.
-  var REVEAL_HOME = ".dg-hero-copy > *, .dg-hero-visual, .dg-home > .dg-section-heading, .dg-home > .dg-overview, " +
-    ".dg-pillar-head, .dg-pillar-story, .dg-pillar-foot, .dg-home > .dg-source, .dg-home > .dg-cta";
+  // The home drawing (.dg-blueprint) draws itself in (home.js), so it is not on this list.
+  var REVEAL_HOME = ".dg-hero > *";
   var revealer = null, revealNodes = [];
 
   function revealTargets(article) {

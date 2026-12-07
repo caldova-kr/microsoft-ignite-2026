@@ -12,27 +12,43 @@ hide:
 
 <div class="dg-hero" markdown="1">
 
-<div class="dg-hero-copy" markdown="1">
-
 <p class="dg-eyebrow">MICROSOFT IGNITE 2026 · SAN FRANCISCO · NOV 17–20</p>
 
 # Ignite 2026 Session Notes
 
 <p class="dg-hero-tagline">Human ambition · Intelligence · Trust</p>
 
-<p class="dg-lead">Microsoft Ignite 2026 의 주제는 "Building the frontier ecosystem" 이었습니다. 무엇이 발표됐는지 공식 글로 먼저 훑고, 세션에서 실제로 어떻게 설명했는지는 세션 노트에서 볼 수 있습니다.</p>
+<p class="dg-lead">Microsoft Ignite 2026 의 주제는 "Building the frontier ecosystem" 이었습니다. 세션에서 실제로 어떻게 설명했는지는 세션 노트에서 볼 수 있습니다.</p>
 
 <div class="dg-actions" markdown="1">
 
 [세션 노트 읽기](sessions/index.md){ .dg-button .dg-button--primary }
 [세션 카탈로그](catalog/index.md){ .dg-button .dg-button--secondary }
-[발표 한눈에 ↓](#overview){ .dg-button .dg-button--text }
+[숫자로 보기](numbers.md){ .dg-button .dg-button--text }
 
 </div>
 
 </div>
 
-<div class="dg-hero-visual" markdown="1">
+<div class="dg-blueprint" id="overview" data-vendor="javascripts/vendor/" markdown="1">
+
+<div class="dg-pillar dg-pillar--core" id="frontier-ecosystem" markdown="1">
+
+<div class="dg-pillar-head" markdown="1">
+
+<p class="dg-pillar-kicker">00 · FRONTIER ECOSYSTEM</p>
+
+### Ignite 2026 한눈에
+
+오프닝 키노트는 Ignite 2026 을 세 가지로 묶었습니다.
+
+</div>
+
+<div class="dg-pillar-story" markdown="1">
+
+> "For us, that comes down to three things: Keeping human ambition at the center, ensuring your control of your organization’s intelligence and learning, and trust."
+>
+> — Satya Nadella, 오프닝 키노트 · [Ignite 2026: Building the frontier ecosystem](https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/) (Official Microsoft Blog, 2026-11-17)
 
 <figure markdown="span">
   [![Building the frontier ecosystem 키노트 슬라이드. Human Ambition(Copilot), Intelligence(Your IQ, Microsoft IQ, GitHub, Foundry, Fabric, Azure), Trust(Agent 365, Foundry, Perception, Defender, Entra, Purview) 세 기둥](sessions/KEY01-microsoft-ignite-opening-keynote/frontier-ecosystem-three-pillars.jpg)](sessions/KEY01-microsoft-ignite-opening-keynote.md)
@@ -41,27 +57,15 @@ hide:
 
 </div>
 
-</div>
+<div class="dg-pillar-foot" markdown="1">
 
-<div class="dg-section-heading" markdown="1">
-
-<p class="dg-eyebrow">IGNITE 2026 AT A GLANCE</p>
-
-## Ignite 2026 한눈에 { #overview }
+<p class="dg-pillar-read" markdown="1">더 보기 · [키노트 on-demand 영상](https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589) · [Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) · [Book of News 한국어](https://news.microsoft.com/events/ko/ignite/2026/book-of-news/) · [Ignite 2026 뉴스 허브](https://news.microsoft.com/events/ignite/2026/)</p>
 
 </div>
 
-<div class="dg-overview" markdown="1">
-
-> "For us, that comes down to three things: Keeping human ambition at the center, ensuring your control of your organization’s intelligence and learning, and trust."
->
-> — Satya Nadella, 오프닝 키노트 · [Ignite 2026: Building the frontier ecosystem](https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/) (Official Microsoft Blog, 2026-11-17)
-
-[세션 제목에 가장 많이 나온 단어는? 숫자로 보는 Ignite 2026 →](numbers.md){ .dg-button .dg-button--text }
-
 </div>
 
-<div class="dg-pillar dg-pillar--ambition" markdown="1">
+<div class="dg-pillar dg-pillar--ambition" id="human-ambition" markdown="1">
 
 <div class="dg-pillar-head" markdown="1">
 
@@ -95,7 +99,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 </div>
 
-<div class="dg-pillar dg-pillar--intelligence" markdown="1">
+<div class="dg-pillar dg-pillar--intelligence" id="intelligence" markdown="1">
 
 <div class="dg-pillar-head" markdown="1">
 
@@ -130,7 +134,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 </div>
 
-<div class="dg-pillar dg-pillar--trust" markdown="1">
+<div class="dg-pillar dg-pillar--trust" id="trust" markdown="1">
 
 <div class="dg-pillar-head" markdown="1">
 
@@ -164,7 +168,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 
 </div>
 
-<div class="dg-pillar dg-pillar--infra" markdown="1">
+<div class="dg-pillar dg-pillar--infra" id="infrastructure" markdown="1">
 
 <div class="dg-pillar-head" markdown="1">
 
@@ -195,30 +199,6 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <p class="dg-pillar-read" markdown="1">발표 글 · [Cobalt 200 VMs GA](https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/) · [Azure HorizonDB GA](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) · [Azure Catalyst GA](https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988) · [AKS](https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912)</p>
 
 </div>
-
-</div>
-
-<div class="dg-source" markdown="1">
-
-세션에서 나온 이야기는 연결된 세션 노트가 출처입니다. 발표 내용과 상태 — Microsoft Source · [Microsoft Ignite 2026: Empowering human ambition, intelligence and trust](https://news.microsoft.com/source/2026/11/17/microsoft-ignite-2026-empowering-human-ambition-intelligence-and-trust/) · Official Microsoft Blog · [Ignite 2026: Building the frontier ecosystem](https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/) · [Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) (2026-11-17)
-
-더 보기 — [Book of News 한국어](https://news.microsoft.com/events/ko/ignite/2026/book-of-news/) · [Ignite 2026 뉴스 허브](https://news.microsoft.com/events/ignite/2026/) · [키노트 on-demand 영상](https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589)
-
-</div>
-
-<div class="dg-cta" markdown="1">
-
-<p class="dg-eyebrow">FROM ANNOUNCEMENTS TO SESSIONS</p>
-
-## 세션 노트로 이어 읽기 { #notes }
-
-세션 노트는 Ignite 2026 세션을 정리한 글입니다. 발표된 기능이 어떻게 동작하고 어떤 조건이 붙는지를 세션 영상 · 트랜스크립트 · 슬라이드로 확인해 적었고, 계속 추가하고 있습니다.
-
-<div class="dg-actions" markdown="1">
-
-[세션 노트 읽기](sessions/index.md){ .dg-button .dg-button--primary }
-[카탈로그에서 세션 찾기](catalog/index.md){ .dg-button .dg-button--secondary }
-[노트 기여하기](contributing.md){ .dg-button .dg-button--text }
 
 </div>
 
