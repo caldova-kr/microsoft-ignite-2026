@@ -74,12 +74,12 @@
       svg("circle", { cx: C, cy: C, r: RING_R, "class": "dg-sc-orbit" }, g);
       var gaps = Object.keys(ANGLE).map(function (k) { return ANGLE[k] + 60; });
       infra.stories.forEach(function (story, i) {
-        var p = at(gaps[i % gaps.length] + Math.floor(i / gaps.length) * 24, RING_R);
-        story.star = star(g, p, i, infra);
+        var a = gaps[i % gaps.length] + Math.floor(i / gaps.length) * 24, p = at(a, RING_R);
+        story.star = star(g, p, i, infra, a * Math.PI / 180);
       });
       label(g, at(90, RING_R + 4), infra, "dg-sc-label--ring");
       groups.infra = g;
-      focusAt.infra = { x: C, y: C, k: 2.1 };
+      focusAt.infra = { x: C, y: C, k: 1.6 };  // room for the labels beside the orbit
     }
 
     Object.keys(ANGLE).forEach(function (key) {
@@ -89,17 +89,18 @@
       var g = svg("g", { "class": "dg-sc-g dg-pillar--" + key, "data-key": key }, cam);
       var from = at(a, 58), to = at(a, NODE_R - 20);
       svg("line", { x1: round(from.x), y1: round(from.y), x2: round(to.x), y2: round(to.y), pathLength: 1, "class": "dg-sc-spoke" }, g);
-      var n = p.stories.length, pts = [];
+      var n = p.stories.length, pts = [], dirs = [];
       p.stories.forEach(function (story, i) {
         var sa = a + (n > 1 ? -SPREAD + (2 * SPREAD * i) / (n - 1) : 0);
         pts.push(at(sa, STAR_R, node.x, node.y));
+        dirs.push(sa * Math.PI / 180);
       });
       // constellation lines: node to every star, and star to star
       pts.forEach(function (q, i) {
         svg("line", { x1: round(node.x), y1: round(node.y), x2: round(q.x), y2: round(q.y), "class": "dg-sc-link" }, g);
         if (i) svg("line", { x1: round(pts[i - 1].x), y1: round(pts[i - 1].y), x2: round(q.x), y2: round(q.y), "class": "dg-sc-link dg-sc-link--chain" }, g);
       });
-      p.stories.forEach(function (story, i) { story.star = star(g, pts[i], i, p); });
+      p.stories.forEach(function (story, i) { story.star = star(g, pts[i], i, p, dirs[i]); });
       var hit = svg("g", { "class": "dg-sc-node", role: "button", tabindex: 0, "data-key": key,
         "aria-label": p.num + " " + p.name + " — " + p.title + " 읽기" }, g);
       svg("circle", { cx: round(node.x), cy: round(node.y), r: 17, filter: "url(#dg-sc-glow)" }, hit);
@@ -122,12 +123,26 @@
     focusAt.core = { x: C, y: C, k: 1.9 };
     focusAt.intro = focusAt.all = { x: C, y: C, k: 1 };
 
-    function star(g, p, i, pillar) {
+    // A star: its number and a short title, on the far side of the star from what it hangs off
+    // (`out`, radians). The title shows while its pillar is being read; the number always.
+    function star(g, p, i, pillar, out) {
+      var story = pillar.stories[i];
       var sg = svg("g", { "class": "dg-sc-star", "data-key": pillar.key, "data-i": i, role: "button", tabindex: 0,
-        "aria-label": pillar.name + " 이야기 " + (i + 1) + " — " + pillar.stories[i].title }, g);
+        "aria-label": pillar.name + " 이야기 " + (i + 1) + " — " + story.title }, g);
       svg("circle", { cx: round(p.x), cy: round(p.y), r: 6.5, filter: "url(#dg-sc-glow)" }, sg);
-      var out = Math.atan2(p.y - C, p.x - C);
-      svg("text", { x: round(p.x + Math.cos(out) * 17), y: round(p.y + Math.sin(out) * 17), dy: "0.36em", "class": "dg-sc-star-n" }, sg).textContent = String(i + 1);
+      var ux = Math.cos(out), uy = Math.sin(out);
+      var x = round(p.x + ux * 15), anchor = ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle";
+      var narrow = !matchMedia(kit.WIDE).matches;  // bigger letters there (home-concepts.css)
+      var rows = kit.wrap(story.title, narrow ? 8 : 10, 4), LH = narrow ? 16 : 12;
+      // below the star the lines run down from it, above it they end at it, beside it they centre on it
+      var top = uy > 0.35 ? p.y + uy * 15 + 4 : uy < -0.35 ? p.y + uy * 15 - (rows.length) * LH : p.y - (rows.length * LH) / 2 + 2;
+      var t = svg("text", { x: x, y: round(top + 9), "text-anchor": anchor, "class": "dg-sc-star-l", "aria-hidden": "true" }, sg);
+      svg("tspan", { "class": "dg-sc-star-n" }, t).textContent = String(i + 1);
+      rows.forEach(function (row, r) {
+        var a = r ? { x: x, dy: LH } : { dx: 4 };
+        a["class"] = "dg-sc-star-t";
+        svg("tspan", a, t).textContent = row;
+      });
       return sg;
     }
 

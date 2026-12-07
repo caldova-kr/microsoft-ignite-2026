@@ -447,25 +447,51 @@
   outline: none;
 }
 
-.dg-sc-star {
+/* only the dot grows, so the label beside it stays put */
+.dg-sc-star circle {
+  fill: var(--sc-c);
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.dg-sc-star circle {
-  fill: var(--sc-c);
+.dg-sc-star-l {
+  paint-order: stroke;
+  stroke: #070d22;
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .dg-sc-star-n {
   fill: var(--sc-c);
   font-size: 13px;
   font-weight: 700;
-  text-anchor: middle;
-  opacity: 0.85;
 }
 
-.dg-sc-star:is(:hover, :focus-visible, .is-near, .is-hot) {
+/* the short title: while its pillar is being read */
+.dg-sc-star-t {
+  fill: #e6ecf8;
+  fill-opacity: 0;
+  stroke-opacity: 0;
+  font-family: var(--md-text-font-family);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: fill-opacity 500ms ease, stroke-opacity 500ms ease;
+}
+
+.dg-sc-g.is-active .dg-sc-star-t {
+  fill-opacity: 0.92;
+  stroke-opacity: 1;
+}
+
+.dg-sc-star:is(:hover, :focus-visible, .is-near, .is-hot) .dg-sc-star-t {
+  fill: #fff;
+  fill-opacity: 1;
+  stroke-opacity: 1;
+}
+
+.dg-sc-star:is(:hover, :focus-visible, .is-near, .is-hot) circle {
   transform: scale(1.5);
 }
 
@@ -622,6 +648,10 @@
   }
 
   /* a jump (press, #anchor, Agent) lands below the pinned sky */
+  /* the sky is small here: bigger star labels */
+  .dg-sc-star-n { font-size: 17px; }
+  .dg-sc-star-t { font-size: 14px; }
+
   .dg-sc-steps :is(.dg-pillar, [id]) {
     scroll-margin-top: calc(2.9rem + 40vh + 1rem);
   }
