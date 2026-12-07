@@ -794,7 +794,8 @@
   // The home shows the same pillar blocks as one of four views, taking turns: each new page load shows the
   // next one (remembered in localStorage), while instant navigation back home keeps the view it had.
   // blueprint is drawn here; metro | scrolly | bento load javascripts/home-<name>.js, which registers a builder
-  // in IgniteHome.concepts taking (bp, kit) and returning { bp, reveal(target) → element | null, dispose() }.
+  // in IgniteHome.concepts taking (bp, kit) and returning { bp, reveal(target) → element | true | null, dispose() }
+  // (see revealIn below for what reveal's result means).
   // ?concept=<name> shows one view directly (for checking a view without counting a turn).
   var CONCEPTS = ["blueprint", "metro", "scrolly", "bento"];
   var TURN_KEY = "ignite-home-view";

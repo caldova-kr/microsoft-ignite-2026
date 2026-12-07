@@ -148,6 +148,7 @@
       if (!key) return;
       st.want = null;
       morph(function () {
+        if (st.dead) return;
         st.open = null;
         detail.hidden = true;
         grid.hidden = false;
@@ -157,6 +158,7 @@
         var r = st.tiles[key].getBoundingClientRect();
         if (r.top < 0 || r.bottom > window.innerHeight) st.tiles[key].scrollIntoView({ block: "center" });
       }, detail, function () { return st.tiles[key]; }).then(function () {
+        if (st.dead) return;
         var b = st.tiles[key].querySelector(".dg-bt-open");
         if (b && (bp.contains(document.activeElement) || document.activeElement === document.body)) b.focus({ preventScroll: true });
       });

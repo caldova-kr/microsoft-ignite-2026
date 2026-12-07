@@ -155,6 +155,6 @@ python tools/fetch_image.py BRK220 --page <공식 블로그 포스트 또는 Lea
 
 - 워크플로는 시크릿 **`PROJECT_TOKEN`** 이 필요합니다(기본 `GITHUB_TOKEN` 은 Projects 에 쓸 수 없음). Fine-grained PAT: Resource owner `caldova-kr`, 이 저장소 · Repository 권한 Issues **Read and write**, Pull requests **Read** · Organization 권한 Projects **Read and write**. 또는 같은 권한의 GitHub App 토큰.
 - 로컬 재조정: `GH_TOKEN=$(gh auth token) python tools/project_board.py sync --all`
-- 다른 저장소: `tools/project_board.py` 와 `.github/workflows/project-board.yml` · `project-board-pr.yml` 을 복사 → `GH_TOKEN=$(gh auth token) python tools/project_board.py setup --repo OWNER/REPO --title "<보드 이름>" [--public]` → 생성된 `.github/project-board.json` 커밋 → `PROJECT_TOKEN` 시크릿 등록 → `sync --all`. 새 이슈 자동 마일스톤이 필요 없으면 `setup --no-auto-milestone`.
+- 다른 저장소: `tools/project_board.py` 와 `.github/workflows/project-board.yml` · `.github/workflows/project-board-pr.yml` 을 복사 → `GH_TOKEN=$(gh auth token) python tools/project_board.py setup --repo OWNER/REPO --title "<보드 이름>" [--public]` → 생성된 `.github/project-board.json` 커밋 → `PROJECT_TOKEN` 시크릿 등록 → `sync --all`. 새 이슈 자동 마일스톤이 필요 없으면 `setup --no-auto-milestone`.
 
 </details>
