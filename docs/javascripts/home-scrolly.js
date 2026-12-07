@@ -65,7 +65,7 @@
     }
 
     var cam = svg("g", { "class": "dg-sc-cam" }, s);
-    var groups = {}, focusAt = {};
+    var groups = {}, focusAt = {}, relabels = [];
 
     // infrastructure: the orbit around the centre, its stories on it between the spokes
     var infra = byKey.infra;
@@ -130,10 +130,20 @@
       var sg = svg("g", { "class": "dg-sc-star", "data-key": pillar.key, "data-i": i, role: "button", tabindex: 0,
         "aria-label": pillar.name + " 이야기 " + (i + 1) + " — " + story.title }, g);
       svg("circle", { cx: round(p.x), cy: round(p.y), r: 6.5, filter: "url(#dg-sc-glow)" }, sg);
+      var draw = function () { starLabel(sg, p, i, story.title, out); };
+      draw();
+      relabels.push(draw);
+      return sg;
+    }
+
+    // Narrow screens get bigger letters (home-concepts.css), so shorter lines further apart: redrawn on crossing.
+    function starLabel(sg, p, i, title, out) {
+      var old = sg.querySelector(".dg-sc-star-l");
+      if (old) old.remove();
       var ux = Math.cos(out), uy = Math.sin(out);
       var x = round(p.x + ux * 15), anchor = ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle";
-      var narrow = !matchMedia(kit.WIDE).matches;  // bigger letters there (home-concepts.css)
-      var rows = kit.wrap(story.title, narrow ? 8 : 10, 4), LH = narrow ? 16 : 12;
+      var narrow = !matchMedia(kit.WIDE).matches;
+      var rows = kit.wrap(title, narrow ? 8 : 10, 4), LH = narrow ? 16 : 12;
       // below the star the lines run down from it, above it they end at it, beside it they centre on it
       var top = uy > 0.35 ? p.y + uy * 15 + 4 : uy < -0.35 ? p.y + uy * 15 - (rows.length) * LH : p.y - (rows.length * LH) / 2 + 2;
       var t = svg("text", { x: x, y: round(top + 9), "text-anchor": anchor, "class": "dg-sc-star-l", "aria-hidden": "true" }, sg);
@@ -143,7 +153,6 @@
         a["class"] = "dg-sc-star-t";
         svg("tspan", a, t).textContent = row;
       });
-      return sg;
     }
 
     function label(g, p, pillar, cls) {
@@ -202,7 +211,9 @@
     // The step whose top has passed the reading line is the one being read; past the last one, the whole sky.
     function update() {
       st.raf = 0;
-      var line = window.innerHeight * (matchMedia(kit.WIDE).matches ? 0.45 : 0.62);
+      // narrow: a little way below the pinned sky, so a block that lands right under it (scroll-margin) has passed it
+      var sky = graphic.getBoundingClientRect().bottom;
+      var line = matchMedia(kit.WIDE).matches ? window.innerHeight * 0.45 : sky + Math.max(48, (window.innerHeight - sky) * 0.3);
       var current = null;
       pillars.forEach(function (p) { if (p.block.getBoundingClientRect().top <= line) current = p; });
       var last = pillars[pillars.length - 1];
@@ -259,7 +270,11 @@
       });
     });
 
-    if (reduced()) graphic.classList.add("is-still");
+    var wide = matchMedia(kit.WIDE), rm = matchMedia(kit.REDUCED);
+    function relabel() { relabels.forEach(function (draw) { draw(); }); }
+    function still() { graphic.classList.toggle("is-still", rm.matches); }
+    if (wide.addEventListener) { wide.addEventListener("change", relabel); rm.addEventListener("change", still); }
+    still();
     update();
 
     return {
@@ -269,6 +284,7 @@
         cancelAnimationFrame(st.raf);
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onScroll);
+        if (wide.removeEventListener) { wide.removeEventListener("change", relabel); rm.removeEventListener("change", still); }
       }
     };
   }

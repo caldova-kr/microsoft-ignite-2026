@@ -87,7 +87,7 @@
     var body = el("div", "dg-bt-body", detail);
     pillars.forEach(function (p) {
       body.appendChild(p.block);
-      var h = p.block.querySelector("h3");
+      var h = p.block.querySelector("h2, h3");
       if (h) h.tabIndex = -1;
     });
 
@@ -136,7 +136,7 @@
 
     function focusHead(key, opts) {
       if (!opts.focus) return;
-      var h = byKey[key].block.querySelector("h3");
+      var h = byKey[key].block.querySelector("h2, h3");
       if (h) h.focus({ preventScroll: true });
     }
 

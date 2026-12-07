@@ -317,6 +317,18 @@
   to { stroke-dashoffset: 0; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :is(.dg-mt-anim, .dg-mt-anim.is-drawn) :is(.dg-mt-loop-core, .dg-mt-st, .dg-mt-end, .dg-mt-core) {
+    opacity: 1;
+    animation: none;
+  }
+
+  :is(.dg-mt-anim, .dg-mt-anim.is-drawn) .dg-mt-line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
 @media (max-width: 55.99em) {
   .dg-concept--metro .dg-bp-stage {
     aspect-ratio: 3 / 2;

@@ -112,7 +112,7 @@
       block: block,
       num: parts[0] || "",
       name: parts[1] || parts[0] || "",
-      title: headingText(block.querySelector("h3")),
+      title: headingText(block.querySelector("h2, h3")),
       stories: Array.prototype.map.call(block.querySelectorAll(".dg-pillar-story li"), function (li) {
         var s = li.querySelector("strong");
         return { li: li, title: (s ? s.textContent : li.textContent).trim() };
@@ -416,7 +416,7 @@
     var body = el("div", "dg-panel-body", view);
     pillars.forEach(function (p) {
       body.appendChild(p.block);
-      var h = p.block.querySelector("h3");
+      var h = p.block.querySelector("h2, h3");
       if (h) h.tabIndex = -1;
     });
     var track = el("div", "dg-panel-track", bp);
@@ -536,7 +536,7 @@
       var r = e.target.getBoundingClientRect(), v = view.getBoundingClientRect();
       if (r.top >= v.top && r.bottom <= v.bottom) return;
       var p = blockOf(e.target);
-      if (p) go(p.key, e.target === p.block.querySelector("h3") ? p.block : e.target);
+      if (p) go(p.key, e.target === p.block.querySelector("h2, h3") ? p.block : e.target);
     });
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -682,7 +682,7 @@
     if (!p) return;
     state.panel.go(key, story ? story.li : null);
     if (story) pick(story.li, false);
-    if (keyboard) focusOn(story ? story.li : p.block.querySelector("h3"));
+    if (keyboard) focusOn(story ? story.li : p.block.querySelector("h2, h3"));
   }
 
   function wire(state) {
@@ -734,6 +734,7 @@
       if (!entries.some(function (e) { return e.isIntersecting; })) return;
       io.disconnect();
       requestAnimationFrame(function () {
+        if (matchMedia(REDUCED).matches) { state.bp.classList.remove("dg-bp-anim"); return; }
         state.bp.classList.add("is-drawn");
         state.settle = setTimeout(function () { state.bp.classList.remove("dg-bp-anim", "is-drawn"); }, 1900);
       });

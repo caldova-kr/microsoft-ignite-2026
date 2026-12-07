@@ -38,7 +38,7 @@ hide:
 
 <p class="dg-pillar-kicker">00 · FRONTIER ECOSYSTEM</p>
 
-### Ignite 2026 한눈에
+## Ignite 2026 한눈에
 
 오프닝 키노트는 Ignite 2026 을 세 가지로 묶었습니다.
 

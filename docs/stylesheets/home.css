@@ -116,7 +116,7 @@
   letter-spacing: 0.1em;
 }
 
-.md-typeset .dg-pillar h3 {
+.md-typeset .dg-pillar :is(h2, h3) {
   margin: 0.4rem 0 0.8rem;
   font-size: 1.12rem;
   font-weight: 600;
@@ -124,11 +124,11 @@
   letter-spacing: -0.03em;
 }
 
-.md-typeset .dg-pillar h3 .headerlink {
+.md-typeset .dg-pillar :is(h2, h3) .headerlink {
   display: none;
 }
 
-.md-typeset .dg-pillar h3:focus {
+.md-typeset .dg-pillar :is(h2, h3):focus {
   outline: none;
 }
 
@@ -850,7 +850,7 @@
   }
 }
 
-.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar h3 {
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar :is(h2, h3) {
   margin: 0.35rem 0 0.6rem;
   font-size: 1.05rem;
 }
@@ -984,6 +984,18 @@
 
 @keyframes dg-bp-fade {
   to { opacity: 1; }
+}
+
+/* "reduce motion" (also when it is switched on after the page loaded): the drawing is simply there */
+@media (prefers-reduced-motion: reduce) {
+  :is(.dg-bp-anim, .dg-bp-anim.is-drawn) :is(.dg-sb-arcs, .dg-sb-labels, .dg-sb-band, .dg-bp-range, .dg-bp-axes, .dg-sb-core) {
+    opacity: 1;
+    animation: none;
+  }
+
+  .md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li.is-picked {
+    animation: none;
+  }
 }
 
 /* ───────── narrow: the drawing pinned on top, the sheet scrolls under it ───────── */

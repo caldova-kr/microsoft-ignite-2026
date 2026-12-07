@@ -256,7 +256,7 @@
       var story = n.dataset.i != null ? p.stories[Number(n.dataset.i)] : null;
       st.panel.go(key, story ? story.li : null);
       if (story) kit.pick(story.li, false);
-      if (keyboard) kit.focusOn(story ? story.li : p.block.querySelector("h3"));
+      if (keyboard) kit.focusOn(story ? story.li : p.block.querySelector("h2, h3"));
     }
 
     var PRESS = ".dg-mt-st, .dg-mt-end, .dg-mt-core, .dg-mt-hit, .dg-mt-label";
@@ -300,6 +300,7 @@
         if (!entries.some(function (e) { return e.isIntersecting; })) return;
         st.io.disconnect();
         requestAnimationFrame(function () {
+          if (reduced()) { bp.classList.remove("dg-mt-anim"); return; }
           bp.classList.add("is-drawn");
           st.timers.push(setTimeout(function () { bp.classList.remove("dg-mt-anim", "is-drawn"); }, 2200));
         });
@@ -318,6 +319,16 @@
     if (mq.addEventListener) mq.addEventListener("change", fit);
     fit();
 
+    // "reduce motion" switched on while here: no train, no drawing in
+    var rm = matchMedia(kit.REDUCED);
+    function still() {
+      if (!rm.matches) return;
+      stopTrain();
+      if (st.io) st.io.disconnect();
+      bp.classList.remove("dg-mt-anim", "is-drawn");
+    }
+    if (rm.addEventListener) rm.addEventListener("change", still);
+
     return {
       bp: bp,
       reveal: function (target) { return st.panel.reveal(target); },
@@ -327,6 +338,7 @@
         if (st.io) st.io.disconnect();
         st.timers.forEach(clearTimeout);
         if (mq.removeEventListener) mq.removeEventListener("change", fit);
+        if (rm.removeEventListener) rm.removeEventListener("change", still);
       }
     };
   }
