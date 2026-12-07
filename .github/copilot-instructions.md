@@ -143,7 +143,7 @@ mkdocs build --strict
 ```
 catalog/                 # 공식 카탈로그 스냅샷 — sessions.json/csv/meta.json/speakers.json/SESSIONS.md 는 생성물, triage.yml(hold/skip) · notable-speakers.yml(발표자 툴팁 추가분)만 수동
 docs/
-├── index.md             # 홈 — Ignite 2026 개요. 영역별 "세션에서 나온 이야기" 는 손으로 쓴다(3장 "홈에 올릴지 검토"). <!-- gen:pillar-* --> 블록(영역별 카탈로그 토픽)은 생성물
+├── index.md             # 홈 — Ignite 2026 개요. 영역별 "세션에서 나온 이야기" 는 손으로 쓴다(3장 "홈에 올릴지 검토"). <!-- gen:pillar-* --> 블록(영역별 카탈로그 토픽)은 생성물. 영역 블록을 javascripts/home*.js 가 새로 열 때마다 번갈아 도면 · 노선도 · 별자리 · 벤토로 그림 — 블록 마크업(kicker · 제목 h2·h3 · li > strong)을 유지
 ├── catalog/index.md     # 세션 탐색기 (sessions.json 은 생성물)
 ├── numbers.md           # 숫자로 보기 — catalog/sessions.json 을 브라우저에서 세어 그림 (javascripts/numbers.js, 버블은 javascripts/vendor/ 의 D3 force · ISC)
 ├── sessions/

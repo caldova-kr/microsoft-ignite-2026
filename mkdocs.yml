@@ -90,6 +90,7 @@ extra_css:
   - stylesheets/content.css     # markdown in .md-typeset: text, code, tables, figures, callouts
   - stylesheets/components.css  # shared pieces: eyebrow, buttons, chips, lightbox, diagrams
   - stylesheets/home.css        # home page
+  - stylesheets/home-concepts.css  # home views that take turns with the drawing: transit map, constellation, bento
   - stylesheets/notes.css       # session notes · notes index
   - stylesheets/catalog.css     # catalog explorer
   - stylesheets/numbers.css     # Ignite in numbers (bubbles · bars)
@@ -100,6 +101,7 @@ extra_javascript:
   - javascripts/numbers.js      # before catalog.js: shares IgniteTitleWords; loads vendor/d3.min.js only on the numbers page
   - javascripts/catalog.js
   - javascripts/site.js
+  - javascripts/home.js         # home: one of four views per visit (drawing here; home-<view>.js loaded on demand)
   - javascripts/chat-guide.js
   - javascripts/chat-agent.js
   - javascripts/site-tools.js
