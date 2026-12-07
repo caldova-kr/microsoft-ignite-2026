@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 234" role="img" aria-labelledby="title">
+  <title id="title">Foundry 음성 에이전트 운영 흐름</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0l8 4-8 4z" fill="#1759c0"/>
+    </marker>
+  </defs>
+  <rect width="760" height="234" fill="#fff"/>
+  <g font-family="Segoe UI, Malgun Gothic, sans-serif">
+    <text x="28" y="43" fill="#182230" font-size="24" font-weight="700">Foundry 음성 에이전트 운영 흐름</text>
+    <g fill="#eef2f7" stroke="#c9d3df">
+      <rect x="28" y="65" width="210" height="92" rx="12"/>
+      <rect x="275" y="65" width="210" height="92" rx="12"/>
+      <rect x="522" y="65" width="210" height="92" rx="12"/>
+    </g>
+    <g fill="none" stroke="#1759c0" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M241 111h30"/>
+      <path d="M488 111h30"/>
+      <path d="M627 161v32H133v-32"/>
+    </g>
+    <g text-anchor="middle" fill="#182230" font-size="23" font-weight="700">
+      <text x="133" y="105">Build</text>
+      <text x="380" y="105">Deploy</text>
+      <text x="627" y="105">Operate</text>
+    </g>
+    <g text-anchor="middle" fill="#566578" font-size="17">
+      <text x="133" y="131">Prompt / Hosted agent</text>
+      <text x="380" y="131">전화 · 웹 · 모바일</text>
+      <text x="627" y="131">모니터 · 트레이스 · 평가</text>
+      <text x="380" y="219">수정 후 재배포</text>
+    </g>
+  </g>
+</svg>

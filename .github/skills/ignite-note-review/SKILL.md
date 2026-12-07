@@ -1,6 +1,6 @@
 ---
 name: ignite-note-review
-description: Reviews pull requests in the Ignite 2026 session-notes repository against its sourcing and writing rules. Checks session-source evidence, supplement blocks, number interpretation, unsupported claims, GA/Preview status, image captions and leaks, diagram direction, duplication, generated files, and conflicts between authoring guides. Use when reviewing a PR that changes docs/sessions/*.md, note images or SVGs, .github/copilot-instructions.md, AGENTS.md, .github/skills/**, or docs/sessions/_TEMPLATE.md.
+description: Reviews pull requests in the Ignite 2026 session-notes repository against its sourcing and writing rules. Checks session-source evidence, supplement blocks, number interpretation, unsupported claims, GA/Preview status, image captions and leaks, diagram direction, duplication, generated files, and conflicts between authoring guides. Use when reviewing a PR that changes docs/sessions/*.md, note images or SVGs, the home page stories in docs/index.md, .github/copilot-instructions.md, AGENTS.md, .github/skills/**, docs/sessions/_TEMPLATE.md, tools/**, or tests/**.
 ---
 
 # Ignite 노트 PR 리뷰
@@ -29,10 +29,16 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 - [ ] 9. 중복: 같은 사실을 여러 섹션에 반복하거나 그림을 글로 다시 설명하지 않았는가                     [low]
 - [ ] 10. 생성물: docs/llms*.txt · docs/sessions/index.md · notes.json 을 손으로 고치지 않고 재생성했는가 [medium]
 
+홈 변경 (docs/index.md 의 "세션에서 나온 이야기")
+- [ ] H. 이야기의 내용 · 수치가 연결한 노트에 그대로 있는가. 영역당 3~4개를 넘지 않는가 (넘으면 바꿔 넣기)      [medium]
+
 지침 PR (copilot-instructions.md · AGENTS.md · .github/skills/** · _TEMPLATE.md)
 - [ ] A. 새 규칙이 같은 문서의 다른 규칙과 충돌하지 않는가                                              [medium]
 - [ ] B. 네 문서가 같은 기준을 말하는가 (한 곳만 바뀌지 않았는가)                                        [medium]
 - [ ] C. 템플릿이 요구하는 값을 작성자가 항상 채울 수 있는가 (상태 미언급, 링크가 없을 때의 대안 등)       [low]
+
+도구 · 테스트 PR (tools/** · tests/**)
+- [ ] T. 테스트가 문서 · 생성물의 문구 · 마크업을 고정 문자열과 비교하지 않는가 (동작, 또는 실제 데이터의 불변식만) [low]
 ```
 
 항목별 틀린 예 · 맞는 예는 [examples.md](examples.md) 를 봅니다.
@@ -49,6 +55,8 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 
 ## 지적하지 않는 것
 
-- 발표 항목 표에 `근거` 열이 없는 것 — 의도된 규칙입니다. 링크는 더 알아보기용이고, 공식 링크가 없는 항목에만 `(영상 MM:SS)` 또는 `(슬라이드 #N)` 를 남깁니다. Keynote 는 발화자 근거 열(`Satya Nadella "…"`)을 둘 수 있습니다.
+- 발표 항목 표에 `근거` 열이 없는 것 — 의도된 규칙입니다. 링크는 더 알아보기용이고, 공식 링크가 없는 항목에만 `(영상 MM:SS)` 또는 `(슬라이드 #N)` 를 남깁니다. Keynote 노트도 같습니다 — 상태 콜아웃에 제품 이름만 있고 발화 인용이 없는 것, `TL;DR` 이 의제 설명 대신 핵심 발표로 시작하는 것은 의도된 구성입니다.
 - bullet 마다 `(영상 MM:SS)` 가 없는 것, 이미지 캡션이 `▶ 영상 — …` 처럼 시점 없이 출처만 적은 것 — 의도된 규칙입니다.
+- 노트 맨 위 의도 주석이 "세션 내용만" 이면 Learn · 블로그로 확인한 `supplement` 블록이 없는 것, 상태를 세션 표현("Announcing", "Coming soon")대로 적은 것 — 의도된 규칙입니다.
 - 제품 · 기능 이름을 영어로 둔 것, 합니다체 문체 취향.
+- 노트 PR 이 홈(`docs/index.md`)에 이야기를 올리지 않은 것 — 올리지 않는 것이 기본입니다.

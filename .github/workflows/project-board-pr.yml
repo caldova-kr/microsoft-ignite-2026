@@ -1,0 +1,19 @@
+name: Project board · PR
+
+# Tells "Project board" (project-board.yml) which PR changed. A `pull_request` run takes its workflow from the
+# PR itself, so this one gets no permissions, uses no secret and only names the run after the PR; the sync with
+# PROJECT_TOKEN runs from the default branch on `workflow_run` and treats that name as untrusted input.
+# (`pull_request_target` would do it in one file, but GitHub blocks it on public repositories by default.)
+run-name: "PR #${{ github.event.pull_request.number }}"
+
+on:
+  pull_request:
+    types: [opened, reopened, closed, edited, ready_for_review, converted_to_draft]
+
+permissions: {}
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Project board sync follows in the default branch's workflow"

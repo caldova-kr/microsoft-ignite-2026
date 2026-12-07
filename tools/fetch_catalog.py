@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fetch the official Microsoft Ignite 2026 session catalog and write catalog/sessions.json + sessions.csv.
+"""Fetch the official Microsoft Ignite 2026 session catalog and write catalog/sessions.json + sessions.csv,
+and catalog/speakers.json (title and company of the note speakers who hold a C-level title) from the speaker API.
 
 Source: the same public endpoint the ignite.microsoft.com session catalog uses.
 Nothing is invented here: every field is copied (or mechanically normalized) from the API response.
@@ -22,7 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog_lib import (  # noqa: E402
-    API_URL, CACHE_DIR, CATALOG_DIR, META_JSON, RAW_CACHE, SESSIONS_JSON, is_watchable, normalize,
+    API_URL, CACHE_DIR, CATALOG_DIR, META_JSON, RAW_CACHE, SESSIONS_JSON, SPEAKERS_JSON, SPEAKERS_URL,
+    is_watchable, load_catalog, normalize, normalize_speakers, note_code, note_files,
 )
 
 MIN_EXPECTED = 1000  # guard against writing a partial/empty catalog
@@ -109,13 +111,43 @@ def write_csv(sessions: list[dict], path: Path) -> None:
             ])
 
 
+def sync_speakers(sessions: list[dict]) -> bool:
+    """catalog/speakers.json: only the speakers of sessions that have a note, and only those with a C-level title.
+
+    False when the speaker API could not be read (the file is left as it is)."""
+    by_code = {s["code"]: s for s in sessions}
+    names = {n for p in note_files() if (code := note_code(p, by_code)) for n in by_code[code]["speakers"]}
+    try:
+        raw = fetch(SPEAKERS_URL)
+    except SystemExit as exc:  # the session catalog is the product; speaker titles are an extra
+        print(f"speakers not refreshed: {exc}")
+        return False
+    if not isinstance(raw, list) or not raw:
+        print("speakers not refreshed: unexpected payload")
+        return False
+    speakers = normalize_speakers(raw, names)
+    body = json.dumps(speakers, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    if SPEAKERS_JSON.exists() and SPEAKERS_JSON.read_text(encoding="utf-8") == body:
+        print(f"speakers unchanged ({len(speakers)})")
+        return True
+    SPEAKERS_JSON.write_text(body, encoding="utf-8")
+    print(f"wrote {len(speakers)} speakers")
+    return True
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--from-file", type=Path, help="use a saved raw API response instead of fetching")
     ap.add_argument("--probe", action="store_true",
                     help="look for sessions the list API omits (prints codes to add to catalog/extra-sessions.txt)")
+    ap.add_argument("--speakers-only", action="store_true",
+                    help="refresh catalog/speakers.json for the notes in the repository, nothing else")
     args = ap.parse_args()
 
+    if args.speakers_only:   # here the speakers are the whole job, so a failed refresh is a failure
+        if not sync_speakers(load_catalog()):
+            raise SystemExit(1)
+        return
     raw = json.loads(args.from_file.read_text()) if args.from_file else fetch(API_URL)
     if not isinstance(raw, list) or len(raw) < MIN_EXPECTED:
         raise SystemExit(f"unexpected catalog payload ({type(raw).__name__}, {len(raw) if isinstance(raw, list) else '-'} records)")
@@ -135,6 +167,8 @@ def main() -> None:
     sessions = normalize(raw)
     for s in sessions:
         s["online"] = is_watchable(s)
+    if not args.from_file:
+        sync_speakers(sessions)
     body = json.dumps(sessions, ensure_ascii=False, indent=1) + "\n"
     digest = hashlib.sha256(body.encode()).hexdigest()
 

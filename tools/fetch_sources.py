@@ -33,6 +33,7 @@ UA = {"User-Agent": "Mozilla/5.0 (ignite-2026-notes source fetch)"}
 RAW_LINKS = {"video": "onDemand", "transcript": "captionFileLink", "slides": "slideDeck"}
 CUE = re.compile(r"(?:(\d+):)?(\d\d):(\d\d)[.,]\d+[ \t]+-->[ \t]+")
 EVIDENCE = ("transcript.txt", "slides.pptx", "slides.md")
+OLE_MAGIC = bytes.fromhex("d0cf11e0a1b11ae1")  # OLE compound file: IRM-protected decks (or legacy .ppt), not a .pptx zip
 
 
 def get(url: str) -> bytes:
@@ -173,7 +174,15 @@ def main() -> None:
                     write_slides_text(out)
                     got.append("slides.md")
                 except Exception as exc:  # noqa: BLE001
-                    print(f"[{code}] slides.pptx saved, but its text could not be read (no slides.md): {exc}", file=sys.stderr)
+                    with (out / "slides.pptx").open("rb") as f:
+                        ole = f.read(8) == OLE_MAGIC
+                    if ole:
+                        print(f"[{code}] slides.pptx is an OLE file, not a .pptx zip ({exc}) — usually an IRM-protected deck, "
+                              f"or a legacy .ppt. Do not unlock it. Ask the contributor for an unprotected .pptx and save it as "
+                              f"{out.relative_to(CACHE_DIR.parent)}/slides.pptx, or capture slides from the video with "
+                              f"tools/capture_frame.py --slide-area", file=sys.stderr)
+                    else:
+                        print(f"[{code}] slides.pptx saved, but its text could not be read (no slides.md): {exc}", file=sys.stderr)
         print(f"[{code}] {out.relative_to(CACHE_DIR.parent)}: {', '.join(got)}"
               + ("" if link["video"] else "  (no on-demand video yet)"))
         kept = kept_from_earlier_run(out, {label.split()[0] for label in got})

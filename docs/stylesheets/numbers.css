@@ -1,0 +1,570 @@
+/* Ignite in numbers (docs/numbers.md, numbers.js): stat strip, D3 charts (bubbles, topic scatter, rings), HTML bars,
+   tables. */
+
+/* ───────── page ───────── */
+
+.md-content__inner:has(.dg-numbers) {
+  max-width: none;
+  padding-inline: 1.25rem;
+}
+
+.dg-numbers-page,
+.dg-numbers {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.md-typeset .dg-num-block {
+  margin: 0 0 2.2rem;
+}
+
+.md-typeset .dg-num-block h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset .dg-num-finding {
+  margin: 0 0 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.md-typeset .dg-num-finding:empty {
+  display: none;
+}
+
+.md-typeset .dg-num-finding b {
+  color: var(--dg-accent);
+}
+
+.md-typeset .dg-num-note,
+.md-typeset .dg-num-legend,
+.md-typeset .dg-num-source {
+  margin: 0 0 0.7rem;
+  color: var(--dg-muted);
+  font-size: 0.64rem;
+}
+
+.md-typeset .dg-num-source {
+  margin-top: 0.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--dg-border);
+}
+
+.md-typeset .dg-num-status {
+  color: var(--dg-muted);
+  font-size: 0.7rem;
+}
+
+.dg-num-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+}
+
+@media screen and (max-width: 44em) {
+  .dg-num-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── stat strip ───────── */
+
+.md-typeset .dg-num-chart ul.dg-num-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset ul.dg-num-stats > li {
+  margin: 0;
+}
+
+.md-typeset .dg-num-stats a,
+.md-typeset .dg-num-stats li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.5rem;
+  color: var(--dg-text);
+}
+
+.md-typeset .dg-num-stats a:hover,
+.md-typeset .dg-num-stats a:focus-visible {
+  border-color: var(--dg-accent);
+}
+
+.dg-num-stats b {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.dg-num-stats a b {
+  color: var(--dg-accent);
+}
+
+.dg-num-stats small {
+  color: var(--dg-muted);
+  font-size: 0.56rem;
+  line-height: 1.3;
+}
+
+.dg-num-stats b + span {
+  color: var(--dg-muted);
+  font-size: 0.62rem;
+  line-height: 1.3;
+}
+
+@media screen and (max-width: 44em) {
+  .md-typeset .dg-num-chart ul.dg-num-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ───────── bubbles ───────── */
+
+.dg-num-key {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.25rem 0 0.7rem;
+  border-radius: 50%;
+  vertical-align: -0.05rem;
+}
+
+.dg-num-key:first-child {
+  margin-left: 0;
+}
+
+.dg-num-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--md-text-font-family);
+  user-select: none;
+}
+
+.dg-num-bubble {
+  cursor: grab;
+}
+
+.dg-num-bubble:active {
+  cursor: grabbing;
+}
+
+a .dg-num-bubble {
+  cursor: pointer;
+}
+
+.dg-num-bubble circle {
+  transition: stroke-width 160ms ease;
+  stroke-width: 1;
+}
+
+.dg-num-word,
+.dg-num-count {
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.dg-num-word {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dg-num-count {
+  opacity: 0.75;
+}
+
+/* keyword theme: security · trust; topic bubbles: the biggest band */
+.dg-num-key--trust,
+.dg-num-bubble--trust circle,
+.dg-num-bubble--hi circle {
+  fill: var(--dg-text);
+  background: var(--dg-text);
+  stroke: none;
+}
+
+.dg-num-bubble--trust text,
+.dg-num-bubble--hi text {
+  fill: var(--dg-bg);
+}
+
+/* keyword theme: scale · operations */
+.dg-num-key--scale,
+.dg-num-bubble--scale circle {
+  fill: var(--dg-accent);
+  background: var(--dg-accent);
+  stroke: none;
+}
+
+.dg-num-bubble--scale text {
+  fill: var(--dg-on-accent);
+}
+
+/* everything else; topics in the middle and low bands */
+.dg-num-key--other,
+.dg-num-bubble--other circle,
+.dg-num-bubble--lo circle {
+  fill: var(--dg-accent-soft);
+  background: var(--dg-accent-soft);
+  stroke: var(--dg-strong-border);
+}
+
+/* keyword theme: business value; topic bubbles: the middle band */
+.dg-num-key--value,
+.dg-num-bubble--value circle,
+.dg-num-bubble--mid circle {
+  fill: color-mix(in srgb, var(--dg-accent) 42%, var(--dg-bg));
+  background: color-mix(in srgb, var(--dg-accent) 42%, var(--dg-bg));
+  stroke: none;
+}
+
+.dg-num-bubble--other text,
+.dg-num-bubble--value text,
+.dg-num-bubble--lo text,
+.dg-num-bubble--mid text {
+  fill: var(--dg-text);
+}
+
+/* the bubble being pointed at or tapped gets an outline; the rest stay as they are, keeping text contrast */
+.dg-num-svg .dg-num-bubble:hover circle,
+.dg-num-svg a:focus-visible .dg-num-bubble circle,
+.dg-num-svg .dg-num-bubble.is-active circle {
+  stroke: var(--dg-accent);
+  stroke-width: 3;
+}
+
+/* scale bubbles are filled with the accent colour, so their outline uses the text colour */
+.dg-num-svg .dg-num-bubble--scale:hover circle,
+.dg-num-svg a:focus-visible .dg-num-bubble--scale circle,
+.dg-num-svg .dg-num-bubble--scale.is-active circle {
+  stroke: var(--dg-text);
+}
+
+.dg-num-svg a:focus-visible {
+  outline: 2px solid var(--dg-accent);
+  outline-offset: 3px;
+}
+
+/* pop in, biggest first, once the chart scrolls into view */
+.dg-num-bubble-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.is-in .dg-num-bubble-in {
+  animation: dg-num-pop 520ms cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--d, 0ms) both;
+}
+
+@keyframes dg-num-pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ───────── bars ───────── */
+
+.md-typeset .dg-num-chart ol.dg-num-bars {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 0.35rem 0.6rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.66rem;
+}
+
+.md-typeset .dg-num-chart ol.dg-num-bars > li {
+  display: contents;
+  margin: 0;
+}
+
+.dg-num-bar-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--dg-soft);
+}
+
+.dg-num-bar-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--dg-accent) 55%, var(--dg-bg));
+  transition: width 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dg-num-bars .is-top .dg-num-bar-fill {
+  background: var(--dg-accent);
+}
+
+.is-in .dg-num-bar-fill {
+  width: max(var(--w), 2px);
+}
+
+.dg-num-bar-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ───────── bars made of parts (topic × level, format × video) ───────── */
+
+.md-typeset .dg-num-chart ol.dg-num-bars--stack {
+  gap: 0.55rem 0.6rem;
+}
+
+.dg-num-bars--stack .dg-num-bar-label small {
+  display: block;
+  color: var(--dg-muted);
+  font-size: 0.58rem;
+  line-height: 1.3;
+}
+
+.dg-num-bars--stack .dg-num-bar-track {
+  height: 0.8rem;
+  border-radius: 0.2rem;
+}
+
+.dg-num-bars--stack .dg-num-bar-fill,
+.dg-num-bars--stack .is-top .dg-num-bar-fill {
+  display: flex;
+  gap: 1px;
+  overflow: hidden;
+  background: none;
+}
+
+.dg-num-seg {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* narrow: label and value on one line, the bar below at full width */
+@media screen and (max-width: 44em) {
+  .md-typeset .dg-num-chart ol.dg-num-bars--stack {
+    display: block;
+  }
+
+  .md-typeset .dg-num-chart ol.dg-num-bars--stack > li {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    grid-template-areas: "label value" "track track";
+    gap: 0.25rem 0.6rem;
+    margin: 0 0 0.6rem;
+  }
+
+  .dg-num-bars--stack .dg-num-bar-label { grid-area: label; }
+  .dg-num-bars--stack .dg-num-bar-track { grid-area: track; }
+  .dg-num-bars--stack .dg-num-bar-value { grid-area: value; }
+}
+
+/* session length: short formats stand out */
+.dg-num-key--short,
+.dg-num-seg--short {
+  background: var(--dg-accent);
+}
+
+.dg-num-key--long,
+.dg-num-seg--long {
+  background: color-mix(in srgb, var(--dg-accent) 40%, var(--dg-bg));
+}
+
+.dg-num-key--untimed,
+.dg-num-seg--untimed {
+  background: var(--dg-strong-border);
+}
+
+.dg-num-legend .dg-num-key {
+  border-radius: 0.15rem;
+}
+
+.dg-num-legend .dg-num-key--trust,
+.dg-num-legend .dg-num-key--scale,
+.dg-num-legend .dg-num-key--value,
+.dg-num-legend .dg-num-key--other {
+  border-radius: 50%;
+}
+
+/* ───────── scatter (topic: intro share × deep share, area = sessions) ───────── */
+
+/* d3-axis grid: tick lines stretched across the plot */
+.dg-num-axis-g .tick line {
+  stroke: var(--dg-border);
+}
+
+.dg-num-axis-g .tick text,
+.dg-num-axis {
+  fill: var(--dg-muted);
+  font-family: var(--md-text-font-family);
+}
+
+.dg-num-axis {
+  font-weight: 600;
+}
+
+.dg-num-point circle {
+  fill: color-mix(in srgb, var(--dg-accent) 55%, transparent);
+  stroke: var(--dg-accent);
+  stroke-width: 1.5;
+}
+
+.dg-num-leader {
+  stroke: var(--dg-muted);
+  stroke-width: 1;
+}
+
+.dg-num-point text {
+  fill: var(--dg-text);
+  font-weight: 600;
+}
+
+.dg-num-point {
+  opacity: 0;
+  transition: opacity 420ms ease var(--d, 0ms);
+}
+
+.is-in .dg-num-point {
+  opacity: 1;
+}
+
+.dg-num-point:hover circle,
+.dg-num-point:focus-visible circle {
+  fill: var(--dg-accent);
+}
+
+.dg-num-point:focus-visible {
+  outline: 2px solid var(--dg-accent);
+  outline-offset: 2px;
+}
+
+/* ───────── rings (audiences) ───────── */
+
+.md-typeset .dg-num-chart ul.dg-num-rings {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset ul.dg-num-rings > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+  font-size: 0.64rem;
+  line-height: 1.3;
+}
+
+.dg-num-rings svg {
+  width: 5.2rem;
+  height: 5.2rem;
+  margin-bottom: 0.3rem;
+}
+
+/* d3.arc paths */
+.dg-num-ring-track {
+  fill: var(--dg-soft);
+}
+
+.dg-num-ring-arc {
+  fill: var(--dg-accent);
+}
+
+.dg-num-ring-pct {
+  fill: var(--dg-text);
+  font-family: var(--md-text-font-family);
+  font-size: 17px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.dg-num-rings small {
+  color: var(--dg-muted);
+}
+
+/* ───────── tables ───────── */
+
+/* a plain disclosure, not Material's callout look */
+.md-typeset details.dg-num-table {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.64rem;
+}
+
+.md-typeset details.dg-num-table > summary {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dg-muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.md-typeset details.dg-num-table > summary::before {
+  content: none;
+}
+
+.md-typeset details.dg-num-table > summary::after {
+  position: static;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin-left: 0.3rem;
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  content: "\25BE";
+  transform: none;
+}
+
+.md-typeset details.dg-num-table[open] > summary::after {
+  content: "\25B4";
+}
+
+.md-typeset details.dg-num-table > table {
+  margin-top: 0.5rem;
+}
+
+.md-typeset .dg-num-table table td:last-child,
+.md-typeset .dg-num-table table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .dg-num-bubble-in,
+  .is-in .dg-num-bubble-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .dg-num-bar-fill {
+    width: max(var(--w), 2px);
+    transition: none;
+  }
+
+  .dg-num-point {
+    opacity: 1;
+    transition: none;
+  }
+}

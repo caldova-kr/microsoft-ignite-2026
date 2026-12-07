@@ -1,0 +1,218 @@
+/* Material chrome: page frame, header, tabs, search, left nav, right TOC, content width. */
+
+/* ───────── page frame ───────── */
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.md-grid {
+  max-width: 74rem;
+}
+
+/* ───────── header · tabs · search ───────── */
+
+.md-header,
+.md-tabs {
+  background: var(--dg-bg);
+  color: var(--dg-text);
+}
+
+.md-header,
+.md-header--shadow {
+  box-shadow: none;
+}
+
+/* one hairline under the header block: on the tabs when they show, on the header otherwise */
+.md-tabs {
+  border-bottom: 1px solid var(--dg-border);
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-header {
+    border-bottom: 1px solid var(--dg-border);
+  }
+}
+
+.md-tabs__item {
+  height: 2.2rem;
+}
+
+.md-tabs__link {
+  margin-top: 0.7rem;
+  color: var(--dg-muted);
+  font-size: 0.66rem;
+  font-weight: 500;
+  opacity: 1;
+}
+
+.md-tabs__link:is(:hover, :focus) {
+  color: var(--dg-text);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--dg-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.55rem;
+}
+
+.md-header__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.md-search__form {
+  background: var(--dg-soft);
+  border: 1px solid var(--dg-border);
+  border-radius: 0.35rem;
+}
+
+.md-search__input,
+.md-search__input + .md-search__icon {
+  color: var(--dg-text);
+}
+
+.md-search__input::placeholder {
+  color: var(--dg-muted);
+}
+
+@media screen and (min-width: 60em) {
+  .md-header .md-search__form {
+    background: var(--dg-soft);
+    border-color: var(--dg-border);
+    border-radius: 999px;
+  }
+
+  .md-header .md-search__input,
+  .md-header .md-search__input + .md-search__icon {
+    color: var(--dg-text);
+  }
+
+  .md-header .md-search__input::placeholder {
+    color: var(--dg-muted);
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    background: var(--dg-bg);
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header :is(.md-search__input, .md-search__input + .md-search__icon) {
+    color: var(--dg-text);
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__input::placeholder {
+    color: var(--dg-muted);
+  }
+}
+
+/* ───────── left nav · right TOC ───────── */
+
+.md-nav {
+  font-size: 0.62rem;
+  line-height: 1.6;
+}
+
+.md-nav__title {
+  color: var(--dg-muted);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: none;
+  background: transparent;
+}
+
+.md-nav__link--active {
+  font-weight: 600;
+}
+
+/* left nav: section names as small muted labels, pages as plain text, active page = dark text + hairline */
+.md-nav--primary > .md-nav__list > .md-nav__item {
+  margin-bottom: 0.5rem;
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+  color: var(--dg-muted);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.md-nav--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link {
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.md-nav--primary .md-nav[data-md-level="2"] .md-nav__link:not(.md-nav__link--active) {
+  color: var(--dg-muted);
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+
+.md-nav--primary .md-nav__link {
+  margin-top: 0.3rem;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid transparent;
+  line-height: 1.5;
+}
+
+.md-nav--primary .md-nav__link:hover,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:hover {
+  color: var(--dg-text);
+}
+
+.md-nav--primary .md-nav__link--active,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link--active {
+  color: var(--dg-text);
+  border-inline-start-color: var(--dg-text);
+}
+
+/* right TOC: one hairline rail, active heading marked on the rail */
+.md-sidebar--secondary .md-nav--secondary > .md-nav__list {
+  border-inline-start: 1px solid var(--dg-border);
+}
+
+.md-sidebar--secondary .md-nav--secondary .md-nav__link {
+  margin-top: 0.35rem;
+  margin-inline-start: -1px;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid transparent;
+  color: var(--dg-muted);
+}
+
+.md-sidebar--secondary .md-nav--secondary .md-nav .md-nav__link {
+  padding-inline-start: 1.1rem;
+  font-size: 0.6rem;
+}
+
+.md-sidebar--secondary .md-nav--secondary .md-nav__link:hover {
+  color: var(--dg-text);
+}
+
+.md-sidebar--secondary .md-nav--secondary .md-nav__link--active {
+  color: var(--dg-text);
+  border-inline-start-color: var(--dg-text);
+  font-weight: 500;
+}
+
+/* show only the active h2's children so long notes stay scannable */
+.md-sidebar--secondary .md-nav--secondary > .md-nav__list > .md-nav__item:not(:has(.md-nav__link--active)) > .md-nav {
+  display: none;
+}
+
+/* ───────── content width ───────── */
+
+.md-main__inner {
+  margin-top: 1.25rem;
+}
+
+.md-content {
+  min-width: 0;
+}
+
+.md-content__inner {
+  max-width: 34rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}

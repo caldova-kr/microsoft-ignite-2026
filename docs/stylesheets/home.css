@@ -1,0 +1,1050 @@
+/* Home (docs/index.md): a short hero, then one drawing — the keynote frame at the centre, the infrastructure
+   ring around it and three axes (home.js draws it from the pillar blocks). Pressing a part unfolds that
+   pillar as a sheet over the drawing. Without JS the pillar blocks read top to bottom as bands. */
+
+/* ───────── page ───────── */
+
+.md-content__inner:has(.dg-landing) {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 1.25rem;
+}
+
+.md-content__inner:has(.dg-landing) > .md-content__button {
+  display: none;
+}
+
+.dg-landing {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-block: 0.5rem 3rem;
+}
+
+/* ───────── hero ───────── */
+
+.dg-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "eyebrow eyebrow" "title lead" "tagline actions";
+  gap: 0.2rem 2.6rem;
+  align-items: end;
+  padding-block: 1.4rem 1.4rem;
+}
+
+.md-typeset .dg-hero > .dg-eyebrow { grid-area: eyebrow; margin: 0; color: var(--dg-muted); font-weight: 600; }
+.md-typeset .dg-hero > h1 { grid-area: title; }
+.md-typeset .dg-hero > .dg-hero-tagline { grid-area: tagline; }
+.md-typeset .dg-hero > .dg-lead { grid-area: lead; }
+.md-typeset .dg-hero > .dg-actions { grid-area: actions; margin: 0.8rem 0 0; }
+
+.md-typeset .dg-hero h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 0.5rem 0 0.4rem;
+}
+
+.md-typeset .dg-hero h1 .headerlink {
+  display: none;
+}
+
+.md-typeset .dg-hero-tagline {
+  --dg-tagline: linear-gradient(90deg, #b8327a 0%, #0f6cbd 55%, #2f7d2c 100%);
+  align-self: start;
+  width: fit-content;
+  margin: 0;
+  background: var(--dg-tagline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .dg-hero-tagline {
+  --dg-tagline: linear-gradient(90deg, #f08cc0 0%, #8dc8e8 55%, #8fd68b 100%);
+}
+
+.md-typeset .dg-lead {
+  color: var(--dg-muted);
+  font-size: var(--dg-font-body);
+  line-height: 1.6;
+  max-width: 44rem;
+  margin: 1rem 0 0;
+}
+
+.md-typeset .dg-hero .dg-lead {
+  margin: 0 0 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 860px) {
+  .dg-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "eyebrow" "title" "tagline" "lead" "actions";
+    gap: 0;
+    padding-block: 1rem 1.2rem;
+  }
+
+  .md-typeset .dg-hero .dg-lead {
+    margin: 0.9rem 0 0;
+  }
+}
+
+/* ───────── pillar block: shared by the sheet and the no-JS bands ───────── */
+
+.dg-pillar--core { --dg-pillar: #182230; }
+.dg-pillar--ambition { --dg-pillar: #b8327a; }
+.dg-pillar--intelligence { --dg-pillar: #0f6cbd; }
+.dg-pillar--trust { --dg-pillar: #2f7d2c; }
+.dg-pillar--infra { --dg-pillar: #55657f; }
+
+[data-md-color-scheme="slate"] .dg-pillar--core { --dg-pillar: #e8eef6; }
+[data-md-color-scheme="slate"] .dg-pillar--ambition { --dg-pillar: #f08cc0; }
+[data-md-color-scheme="slate"] .dg-pillar--intelligence { --dg-pillar: #8dc8e8; }
+[data-md-color-scheme="slate"] .dg-pillar--trust { --dg-pillar: #8fd68b; }
+[data-md-color-scheme="slate"] .dg-pillar--infra { --dg-pillar: #b8c7e0; }
+
+.md-typeset .dg-pillar-kicker {
+  margin: 0;
+  color: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.md-typeset .dg-pillar :is(h2, h3) {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset .dg-pillar :is(h2, h3) .headerlink {
+  display: none;
+}
+
+.md-typeset .dg-pillar :is(h2, h3):focus:not(:focus-visible) {
+  outline: none;
+}
+
+.md-typeset .dg-pillar :is(h2, h3):focus-visible {
+  outline: 2px solid var(--dg-pillar, var(--md-accent-fg-color));
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.md-typeset .dg-pillar-head > p:not([class]) {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.8;
+}
+
+.md-typeset .dg-pillar-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--dg-muted);
+  font-size: 0.6rem;
+}
+
+.md-typeset .dg-pillar-topics span {
+  flex-basis: 100%;
+}
+
+.md-typeset .dg-pillar-foot .dg-pillar-topics a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.18rem 0.6rem;
+  border: 1px solid var(--dg-border);
+  border-radius: 999px;
+  background: var(--dg-soft);
+  color: var(--dg-text);
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+
+.md-typeset .dg-pillar-foot .dg-pillar-topics a:hover {
+  border-color: var(--dg-pillar);
+}
+
+.md-typeset .dg-pillar-topics small {
+  color: var(--dg-muted);
+  font-size: 0.56rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .dg-pillar-read {
+  margin: 0.8rem 0 0;
+  color: var(--dg-muted);
+  font-size: 0.6rem;
+  line-height: 1.8;
+}
+
+.md-typeset .dg-pillar-label {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--dg-strong-border);
+  color: var(--dg-pillar);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.md-typeset .dg-pillar-story ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .dg-pillar-story ul li {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--dg-border);
+  color: var(--dg-muted);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+/* each story: headline on its own line */
+.md-typeset .dg-pillar-story ul li strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--dg-text);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.md-typeset .dg-pillar-story ul li a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* the centre: what was said on stage, and the keynote's own slide */
+.md-typeset .dg-pillar--core blockquote {
+  margin: 0.4rem 0 1.1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--dg-text);
+  color: var(--dg-text);
+}
+
+.md-typeset .dg-pillar--core blockquote p:first-child {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+}
+
+.md-typeset .dg-pillar--core blockquote p:last-child {
+  margin: 0;
+  color: var(--dg-muted);
+  font-size: 0.62rem;
+}
+
+.md-typeset .dg-pillar--core figure {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+.md-typeset .dg-pillar--core figure img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--dg-border);
+  border-radius: 0.5rem;
+}
+
+.md-typeset .dg-pillar--core figcaption {
+  margin: 0.6rem 0 0;
+  color: var(--dg-muted);
+  font-size: 0.6rem;
+}
+
+.md-typeset .dg-pillar--core figcaption a {
+  font-weight: 600;
+}
+
+/* ───────── without JS: one band per pillar ───────── */
+
+.dg-blueprint:not(.dg-blueprint--live):not(.dg-blueprint--concept) > .dg-pillar {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas: "head story" "foot story";
+  grid-template-rows: auto 1fr;
+  gap: 1rem 2.8rem;
+  margin-top: 2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--dg-border);
+}
+
+.dg-blueprint:not(.dg-blueprint--live):not(.dg-blueprint--concept) .dg-pillar-head { grid-area: head; }
+.dg-blueprint:not(.dg-blueprint--live):not(.dg-blueprint--concept) .dg-pillar-story { grid-area: story; }
+.dg-blueprint:not(.dg-blueprint--live):not(.dg-blueprint--concept) .dg-pillar-foot { grid-area: foot; }
+
+@media (max-width: 860px) {
+  .dg-blueprint:not(.dg-blueprint--live):not(.dg-blueprint--concept) > .dg-pillar {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "story" "foot";
+    grid-template-rows: auto;
+    gap: 1.2rem;
+  }
+}
+
+/* ───────── the drawing ───────── */
+
+/* while D3 loads: keep the drawing's room instead of flashing the no-JS bands */
+.dg-blueprint--loading {
+  aspect-ratio: 3 / 2;
+  margin-top: 0.6rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 0.7rem;
+  background: var(--bp-paper);
+}
+
+.dg-blueprint--loading > * {
+  display: none !important;
+}
+
+.dg-blueprint {
+  --bp-paper: #f7f9fc;
+  --bp-grid: rgb(23 89 192 / 0.05);
+  --bp-grid-major: rgb(23 89 192 / 0.11);
+  --bp-ink: #182230;
+  --bp-muted: #566578;
+  --bp-line: #c9d3df;
+  --bp-line-strong: #93a4ba;
+  --bp-sheet: rgb(255 255 255 / 0.94);
+  --bp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-md-color-scheme="slate"] .dg-blueprint {
+  --bp-paper: #0d1726;
+  --bp-grid: rgb(141 200 232 / 0.05);
+  --bp-grid-major: rgb(141 200 232 / 0.12);
+  --bp-ink: #e8eef6;
+  --bp-muted: #93a4ba;
+  --bp-line: #2a3a52;
+  --bp-line-strong: #4d6285;
+  --bp-sheet: rgb(20 30 46 / 0.94);
+}
+
+.dg-blueprint--live {
+  position: relative;
+  display: block;
+  margin-top: 0.6rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 0.7rem;
+  background-color: var(--bp-paper);
+  background-image:
+    linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px;
+  /* clip, not hidden: the stage stays sticky while the page scrolls the sheet */
+  overflow: clip;
+  /* keep the sheet's z-index inside the drawing, under Material's sticky header */
+  isolation: isolate;
+  scroll-margin-top: 3rem;
+}
+
+.dg-bp-stage {
+  position: sticky;
+  top: 2.4rem;
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.dg-bp-plane {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 760ms var(--bp-ease);
+}
+
+.dg-bp-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--md-code-font-family);
+}
+
+.dg-bp-frame rect,
+.dg-bp-frame line {
+  fill: none;
+  stroke: var(--bp-line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dg-bp-frame text {
+  fill: var(--bp-muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.dg-bp-range circle,
+.dg-bp-range line {
+  fill: none;
+  stroke: var(--bp-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.dg-bp-axes line,
+.dg-bp-axes circle {
+  fill: var(--bp-paper);
+  stroke: var(--dg-pillar);
+  stroke-width: 1.5;
+}
+
+.dg-bp-axes .dg-bp-tick {
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.dg-bp-axes g,
+.dg-sb-labels g,
+.dg-sb-num,
+.dg-sb-band {
+  transition: opacity 320ms ease;
+}
+
+.dg-bp-axes .is-dim,
+.dg-sb-band.is-dim {
+  opacity: 0.3;
+}
+
+.dg-bp-hatch {
+  stroke: var(--dg-pillar);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.dg-bp-spin,
+.dg-bp-orbit {
+  transform-box: view-box;
+  transform-origin: 600px 400px;
+}
+
+.dg-bp-orbit {
+  fill: none;
+  stroke: var(--bp-ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-bp-spin { animation: dg-bp-turn 120s linear infinite; }
+  .dg-bp-orbit { animation: dg-bp-turn 60s linear infinite reverse; }
+}
+
+@keyframes dg-bp-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* ───────── the sunburst ───────── */
+
+.dg-sb-arc {
+  fill: color-mix(in srgb, var(--dg-pillar) 12%, var(--bp-paper));
+  stroke: var(--dg-pillar);
+  stroke-width: 1.25;
+  cursor: pointer;
+  outline: none;
+  transition: fill 200ms ease;
+}
+
+.dg-sb-arc--story {
+  fill: color-mix(in srgb, var(--dg-pillar) 5%, var(--bp-paper));
+  stroke-dasharray: 4 3;
+}
+
+.dg-sb-arc:hover,
+.dg-sb-arc:focus-visible,
+.dg-sb-arc.is-hot {
+  fill: color-mix(in srgb, var(--dg-pillar) 26%, var(--bp-paper));
+  stroke-dasharray: none;
+}
+
+.dg-sb-arc:focus-visible,
+.dg-sb-band:focus-visible .dg-sb-band-edge,
+.dg-sb-core:focus-visible .dg-sb-core-disc {
+  stroke: var(--bp-ink);
+  stroke-width: 2.5;
+}
+
+.dg-sb-labels {
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.dg-sb-labels.is-moving {
+  opacity: 0;
+  transition-duration: 80ms;
+}
+
+.dg-sb-labels text {
+  text-anchor: middle;
+}
+
+.dg-sb-k {
+  fill: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.dg-sb-t {
+  fill: var(--bp-ink);
+  font-family: var(--md-text-font-family);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.dg-sb-n {
+  fill: var(--bp-muted);
+  font-family: var(--md-text-font-family);
+  font-size: 13px;
+}
+
+.dg-sb-num {
+  fill: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dg-sb-story {
+  fill: var(--bp-ink);
+  font-family: var(--md-text-font-family);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.dg-sb-story-n {
+  fill: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* infrastructure: the hatched band around the centre */
+.dg-sb-band {
+  cursor: pointer;
+  outline: none;
+}
+
+.dg-sb-band-fill {
+  fill: none;
+  pointer-events: stroke;
+}
+
+.dg-sb-band-edge {
+  fill: none;
+  stroke: var(--dg-pillar);
+  stroke-width: 1;
+}
+
+.dg-sb-band:hover .dg-sb-band-edge,
+.dg-sb-band.is-on .dg-sb-band-edge {
+  stroke-width: 2.5;
+}
+
+.dg-sb-band-text {
+  fill: var(--bp-ink);
+  font-family: var(--md-code-font-family);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+/* the centre */
+.dg-sb-core {
+  cursor: pointer;
+  outline: none;
+}
+
+.dg-sb-core-disc {
+  fill: var(--bp-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 220ms var(--bp-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-sb-core:hover .dg-sb-core-disc {
+    transform: scale(1.05);
+  }
+}
+
+.dg-sb-core-text {
+  fill: var(--bp-paper);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.dg-sb-core-k {
+  font-family: var(--md-code-font-family);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.dg-sb-core-t {
+  font-family: var(--md-code-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.dg-sb-core-s {
+  font-family: var(--md-code-font-family);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+/* legend · title block: fixed to the stage, not part of the drawing that moves */
+.dg-bp-legend,
+.dg-bp-title {
+  position: absolute;
+  bottom: calc(46 / 800 * 100%);
+  display: grid;
+  gap: 0.35em;
+  color: var(--bp-muted);
+  font-size: clamp(8px, 0.85cqw, 11px);
+  line-height: 1.3;
+  transition: opacity 320ms ease;
+}
+
+.dg-bp-legend {
+  left: calc(48 / 1200 * 100%);
+}
+
+.dg-bp-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.dg-bp-legend-row i {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  display: grid;
+  place-items: center;
+}
+
+.dg-bp-legend-hub { border-radius: 50%; background: var(--bp-ink); transform: scale(0.8); }
+.dg-bp-legend-axis { height: 0.2em !important; background: var(--ig-gradient); border-radius: 1px; }
+.dg-bp-legend-dot { border: 2px solid var(--bp-muted); border-radius: 50%; transform: scale(0.75); }
+.dg-bp-legend-ring {
+  border: 1px solid var(--bp-muted);
+  border-radius: 50%;
+  background: repeating-linear-gradient(45deg, var(--bp-muted) 0 1px, transparent 1px 4px);
+  opacity: 0.8;
+}
+
+
+
+.dg-bp-title {
+  right: calc(48 / 1200 * 100%);
+  gap: 0;
+  min-width: 15em;
+  border: 1px solid var(--bp-line-strong);
+  background: var(--bp-paper);
+  font-family: var(--md-code-font-family);
+  font-size: clamp(7px, 0.72cqw, 9.5px);
+  letter-spacing: 0.04em;
+}
+
+.dg-bp-title-row {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+}
+
+.dg-bp-title-row + .dg-bp-title-row {
+  border-top: 1px solid var(--bp-line);
+}
+
+.dg-bp-title-row b,
+.dg-bp-title-row span {
+  padding: 0.35em 0.6em;
+}
+
+.dg-bp-title-row b {
+  border-right: 1px solid var(--bp-line);
+  font-weight: 600;
+}
+
+.dg-bp-title-row:first-child span {
+  color: var(--bp-ink);
+  font-weight: 700;
+}
+
+.dg-blueprint.is-open .dg-bp-legend,
+.dg-blueprint.is-open .dg-bp-title {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ───────── the sheet: read by scrolling while the drawing stays pinned ─────────
+   home.js (panelSteps) puts the sheet inside the pinned stage on wide screens and moves its contents 1:1
+   with the page; the track under the stage gives the page that much to scroll. */
+
+.dg-bp-stage {
+  max-height: calc(100vh - 3.4rem);
+}
+
+.dg-panel {
+  --dg-pillar: var(--bp-line-strong);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bp-line-strong);
+  border-top: 3px solid var(--dg-pillar);
+  border-radius: 0.55rem;
+  background: var(--bp-sheet);
+  box-shadow: 0 1.6rem 3rem -1.8rem rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: border-top-color 400ms ease;
+}
+
+.dg-bp-stage > .dg-panel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  width: min(46%, 30rem);
+  transition: border-top-color 400ms ease, opacity 360ms ease 120ms, transform 620ms var(--bp-ease) 80ms, visibility 0s;
+}
+
+/* before the drawing is pinned: the whole drawing, the sheet waiting off to the side */
+.dg-blueprint:not(.is-open) .dg-bp-stage > .dg-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(1.6rem);
+  transition: opacity 300ms ease, transform 420ms var(--bp-ease), visibility 0s linear 420ms;
+}
+
+/* "reduce motion": the drawing and the sheet change place at once */
+@media (prefers-reduced-motion: reduce) {
+  .dg-bp-plane,
+  .dg-bp-stage > .dg-panel,
+  .dg-blueprint:not(.is-open) .dg-bp-stage > .dg-panel {
+    transition: none;
+  }
+}
+
+.dg-panel-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--bp-line);
+}
+
+.dg-panel-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.dg-bp-stage .dg-panel-view {
+  overflow: clip;
+  /* the text fades in and out at the window's edges instead of being cut */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.1rem, #000 calc(100% - 2.2rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.1rem, #000 calc(100% - 2.2rem), transparent 100%);
+}
+
+.dg-panel-body {
+  padding: 1rem 1.15rem 1.4rem;
+  will-change: transform;
+}
+
+.dg-panel-body > .dg-pillar + .dg-pillar {
+  margin-top: 1.8rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--bp-line);
+}
+
+.dg-panel-track {
+  pointer-events: none;
+}
+
+.dg-bp-tab[aria-current] {
+  border-color: var(--dg-pillar);
+  background: var(--dg-pillar);
+  color: var(--bp-paper);
+}
+
+.dg-bp-tab[aria-current] span {
+  display: inline;
+}
+
+.dg-bp-tabs {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.dg-bp-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bp-muted);
+  font: inherit;
+  font-size: 0.56rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.dg-bp-tab b {
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+}
+
+.dg-bp-tab span {
+  display: none;
+  font-family: var(--md-code-font-family);
+  letter-spacing: 0.06em;
+}
+
+.dg-bp-tab:hover {
+  border-color: var(--dg-pillar);
+  color: var(--dg-pillar);
+}
+
+.dg-bp-tab[aria-pressed="true"] {
+  border-color: var(--dg-pillar);
+  background: var(--dg-pillar);
+  color: var(--bp-paper);
+}
+
+.dg-bp-tab[aria-pressed="true"] span {
+  display: inline;
+}
+
+@keyframes dg-bp-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar :is(h2, h3) {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-head > p:not([class]) {
+  font-size: 0.7rem;
+  line-height: 1.75;
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story {
+  margin-top: 1rem;
+}
+
+/* numbered like the points on the axis */
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul {
+  counter-reset: dg-story;
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li {
+  position: relative;
+  counter-increment: dg-story;
+  padding: 0.7rem 0.4rem 0.7rem 2rem;
+  border-radius: 0.3rem;
+  font-size: 0.66rem;
+  transition: background-color 200ms ease;
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li::before {
+  content: counter(dg-story);
+  position: absolute;
+  left: 0.3rem;
+  top: 0.78rem;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--dg-pillar);
+  border-radius: 50%;
+  color: var(--dg-pillar);
+  font-family: var(--md-code-font-family);
+  font-size: 0.54rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li strong {
+  font-size: 0.78rem;
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li.is-hot {
+  background: color-mix(in srgb, var(--dg-pillar) 7%, transparent);
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li.is-hot::before {
+  background: var(--dg-pillar);
+  color: var(--bp-paper);
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li.is-picked {
+  animation: dg-bp-pick 1.6s ease;
+}
+
+@keyframes dg-bp-pick {
+  0%, 40% { background: color-mix(in srgb, var(--dg-pillar) 16%, transparent); }
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-foot {
+  margin-top: 1rem;
+}
+
+.md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar--core blockquote p:first-child {
+  font-size: 0.84rem;
+}
+
+/* ───────── drawing it out ─────────
+   home.js adds dg-bp-anim, then is-drawn once the drawing is on screen, and drops both when it is done —
+   from then on the hover and dim states own opacity and transform. */
+
+.dg-bp-anim :is(.dg-sb-arcs, .dg-sb-labels, .dg-sb-band, .dg-bp-range, .dg-bp-axes, .dg-sb-core) {
+  opacity: 0;
+}
+
+.dg-bp-anim :is(.dg-sb-arcs, .dg-sb-band, .dg-sb-core) {
+  transform-box: view-box;
+  transform-origin: 600px 400px;
+}
+
+.dg-bp-anim.is-drawn .dg-sb-core {
+  animation: dg-bp-pop 620ms var(--bp-ease) forwards;
+}
+
+.dg-bp-anim.is-drawn .dg-sb-band {
+  animation: dg-bp-pop 700ms var(--bp-ease) 160ms forwards;
+}
+
+.dg-bp-anim.is-drawn .dg-sb-arcs {
+  animation: dg-bp-unfurl 1000ms var(--bp-ease) 300ms forwards;
+}
+
+.dg-bp-anim.is-drawn .dg-bp-range,
+.dg-bp-anim.is-drawn .dg-bp-axes {
+  animation: dg-bp-fade 800ms ease 800ms forwards;
+}
+
+.dg-bp-anim.is-drawn .dg-sb-labels {
+  animation: dg-bp-fade 600ms ease 1000ms forwards;
+}
+
+@keyframes dg-bp-unfurl {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dg-bp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dg-bp-fade {
+  to { opacity: 1; }
+}
+
+/* "reduce motion" (also when it is switched on after the page loaded): the drawing is simply there */
+@media (prefers-reduced-motion: reduce) {
+  :is(.dg-bp-anim, .dg-bp-anim.is-drawn) :is(.dg-sb-arcs, .dg-sb-labels, .dg-sb-band, .dg-bp-range, .dg-bp-axes, .dg-sb-core) {
+    opacity: 1;
+    animation: none;
+  }
+
+  .md-typeset :is(.dg-blueprint--live, .dg-blueprint--concept) .dg-pillar-story ul li.is-picked {
+    animation: none;
+  }
+}
+
+/* ───────── narrow: the drawing pinned on top, the sheet scrolls under it ───────── */
+
+@media (max-width: 55.99em) {
+  /* home.js crops the drawing to a square around the circle */
+  .dg-bp-stage,
+  .dg-blueprint--loading {
+    aspect-ratio: 1;
+  }
+
+  .dg-bp-stage {
+    z-index: 6;
+    max-height: 46vh;
+    border-bottom: 1px solid var(--bp-line);
+    background: var(--bp-paper);
+  }
+
+  .dg-blueprint--live > .dg-panel {
+    margin: 1rem 0.6rem 0.6rem;
+  }
+
+  .dg-panel-bar {
+    display: none;
+  }
+
+  /* home.js measures the pinned drawing (--bp-stage-h); .md-typeset outranks content.css's heading anchors */
+  .md-typeset .dg-panel-body :is(.dg-pillar, li, [id]) {
+    scroll-margin-top: calc(var(--bp-stage-h, 46vh) + 3.2rem);
+  }
+
+  .dg-bp-frame text { font-size: 15px; }
+  .dg-sb-k { font-size: 16px; }
+  .dg-sb-t { font-size: 24px; }
+  .dg-sb-n { font-size: 16px; }
+  .dg-sb-num { font-size: 20px; }
+  .dg-sb-story { font-size: 19px; }
+  .dg-sb-story-n { font-size: 26px; }
+
+  .dg-bp-legend,
+  .dg-bp-title {
+    display: none;
+  }
+}

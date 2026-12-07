@@ -7,9 +7,12 @@ name: Project board
 on:
   issues:
     types: [opened, reopened, closed, assigned, unassigned, transferred]
-  # Base-branch code only — PR code is never checked out, so fork PRs are safe and get the secret.
-  pull_request_target:
-    types: [opened, reopened, closed, edited, ready_for_review, converted_to_draft]
+  # PR changes arrive through project-board-pr.yml: GitHub blocks `pull_request_target` on public repositories
+  # by default (https://gh.io/securely-using-pull_request_target), and a `pull_request` run takes its workflow
+  # from the PR, so it must not hold the token. `workflow_run` always runs this file from the default branch.
+  workflow_run:
+    workflows: ["Project board · PR"]
+    types: [completed]
   schedule:
     - cron: "17 * * * *"   # reconcile: Development-sidebar links and missed events don't emit triggers
   workflow_dispatch:
@@ -22,7 +25,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: project-board-${{ github.event.issue.number || github.event.pull_request.number || inputs.issue || 'all' }}
+  group: project-board-${{ github.event.issue.number || github.event.workflow_run.display_title || inputs.issue || 'all' }}
   cancel-in-progress: false
 
 jobs:
@@ -39,14 +42,28 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
           ACTION: ${{ github.event.action }}
           ISSUE: ${{ github.event.issue.number || inputs.issue }}
-          PR: ${{ github.event.pull_request.number }}
+          # set by project-board-pr.yml's run-name, but that file can be edited in the PR: only "PR #<digits>"
+          # whose head is the commit that ran counts (pull_requests[] is empty for forks, so it can't be used)
+          RUN_TITLE: ${{ github.event.workflow_run.display_title }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           if [ -z "$GH_TOKEN" ]; then
             echo "::warning::PROJECT_TOKEN secret is not set — project board not synced"
             exit 0
+          fi
+          PR=""
+          if [ "$EVENT" = workflow_run ]; then
+            if [[ "$RUN_TITLE" =~ ^PR\ \#([0-9]+)$ ]] \
+              && [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" --jq .head.sha 2>/dev/null)" = "$RUN_SHA" ]; then
+              PR="${BASH_REMATCH[1]}"
+            else
+              echo "::warning::PR run name doesn't match the PR that ran — left to the hourly reconcile"
+              exit 0
+            fi
           fi
           if [ -n "$PR" ]; then
             python3 tools/project_board.py sync --pr "$PR"

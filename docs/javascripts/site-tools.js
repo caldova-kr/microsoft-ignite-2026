@@ -66,6 +66,7 @@
   function visibleAnchor() {
     var current = "";
     [].some.call(article().querySelectorAll("h2[id], h3[id]"), function (h) {
+      if (!h.getClientRects().length) return false;  // not rendered (e.g. a closed home view)
       if (h.getBoundingClientRect().top > 120) return true;
       current = h.id;
       return false;
@@ -74,7 +75,9 @@
   }
 
   function flash(target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    // A section inside the home view: the view brings it in (and may scroll there itself).
+    var shown = window.IgniteBlueprint && window.IgniteBlueprint.reveal(target);
+    if (!shown) target.scrollIntoView({ behavior: "smooth", block: "start" });
     target.classList.remove("icn-flash");
     void target.offsetWidth;
     target.classList.add("icn-flash");
