@@ -128,8 +128,14 @@
   display: none;
 }
 
-.md-typeset .dg-pillar :is(h2, h3):focus {
+.md-typeset .dg-pillar :is(h2, h3):focus:not(:focus-visible) {
   outline: none;
+}
+
+.md-typeset .dg-pillar :is(h2, h3):focus-visible {
+  outline: 2px solid var(--dg-pillar, var(--md-accent-fg-color));
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .md-typeset .dg-pillar-head > p:not([class]) {
@@ -583,8 +589,10 @@
   transition: transform 220ms var(--bp-ease);
 }
 
-.dg-sb-core:hover .dg-sb-core-disc {
-  transform: scale(1.05);
+@media (prefers-reduced-motion: no-preference) {
+  .dg-sb-core:hover .dg-sb-core-disc {
+    transform: scale(1.05);
+  }
 }
 
 .dg-sb-core-text {

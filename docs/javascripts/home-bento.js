@@ -161,25 +161,25 @@
     grid.addEventListener("click", function (e) {
       var s = e.target.closest(".dg-bt-story");
       if (s) {
-        var story = byKey[s.dataset.key].stories[Number(s.dataset.i)], keyboard = e.detail === 0;
+        var story = byKey[s.dataset.key].stories[Number(s.dataset.i)];
         expand(s.dataset.key).then(function () {
           st.timers.push(setTimeout(function () {
             if (st.open !== s.dataset.key || detail.hidden) return;  // closed (Escape, 전체 보기) meanwhile
             kit.pick(story.li);
-            if (keyboard) kit.focusOn(story.li);
+            kit.focusOn(story.li);  // the pressed tile is hidden now: focus goes on to what it opened
           }, 60));
         });
         return;
       }
       var o = e.target.closest(".dg-bt-open");
-      if (o) expand(o.dataset.key, { focus: e.detail === 0 });
+      if (o) expand(o.dataset.key, { focus: true });
     });
     detail.addEventListener("click", function (e) {
       var t = e.target.closest(".dg-bp-tab");
       if (t) { expand(t.dataset.key, { focus: true }); return; }
       if (e.target.closest(".dg-bt-back")) collapse();
     });
-    // On the document: opening by mouse hides the tile that had focus, so focus falls back to the page.
+    // On the document: focus may be outside the board (the page, the tabs) when Escape is pressed.
     function onKey(e) {
       if (e.key !== "Escape" || !st.open || !bp.isConnected) return;
       if (e.target.closest && e.target.closest("input, textarea, select, .icn-chat")) return;

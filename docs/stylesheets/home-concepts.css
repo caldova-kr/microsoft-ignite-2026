@@ -47,6 +47,7 @@
   stroke-width: 11;
   stroke-linecap: round;
   stroke-linejoin: round;
+  pointer-events: none;  /* the wider .dg-mt-hit underneath takes the press */
   transition: stroke-width 240ms ease;
 }
 
@@ -849,8 +850,10 @@
   transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.dg-bt-tile.dg-pillar--core:hover .dg-bt-bg {
-  transform: scale(1.03);
+@media (prefers-reduced-motion: no-preference) {
+  .dg-bt-tile.dg-pillar--core:hover .dg-bt-bg {
+    transform: scale(1.03);
+  }
 }
 
 .md-typeset .dg-pillar--core .dg-bt-k,

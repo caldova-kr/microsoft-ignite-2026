@@ -109,6 +109,7 @@
     var infra = byKey.infra;
     if (infra) {
       var g = svg("g", { "class": "dg-mt-g dg-pillar--infra", "data-key": "infra" }, s);
+      svg("path", { d: loopPath(), "class": "dg-mt-hit", "data-key": "infra" }, g);
       var loop = svg("path", { d: loopPath(), "class": "dg-mt-line dg-mt-line--loop", pathLength: 1 }, g);
       svg("path", { d: loopPath(), "class": "dg-mt-loop-core" }, g);
       st.lines.infra = loop;
