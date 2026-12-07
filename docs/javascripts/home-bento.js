@@ -19,7 +19,8 @@
     if (!pillars) return null;
     var byKey = {};
     pillars.forEach(function (p) { byKey[p.key] = p; });
-    var st = { open: null, tiles: {}, timers: [] };
+    // want: the tile being opened, known at once (a view transition applies the change a frame later)
+    var st = { open: null, want: null, dead: false, tiles: {}, timers: [] };
 
     bp.classList.add("dg-blueprint--concept", "dg-concept--bento");
     var grid = el("div", "dg-bt-grid", bp);
@@ -111,7 +112,7 @@
     }
 
     function show(key) {
-      st.open = key;
+      st.open = st.want = key;
       detail.className = "dg-bt-detail dg-pillar--" + key;
       pillars.forEach(function (q) { q.block.classList.toggle("is-active", q.key === key); });
       tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t.dataset.key === key)); });
@@ -122,7 +123,9 @@
       opts = opts || {};
       if (!byKey[key]) return Promise.resolve();
       if (st.open) { show(key); focusHead(key, opts); return Promise.resolve(); }  // already open: swap in place
+      st.want = key;
       return morph(function () {
+        if (st.want !== key || st.dead) return;  // Escape before the change landed
         show(key);
         grid.hidden = true;
         detail.hidden = false;
@@ -131,7 +134,7 @@
           var top = bp.getBoundingClientRect().top;
           if (top < 0 || top > window.innerHeight * 0.4) bp.scrollIntoView({ block: "start" });
         }
-      }, st.tiles[key], function () { return detail; }).then(function () { focusHead(key, opts); });
+      }, st.tiles[key], function () { return detail; }).then(function () { if (st.open === key) focusHead(key, opts); });
     }
 
     function focusHead(key, opts) {
@@ -143,6 +146,7 @@
     function collapse() {
       var key = st.open;
       if (!key) return;
+      st.want = null;
       morph(function () {
         st.open = null;
         detail.hidden = true;
@@ -163,8 +167,9 @@
       if (s) {
         var story = byKey[s.dataset.key].stories[Number(s.dataset.i)];
         expand(s.dataset.key).then(function () {
+          if (st.dead) return;
           st.timers.push(setTimeout(function () {
-            if (st.open !== s.dataset.key || detail.hidden) return;  // closed (Escape, 전체 보기) meanwhile
+            if (st.dead || st.open !== s.dataset.key || detail.hidden) return;  // closed (Escape, 전체 보기) meanwhile
             kit.pick(story.li);
             kit.focusOn(story.li);  // the pressed tile is hidden now: focus goes on to what it opened
           }, 60));
@@ -181,10 +186,10 @@
     });
     // On the document: focus may be outside the board (the page, the tabs) when Escape is pressed.
     function onKey(e) {
-      if (e.key !== "Escape" || !st.open || !bp.isConnected) return;
+      if (e.key !== "Escape" || !st.want || !bp.isConnected) return;
       if (e.target.closest && e.target.closest("input, textarea, select, .icn-chat")) return;
       e.preventDefault();
-      collapse();
+      if (st.open) collapse(); else st.want = null;  // still opening: call it off
     }
     document.addEventListener("keydown", onKey);
 
@@ -204,6 +209,7 @@
         return target === p.block ? bp : target;
       },
       dispose: function () {
+        st.dead = true;
         st.timers.forEach(clearTimeout);
         document.removeEventListener("keydown", onKey);
       }

@@ -300,7 +300,7 @@
       st.io = new IntersectionObserver(function (entries) {
         if (!entries.some(function (e) { return e.isIntersecting; })) return;
         st.io.disconnect();
-        requestAnimationFrame(function () {
+        st.introRaf = requestAnimationFrame(function () {
           if (reduced()) { bp.classList.remove("dg-mt-anim"); return; }
           bp.classList.add("is-drawn");
           st.timers.push(setTimeout(function () { bp.classList.remove("dg-mt-anim", "is-drawn"); }, 2200));
@@ -335,6 +335,7 @@
       reveal: function (target) { return st.panel.reveal(target); },
       dispose: function () {
         stopTrain();
+        cancelAnimationFrame(st.introRaf);
         st.panel.dispose();
         if (st.io) st.io.disconnect();
         st.timers.forEach(clearTimeout);

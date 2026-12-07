@@ -733,7 +733,7 @@
     var io = new IntersectionObserver(function (entries) {
       if (!entries.some(function (e) { return e.isIntersecting; })) return;
       io.disconnect();
-      requestAnimationFrame(function () {
+      state.introRaf = requestAnimationFrame(function () {
         if (matchMedia(REDUCED).matches) { state.bp.classList.remove("dg-bp-anim"); return; }
         state.bp.classList.add("is-drawn");
         state.settle = setTimeout(function () { state.bp.classList.remove("dg-bp-anim", "is-drawn"); }, 1900);
@@ -780,6 +780,7 @@
     if (state.timer) state.timer.stop();
     if (state.panel) state.panel.dispose();
     clearTimeout(state.settle);
+    cancelAnimationFrame(state.introRaf);
     if (state.mq && state.mq.removeEventListener) state.mq.removeEventListener("change", state.onWide);
   }
 
