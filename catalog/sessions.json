@@ -48221,15 +48221,15 @@
     "link": "https://discover.inforcer.com/edge-for-msp"
    },
    {
-    "label": "aunch your browser security service with the Edge for Business MSP kit",
-    "link": "https://aka.ms/Edge/MSP/Kit"
-   },
-   {
     "label": "Register for the Edge for MSPs training from Inforcer",
     "link": "https://discover.inforcer.com/edge-for-msp"
+   },
+   {
+    "label": "aunch your browser security service with the Edge for Business MSP kit",
+    "link": "https://aka.ms/Edge/MSP/Kit"
    }
   ],
-  "description": "Your customers spend their workday in the browser. If you don't manage it, they're unprotected. See Microsoft demo new multi-tenant management capabilities for Edge for Business through Inforcer, and leave knowing how to secure every customer's browser.",
+  "description": "Your customers spend their workday in the browser. If you don't manage it, they're unprotected. See Microsoft demo new multi-tenant management capabilities for Edge for Business through inforcer, and leave knowing how to secure every customer's browser.",
   "has_ai_summary": true,
   "catalog_id": "1787856587050001EojS",
   "slots": [
