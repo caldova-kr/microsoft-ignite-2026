@@ -895,6 +895,54 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916",
   "y": "Breakout"
  },
+ "BRK423": {
+  "d": 45,
+  "ds": "App Service Builder · Azure SRE Agent · ACA Sandboxes · Connector Namespace 중심의 관리형 에이전트 앱 플랫폼, 보안 격리 데모, KPMG 프로덕션 사례를 정리합니다.",
+  "h": [
+   "Azure App Service Builder — 코드와 에이전트 협업에서 바로 앱 배포",
+   "Azure SRE Agent — 내부 대규모 운영에서 검증한 자율 운영과 보안 설계의 원형",
+   "Azure Container Apps Sandboxes — 에이전트 실행을 코드가 아닌 하이퍼바이저로 격리"
+  ],
+  "im": "BRK423-build-ai-native-azure-s-agentic-application-platform/agentic-platform-overview.jpg",
+  "k": "",
+  "l": 200,
+  "n": "BRK423-build-ai-native-azure-s-agentic-application-platform",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "review",
+  "rel": {
+   "BRK425": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK448": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "THR901": {
+    "d": 25,
+    "y": "Theater"
+   }
+  },
+  "s": [
+   "Bilal Alam",
+   "Nir Mashkowski",
+   "Paul Yuknewicz",
+   "Bijoy Boban",
+   "Greg Homen"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "transcript"
+  ],
+  "t": "Build AI-native with Azure's agentic application platform",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK423",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/f34f767f-e1de-40df-b136-1ca9ee519f59",
+  "y": "Breakout"
+ },
  "BRK542": {
   "d": 45,
   "ds": "Azure 인프라 업데이트 중 개발자가 실제로 쓸 수 있는 것만 — CPU 를 거치지 않는 데이터 경로(RDMA · DACS), 에이전트 샌드박스(ACI), 에이전트 보안(Agent Grid · 정보 흐름 통제).",

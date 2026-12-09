@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 27 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 900
+진행: ✅ 완료 27 · 🔍 검토 중 3 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 899
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -287,7 +287,7 @@
 | ✅ | [BRK420](https://ignite.microsoft.com/en-US/sessions/BRK420) | [Deploy and run Microsoft Foundry models and agents on AKS](../docs/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks.md) | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916) [🖼](https://medius.microsoft.com/video/asset/PPT/43846ccd-0d47-48cd-a0b0-b02bb589c916) 📝 |
 | · | [BRK421](https://ignite.microsoft.com/en-US/sessions/BRK421) | Operate a global AKS fleet across regions, edge, and sovereign clouds​ | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/bdb93726-0ed2-4677-8484-4dc663a74587) [🖼](https://medius.microsoft.com/video/asset/PPT/bdb93726-0ed2-4677-8484-4dc663a74587) 📝 |
 | · | [BRK422](https://ignite.microsoft.com/en-US/sessions/BRK422) | Run open-weight models, post-training, and agents on AKS | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/4ee8e26b-9898-4cdf-b934-b87ed106a553) [🖼](https://medius.microsoft.com/video/asset/PPT/4ee8e26b-9898-4cdf-b934-b87ed106a553) 📝 |
-| · | [BRK423](https://ignite.microsoft.com/en-US/sessions/BRK423) | Build AI-native with Azure's agentic application platform | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/f34f767f-e1de-40df-b136-1ca9ee519f59) 📝 |
+| 🔍 | [BRK423](https://ignite.microsoft.com/en-US/sessions/BRK423) | [Build AI-native with Azure's agentic application platform](../docs/sessions/BRK423-build-ai-native-azure-s-agentic-application-platform.md) | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/f34f767f-e1de-40df-b136-1ca9ee519f59) 📝 |
 | · | [BRK424](https://ignite.microsoft.com/en-US/sessions/BRK424) | Modernize legacy integration with Azure Logic Apps | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/2632820b-0385-4893-8d8f-6d2a6ec4b8a2) [🖼](https://medius.microsoft.com/video/asset/PPT/2632820b-0385-4893-8d8f-6d2a6ec4b8a2) 📝 |
 | · | [BRK425](https://ignite.microsoft.com/en-US/sessions/BRK425) | Secure and manage AI workloads at enterprise scale with AI Gateway | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/6dbddd61-a1db-476e-9922-811719e837aa) [🖼](https://medius.microsoft.com/video/asset/PPT/6dbddd61-a1db-476e-9922-811719e837aa) 📝 |
 | · | [BRK426](https://ignite.microsoft.com/en-US/sessions/BRK426) | Red Hat on Azure: Advancing unified hybrid cloud together | Cloud & AI | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/395172e6-39c1-40a7-ad43-21c66e9b9d9c) 📝 |
