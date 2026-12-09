@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 23 · 🔍 검토 중 3 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 903
+진행: ✅ 완료 24 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 903
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -985,7 +985,7 @@
 | · | [INV640](https://ignite.microsoft.com/en-US/sessions/INV640) | Expanding what’s possible: How AI is redesigning work | Copilot | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/09f0a37d-f037-4c76-b8f8-79bfb5aeb8e2) 📝 |
 | · | [INV641](https://ignite.microsoft.com/en-US/sessions/INV641) | Harnessing Your IQ with a continuously improving agent platform | Microsoft IQ | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/e09f4086-22d1-44d3-bb39-ba7cf17f3fda) 📝 |
 | · | [INV642](https://ignite.microsoft.com/en-US/sessions/INV642) | Observability at every layer for every role | Security | 200 | Security, Microsoft Agent 365, Secure Agentic Insiders, Secure your foundation … | [▶](https://medius.microsoft.com/Embed/video-nc/18fe69f8-172e-4866-b36c-a8074b08b92d) 📝 |
-| 🔍 | [INV643](https://ignite.microsoft.com/en-US/sessions/INV643) | [AI infrastructure from cloud to edge](../docs/sessions/INV643-ai-infrastructure-from-cloud-edge.md) | Windows | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/ae841bed-af6f-4af9-859e-4f6ed34ae775) 📝 |
+| ✅ | [INV643](https://ignite.microsoft.com/en-US/sessions/INV643) | [AI infrastructure from cloud to edge](../docs/sessions/INV643-ai-infrastructure-from-cloud-edge.md) | Windows | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/ae841bed-af6f-4af9-859e-4f6ed34ae775) 📝 |
 
 ## 오프라인 전용 (492)
 

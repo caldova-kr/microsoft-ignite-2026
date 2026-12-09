@@ -2678,7 +2678,7 @@ Agent Grid
 
 - URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/
 - Session: INV643 · Innovation Session · Pavan Davuluri, Mark Russinovich · https://ignite.microsoft.com/en-US/sessions/INV643
-- Status: review · Sources: catalog, transcript, video · Updated: 2026-12-09
+- Status: done · Sources: catalog, transcript, video · Updated: 2026-12-09
 
 ## TL;DR
 

@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/ae841bed-af6f-4af9-859e-
 source_basis: ["catalog", "transcript", "video"]
 description: "Azure AI Core·Foundry-AKS·Azure Catalyst·Confidential/Sovereign Cloud·Azure Local 에어갭과 Windows MXC 에이전트 격리·하이브리드 컴퓨트·Windows Server 2028 을 정리합니다."
 tags: ["ai-infrastructure", "aks", "azure-catalyst", "confidential-computing", "sovereign-cloud", "azure-local", "hybrid-intelligence", "mxc", "windows-server-2028"]
-status: "review"
+status: "done"
 last_updated: 2026-12-09
 ---
 
