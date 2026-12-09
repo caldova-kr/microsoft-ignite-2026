@@ -219,8 +219,7 @@ def test_customer_story_notes_get_their_own_group_after_keynotes():
     assert group_of(s(tags=["retail", "customer-story"])) == CUSTOMER_STORY_GROUP
     assert group_of(s("Keynote", tags=["customer-story"])) == "Keynote"
     assert group_of({"type": "Theater", "topics": [], "note_fm": {}}) == "Other"
-    assert sorted(["Data", CUSTOMER_STORY_GROUP, "Agent Platform", "Keynote"], key=group_order) == [
-        "Keynote", CUSTOMER_STORY_GROUP, "Agent Platform", "Data"]
+    assert group_order("Keynote") < group_order(CUSTOMER_STORY_GROUP) < group_order("Agent Platform") < group_order("Data")
 
 
 def test_exported_note_links_point_at_existing_pages():
