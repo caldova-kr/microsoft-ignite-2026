@@ -809,7 +809,7 @@
 
   // ---------- home page: landing (floating panel) or ChatGPT-style chat view ----------
 
-  // The notes landing starts with the floating chat open; the inline view is opt-in.
+  // The notes landing starts with the floating chat closed; the inline view is opt-in.
   var HOME_MODE = "icn-home-view";
   del("localStorage", HOME_MODE);
   var modeButtons = {};
@@ -833,8 +833,7 @@
       // Switching views by hand starts with the floating panel closed.
       if (byUser) set("sessionStorage", K.open, "");
       var open = get("sessionStorage", K.open);
-      automaticallyOpened = open === null;
-      panel.hidden = open === "";
+      panel.hidden = !open;
       fab.setAttribute("aria-expanded", String(!panel.hidden));
       fab.classList.toggle("icn-chat-fab--open", !panel.hidden);
     }
