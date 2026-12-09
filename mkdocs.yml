@@ -136,6 +136,7 @@ nav:
           - "BRK542 — Inside Azure with Mark Russinovich": sessions/BRK542-inside-azure-mark-russinovich.md
       - "Data":
           - "BRK361 — Azure HorizonDB: Deep dive into architecture and internals": sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md
+          - "BRK367 — Designing the data layer for AI apps and agents with Azure Cosmos DB": sessions/BRK367-designing-data-layer-ai-apps-agents-azure-cosmos.md
       - "Microsoft IQ":
           - "BRK297 — The shift from RAG to context: Grounding agents with Foundry IQ": sessions/BRK297-shift-from-rag-context-grounding-agents-foundry-iq.md
           - "BRK300 — Building agentic retrieval: From DIY to Foundry IQ": sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq.md
