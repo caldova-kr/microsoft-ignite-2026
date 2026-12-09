@@ -209,6 +209,20 @@ def test_review_notes_need_a_short_description(tmp_path):
     assert errors == [] and any("160" in w for w in warnings)
 
 
+def test_customer_story_notes_get_their_own_group_after_keynotes():
+    from build_pages import CUSTOMER_STORY_GROUP, group_of, group_order
+
+    def s(type_="Breakout", tags=(), topics=("Data",)):
+        return {"type": type_, "topics": list(topics), "note_fm": {"tags": list(tags)}}
+
+    assert group_of(s(tags=["customer-case"])) == "Data"
+    assert group_of(s(tags=["retail", "customer-story"])) == CUSTOMER_STORY_GROUP
+    assert group_of(s("Keynote", tags=["customer-story"])) == "Keynote"
+    assert group_of({"type": "Theater", "topics": [], "note_fm": {}}) == "Other"
+    assert sorted(["Data", CUSTOMER_STORY_GROUP, "Agent Platform", "Keynote"], key=group_order) == [
+        "Keynote", CUSTOMER_STORY_GROUP, "Agent Platform", "Data"]
+
+
 def test_exported_note_links_point_at_existing_pages():
     # docs/llms-full.txt is read away from the site, and nothing else in CI follows its links.
     from build_pages import DOCS_DIR, ROOT, site_meta

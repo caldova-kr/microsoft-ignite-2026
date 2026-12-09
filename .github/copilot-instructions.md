@@ -174,7 +174,7 @@ session_url: ""           # │
 video_url: ""             # ┘
 source_basis: []          # 실제로 확인한 근거: catalog | video | transcript | slides | resources
 description: ""           # 한 문장 요약, 160자 이내, 본문(T1) 근거만 — meta description·llms.txt·Agent 개요. review/done 필수
-tags: []                  # (선택) 우리 분류, 소문자-하이픈
+tags: []                  # (선택) 우리 분류, 소문자-하이픈. customer-story 면 "고객 사례" 그룹 (6장)
 status: draft             # draft(작성 중) → review(Draft PR) → done(Ready for review 로 올릴 때 바꿈. 그대로 두면 머지 후에도 "검토 중")
 last_updated: YYYY-MM-DD
 ```
@@ -229,6 +229,16 @@ Keynote 처럼 여러 제품이 발표되는 세션은 시간순 요약이 아�
    - `Demo highlights` 의 패턴(예: custom category, 여러 문제를 한 번에 고치기)은 표에 다시 쓰지 않는다.
 3. **`Customer scenarios` = 고객을 모르는 사람도 따라갈 수 있게** — **누구인지**(세션이 소개한 조직명과, 세션이 밝힌 Microsoft 와의 관계 — 7장 공개 범위 규칙. 사례의 솔루션이 Microsoft 제품이 아니면 분명히 밝힌다) → **무엇을 만들었나**(솔루션, 동작 방식) → **대상 · 문제** → **Foundry 등을 어떻게 적용했나** → **결과** 순서로 쓴다. 고객 사례 슬라이드가 있으면 이미지로 보여 주고, 글에는 슬라이드에 없는 것(발표자가 말로 덧붙인 조건 · 주기 · 판단)만 남긴다. 우리 해석은 *적용 아이디어* 로 표시한다.
 4. 세션이 짧게 언급한 기능(예: decision model 을 judge 로)은 기여자가 강조를 원하지 않으면 세션 비중대로 표의 한 행으로만 둔다.
+
+### 고객 사례 노트의 구성
+
+세션 전체, 또는 세션에서 따로 떼어 볼 만한 부분이 **한 고객의 이야기**인 노트는 frontmatter `tags` 에 `customer-story` 를 넣는다. 사이트 nav · 노트 목록에서 Keynote 다음의 "고객 사례" 그룹으로 모인다(`tools/build_pages.py: group_of`). 제품 세션 안에 사례가 곁들여진 노트는 그 세션의 토픽 그룹에 두고 `Customer scenarios` 로 쓴다(예: `customer-case` 태그).
+
+1. **`TL;DR` = 누가 · 무엇을 · 어떻게 됐나** — 고객명, 문제, 만든 것, 결과(또는 목표)를 한두 문장으로.
+2. **`Customer scenarios` 가 중심** — 위 Breakout 3번 순서(누구인지 → 무엇을 만들었나 → 대상 · 문제 → 적용 → 결과)를 `###` 소제목으로 나눠 쓴다. 파트너가 만든 솔루션이면 파트너와 고객의 역할을 세션이 밝힌 그대로 적는다.
+3. **수치는 누구의 수치인지 구분** — 고객의 실측 결과, PoC 의 목표(예: "What we set out to prove"), 시장 평균, 발표자 쪽 주장은 세션이 밝힌 구분 그대로 적고 섞지 않는다.
+4. **세션의 제품 내용은 사례를 이해하는 데 필요한 만큼만** `Why it matters` · `Architecture` 에 두고, 나머지는 세션 영상으로 안내한다.
+5. **`Related sessions`** 에는 같은 고객이나 같은 산업 사례가 나온 Ignite 2026 세션을 둔다.
 
 ### Callouts
 
