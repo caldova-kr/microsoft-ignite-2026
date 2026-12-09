@@ -753,6 +753,45 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c",
   "y": "Breakout"
  },
+ "BRK367": {
+  "d": 45,
+  "ds": "Azure Cosmos DB 하나로 AI 에이전트의 운영 데이터·메모리·하이브리드 검색을 통합 설계하는 3축(Operate·Remember·Retrieve) 패턴과 Willis Towers Watson Violet 실전 사례를 정리합니다.",
+  "h": [
+   "Operate — 에이전트 거버넌스와 글로벌 프로덕션 스케일",
+   "Remember — 대화 이력·메모리·운영 데이터 분리와 수명주기",
+   "Retrieve — 질문에 맞는 검색 방식 선택과 2단계 리랭킹"
+  ],
+  "im": "BRK367-designing-data-layer-ai-apps-agents-azure-cosmos/three-areas-agent-db.png",
+  "k": "https://medius.microsoft.com/video/asset/PPT/8da8250f-49f1-414a-825a-da3ff532a190",
+  "l": 300,
+  "n": "BRK367-designing-data-layer-ai-apps-agents-azure-cosmos",
+  "p": [
+   "Data"
+  ],
+  "pr": "review",
+  "rel": {
+   "BRK365": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Madeline Egan",
+   "Gahl Levy",
+   "Nick Blake",
+   "Loveleen Rekhi"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "slides"
+  ],
+  "t": "Designing the data layer for AI apps and agents with Azure Cosmos DB",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK367",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/8da8250f-49f1-414a-825a-da3ff532a190",
+  "y": "Breakout"
+ },
  "BRK416": {
   "d": 45,
   "ds": "Azure Monitor로 에이전트의 도구 호출 지연을 앱과 인프라에서 진단하고, 건강 모델과 Fabric으로 서비스 상태와 고객 영향을 판단하는 흐름을 정리합니다.",
