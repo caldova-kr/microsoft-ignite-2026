@@ -1054,6 +1054,47 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589",
   "y": "Keynote"
  },
+ "ODSP2115": {
+  "d": null,
+  "ds": "Albert Heijn과 EPAM이 트럭 용량을 넘는 주문을 나누는 야간 planner를 돕는 AI 조언 에이전트를 Microsoft Agent Framework와 Azure OpenAI로 만든 PoC 사례입니다.",
+  "h": [
+   "누가 — Albert Heijn 과 EPAM",
+   "문제 — 몇 분 안에 끝내야 하는 주문 분할",
+   "진단 — 계획 로직이 아니라 공유 맥락의 부족"
+  ],
+  "im": "ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/truck-over-capacity.jpg",
+  "k": "",
+  "l": 200,
+  "n": "ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK476": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "THR897": {
+    "d": 25,
+    "y": "Theater"
+   }
+  },
+  "s": [
+   "Hassan Rashid",
+   "Kamil Zukowski"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "video"
+  ],
+  "t": "AI-supported decision making in transport: Optimizing split orders",
+  "u": "https://ignite.microsoft.com/en-US/sessions/ODSP2115",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/80bd51ae-7b36-499c-ab8d-3937069c4010",
+  "y": "Pre-recorded"
+ },
  "THR859": {
   "d": 25,
   "ds": "Foundry toolbox 의 Ignite 업데이트 — skill · A2A · Web IQ 웹 검색 · 브라우저 자동화 GA/Preview, tool search, GitHub Copilot 설치, Azure Policy 도구 거버넌스.",
