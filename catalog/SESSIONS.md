@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 26 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 901
+진행: ✅ 완료 27 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 900
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -222,7 +222,7 @@
 | · | [BRK364](https://ignite.microsoft.com/en-US/sessions/BRK364) | Powering AI with Azure Databricks, Foundry, Fabric, and Copilot | Data | 300 | Azure Databricks, Microsoft Fabric, OneLake | [▶](https://medius.microsoft.com/Embed/video-nc/859b1928-cb12-4be2-8c71-f0b442215bb3) [🖼](https://medius.microsoft.com/video/asset/PPT/859b1928-cb12-4be2-8c71-f0b442215bb3) 📝 |
 | · | [BRK365](https://ignite.microsoft.com/en-US/sessions/BRK365) | Build self-optimizing AI agents with Azure Cosmos DB and Fabric | Data | 300 | AI, Agents, Microsoft Foundry, Azure Copilot | [▶](https://medius.microsoft.com/Embed/video-nc/38e10ff6-e36d-4a37-bb3d-94c4870015d6) [🖼](https://medius.microsoft.com/video/asset/PPT/38e10ff6-e36d-4a37-bb3d-94c4870015d6) 📝 |
 | · | [BRK366](https://ignite.microsoft.com/en-US/sessions/BRK366) | Database SOS: Choosing the right engine for your job | Data | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/11f091ae-2c8d-4395-94c5-3606257286a7) [🖼](https://medius.microsoft.com/video/asset/PPT/11f091ae-2c8d-4395-94c5-3606257286a7) 📝 |
-| · | [BRK367](https://ignite.microsoft.com/en-US/sessions/BRK367) | Designing the data layer for AI apps and agents with Azure Cosmos DB | Data | 300 | Azure Cosmos DB, Customer, Knowledge retrieval | [▶](https://medius.microsoft.com/Embed/video-nc/8da8250f-49f1-414a-825a-da3ff532a190) [🖼](https://medius.microsoft.com/video/asset/PPT/8da8250f-49f1-414a-825a-da3ff532a190) 📝 |
+| ✅ | [BRK367](https://ignite.microsoft.com/en-US/sessions/BRK367) | [Designing the data layer for AI apps and agents with Azure Cosmos DB](../docs/sessions/BRK367-designing-data-layer-ai-apps-agents-azure-cosmos.md) | Data | 300 | Azure Cosmos DB, Customer, Knowledge retrieval | [▶](https://medius.microsoft.com/Embed/video-nc/8da8250f-49f1-414a-825a-da3ff532a190) [🖼](https://medius.microsoft.com/video/asset/PPT/8da8250f-49f1-414a-825a-da3ff532a190) 📝 |
 | · | [BRK368](https://ignite.microsoft.com/en-US/sessions/BRK368) | Postgres in production on Azure: Lessons in fleet modernization | Data | 200 | PostgreSQL, Migration and modernization | [▶](https://medius.microsoft.com/Embed/video-nc/f15a59e7-e2c1-4c03-b39f-6244732c2cff) [🖼](https://medius.microsoft.com/video/asset/PPT/f15a59e7-e2c1-4c03-b39f-6244732c2cff) 📝 |
 | · | [BRK369](https://ignite.microsoft.com/en-US/sessions/BRK369) | Humans to agents: Mission-critical starts with Azure SQL Hyperscale | Data | 300 | Resiliency, Azure SQL, Knowledge retrieval | [▶](https://medius.microsoft.com/Embed/video-nc/e219f2b4-b59c-428f-9613-7e1596e115a7) [🖼](https://medius.microsoft.com/video/asset/PPT/e219f2b4-b59c-428f-9613-7e1596e115a7) 📝 |
 | · | [BRK370](https://ignite.microsoft.com/en-US/sessions/BRK370) | Build integrated AI apps with Azure HorizonDB | Data | 300 | PostgreSQL, Azure HorizonDB, Knowledge retrieval | [▶](https://medius.microsoft.com/Embed/video-nc/9c6946e6-a21c-4839-8e80-9f803d25063c) 📝 |
