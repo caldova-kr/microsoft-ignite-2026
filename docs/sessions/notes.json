@@ -896,6 +896,73 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1",
   "y": "Breakout"
  },
+ "INV643": {
+  "d": 60,
+  "ds": "Azure AI Core·Foundry-AKS·Azure Catalyst·Confidential/Sovereign Cloud·Azure Local 에어갭과 Windows MXC 에이전트 격리·하이브리드 컴퓨트·Windows Server 2028 을 정리합니다.",
+  "h": [
+   "실리콘부터 AI Core 까지 — 에이전트 전용 인프라 프리미티브",
+   "Foundry 와 AKS 의 단일 스펙트럼 — AKS AI Manager · AKS Flex Node",
+   "AI 로 AI 시대의 현대화를 앞당기다 — Azure Catalyst"
+  ],
+  "hk": {
+   "t": "퍼블릭 Azure 연결을 끊어도 돌아가는 Foundry 에이전트",
+   "x": "데모에서 Azure Local 의 퍼블릭 클라우드 연결을 스크립트로 완전히 끊은 뒤에도, 온프레미스 Foundry Local 에이전트가 로컬 SharePoint · SQL 문서로 연구 브리프를 작성합니다."
+  },
+  "im": "INV643-ai-infrastructure-from-cloud-edge/azure-ai-performance.jpg",
+  "k": "",
+  "l": 100,
+  "n": "INV643-ai-infrastructure-from-cloud-edge",
+  "p": [
+   "Windows"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK412": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK418": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK442": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK443": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK448": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK560": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Pavan Davuluri",
+   "Mark Russinovich"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "video"
+  ],
+  "sp": {
+   "Mark Russinovich": {
+    "c": "Microsoft",
+    "j": "Azure CTO, dCISO, Technical Fellow"
+   }
+  },
+  "t": "AI infrastructure from cloud to edge",
+  "u": "https://ignite.microsoft.com/en-US/sessions/INV643",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/ae841bed-af6f-4af9-859e-4f6ed34ae775",
+  "y": "Innovation Session"
+ },
  "KEY01": {
   "d": 150,
   "ds": "Ignite 2026 오프닝 키노트 참관 후기 — Copilot Workspaces · 역할별 plugin, Decision 1.1 · HorizonDB · Perception GA 를 Human Ambition · Intelligence · Trust 순서로 정리.",
