@@ -34,7 +34,7 @@ Microsoft Azure 의 CTO · Deputy CISO · Technical Fellow 인 **Mark Russinovic
 
 > **AI 에이전트가 프로덕션으로 넘어가면서 인프라는 GPU 한 장을 넘어 고속 데이터 경로, 초고속 격리 샌드박스, 앱 현대화, 기밀·주권 실행을 클라우드부터 엣지와 디바이스까지 하나의 시스템으로 묶는 단계에 들어섰습니다.**
 
-- **Azure AI Core 신규 프리미티브**: 0.5초 미만으로 기동하는 **ACI Agent Sandboxes**, 네트워크 경계를 강제하는 **Agent Grid**, 추론 컨텍스트를 Azure Storage 에 유지하는 **Context Cache** 와 Storage→GPU **Blob over RDMA** (CPU 사용률 95% 절감)를 발표했습니다.
+- **Azure AI Core 신규 프리미티브**: 0.5초 미만으로 기동하는 **ACI Agent Sandboxes**, 네트워크 경계를 강제하는 **Agent Grid**, 추론 컨텍스트를 Azure Storage 에 유지하는 **Context Cache** 와 Storage→GPU **Blob over RDMA**(전송 GB 당 CPU 사용률 95% 절감)를 발표했습니다.
 - **Foundry–AKS–엣지 단일 실행 경로**: **AKS AI Manager** 와 **AKS Flex Node** 로 기존 AKS 클러스터와 공장 현장 온프레미스 노드를 Foundry 에 바로 붙여 오픈웨이트 모델 추론과 에이전트를 운영합니다.
 - **에이전트 주도 현대화와 기밀·주권 AI**: **Azure Catalyst** 로 레거시 앱·데이터·인프라 현대화 기간을 수개월에서 수일로 줄이고, **Confidential Computing** 확장과 **Azure Local** 완전 단절(air-gapped) + **Foundry Local** 로 규제·에어갭 환경까지 같은 경험을 확장했습니다.
 - **Windows 에이전트 격리와 하이브리드 컴퓨트 확장**: OS 내장 **Microsoft Execution Containers**(MXC) 기반 6단계 에이전트 격리, **Windows 365 for Agents** 와 **Direct Stream**, **GitHub Copilot Fusion** 로컬 코딩 라우팅, 그리고 Microsoft Foundry 를 서버로 넓히는 **Windows Server 2028**(Public Preview)까지 PC → Server → Azure 단일 경로로 연결했습니다.
@@ -52,18 +52,18 @@ Microsoft Azure 의 CTO · Deputy CISO · Technical Fellow 인 **Mark Russinovic
 
 ### 1. 실리콘부터 AI Core 까지 — 에이전트 전용 인프라 프리미티브 {#ai-core}
 
-모델 하나를 GPU 에 올리는 것만으로 프로덕션 에이전트를 운영할 수 없습니다. Mark Russinovich 는 에이전트를 "내부자 위험(insider risk)"으로 전제하고, 대규모 추론 데이터 공급과 격리·보안을 플랫폼 기본 프리미티브로 끌어내렸습니다.
+모델 하나를 GPU 에 올리는 것만으로 프로덕션 에이전트를 운영할 수 없습니다. Mark Russinovich 는 에이전트를 "내부자 위험(insider risk)"으로 전제하고, 대규모 추론 데이터 공급과 격리·보안을 플랫폼 기본 프리미티브로 끌어내렸습니다(항목별 수치와 제공 상태는 아래 [Key announcements](#key-announcements) 표 참고).
 
-- **데이터 경로와 보안 하드웨어**: 파인튜닝 체크포인트 저장에서 **Azure Managed Lustre** 가 `642 GiB/s` 를 기록했고, 퍼블릭 클라우드 최초로 발표한 **Azure Blob over RDMA** 는 스토리지 서버에서 VM 과 GPU 메모리로 직접 데이터를 옮겨 CPU 를 경로에서 빼냅니다(전송 GB 당 CPU 95% 절감). 모든 서버에 탑재하는 **Azure Integrated HSM** 은 모델과 별개 하드웨어 경계에서 키·토큰·시크릿을 보호하며 서버당 초당 25,000건 이상 서명을 처리합니다.
-- **신규 Azure Core 3대 프리미티브**: 기존 컴퓨트·스토리지·네트워킹·실리콘 위에 **Agent Grid**(샌드박스 옆 네트워크 계층에서 허용 사이트·리소스 정책 강제), **Agent Sandboxes from Azure Container Instances**(0.5초 미만 기동 microVM 기반 서버리스 에이전트 샌드박스), **Context Cache**(Azure Storage 에 추론 컨텍스트를 저장해 리전 내 서버 이동·재기동 시 재계산 비용 절감)를 묶어 Foundry 와 통합합니다.
-- **의미**: 애플리케이션 코드마다 샌드박스 기동, 컨텍스트 캐싱, 아웃바운드 차단 프록시를 따로 짜지 않고 Azure 핵심 계층에서 공통으로 끌어다 쓸 수 있게 됩니다.
+- **데이터 경로와 보안 하드웨어**: 파인튜닝 체크포인트 저장(**Azure Managed Lustre**), CPU 를 거치지 않는 스토리지→GPU 전송(**Azure Blob over RDMA**), 모델과 분리된 서버 내장 키·토큰 보호(**Azure Integrated HSM**)로 AI 추론·학습의 하부 병목과 자격증명 노출을 줄였습니다.
+- **신규 Azure Core 3대 프리미티브**: 기본 컴퓨트·스토리지·네트워킹·실리콘 위에 네트워크 경계(**Agent Grid**), 서버리스 격리 실행(**Agent Sandboxes from Azure Container Instances**), 리전 단위 추론 컨텍스트 재사용(**Context Cache**)을 통합해 Foundry 와 연결합니다.
+- **의미**: 애플리케이션 팀마다 샌드박스 기동, 컨텍스트 캐싱, 아웃바운드 차단 프록시를 따로 구축하지 않고 Azure 핵심 계층에서 공통으로 끌어다 쓸 수 있게 됩니다.
 
 ### 2. Foundry 와 AKS 의 단일 스펙트럼 — AKS AI Manager · AKS Flex Node {#foundry-aks}
 
-완전 관리형 서버리스(Foundry)와 직접 구축하는 오픈소스 스택(AKS) 사이의 단절을 없애는 발표입니다. **AKS AI Manager** 는 AKS 위에서 오픈소스 프리미티브로 AI·에이전트 컨테이너 추론을 운영하고, 관리 중인 GPU 플릿 전반의 리소스 스케줄링을 맡습니다.
+완전 관리형 서버리스(Foundry)와 직접 구축하는 오픈소스 스택(AKS) 사이의 단절을 없애는 발표입니다.
 
-- **선택 스펙트럼**: 완전 서버리스(Foundry 가 모두 관리) → 중간 지점(Foundry 가 기존 AKS 클러스터 위 모델·에이전트를 관리) → 완전 자체 관리(AKS 에서 원하는 오픈소스 프레임워크로 직접 구성)까지 하나의 흐름으로 오갈 수 있습니다.
-- **온프레미스 엣지 확장**: **AKS Flex Node** 를 쓰면 공장 현장 등 온프레미스의 물리 GPU 서버를 AKS 클러스터에 노드로 편입해 Foundry 배포 대상으로 그대로 활용할 수 있습니다.
+- **운영 통제권 스펙트럼**: 완전 서버리스(Foundry 가 모두 관리) → 중간 지점(**AKS AI Manager** 로 Foundry 가 기존 AKS 위 모델·에이전트를 관리) → 완전 자체 관리(AKS 에서 오픈소스 프레임워크로 직접 구성)까지 하나의 흐름으로 오갈 수 있습니다.
+- **온프레미스 엣지 확장**: **AKS Flex Node** 를 쓰면 공장 현장 등 온프레미스 물리 GPU 서버까지 기존 AKS 와 Foundry 배포 파이프라인 안에 편입할 수 있습니다.
 - **의미**: 플랫폼 엔지니어링 팀이 보안·규제 승인을 마쳐 둔 기존 AKS 와 온프레미스 하드웨어를 버리지 않고도 AI 팀에 Foundry 개발·배포 경험을 열어 줄 수 있습니다.
 
 📖 **세션 노트** — [BRK420 · Foundry 모델·에이전트를 AKS 와 Flex nodes 로 운영](BRK420-deploy-run-microsoft-foundry-models-agents-aks.md) · [BRK542 · RDMA · ACI 샌드박스 · Agent Grid 아키텍처 심화](BRK542-inside-azure-mark-russinovich.md)
@@ -104,7 +104,7 @@ Microsoft Azure 의 CTO · Deputy CISO · Technical Fellow 인 **Mark Russinovic
   <figcaption>▶ 영상 — Microsoft Execution Containers(MXC) 6단계 에이전트 격리 스펙트럼</figcaption>
 </figure>
 
-- **OS 내장 에이전트 격리(MXC)**: 지난달 GA 된 **Microsoft Execution Containers**(MXC)는 Windows · Linux · macOS 를 모두 지원하지만, Windows 에서는 OS 자체에 내장돼 파일·네트워크 접근 정책을 런타임에 가장 깊게 강제합니다. Intune 으로 정책을 정의하고 Process · Session(Entra 신원 분리) · WSLc · 로컬 Micro VM · VM · Windows 365 까지 위험도별 격리를 선택합니다. 현재는 잘 설계된 에이전트가 작업에 맞춰 격리 단계를 고르지만, 향후에는 IT 가 정책만 두면 Windows 가 실행 중 자동으로 적절한 격리를 배정할 예정입니다(단계별 실행 흐름은 [Demo highlights](#demo-highlights) 참고).
+- **OS 내장 에이전트 격리(MXC)**: 지난달 GA 된 **Microsoft Execution Containers**(MXC)는 Windows · Linux · macOS 에서 동작하며, Windows 에서는 OS 자체에 내장돼 가장 깊은 제어와 Intune 기반 런타임 정책 강제를 제공합니다. 세션에서는 Process · Session(Entra 신원 분리) · WSLc · 로컬 Micro VM · VM · Windows 365 로 이어지는 6단계 격리 스펙트럼을 제시했습니다(유형별 현재 GA · Preview · Experimental 구분은 [Key announcements](#key-announcements) 아래 보충 블록 참고). 현재는 잘 설계된 에이전트가 작업에 맞춰 격리 단계를 고르지만, 향후에는 IT 가 정책만 두면 Windows 가 실행 중 자동으로 적절한 격리를 배정할 예정입니다(단계별 실행 흐름은 [Demo highlights](#demo-highlights) 참고).
 - **전용 Cloud PC 와 전사 거버넌스**: 사용자 PC 와 완전히 분리된 환경이 필요한 에이전트에는 **Windows 365 for Agents** 로 보안 Cloud PC 를 할당해 기존 Windows 플릿과 동일하게 관리합니다(Copilot Studio computer-use 도구 제공, Microsoft Foundry 지원 예정, Copilot Credits 적용). **Agent 365 Governance** 역시 Windows 엔드포인트로 확장돼 IT 가 정책을 한 번 설정하면 모든 관리 디바이스의 모든 에이전트에 일괄 적용됩니다.
 - **의미**: 클라우드의 `ACI Agent Sandbox + Agent Grid` 가 서버 쪽 에이전트 경계를 맡는다면, `MXC + Windows 365 for Agents + Agent 365` 는 직원 PC 와 엔드포인트 쪽 에이전트 경계를 OS 레벨에서 완성하는 대칭 구조입니다.
 
@@ -199,7 +199,7 @@ Windows 파트에서는 대규모 코딩·업무 에이전트에 격리 런타�
 | [Windows Endpoint Security Platform](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) | GA | 보안 솔루션의 핵심 보호 기능을 Windows 커널 모드에서 사용자 모드로 옮겨 보안 수준을 유지하면서 OS 복원력을 높입니다. |
 | [Windows Baseline Protection](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) | Announcing | Secure Boot · VBS · Memory Integrity 등 핵심 보안 기능을 단일 검증 가능 상태(IT 용 yes/no 시그널)로 통합합니다. |
 | [Windows Administrator Protection](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) | GA | 로컬 관리자가 평소 일반 사용자 권한으로 동작하다 필요한 작업에만 Windows Hello 검증 후 한시적으로 권한을 부여하고 회수합니다. |
-| [Microsoft Execution Containers (MXC)](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) | GA | Windows OS 에 내장된 에이전트 격리 런타임입니다(지난달 GA). Intune 정책으로 파일·네트워크 접근을 런타임에 강제하며 Process · Session · WSL · Micro VM 까지 위험도별 격리를 제공합니다. |
+| [Microsoft Execution Containers (MXC)](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) | GA | Windows OS 에 내장된 에이전트 격리 런타임입니다(지난달 GA). Windows · Linux · macOS 에서 동작하며 Windows 에서는 OS 네이티브 제어와 Intune 정책 연동을 지원합니다(개별 격리 기능의 Preview · Experimental 구분은 아래 보충 블록 참고). |
 | [Windows 365 for Agents](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006) | 미언급 | 에이전트에 전용 보안 Cloud PC 를 할당해 기존 PC 플릿과 동일하게 관리합니다. Copilot Studio 의 computer-use 도구로 제공되며 Microsoft Foundry 지원 예정, Copilot Credits 적용 대상입니다. |
 | [GitHub Copilot Fusion (Hybrid Intelligence)](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) | Preview | NVIDIA RTX Spark · AMD Ryzen AI Max 개발자 PC 에서 `MAI Code-Flash` 같은 로컬 코딩 모델로 일상 코딩을 라우팅해 토큰 비용을 절감합니다. |
 | [Windows 365 Direct Stream](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006) | Introducing | Windows 365 의 차세대 클라우드 스트리밍 기술로, 불안정 네트워크 연결 신뢰성을 약 300% 높였습니다. NVIDIA GPU Cloud PC(듀얼 4K 60fps · 절반 대역폭)는 2027년 초 프리뷰 예정입니다. |
@@ -212,7 +212,7 @@ Windows 파트에서는 대규모 코딩·업무 에이전트에 격리 런타�
     - **Azure Core · AKS 프리미티브**: Book of News 기준 **Agent Grid**, **Agent Sandbox extension for AKS**, **Flex nodes for AKS** 는 **Preview** 입니다. **Azure Integrated HSM** 은 [공식 발표(2026-05-13)](https://techcommunity.microsoft.com/blog/azurecompute/announcing-the-general-availability-of-azure-integrated-hardware-security-module/4517103) 기준 AMD D/E v7 Trusted Launch VM(8 vCore 이상, Windows 우선)에서 **GA**(추가 비용 없음), **Azure Managed Lustre** `642.2 GiB/s` 수치는 [MLPerf Storage v3.0(2026-09-02)](https://techcommunity.microsoft.com/blog/azurehighperformancecomputingblog/scaling-ai-storage-azure-managed-lustre-excels-in-mlperf-storage-v3-0/4552351) 벤치마크(AMLFS 125 · 4,096 TiB · 1250B 파라미터 체크포인트 워크로드) 결과입니다.
     - **Confidential Computing 세부 구분**: Ignite 2026 Confidential Computing 블로그(2026-11-17) 기준 AMD EPYC Turin v7 CVM 은 **gated preview**, Confidential AKS worker nodes 는 기존 AMD SEV-SNP 에 더해 Intel TDX 가 Azure Container Linux 에서 **GA** · Ubuntu 26.04 에서 **Preview** 입니다. 차세대 Confidential Child Capable VM 기반 파드 단위 Kata 기밀 컨테이너는 개발 중(planned for a future release)으로 안내돼 있어 세션 슬라이드 표기(`Public preview`)와 범위 차이가 있습니다. 또한 [Confidential PostgreSQL Learn 문서](https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing) 기준 관리형 PostgreSQL Flexible Server 옵션은 고객 대상 원격 증명(remote attestation)을 노출하지 않습니다.
     - **Azure Local & Foundry Local**: Sovereign Private Cloud 블로그(2026-11-17) 기준 **Foundry Local on Azure Local**, **AMD SEV-SNP Confidential VMs on Azure Local**, **SQL Server on Azure Local**, **GitHub Enterprise Local** 은 **GA** 이며, **Connected-to-disconnected operations**, **Foundry Local Agent Service · Guardrails**, **Intel TDX CVM**, **DocumentDB · Blob Storage on Azure Local** 은 **Preview** 입니다.
-    - **Windows 세부 상태**: Windows Experience 블로그(2026-11-17) 기준 **Windows Baseline Protection** 은 Windows Insider Program **Preview**, **MXC** 는 Learning/Permissive 모드 **GA** · Process container 개선 **Preview** · Local Micro VMs **Experimental** 입니다. **Windows 365 for Agents** 는 올해 초 **GA** 됐으며, 온프레미스 앱 접근은 **Public Preview**, 상시 실행용 persistent Cloud PC 는 **Frontier Private Preview**, Microsoft Foundry 통합은 내년 초 **Preview** 예정입니다. **AMD Instinct MI350P** 는 2027년 상반기 Windows Server 2025 이상 대상 **Preview** 예정입니다.
+    - **Windows 세부 상태**: Windows Experience 블로그(2026-11-17) 기준 **Windows Baseline Protection** 은 Windows Insider Program **Preview**, **MXC** 는 Learning/Permissive 모드 **GA** · Process container 개선 **Preview** · Local Micro VMs **Experimental** 입니다. 또한 [MXC 아키텍처 문서](https://learn.microsoft.com/en-us/windows/apps/develop/mxc/architecture)(확인 2026-12-09) 기준 Session 격리는 사용자·세션 상태를 분리하지만 MXC 파일·네트워크·UI 필터링은 제공하지 않으며(Windows `IsolationSession` 은 파일 시스템 정책을 거부), 파일·네트워크 제한이 필요하면 Process 격리 등 정책 지원 백엔드를 선택해야 합니다. **Windows 365 for Agents** 는 올해 초 **GA** 됐으며, 온프레미스 앱 접근은 **Public Preview**, 상시 실행용 persistent Cloud PC 는 **Frontier Private Preview**, Microsoft Foundry 통합은 내년 초 **Preview** 예정입니다. **AMD Instinct MI350P** 는 2027년 상반기 Windows Server 2025 이상 대상 **Preview** 예정입니다.
 
 ## Architecture
 
@@ -227,9 +227,8 @@ Windows 파트에서는 대규모 코딩·업무 에이전트에 격리 런타�
   <figcaption>▶ 영상 — Azure AI Core 계층 구조 (Agent Grid · Agent Sandbox · Context Cache + Confidential AI)</figcaption>
 </figure>
 
-- **격리와 연결의 역할 분담**: `Agent Sandbox` 가 개별 에이전트 실행을 500ms 미만 microVM 안에 가두고, `Agent Grid` 는 그 바깥 네트워크 경계에서 허용된 엔드포인트·도구 통신만 통과시킵니다. 실행 경계와 통신 경계를 분리해 에이전트 내부 코드가 변조돼도 정책을 우회할 수 없게 설계했습니다.
-- **상태 비저장 실행과 Context Cache 의 결합**: 에이전트 샌드박스가 리전 내 다른 서버로 옮겨 가거나 유휴 후 재기동될 때, `Context Cache` 가 Azure Storage 에 보관된 추론 컨텍스트를 다시 공급하고, 필요 시 Blob over RDMA 로 CPU 병목 없이 GPU 메모리에 적재합니다.
-- **오픈니스와 관리형 선택지**: 이 AI Core 위에서 개발자는 Foundry(완전 서버리스) · Foundry on AKS(AKS AI Manager) · 순수 AKS 중 운영 통제권에 맞는 지점을 고릅니다.
+- **실행 경계와 통신 경계의 분리**: 에이전트 내부 코드가 변조되더라도 통신 정책을 우회할 수 없도록, 실행 환경 내부가 아니라 샌드박스 바깥 네트워크 계층(`Agent Grid`)에서 아웃바운드 허용 정책을 강제하는 구조입니다.
+- **상태 비저장 실행과 리전 단위 재기동**: 샌드박스가 종료된 뒤 리전 내 다른 서버에서 다시 뜰 때 GPU 재계산과 CPU 병목을 피하도록, 추론 컨텍스트를 Azure Storage 에 두고 RDMA 경로로 공급하는 설계입니다.
 
 ### 2. Cloud ~ Sovereign Private Cloud ~ Edge 연속선
 
@@ -347,7 +346,7 @@ IT 보안 매니저 Maria 의 PC 에서 실행되는 단일 `Contoso agent` 가 
   <figcaption>▶ 영상 — MXC Session 컨테이너: 작업 관리자에서 사용자와 분리된 Entra 기반 에이전트 신원</figcaption>
 </figure>
 
-로컬 에이전트가 사용자 계정 권한을 그대로 물려받으면 누가 어떤 파일에 접근했는지 감사할 수 없고 과도한 접근 위험이 생깁니다. MXC Session 컨테이너는 `Contoso agent` 에 Microsoft Entra 기반 독립 신원을 부여해 작업 관리자에서도 별도 사용자로 분리하며, 사용자가 명시적으로 허용하지 않은 개인 파일 접근을 원천 차단합니다.
+로컬 에이전트가 사용자 계정으로 그대로 실행되면 사람이 수행한 작업과 에이전트가 수행한 작업을 구분해 감사하기 어렵습니다. MXC Session 컨테이너는 `Contoso agent` 에 Microsoft Entra 기반 독립 신원을 부여해 작업 관리자에서도 Maria 와 분리된 별도 사용자로 실행하며, 누가 어떤 작업을 수행했는지 추적 가능한 신원·세션 경계를 제공합니다.
 
 <figure markdown="span">
 
@@ -365,7 +364,7 @@ IT 보안 매니저 Maria 의 PC 에서 실행되는 단일 `Contoso agent` 가 
   <figcaption>▶ 영상 — MXC Local Micro VM: 의심 악성코드 검증 후 즉시 폐기되는 하이퍼바이저 격리 샌드박스</figcaption>
 </figure>
 
-의심 악성코드 샘플에 벤더 스캐닝 도구를 실행하는 고위험 작업에서는 일회성 로컬 Micro VM 을 생성해 하이퍼바이저 경계 안에서 테스트를 수행합니다. 위협을 탐지(`Contained inside this box only`)하고 결과를 보고한 즉시 샌드박스 환경을 삭제하므로, 에이전트 내부에서 탈출 시도가 발생하더라도 호스트 PC 와 사내망에 영향을 주지 않는 운영 경계를 보여 줍니다.
+의심 악성코드 샘플에 벤더 스캐닝 도구를 실행하는 고위험 작업에서는 일회성 로컬 Micro VM 을 생성해 하이퍼바이저 격리 경계 안에서 테스트를 수행합니다. 데모에서는 격리된 환경 안에서 위협을 탐지(`Contained inside this box only`)해 결과를 보고한 뒤, 해당 Micro VM 환경을 즉시 폐기하는 흐름을 보여 줬습니다.
 
 ## Caveats & open questions
 
@@ -393,7 +392,7 @@ IT 보안 매니저 Maria 의 PC 에서 실행되는 단일 `Contoso agent` 가 
 - [Enterprise Deployment of Governed Agents on Windows (MXC)](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/) (2026-11-17)
 - [Windows 365 at Ignite 2026: Direct Stream & Windows 365 for Agents](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006) (2026-11-17)
 - [Windows Server 2028: A trusted foundation for an evolving enterprise](https://techcommunity.microsoft.com/blog/windowsservernewsandbestpractices/windows-server-2028-a-trusted-foundation-for-an-evolving-enterprise/4574112) (2026-11-17)
-- [AKS AI Manager concepts (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/aks/ai-manager/concepts) · [Flex nodes for AKS overview (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/aks/flex-nodes-for-aks-overview) · [Serverless sandboxes in ACI (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-ai-sandboxes) · [Azure Integrated HSM overview (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-integrated-hardware-security-module-overview) · [Azure Confidential Computing portfolio (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/confidential-computing/overview-azure-products)
+- [AKS AI Manager concepts (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/aks/ai-manager/concepts) · [Flex nodes for AKS overview (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/aks/flex-nodes-for-aks-overview) · [Serverless sandboxes in ACI (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-ai-sandboxes) · [Azure Integrated HSM overview (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-integrated-hardware-security-module-overview) · [Azure Confidential Computing portfolio (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/confidential-computing/overview-azure-products) · [MXC architecture and containment models (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/apps/develop/mxc/architecture)
 
 ## Related sessions
 
