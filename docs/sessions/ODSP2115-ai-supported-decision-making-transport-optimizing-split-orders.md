@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/80bd51ae-7b36-499c-ab8d-
 source_basis: ["catalog", "transcript", "video"]
 description: "Albert Heijn과 EPAM이 트럭 용량을 넘는 주문을 나누는 야간 planner를 돕는 AI 조언 에이전트를 Microsoft Agent Framework와 Azure OpenAI로 만든 PoC 사례입니다."
 tags: ["customer-story", "retail", "supply-chain", "agent-framework", "human-in-the-loop"]
-status: "review"
+status: "done"
 last_updated: 2026-12-09
 ---
 
@@ -123,7 +123,7 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 에이전트는 [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/) 와 Azure OpenAI 로 만들었고, 세션은 이를 Microsoft Foundry 를 바탕으로 한 작업으로 소개합니다.
 
 - **계산은 코드, 설명은 모델**: "The model never guesses capacity or routes." 용량 · 규칙 · 경로 계산은 테스트한 C# 도구가 하고, 모델은 도구를 골라 부르고 결과를 설명하는 일만 맡습니다. 규칙을 모두 지키는 탐색과 일부 완화하는 탐색도 별도 도구로 나눴습니다.
-- **PoC 에서 운영으로**: PoC 는 파일을 올려 세션 메모리에 두는 방식으로 시작했습니다. 실제 운영에서는 여러 시스템의 데이터를 ontology 형태로 옮기는 데 많은 시간을 들였다고 합니다.
+- **데모 데이터와 실제 데이터**: 데모는 mock 데이터 파일을 올려 planner 세션 메모리에 두는 방식입니다. 실제 데이터로는 여러 시스템의 데이터를 ontology 형태로 옮기는 데 많은 시간을 들였다고 합니다.
 
 ## Demo highlights
 
@@ -144,7 +144,7 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 ## Caveats & open questions
 
 - 20% · +10% 는 PoC 가 증명하려던 목표로 소개됐습니다. 평가에서 실제로 얻은 수치는 무엇인가요?
-- 운영 데이터를 ontology 로 옮긴 작업은 어떤 범위와 방식이었나요?
+- 실제 데이터를 ontology 로 옮긴 작업은 어떤 범위와 방식이었나요?
 - relaxed 모드에서 허용할 예외(늦어도 되는 시간, 더 큰 차량, 두 운행 분할)의 기준은 누가 어떻게 정하나요?
 
 ## Resources

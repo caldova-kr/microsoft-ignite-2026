@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 23 · 🔍 검토 중 3 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 903
+진행: ✅ 완료 24 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 903
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -828,7 +828,7 @@
 | · | [ODSP2112](https://ignite.microsoft.com/en-US/sessions/ODSP2112) | Multimodal agents: Muse Spark Open in Microsoft Foundry Models | Cloud & AI | 200 | AI, Agents, Partner, API … | [▶](https://medius.microsoft.com/Embed/video-nc/9f11f5ad-5fcf-495c-b8fa-f428c58ebea9) 📝 |
 | · | [ODSP2113](https://ignite.microsoft.com/en-US/sessions/ODSP2113) | Your path from AI pilots to a Frontier Firm | Frontier Transformation | 200 | AI, Security, Microsoft 365 apps, AI controls … | [▶](https://medius.microsoft.com/Embed/video-nc/48c984dc-6b4f-42cb-a643-aefc356e9870) 📝 |
 | · | [ODSP2114](https://ignite.microsoft.com/en-US/sessions/ODSP2114) | Unlocking AI workflows: A blueprint for leading teams | Agent Platform | 100 | AI controls, Agents | [▶](https://medius.microsoft.com/Embed/video-nc/f6b5ae32-d323-454b-9d4c-a71a0adc6175) 📝 |
-| 🔍 | [ODSP2115](https://ignite.microsoft.com/en-US/sessions/ODSP2115) | [AI-supported decision making in transport: Optimizing split orders](../docs/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders.md) | Cloud & AI | 200 | Agents, Customer, AI Transformation | [▶](https://medius.microsoft.com/Embed/video-nc/80bd51ae-7b36-499c-ab8d-3937069c4010) 📝 |
+| ✅ | [ODSP2115](https://ignite.microsoft.com/en-US/sessions/ODSP2115) | [AI-supported decision making in transport: Optimizing split orders](../docs/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders.md) | Cloud & AI | 200 | Agents, Customer, AI Transformation | [▶](https://medius.microsoft.com/Embed/video-nc/80bd51ae-7b36-499c-ab8d-3937069c4010) 📝 |
 | · | [ODSP2116](https://ignite.microsoft.com/en-US/sessions/ODSP2116) | Any source to Azure: Infrastructure, applications & databases together | Cloud & AI | 300 | Migration and modernization, AI Transformation, Cloud Operations, Cloud Migration … |  |
 | · | [ODSP2117](https://ignite.microsoft.com/en-US/sessions/ODSP2117) | The adaptive enterprise: Ready for what’s next | Frontier Transformation | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/0167c861-f7f7-40b2-9c16-09537cf5784b) 📝 |
 | · | [ODSP2118](https://ignite.microsoft.com/en-US/sessions/ODSP2118) | Accelerate safe AI with three essential checks | Frontier Transformation | 200 | AI, Security, Microsoft 365 apps, Azure Cosmos DB … | [▶](https://medius.microsoft.com/Embed/video-nc/9115d370-31b0-47f3-bd64-43bbd047666e) 📝 |

@@ -232,7 +232,7 @@ Keynote 처럼 여러 제품이 발표되는 세션은 시간순 요약이 아�
 
 ### 고객 사례 노트의 구성
 
-세션 전체, 또는 세션에서 따로 떼어 볼 만한 부분이 **한 고객의 이야기**인 노트는 frontmatter `tags` 에 `customer-story` 를 넣는다. 사이트 nav · 노트 목록에서 Keynote 다음의 "고객 사례" 그룹으로 모인다(`tools/build_pages.py: group_of`). 제품 세션 안에 사례가 곁들여진 노트는 그 세션의 토픽 그룹에 두고 `Customer scenarios` 로 쓴다(예: `customer-case` 태그).
+**노트의 중심이 한 고객의 이야기**인 노트는 frontmatter `tags` 에 `customer-story` 를 넣는다. 세션 전체가 그 고객 사례이거나, 제품 세션이라도 기여자가 그 안의 고객 사례만 떼어 정리한 경우다. 사이트 nav · 노트 목록에서 Keynote 다음의 "고객 사례" 그룹으로 모인다(`tools/build_pages.py: group_of`). 제품 내용이 중심이고 사례는 곁들인 노트는 그 세션의 토픽 그룹에 두고 `Customer scenarios` 로 쓴다(예: `customer-case` 태그).
 
 1. **`TL;DR` = 누가 · 무엇을 · 어떻게 됐나** — 고객명, 문제, 만든 것, 결과(또는 목표)를 한두 문장으로.
 2. **`Customer scenarios` 가 중심** — 위 Breakout 3번 순서(누구인지 → 무엇을 만들었나 → 대상 · 문제 → 적용 → 결과)를 `###` 소제목으로 나눠 쓴다. 파트너가 만든 솔루션이면 파트너와 고객의 역할을 세션이 밝힌 그대로 적는다.
