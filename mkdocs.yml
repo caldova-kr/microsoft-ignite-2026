@@ -144,6 +144,8 @@ nav:
           - "BRK306 — Fabric IQ: Trusted business context for enterprise AI": sessions/BRK306-fabric-iq-trusted-business-context-enterprise-ai.md
           - "BRK307 — Foundry IQ: Knowledge graphs for better enterprise context": sessions/BRK307-foundry-iq-knowledge-graphs-better-enterprise-context.md
           - "BRK310 — The evaluation loop for Microsoft IQ": sessions/BRK310-evaluation-loop-microsoft-iq.md
+      - "Windows":
+          - "INV643 — AI infrastructure from cloud to edge": sessions/INV643-ai-infrastructure-from-cloud-edge.md
   - 세션 카탈로그: catalog/index.md
   - 숫자로 보기: numbers.md
   - 사이트 안내:
