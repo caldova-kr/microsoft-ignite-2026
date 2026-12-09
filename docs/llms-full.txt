@@ -3194,11 +3194,11 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 
 - URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR897-cloud-management-every-windows-server/
 - Session: THR897 · Theater · Theo Tran, Cindy Wan · https://ignite.microsoft.com/en-US/sessions/THR897
-- Status: review · Sources: catalog, transcript, video · Updated: 2026-12-09
+- Status: done · Sources: catalog, transcript, video · Updated: 2026-12-09
 
 ## TL;DR
 
-> **Levi Strauss & Co. 는 매장 수백 곳을 계속 운영하면서 오래된 ERP · SQL Server 를 옮기는 동안, Azure Arc 로 온프레미스 서버를 Azure Update Manager 에 연결해 패치와 ESU 를 한곳에서 관리했습니다.** 이전에는 Azure Migrate 와 Azure SQL Managed Instance 를 썼고, 서버 이전 1대당 2~3시간을 줄이고 지연 시간을 절반으로, 최대 IOPS 를 60% 높였습니다.
+> **Levi Strauss & Co. 는 매장 수백 곳을 계속 운영하면서 오래된 ERP · SQL Server 를 옮기는 동안, Azure Arc 로 온프레미스 서버를 Azure Update Manager 에 연결해 패치와 ESU 를 한곳에서 관리했습니다.** Azure Migrate 로 서버 1대를 옮길 때마다 2~3시간을 줄였고, 옮겨 간 Azure SQL Managed Instance 에서 지연 시간을 절반으로 줄이고 최대 IOPS 를 60% 높였습니다.
 
 (이미지: Levi Strauss & Co. 사례의 고객 인용, 상황, 해결, 결과를 정리한 슬라이드다. — ▶ 영상 — Case study – Levi Strauss & Co.)
 

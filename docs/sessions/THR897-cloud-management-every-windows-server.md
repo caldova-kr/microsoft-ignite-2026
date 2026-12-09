@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/9bdb8e68-c1f3-43aa-99a3-
 source_basis: ["catalog", "transcript", "video"]
 description: "Levi Strauss & Co.가 매장 수백 곳을 운영하면서 ERP · SQL Server를 옮기는 동안 Azure Arc와 Azure Update Manager로 패치와 ESU를 한곳에서 관리한 사례입니다."
 tags: ["customer-story", "retail", "azure-arc", "migration", "windows-server", "esu"]
-status: "review"
+status: "done"
 last_updated: 2026-12-09
 ---
 
@@ -26,7 +26,7 @@ Windows Server PM 인 **Theo Tran** 과 **Cindy Wan** 이 Windows Server 의 클
 
 ## TL;DR
 
-> **Levi Strauss & Co. 는 매장 수백 곳을 계속 운영하면서 오래된 ERP · SQL Server 를 옮기는 동안, Azure Arc 로 온프레미스 서버를 Azure Update Manager 에 연결해 패치와 ESU 를 한곳에서 관리했습니다.** 이전에는 Azure Migrate 와 Azure SQL Managed Instance 를 썼고, 서버 이전 1대당 2~3시간을 줄이고 지연 시간을 절반으로, 최대 IOPS 를 60% 높였습니다.
+> **Levi Strauss & Co. 는 매장 수백 곳을 계속 운영하면서 오래된 ERP · SQL Server 를 옮기는 동안, Azure Arc 로 온프레미스 서버를 Azure Update Manager 에 연결해 패치와 ESU 를 한곳에서 관리했습니다.** Azure Migrate 로 서버 1대를 옮길 때마다 2~3시간을 줄였고, 옮겨 간 Azure SQL Managed Instance 에서 지연 시간을 절반으로 줄이고 최대 IOPS 를 60% 높였습니다.
 
 <figure markdown="span">
 
