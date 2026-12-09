@@ -34,6 +34,7 @@
 - [KEY01 — Microsoft Ignite opening keynote](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/): Ignite 2026 오프닝 키노트 참관 후기 — Copilot Workspaces · 역할별 plugin, Decision 1.1 · HorizonDB · Perception GA 를 Human Ambition · Intelligence · Trust 순서로 정리. (Keynote · status done · 근거 catalog, transcript, video · 2026-11-30)
 - [ODSP2115 — AI-supported decision making in transport: Optimizing split orders](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/): Albert Heijn과 EPAM이 트럭 용량을 넘는 주문을 나누는 야간 planner를 돕는 AI 조언 에이전트를 Microsoft Agent Framework와 Azure OpenAI로 만든 PoC 사례입니다. (Pre-recorded · status done · 근거 catalog, transcript, video · 2026-12-09)
 - [THR859 — One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/): Foundry toolbox 의 Ignite 업데이트 — skill · A2A · Web IQ 웹 검색 · 브라우저 자동화 GA/Preview, tool search, GitHub Copilot 설치, Azure Policy 도구 거버넌스. (Theater · status done · 근거 catalog, video · 2026-11-29)
+- [THR897 — Cloud management for every Windows Server​](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR897-cloud-management-every-windows-server/): Levi Strauss & Co.가 매장 수백 곳을 운영하면서 ERP · SQL Server를 옮기는 동안 Azure Arc와 Azure Update Manager로 패치와 ESU를 한곳에서 관리한 사례입니다. (Theater · status done · 근거 catalog, transcript, video · 2026-12-09)
 
 ## Catalog
 

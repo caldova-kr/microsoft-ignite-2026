@@ -155,7 +155,7 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 
 ## Related sessions
 
-- [THR897 — Cloud management for every Windows Server](https://ignite.microsoft.com/en-US/sessions/THR897) — 매장 수백 곳을 운영하며 ERP · SQL Server 를 옮긴 Levi Strauss 사례
+- [THR897 — Cloud management for every Windows Server](THR897-cloud-management-every-windows-server.md) — 매장 수백 곳을 운영하며 ERP · SQL Server 를 옮긴 Levi Strauss 사례
 - [BRK476 — Activate your retail intelligence: High-value agentic AI use cases](https://ignite.microsoft.com/en-US/sessions/BRK476) — Columbia Sportswear 와 함께 본 리테일 에이전트 AI 활용 사례
 
 <!--
