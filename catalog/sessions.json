@@ -126,7 +126,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK202",
   "video": "https://medius.microsoft.com/Embed/video-nc/140a7c85-aa8b-4201-b300-12a8462ec042",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/140a7c85-aa8b-4201-b300-12a8462ec042",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/140a7c85-aa8b-4201-b300-12a8462ec042",
   "resources": [],
   "description": "What if AI could keep work moving without the next prompt? Explore how Autopilot works against goals, events, and signals to monitor what matters, surface risks and opportunities, and take proactive action with enterprise controls and human oversight. Through demos and real-world scenarios, learn where always-on automation fits, which use cases are ready, and how to prepare for adoption.",
   "has_ai_summary": true,
@@ -1935,7 +1935,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK237",
   "video": "https://medius.microsoft.com/Embed/video-nc/d4e867ac-a93c-4445-86bc-8264244e0f2e",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/d4e867ac-a93c-4445-86bc-8264244e0f2e",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/d4e867ac-a93c-4445-86bc-8264244e0f2e",
   "resources": [],
   "description": "As organizations extend Copilot, skills, connectors, MCP servers, tools, and agents can create fragmented catalogs, publishing paths, and controls. Learn how Microsoft’s plugin ecosystem brings these capabilities into a shared lifecycle, from building and importing to publishing, discovering, deploying, governing, evaluating, and maintaining them across supported Copilot experiences. See how the pieces relate and what the model means for users, IT, developers, and partners.",
   "has_ai_summary": true,
@@ -2124,7 +2124,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK240",
   "video": "https://medius.microsoft.com/Embed/video-nc/350e7c06-2901-4dbc-9559-2dd70e8999c1",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/350e7c06-2901-4dbc-9559-2dd70e8999c1",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/350e7c06-2901-4dbc-9559-2dd70e8999c1",
   "resources": [],
   "description": "See the complete journey from a developer’s first line of agent code to measurable business impact. Build locally with GitHub and VS Code, deploy to hosted agents, connect governed tools through Toolboxes, and ground agents across enterprise data with Foundry IQ. Then use tracing, evaluation, optimization, and cost and ROI insights to continuously improve quality and economics before publishing agents to Microsoft 365 Copilot and Teams.",
   "has_ai_summary": true,
@@ -4977,7 +4977,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK293",
   "video": "https://medius.microsoft.com/Embed/video-nc/fac4aaae-82b8-46fb-9ca6-82fab0420a59",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/fac4aaae-82b8-46fb-9ca6-82fab0420a59",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/fac4aaae-82b8-46fb-9ca6-82fab0420a59",
   "resources": [],
   "description": "Unveiling new features in Microsoft IQ to enable enterprises users to equip agents with the context they need to succeed. See how teams can curate data that bring together knowledge, data, tools, and skills, then publish them for agents across the enterprise. Learn how a shared, governed context can accelerate agent development, improve consistency, and help every agent understand how your organization works.",
   "has_ai_summary": true,
@@ -5106,7 +5106,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK297",
   "video": "https://medius.microsoft.com/Embed/video-nc/85bdce8d-1c2e-4d13-90d0-12d673dd09ee",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/85bdce8d-1c2e-4d13-90d0-12d673dd09ee",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/85bdce8d-1c2e-4d13-90d0-12d673dd09ee",
   "resources": [],
   "description": "The market is moving from app-specific RAG to shared context layers to give many agents secure access to trusted enterprise knowledge. We'll explore how Foundry IQ (Azure AI Search) improves grounding across the stack: from core search innovations and knowledge graphs to purpose-built models that make agentic retrieval faster, higher quality, and easier to configure. We'll also show how Foundry IQ fits into Microsoft IQ, enabling people and agents with easier knowledge discovery and consumption.",
   "has_ai_summary": true,
@@ -6203,7 +6203,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK319",
   "video": "https://medius.microsoft.com/Embed/video-nc/ab849b0e-1f70-454f-98e2-9ccd5928b6ea",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/ab849b0e-1f70-454f-98e2-9ccd5928b6ea",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/ab849b0e-1f70-454f-98e2-9ccd5928b6ea",
   "resources": [
    {
     "label": "Microsoft Perception Site",
@@ -7166,7 +7166,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK332",
   "video": "https://medius.microsoft.com/Embed/video-nc/9fe9f619-adef-43b5-9740-e46a5f9811a5",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/9fe9f619-adef-43b5-9740-e46a5f9811a5",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/9fe9f619-adef-43b5-9740-e46a5f9811a5",
   "resources": [
    {
     "label": "Microsoft Entra blog",
@@ -7972,7 +7972,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK343",
   "video": "https://medius.microsoft.com/Embed/video-nc/d7d68869-9d41-4cdd-9817-2434bfba4fbb",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/d7d68869-9d41-4cdd-9817-2434bfba4fbb",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/d7d68869-9d41-4cdd-9817-2434bfba4fbb",
   "resources": [
    {
     "label": "Microsoft Entra blog",
@@ -11423,7 +11423,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK404",
   "video": "https://medius.microsoft.com/Embed/video-nc/54fd9e2f-a4e8-49ef-8d1d-0c1e77d3c58b",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/54fd9e2f-a4e8-49ef-8d1d-0c1e77d3c58b",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/54fd9e2f-a4e8-49ef-8d1d-0c1e77d3c58b",
   "resources": [],
   "description": "AI is making the world of IT bigger and faster-moving. Your digital estate is now the control point for AI. See how Microsoft Intune unites intelligence, policy, action, and proof to help IT shrink exposure, patch at machine speed, and govern new agents, reducing complexity, strengthening trust, and turning ambitious AI pilots into secure, scalable practice.",
   "has_ai_summary": true,
@@ -11785,7 +11785,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK407",
   "video": "https://medius.microsoft.com/Embed/video-nc/2776a8d7-d115-4482-9ff3-b08b5ed36301",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/2776a8d7-d115-4482-9ff3-b08b5ed36301",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/2776a8d7-d115-4482-9ff3-b08b5ed36301",
   "resources": [],
   "description": "Whether you shape endpoint strategy or manage daily operations, this session is for you. Hear how Windows engineering is responding to AI-accelerated vulnerabilities and how Johnson & Johnson approaches Windows management. See how new Windows Autopatch controls and reporting help IT manage update timing, spot risk, and track deployment progress. Then explore investments in declarative management and app management, with capabilities extending across device types, including servers.",
   "has_ai_summary": true,
@@ -46928,12 +46928,12 @@
    "Will be recorded"
   ],
   "url": "https://ignite.microsoft.com/en-US/sessions/THR900",
-  "video": "",
+  "video": "https://medius.microsoft.com/Embed/video-nc/69cde54f-14f4-480d-8464-5225c6ca36bd",
   "transcript": "",
   "slides": "",
   "resources": [],
   "description": "Python has become the language of AI, but scaling AI workloads from prototype to production can be complex. Microsoft and Anyscale demo how Ray on Anyscale with Azure simplifies building end-to-end AI pipelines. See how teams can process large datasets, train and fine-tune models, and deploy AI applications using familiar Python frameworks while taking advantage of cloud-scale infrastructure. Leave with practical insights for accelerating AI innovation and operating AI workloads efficiently.",
-  "has_ai_summary": false,
+  "has_ai_summary": true,
   "catalog_id": "1787856582307001EORK",
   "slots": [
    {
@@ -47704,12 +47704,12 @@
    "Will be recorded"
   ],
   "url": "https://ignite.microsoft.com/en-US/sessions/THR917",
-  "video": "",
+  "video": "https://medius.microsoft.com/Embed/video-nc/590e25df-e179-4800-8174-669c5449127e",
   "transcript": "",
   "slides": "",
   "resources": [],
   "description": "Go behind the scenes of Aon’s contact center transformation in this demo-led session. See how Aon is using Microsoft AI to make better risk decisions, streamline operations, and deliver better outcomes at scale. Follow a practical, step-by-step walkthrough of how AI and human expertise come together in the flow of contact center work and learn patterns for moving from pilot to production. Continue the conversation at the Aon demo in the Financial Services Industry Showcase.",
-  "has_ai_summary": false,
+  "has_ai_summary": true,
   "catalog_id": "1787856584871001EiCL",
   "slots": [
    {
@@ -48217,15 +48217,11 @@
   "slides": "",
   "resources": [
    {
-    "label": "Inforcer Traning",
-    "link": "https://discover.inforcer.com/edge-for-msp"
+    "label": "Register for the training from inforcer",
+    "link": "https://aka.ms/inforcerTraining"
    },
    {
-    "label": "Register for the Edge for MSPs training from Inforcer",
-    "link": "https://discover.inforcer.com/edge-for-msp"
-   },
-   {
-    "label": "aunch your browser security service with the Edge for Business MSP kit",
+    "label": "Launch your browser security service with the Edge for Business MSP kit",
     "link": "https://aka.ms/Edge/MSP/Kit"
    }
   ],
@@ -50827,12 +50823,12 @@
    "Will be recorded"
   ],
   "url": "https://ignite.microsoft.com/en-US/sessions/THR991",
-  "video": "",
+  "video": "https://medius.microsoft.com/Embed/video-nc/d6fda0c0-ff02-4de8-93ca-966f6744e8e3",
   "transcript": "",
   "slides": "",
   "resources": [],
   "description": "AI initiatives struggle to scale when platforms unify where data lives, but not what it means. Disconnected tables leave agents without business context. This session shows how a German wholesaler built a unified intelligence foundation with Fabric IQ. We deconstruct designing an Ontology over existing semantic models and OneLake data. Learn how this layer fuels Data Agents and Microsoft 365 Copilot with factual context, connects business meaning, and avoids schema-centric design pitfalls.",
-  "has_ai_summary": false,
+  "has_ai_summary": true,
   "catalog_id": "1787856596396001Eu0n",
   "slots": [
    {
