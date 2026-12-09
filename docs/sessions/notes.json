@@ -968,10 +968,6 @@
    "BRK476": {
     "d": 45,
     "y": "Breakout"
-   },
-   "THR897": {
-    "d": 25,
-    "y": "Theater"
    }
   },
   "s": [
@@ -1020,6 +1016,45 @@
   "u": "https://ignite.microsoft.com/en-US/sessions/THR859",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/b6a56d3c-069b-411c-994d-247d0e0847f3",
+  "y": "Theater"
+ },
+ "THR897": {
+  "d": 25,
+  "ds": "Levi Strauss & Co.가 매장 수백 곳을 운영하면서 ERP · SQL Server를 옮기는 동안 Azure Arc와 Azure Update Manager로 패치와 ESU를 한곳에서 관리한 사례입니다.",
+  "h": [
+   "누가 — Levi Strauss & Co."
+  ],
+  "im": "THR897-cloud-management-every-windows-server/levi-strauss-case-study.jpg",
+  "k": "",
+  "l": 200,
+  "n": "THR897-cloud-management-every-windows-server",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "review",
+  "rel": {
+   "BRK409": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK413": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Theo Tran",
+   "Cindy Wan"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "video"
+  ],
+  "t": "Cloud management for every Windows Server​",
+  "u": "https://ignite.microsoft.com/en-US/sessions/THR897",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/9bdb8e68-c1f3-43aa-99a3-5ab32982ca69",
   "y": "Theater"
  }
 }

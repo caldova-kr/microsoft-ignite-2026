@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 24 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 903
+진행: ✅ 완료 24 · 🔍 검토 중 3 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 902
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -561,7 +561,7 @@
 | · | [THR894](https://ignite.microsoft.com/en-US/sessions/THR894) | Landing zones in minutes with agentic deployment on Azure​ | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/4486b62a-1c36-4832-a57a-d8b024127066) 📝 |
 | · | [THR895](https://ignite.microsoft.com/en-US/sessions/THR895) | AI for FinOps, continuous optimization for every workload | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/f3ff7e87-41c2-4e1b-91f5-042a5da9c23d) 📝 |
 | · | [THR896](https://ignite.microsoft.com/en-US/sessions/THR896) | Bring VMware workloads to Azure and modernize with confidence​ | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/16564ddd-e528-4bbb-81b9-f8f2ea3545a9) 📝 |
-| · | [THR897](https://ignite.microsoft.com/en-US/sessions/THR897) | Cloud management for every Windows Server​ | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9bdb8e68-c1f3-43aa-99a3-5ab32982ca69) 📝 |
+| 🔍 | [THR897](https://ignite.microsoft.com/en-US/sessions/THR897) | [Cloud management for every Windows Server​](../docs/sessions/THR897-cloud-management-every-windows-server.md) | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9bdb8e68-c1f3-43aa-99a3-5ab32982ca69) 📝 |
 | · | [THR898](https://ignite.microsoft.com/en-US/sessions/THR898) | From chaos to confidence validating resilience with Azure Chaos Studio | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/c22efe69-9e77-45e1-8860-fab6f6b4cd26) 📝 |
 | · | [THR899](https://ignite.microsoft.com/en-US/sessions/THR899) | Build intelligent physical systems with Foundry Local and Azure Local | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9e4d4a59-c0c1-4a23-a483-348ac97b899e) 📝 |
 | · | [THR900](https://ignite.microsoft.com/en-US/sessions/THR900) | Build Python AI pipelines powered by Ray with Anyscale on Azure | Cloud & AI | 300 |  |  |
