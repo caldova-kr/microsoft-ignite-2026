@@ -91,7 +91,7 @@ WTW는 LLM에 공급할 데이터를 성격에 따라 두 갈래로 나누었습
 !!! supplement "세션 외 보충 · Microsoft Learn · Ignite 2026 공식 블로그 (확인 2026-12-09)"
     - **[Hosted MCP Server](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/hosted-mcp-server) (Preview)**: 2026-12-09 Learn 문서 기준 현재 프리뷰는 읽기 전용 7개 도구(`listDatabases`, `listCollections`, `getApproximateSchema`, `findDocument`, `getRecentDocuments`, `queryDocuments`, `textSearch`)만 지원하며, 쓰기·벡터 검색·하이브리드 검색은 아직 지원하지 않습니다. 도구별 Azure RBAC 데이터 액션으로 권한을 세분화할 수 있으나, 네트워크 격리 계정의 방화벽·VNet 서비스 태그 준수와 전용 하드웨어 격리는 미지원입니다. 또한 Hosted MCP를 켜면 Semantic Reranker도 함께 활성화됩니다(프리뷰 기간 추가 과금 없음). 오픈소스 셀프 호스팅 `Azure Cosmos DB MCP Toolkit`과는 별개 서비스입니다.
     - **[Semantic Reranker](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/semantic-reranker) (GA) · [Score projection](https://devblogs.microsoft.com/cosmosdb/improve-search-relevance-with-semantic-reranking-and-bm25-score-projection-in-azure-cosmos-db/) (공식 블로그 2026-11-17)**: Semantic Reranker는 `Microsoft.InferenceService` 리소스 프로바이더를 등록하고 Entra ID에 `Semantic Reranker User` 역할을 부여한 뒤 독립 `Azure Data AI SDK`로 호출합니다. 2026-12-09 기준 호출당 최대 50개 문서, 단일 컨텍스트-문서 쌍 최대 2,048토큰을 지원하며 추가 추론 호출이 발생하므로 지연·비용과 품질 개선 폭을 실제 트래픽으로 검증해야 합니다. Score projection은 전문 검색의 BM25 관련성 점수를 쿼리 결과에 직접 투영해 임계치 적용·랭킹 튜닝·디버깅에 활용할 수 있게 합니다. 같은 블로그에서는 2027년 초 전문 검색의 22개 언어 확대, 커스텀 불용어, 히트 하이라이팅, 퍼지 매칭 강화, 가중 BM25 스코어링 로드맵도 함께 안내했습니다.
-    - **[Embedding generation](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/generate-embedding) & [Microsoft-Embedding-1](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/microsoft-embedding-1) (Preview)**: 모델 이름은 `microsoft-embedding-1-large`이며 Qwen 3.5 기반으로 검색용 파인튜닝되었습니다. 2026-12-09 Learn 문서 기준 Dense(1,024·1,536·2,048·2,560차원 Matryoshka)와 Multi-vector(128·256·512·1,024차원 MaxSim, 32벡터 캡 시 페이지당 약 8 KiB) 출력을 지원하며, 지원 언어는 영어·스페인어·프랑스어·포르투갈어·이탈리아어 5개, 지원 리전은 미국 6개(`eastus`, `eastus2`, `northcentralus`, `westcentralus`, `westus2`, `westus3`)와 `polandcentral`입니다(Microsoft Foundry는 추후 지원 예정). 또한 공식 블로그·Learn 문서(2026-11-13/11-16 기준)는 ViDoRe v3를 `66.24 nDCG@10`(multi-vector 1,024차원), BEIR를 `55.29`(dense 2,560차원)로 보고하고 있어 세션 슬라이드(#20)의 `67.2` 표기와 집계 시점·기준이 다릅니다.
+    - **[Embedding generation](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/generate-embedding) & [Microsoft-Embedding-1](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/microsoft-embedding-1) (Preview)**: 모델 이름은 `microsoft-embedding-1-large`이며 Qwen 3.5 기반으로 검색용 파인튜닝되었습니다. 2026-12-09 Learn 문서 기준 Dense(1,024·1,536·2,048·2,560차원 Matryoshka)와 Multi-vector(128·256·512·1,024차원 MaxSim; 128차원·FP16·최대 32벡터 캡 기준 입력당 원시 벡터 최대 8 KiB, 메타데이터·인덱스·인코딩 오버헤드 제외) 출력을 지원하며, 지원 언어는 영어·스페인어·프랑스어·포르투갈어·이탈리아어 5개, 지원 리전은 미국 6개(`eastus`, `eastus2`, `northcentralus`, `westcentralus`, `westus2`, `westus3`)와 `polandcentral`입니다(Microsoft Foundry는 추후 지원 예정). 또한 공식 블로그·Learn 문서(2026-11-13/11-16 기준)는 ViDoRe v3를 `66.24 nDCG@10`(multi-vector 1,024차원), BEIR를 `55.29`(dense 2,560차원)로 보고하고 있어 세션 슬라이드(#20)의 `67.2` 표기와 집계 시점·기준이 다릅니다.
     - **[Agent Memory Toolkit](https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/agent-memory-toolkit) (Preview)**: `turn`, `summary`, `fact`, `user_summary` 4가지 메모리 유형을 지원합니다. 프로덕션 백그라운드 처리는 Cosmos DB Change Feed + Azure Durable Functions + Microsoft Foundry 조합을 쓰고, PoC·개발 환경에서는 로컬 인메모리 저장소와 수동 호출을 선택할 수 있습니다.
     - **[Azure Backup for Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/backup/backup-azure-cosmos-db-overview) (GA)**: 네이티브 연속 백업(PITR)을 대체하지 않고 병행 동작하며, 연동을 위해 계정에 네이티브 연속 백업(PITR)이 먼저 활성화되어 있어야 합니다. 정책에는 주간 전체 백업이 필수입니다(증분 전용 정책 미지원).
 
@@ -107,7 +107,10 @@ WTW는 LLM에 공급할 데이터를 성격에 따라 두 갈래로 나누었습
 </figure>
 
 - **쓰기 전 핵심 경계**: 에이전트가 운영 데이터에 쓰기를 수행하기 전 가장 중요한 요소는 권한(permissions), 검증(validation), 감사 가능성(auditability)입니다. 모든 호출은 호출자 Entra ID와 함께 진단 로그에 남아 사후 추적이 가능합니다.
-- **글로벌 확장과 가용성**: 에이전트 워크로드는 전 세계 사용자와 에이전트가 동시에 높은 빈도로 호출합니다. Cosmos DB는 미주·유럽·아시아 등 선택한 모든 리전에 로컬 읽기·쓰기(multi-region writes)와 리전 간 복제를 제공하며, 멀티 리전 계정 기준 **99.999% 가용성 SLA**, 자동 페일오버, 무중단 리전 추가, 수요에 따라 RU/s를 조절하는 Autoscale 또는 Serverless 옵션을 지원합니다(슬라이드 #9).
+- **글로벌 확장과 처리량 옵션**: 에이전트 워크로드는 전 세계 사용자와 에이전트가 동시에 높은 빈도로 호출합니다. Cosmos DB는 미주·유럽·아시아 등 선택한 리전에 로컬 읽기·쓰기(multi-region writes)와 리전 간 복제를 제공하며, 멀티 리전 계정 기준 **99.999% 가용성 SLA**, 자동 페일오버, 무중단 리전 추가와 수요에 따라 RU/s가 오르내리는 Autoscale을 지원합니다. 이와 별개로 Serverless 옵션도 선택할 수 있습니다(슬라이드 #9).
+
+!!! supplement "세션 외 보충 · Microsoft Learn (확인 2026-12-09)"
+    - **[Serverless 계정 제약](https://learn.microsoft.com/en-us/azure/cosmos-db/serverless#use-serverless-resources)**: 2026-12-09 Learn 문서 기준 Serverless 계정은 **단일 Azure 리전**에서만 실행되며 생성 후 리전을 추가할 수 없습니다. 또한 컨테이너 생성·조회·수정 시 처리량(RU/s)을 직접 설정하거나 변경할 수 없고, 물리 파티션당 최대 5,000 RU/s까지 처리합니다.
 
 ### 2. Remember — 대화 이력·메모리·운영 데이터 분리와 수명주기
 
@@ -184,7 +187,7 @@ WTW는 임직원 질의에 고용주별·자격별 최신 규정으로 답하기
   <figcaption>슬라이드 #7 삽입 영상 — Zava Retail Resolution Hub: 검증된 버그 원인·수정안만 팀 메모리로 게시</figcaption>
 </figure>
 
-이 화면은 **대화 전문이 아니라 검증된 해결 결과만 선별해 장기 메모리로 승격하는 운영 패턴**을 보여 줍니다. 오른쪽 공유 패널 하단에 명시된 것처럼 대화 로그는 비공개로 남기고 검토 체크를 거친 `What went wrong · Why it happened · Approach · Fix & validation` 구조화 지식만 라이브 임베딩과 함께 `zava:retail-app` 스코프에 저장합니다. 덕분에 메모리 저장소가 잡음으로 오염되지 않고 향후 다른 팀원이 정확하게 찾아 쓸 수 있습니다.
+디버깅 과정의 전체 대화 로그를 그대로 저장하면 잡음이 쌓여 이후 검색 품질이 떨어집니다. 검증과 검토 승인을 통과한 원인과 수정 지침만 앱 스코프 단위로 임베딩해 승격하는 구조는, 팀 공용 메모리의 신호 대 잡음비를 유지하면서 재발 문제 해결에 바로 쓰게 하려는 운영 패턴입니다.
 
 ### 데모 2: 새 대화에서 과거 팀 지식을 스코프 검색해 관련 버그 해결
 
@@ -197,7 +200,7 @@ WTW는 임직원 질의에 고용주별·자격별 최신 규정으로 답하기
   <figcaption>슬라이드 #18 삽입 영상 — Zava Retail Resolution Hub: Hosted MCP 스코프 검색으로 과거 팀 지식을 재사용해 salesReport 버그 진단</figcaption>
 </figure>
 
-이 화면은 랭킹 이전에 스코프(`published findings only`)를 먼저 걸어 **과거 팀 지식을 안전하게 재사용하는 패턴**을 보여 줍니다. Hosted MCP 호출이 첫 번째 데모에서 게시된 finding ID를 정확히 찾아 단서로 넘기고, 어시스턴트는 현재 `salesReport` 코드와 라이브 데이터를 대조해 같은 페이지네이션 누락 패턴의 수정안을 도출합니다. 수정 후 12개 회귀 테스트가 모두 통과하자 이미 동일한 원인이 팀 지식으로 등록되어 있으므로 중복 finding을 새로 게시하지 않고 작업을 마무리합니다.
+새 세션에서 과거 팀 지식을 끌어올 때는 미검증 대화나 초안이 섞이지 않도록, 랭킹 전에 게시 승인된 지식(`published findings only`)으로 검색 범위를 먼저 제한해야 합니다. 또한 기존 지식을 바탕으로 수정과 테스트까지 마친 경우 같은 원인의 문서를 중복 게시하지 않아 공유 메모리가 파편화되는 일을 막습니다.
 
 ## Code & samples
 
@@ -214,10 +217,8 @@ Nick Blake는 이 슬라이드에서 오래 머물지는 않았지만, **본문 
 
 ## Caveats & open questions
 
-- **컨테이너 정책 변경 제약**: WTW 사례에서 강조했듯이 벡터·전문 검색 정책은 운영 데이터가 적재된 뒤에 변경하려면 컨테이너를 삭제하고 다시 만들어야 합니다. 프로덕션 전환 전 초기에 정책을 확정하는 것이 중요합니다.
-- **하이브리드 + RRF 및 동시성 RU 예산**: 벡터 단독 쿼리 벤치마크만으로 용량을 산정하면 프로덕션에서 하이브리드 검색 + RRF + 비동기 임베딩 배치가 겹칠 때 `429` 스로틀링이 발생할 수 있습니다. 세션에서 구체적인 RU 배수나 권장 처리량 공식은 제시되지 않았으므로 워크로드별 동시성 부하 테스트가 필수입니다.
-- **Preview 기능의 로드맵 미확정 사항**: Managed MCP server의 쓰기·고급 검색 확장 일정, Agent Memory Toolkit의 GA 일정과 Python 외 언어(.NET·TypeScript 등) 지원 계획, Embedding generation과 Microsoft-Embedding-1의 GA 일정 및 지원 언어·리전 확대 계획은 세션에서 확정되지 않았습니다.
-- **리더보드 세부 비교 미공개**: 세션에서는 Microsoft-Embedding-1의 리더보드 차트 슬라이드(#21)를 화면 가독성 이유로 건너뛰며 온라인 공개 리더보드를 참고하라고 안내했습니다. 세부 모델 비교 결과는 공개 리더보드에서 별도로 확인해야 합니다.
+- **가상 시나리오 데모**: Zava Retail Resolution Hub 데모 2건은 발표자가 밝힌 가상 소매업체 시나리오(`fictional retailer`)입니다. 실제 프로덕션 규모 운영 경험과 주의점은 상단 Willis Towers Watson 사례를 함께 참고해야 합니다.
+- **추가 확인 안내**: 세부 데모 진행 과정과 현장 Q&A, 요약에서 간략히 다룬 항목은 [온디맨드 세션 영상](https://medius.microsoft.com/Embed/video-nc/8da8250f-49f1-414a-825a-da3ff532a190)과 [공식 발표 슬라이드](https://medius.microsoft.com/video/asset/PPT/8da8250f-49f1-414a-825a-da3ff532a190), 아래 공식 블로그·Learn 문서에서 확인할 수 있습니다.
 
 ## Resources
 
