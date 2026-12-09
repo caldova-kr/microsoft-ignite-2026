@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/8da8250f-49f1-414a-825a-
 source_basis: ["catalog", "transcript", "slides"]
 description: "Azure Cosmos DB 하나로 AI 에이전트의 운영 데이터·메모리·하이브리드 검색을 통합 설계하는 3축(Operate·Remember·Retrieve) 패턴과 Willis Towers Watson Violet 실전 사례를 정리합니다."
 tags: ["cosmos-db", "agent-memory", "hybrid-search", "mcp", "rag", "data-layer"]
-status: "review"
+status: "done"
 last_updated: 2026-12-09
 ---
 

@@ -2257,7 +2257,7 @@ Azure HorizonDB 와 **같은 아키텍처**를 쓰지만, vCore 를 정하고 �
 
 - URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK367-designing-data-layer-ai-apps-agents-azure-cosmos/
 - Session: BRK367 · Breakout · Madeline Egan, Gahl Levy, Nick Blake, Loveleen Rekhi · https://ignite.microsoft.com/en-US/sessions/BRK367
-- Status: review · Sources: catalog, transcript, slides · Updated: 2026-12-09
+- Status: done · Sources: catalog, transcript, slides · Updated: 2026-12-09
 
 ## TL;DR
 
