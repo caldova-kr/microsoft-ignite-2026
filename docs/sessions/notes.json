@@ -916,10 +916,6 @@
     "d": 45,
     "y": "Breakout"
    },
-   "BRK448": {
-    "d": 45,
-    "y": "Breakout"
-   },
    "THR901": {
     "d": 25,
     "y": "Theater"
@@ -941,6 +937,44 @@
   "u": "https://ignite.microsoft.com/en-US/sessions/BRK423",
   "up": "2026-12-09",
   "v": "https://medius.microsoft.com/Embed/video-nc/f34f767f-e1de-40df-b136-1ca9ee519f59",
+  "y": "Breakout"
+ },
+ "BRK448": {
+  "d": 45,
+  "ds": "Azure Container Apps Sandboxes에서 코드 실행을 격리하고, 스냅샷으로 작업을 재개하며, 샌드박스 밖에서 네트워크와 자격 증명을 제어하는 방식을 소개합니다.",
+  "h": [
+   "Nous Research · Hermes Enterprise",
+   "Cognite · 정유 설비 도면 분석"
+  ],
+  "im": "BRK448-run-secure-agent-loops-production-isolated-sandboxes-scale/sandbox-network.jpg",
+  "k": "https://medius.microsoft.com/video/asset/PPT/d8734a1a-bcf5-4871-ab79-ddfed898b641",
+  "l": 200,
+  "n": "BRK448-run-secure-agent-loops-production-isolated-sandboxes-scale",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "review",
+  "s": [
+   "Devanshi Joshi",
+   "Jan Kalis",
+   "Christian Flasshoff",
+   "Jeffrey Quesnelle"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "slides"
+  ],
+  "sp": {
+   "Jeffrey Quesnelle": {
+    "c": "Nous Research",
+    "j": "CTO"
+   }
+  },
+  "t": "Run secure agent loops in production with isolated sandboxes at scale",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK448",
+  "up": "2026-12-10",
+  "v": "https://medius.microsoft.com/Embed/video-nc/d8734a1a-bcf5-4871-ab79-ddfed898b641",
   "y": "Breakout"
  },
  "BRK542": {
@@ -1017,10 +1051,6 @@
     "y": "Breakout"
    },
    "BRK443": {
-    "d": 45,
-    "y": "Breakout"
-   },
-   "BRK448": {
     "d": 45,
     "y": "Breakout"
    },

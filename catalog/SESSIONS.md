@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 28 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 899
+진행: ✅ 완료 28 · 🔍 검토 중 3 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 898
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -312,7 +312,7 @@
 | · | [BRK445](https://ignite.microsoft.com/en-US/sessions/BRK445) | Architecting for end-to-end resiliency on Azure | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/0c4b089c-03f4-477b-99f2-f1401adf3f35) [🖼](https://medius.microsoft.com/video/asset/PPT/0c4b089c-03f4-477b-99f2-f1401adf3f35) 📝 |
 | · | [BRK446](https://ignite.microsoft.com/en-US/sessions/BRK446) | Build portable applications with Adaptive Apps | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/6d64af54-5a9d-4759-88b0-b2407b980c7d) [🖼](https://medius.microsoft.com/video/asset/PPT/6d64af54-5a9d-4759-88b0-b2407b980c7d) 📝 |
 | · | [BRK447](https://ignite.microsoft.com/en-US/sessions/BRK447) | Build the future of software on Microsoft | Cloud & AI | 100 |  | [▶](https://medius.microsoft.com/Embed/video-nc/d16821e3-46c9-4cb7-995f-aba7ee3f0195) [🖼](https://medius.microsoft.com/video/asset/PPT/d16821e3-46c9-4cb7-995f-aba7ee3f0195) 📝 |
-| · | [BRK448](https://ignite.microsoft.com/en-US/sessions/BRK448) | Run secure agent loops in production with isolated sandboxes at scale | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/d8734a1a-bcf5-4871-ab79-ddfed898b641) [🖼](https://medius.microsoft.com/video/asset/PPT/d8734a1a-bcf5-4871-ab79-ddfed898b641) 📝 |
+| 🔍 | [BRK448](https://ignite.microsoft.com/en-US/sessions/BRK448) | [Run secure agent loops in production with isolated sandboxes at scale](../docs/sessions/BRK448-run-secure-agent-loops-production-isolated-sandboxes-scale.md) | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/d8734a1a-bcf5-4871-ab79-ddfed898b641) [🖼](https://medius.microsoft.com/video/asset/PPT/d8734a1a-bcf5-4871-ab79-ddfed898b641) 📝 |
 | · | [BRK449](https://ignite.microsoft.com/en-US/sessions/BRK449) | Modernize Windows Server apps with no code rewrite to App Service | Cloud & AI | 200 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9c636b54-a792-402e-818d-d1c306f0c8b9) [🖼](https://medius.microsoft.com/video/asset/PPT/9c636b54-a792-402e-818d-d1c306f0c8b9) 📝 |
 | · | [BRK450](https://ignite.microsoft.com/en-US/sessions/BRK450) | No cloud required: Build AI apps with SQL Server on Azure Local | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/9c62832c-7c9e-4620-8ebd-70b939184b02) 📝 |
 | · | [BRK451](https://ignite.microsoft.com/en-US/sessions/BRK451) | Accelerate your move to PostgreSQL with AI-assisted migration | Cloud & AI | 300 |  | [▶](https://medius.microsoft.com/Embed/video-nc/20a71992-df08-4bc6-bd8a-e2e80edf7979) [🖼](https://medius.microsoft.com/video/asset/PPT/20a71992-df08-4bc6-bd8a-e2e80edf7979) 📝 |
