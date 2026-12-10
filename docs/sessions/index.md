@@ -58,6 +58,12 @@ hide:
 <a class="dg-note-card dg-note-card--done" href="BRK542-inside-azure-mark-russinovich/"><span class="dg-note-thumb"><img src="BRK542-inside-azure-mark-russinovich/outline.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK542</code><span>Breakout</span><span>45분</span></span><strong>Inside Azure with Mark Russinovich</strong><span class="dg-note-excerpt">Azure 인프라 업데이트 중 개발자가 실제로 쓸 수 있는 것만 — CPU 를 거치지 않는 데이터 경로(RDMA · DACS), 에이전트 샌드박스(ACI), 에이전트 보안(Agent Grid · 정보 흐름 통제).</span><span class="dg-note-points"><span>데이터를 CPU 를 거치지 않고 옮기기 — Guest RDMA · Blob over RDMA</span><span>GPU 노드끼리 모델 가중치 캐시 나누기 — DACS (오픈소스)</span><span>에이전트 실행 환경 — ACI AI sandboxes</span></span><span class="dg-note-foot"><span>Mark Russinovich</span><span>Cloud &amp; AI</span></span></span></a>
 </div>
 
+## Copilot
+
+<div class="dg-note-list" markdown="0">
+<a class="dg-note-card dg-note-card--review" href="INV640-expanding-what-s-possible-how-ai-is-redesigning/"><span class="dg-note-thumb"><img src="INV640-expanding-what-s-possible-how-ai-is-redesigning/excel-cash-scenario.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>INV640</code><span>Innovation Session</span><span>60분</span><span>🔍 검토 중</span></span><strong>Expanding what’s possible: How AI is redesigning work</strong><span class="dg-note-excerpt">Copilot에서 질문을 분석과 앱 구축으로 이어가고, Teams의 에이전트 협업과 Dynamics 365 변경 승인, Agent 365 비용 통제를 시연합니다.</span><span class="dg-note-points"><span>Lilly의 연구 검토와 팀용 대시보드</span></span><span class="dg-note-foot"><span>Jacob Andreou, TiJuan Lumpkin</span><span>Copilot</span></span></span></a>
+</div>
+
 ## Data
 
 <div class="dg-note-list" markdown="0">

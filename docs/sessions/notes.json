@@ -983,6 +983,35 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1",
   "y": "Breakout"
  },
+ "INV640": {
+  "d": 60,
+  "ds": "Copilot에서 질문을 분석과 앱 구축으로 이어가고, Teams의 에이전트 협업과 Dynamics 365 변경 승인, Agent 365 비용 통제를 시연합니다.",
+  "h": [
+   "Lilly의 연구 검토와 팀용 대시보드"
+  ],
+  "im": "INV640-expanding-what-s-possible-how-ai-is-redesigning/excel-cash-scenario.jpg",
+  "k": "",
+  "l": 200,
+  "n": "INV640-expanding-what-s-possible-how-ai-is-redesigning",
+  "p": [
+   "Copilot"
+  ],
+  "pr": "review",
+  "s": [
+   "Jacob Andreou",
+   "TiJuan Lumpkin"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "transcript"
+  ],
+  "t": "Expanding what’s possible: How AI is redesigning work",
+  "u": "https://ignite.microsoft.com/en-US/sessions/INV640",
+  "up": "2026-12-10",
+  "v": "https://medius.microsoft.com/Embed/video-nc/09f0a37d-f037-4c76-b8f8-79bfb5aeb8e2",
+  "y": "Innovation Session"
+ },
  "INV643": {
   "d": 60,
   "ds": "Azure AI Core·Foundry-AKS·Azure Catalyst·Confidential/Sovereign Cloud·Azure Local 에어갭과 Windows MXC 에이전트 격리·하이브리드 컴퓨트·Windows Server 2028 을 정리합니다.",

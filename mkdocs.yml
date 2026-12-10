@@ -138,6 +138,8 @@ nav:
           - "BRK420 — Deploy and run Microsoft Foundry models and agents on AKS": sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks.md
           - "BRK423 — Build AI-native with Azure's agentic application platform": sessions/BRK423-build-ai-native-azure-s-agentic-application-platform.md
           - "BRK542 — Inside Azure with Mark Russinovich": sessions/BRK542-inside-azure-mark-russinovich.md
+      - "Copilot":
+          - "INV640 — Expanding what’s possible: How AI is redesigning work": sessions/INV640-expanding-what-s-possible-how-ai-is-redesigning.md
       - "Data":
           - "BRK361 — Azure HorizonDB: Deep dive into architecture and internals": sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md
           - "BRK367 — Designing the data layer for AI apps and agents with Azure Cosmos DB": sessions/BRK367-designing-data-layer-ai-apps-agents-azure-cosmos.md
