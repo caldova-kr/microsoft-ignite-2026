@@ -131,6 +131,10 @@
    "slides"
   ],
   "sp": {
+   "Alex Tyrrell": {
+    "c": "Wolters Kluwer",
+    "j": "EVP & CTO Health and Advanced Technology"
+   },
    "SukYeon Jung": {
     "c": "Enhans",
     "j": "Chief Business Officer"
@@ -508,7 +512,7 @@
    "엔터프라이즈 데이터 소스 · 권한 전파 · 생태계"
   ],
   "im": "BRK297-shift-from-rag-context-grounding-agents-foundry-iq/agent-context-shift.png",
-  "k": "",
+  "k": "https://medius.microsoft.com/video/asset/PPT/85bdce8d-1c2e-4d13-90d0-12d673dd09ee",
   "l": 200,
   "n": "BRK297-shift-from-rag-context-grounding-agents-foundry-iq",
   "p": [
@@ -749,6 +753,45 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/423556a5-885c-42f0-993a-3b8057c6613c",
   "y": "Breakout"
  },
+ "BRK367": {
+  "d": 45,
+  "ds": "Azure Cosmos DB 하나로 AI 에이전트의 운영 데이터·메모리·하이브리드 검색을 통합 설계하는 3축(Operate·Remember·Retrieve) 패턴과 Willis Towers Watson Violet 실전 사례를 정리합니다.",
+  "h": [
+   "Operate — 에이전트 거버넌스와 글로벌 프로덕션 스케일",
+   "Remember — 대화 이력·메모리·운영 데이터 분리와 수명주기",
+   "Retrieve — 질문에 맞는 검색 방식 선택과 2단계 리랭킹"
+  ],
+  "im": "BRK367-designing-data-layer-ai-apps-agents-azure-cosmos/three-areas-agent-db.png",
+  "k": "https://medius.microsoft.com/video/asset/PPT/8da8250f-49f1-414a-825a-da3ff532a190",
+  "l": 300,
+  "n": "BRK367-designing-data-layer-ai-apps-agents-azure-cosmos",
+  "p": [
+   "Data"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK365": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Madeline Egan",
+   "Gahl Levy",
+   "Nick Blake",
+   "Loveleen Rekhi"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "slides"
+  ],
+  "t": "Designing the data layer for AI apps and agents with Azure Cosmos DB",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK367",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/8da8250f-49f1-414a-825a-da3ff532a190",
+  "y": "Breakout"
+ },
  "BRK416": {
   "d": 45,
   "ds": "Azure Monitor로 에이전트의 도구 호출 지연을 앱과 인프라에서 진단하고, 건강 모델과 Fabric으로 서비스 상태와 고객 영향을 판단하는 흐름을 정리합니다.",
@@ -852,6 +895,54 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/43846ccd-0d47-48cd-a0b0-b02bb589c916",
   "y": "Breakout"
  },
+ "BRK423": {
+  "d": 45,
+  "ds": "App Service Builder · Azure SRE Agent · ACA Sandboxes · Connector Namespace 중심의 관리형 에이전트 앱 플랫폼, 보안 격리 데모, KPMG 프로덕션 사례를 정리합니다.",
+  "h": [
+   "Azure App Service Builder — 코드와 에이전트 협업에서 바로 앱 배포",
+   "Azure SRE Agent — 내부 대규모 운영에서 검증한 자율 운영과 보안 설계의 원형",
+   "Azure Container Apps Sandboxes — 에이전트 실행을 코드가 아닌 하이퍼바이저로 격리"
+  ],
+  "im": "BRK423-build-ai-native-azure-s-agentic-application-platform/agentic-platform-overview.jpg",
+  "k": "",
+  "l": 200,
+  "n": "BRK423-build-ai-native-azure-s-agentic-application-platform",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK425": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK448": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "THR901": {
+    "d": 25,
+    "y": "Theater"
+   }
+  },
+  "s": [
+   "Bilal Alam",
+   "Nir Mashkowski",
+   "Paul Yuknewicz",
+   "Bijoy Boban",
+   "Greg Homen"
+  ],
+  "sb": [
+   "catalog",
+   "video",
+   "transcript"
+  ],
+  "t": "Build AI-native with Azure's agentic application platform",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK423",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/f34f767f-e1de-40df-b136-1ca9ee519f59",
+  "y": "Breakout"
+ },
  "BRK542": {
   "d": 45,
   "ds": "Azure 인프라 업데이트 중 개발자가 실제로 쓸 수 있는 것만 — CPU 를 거치지 않는 데이터 경로(RDMA · DACS), 에이전트 샌드박스(ACI), 에이전트 보안(Agent Grid · 정보 흐름 통제).",
@@ -921,6 +1012,73 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/18fe69f8-172e-4866-b36c-a8074b08b92d",
   "y": "Innovation Session"
  },
+ "INV643": {
+  "d": 60,
+  "ds": "Azure AI Core·Foundry-AKS·Azure Catalyst·Confidential/Sovereign Cloud·Azure Local 에어갭과 Windows MXC 에이전트 격리·하이브리드 컴퓨트·Windows Server 2028 을 정리합니다.",
+  "h": [
+   "실리콘부터 AI Core 까지 — 에이전트 전용 인프라 프리미티브",
+   "Foundry 와 AKS 의 단일 스펙트럼 — AKS AI Manager · AKS Flex Node",
+   "AI 로 AI 시대의 현대화를 앞당기다 — Azure Catalyst"
+  ],
+  "hk": {
+   "t": "퍼블릭 Azure 연결을 끊어도 돌아가는 Foundry 에이전트",
+   "x": "데모에서 Azure Local 의 퍼블릭 클라우드 연결을 스크립트로 완전히 끊은 뒤에도, 온프레미스 Foundry Local 에이전트가 로컬 SharePoint · SQL 문서로 연구 브리프를 작성합니다."
+  },
+  "im": "INV643-ai-infrastructure-from-cloud-edge/azure-ai-performance.jpg",
+  "k": "",
+  "l": 100,
+  "n": "INV643-ai-infrastructure-from-cloud-edge",
+  "p": [
+   "Windows"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK412": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK418": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK442": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK443": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK448": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK560": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Pavan Davuluri",
+   "Mark Russinovich"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "video"
+  ],
+  "sp": {
+   "Mark Russinovich": {
+    "c": "Microsoft",
+    "j": "Azure CTO, dCISO, Technical Fellow"
+   }
+  },
+  "t": "AI infrastructure from cloud to edge",
+  "u": "https://ignite.microsoft.com/en-US/sessions/INV643",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/ae841bed-af6f-4af9-859e-4f6ed34ae775",
+  "y": "Innovation Session"
+ },
  "KEY01": {
   "d": 150,
   "ds": "Ignite 2026 오프닝 키노트 참관 후기 — Copilot Workspaces · 역할별 plugin, Decision 1.1 · HorizonDB · Perception GA 를 Human Ambition · Intelligence · Trust 순서로 정리.",
@@ -973,6 +1131,43 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/03c19114-cb6e-42d3-9be3-f8b310426589",
   "y": "Keynote"
  },
+ "ODSP2115": {
+  "d": null,
+  "ds": "Albert Heijn과 EPAM이 트럭 용량을 넘는 주문을 나누는 야간 planner를 돕는 AI 조언 에이전트를 Microsoft Agent Framework와 Azure OpenAI로 만든 PoC 사례입니다.",
+  "h": [
+   "누가 — Albert Heijn 과 EPAM",
+   "문제 — 몇 분 안에 끝내야 하는 주문 분할",
+   "진단 — 계획 로직이 아니라 공유 맥락의 부족"
+  ],
+  "im": "ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/truck-over-capacity.jpg",
+  "k": "",
+  "l": 200,
+  "n": "ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK476": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Hassan Rashid",
+   "Kamil Zukowski"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "video"
+  ],
+  "t": "AI-supported decision making in transport: Optimizing split orders",
+  "u": "https://ignite.microsoft.com/en-US/sessions/ODSP2115",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/80bd51ae-7b36-499c-ab8d-3937069c4010",
+  "y": "Pre-recorded"
+ },
  "THR859": {
   "d": 25,
   "ds": "Foundry toolbox 의 Ignite 업데이트 — skill · A2A · Web IQ 웹 검색 · 브라우저 자동화 GA/Preview, tool search, GitHub Copilot 설치, Azure Policy 도구 거버넌스.",
@@ -1004,6 +1199,45 @@
   "u": "https://ignite.microsoft.com/en-US/sessions/THR859",
   "up": "2026-11-29",
   "v": "https://medius.microsoft.com/Embed/video-nc/b6a56d3c-069b-411c-994d-247d0e0847f3",
+  "y": "Theater"
+ },
+ "THR897": {
+  "d": 25,
+  "ds": "Levi Strauss & Co.가 매장 수백 곳을 운영하면서 ERP · SQL Server를 옮기는 동안 Azure Arc와 Azure Update Manager로 패치와 ESU를 한곳에서 관리한 사례입니다.",
+  "h": [
+   "누가 — Levi Strauss & Co."
+  ],
+  "im": "THR897-cloud-management-every-windows-server/levi-strauss-case-study.jpg",
+  "k": "",
+  "l": 200,
+  "n": "THR897-cloud-management-every-windows-server",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "done",
+  "rel": {
+   "BRK409": {
+    "d": 45,
+    "y": "Breakout"
+   },
+   "BRK413": {
+    "d": 45,
+    "y": "Breakout"
+   }
+  },
+  "s": [
+   "Theo Tran",
+   "Cindy Wan"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "video"
+  ],
+  "t": "Cloud management for every Windows Server​",
+  "u": "https://ignite.microsoft.com/en-US/sessions/THR897",
+  "up": "2026-12-09",
+  "v": "https://medius.microsoft.com/Embed/video-nc/9bdb8e68-c1f3-43aa-99a3-5ab32982ca69",
   "y": "Theater"
  }
 }
