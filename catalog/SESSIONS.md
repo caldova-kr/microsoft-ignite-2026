@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 28 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 899
+진행: ✅ 완료 28 · 🔍 검토 중 3 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 898
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -638,7 +638,7 @@
 | · | [THR976](https://ignite.microsoft.com/en-US/sessions/THR976) | From Assistance to Resolution: Customer Service in Action | Agent Platform, Agentic Business Applications | 200 | AI, Microsoft for Startups, Marketplace | [▶](https://medius.microsoft.com/Embed/video-nc/d3a0c7ef-01bb-46df-a173-597ebc177a71) 📝 |
 | · | [THR977](https://ignite.microsoft.com/en-US/sessions/THR977) | From Reports to Reasoning: Reinventing PPM with AI and Power Apps | Agentic Business Applications | 300 | MVP | [▶](https://medius.microsoft.com/Embed/video-nc/6698b423-5f75-40a3-bfe3-c8b8c181d8bf) 📝 |
 | · | [THR978](https://ignite.microsoft.com/en-US/sessions/THR978) | Hardening MCP: Advanced Security and Scale for Enterprise AI Hubs | Agentic Business Applications | 300 | MVP | [▶](https://medius.microsoft.com/Embed/video-nc/91557078-13fb-4a00-a320-eb86ab7b83d9) 📝 |
-| · | [THR979](https://ignite.microsoft.com/en-US/sessions/THR979) | Follow the Tokens: Finding the Real Cost of Your Foundry AI Models | Cloud & AI | 300 | MVP | [▶](https://medius.microsoft.com/Embed/video-nc/04589485-2fd9-49a7-81e7-ee6de2253268) 📝 |
+| 🔍 | [THR979](https://ignite.microsoft.com/en-US/sessions/THR979) | [Follow the Tokens: Finding the Real Cost of Your Foundry AI Models](../docs/sessions/THR979-follow-tokens-finding-real-cost-foundry-ai-models.md) | Cloud & AI | 300 | MVP | [▶](https://medius.microsoft.com/Embed/video-nc/04589485-2fd9-49a7-81e7-ee6de2253268) 📝 |
 | · | [THR980](https://ignite.microsoft.com/en-US/sessions/THR980) | Who Owns This Agent? Identity, Data, & Control across Microsoft Clouds | Cloud & AI | 300 | MVP | [▶](https://medius.microsoft.com/Embed/video-nc/7892e547-fc24-4b3a-a3cb-961323d664a8) 📝 |
 | · | [THR981](https://ignite.microsoft.com/en-US/sessions/THR981) | Essential Insights for Governing Copilot Agents | Copilot | 200 | MVP | [▶](https://medius.microsoft.com/Embed/video-nc/74e31d7d-f39f-4eda-9e48-03869722f24f) 📝 |
 | · | [THR982](https://ignite.microsoft.com/en-US/sessions/THR982) | Prompt, Skill, Cowork Task, or Agent? A Four-Signal Test | Copilot | 200 | MVP | [▶](https://medius.microsoft.com/Embed/video-nc/b81fda0c-368d-4666-8cec-8e61069cb2b4) 📝 |

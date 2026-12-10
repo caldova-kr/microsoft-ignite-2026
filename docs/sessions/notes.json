@@ -1210,5 +1210,34 @@
   "up": "2026-12-09",
   "v": "https://medius.microsoft.com/Embed/video-nc/9bdb8e68-c1f3-43aa-99a3-5ab32982ca69",
   "y": "Theater"
+ },
+ "THR979": {
+  "d": 25,
+  "ds": "Azure Monitor로 Foundry 모델 배포별 토큰 사용량을 집계하고 단가를 적용한 추정치를 실제 청구액과 구분한다.",
+  "h": [
+   "모델 배포별 30일 사용량 조회",
+   "날씨 요청의 응답 JSON",
+   "공개 소매가 조회"
+  ],
+  "im": "THR979-follow-tokens-finding-real-cost-foundry-ai-models/request-cost-formula.jpg",
+  "k": "",
+  "l": 300,
+  "n": "THR979-follow-tokens-finding-real-cost-foundry-ai-models",
+  "p": [
+   "Cloud & AI"
+  ],
+  "pr": "review",
+  "s": [
+   "Toni Pohl"
+  ],
+  "sb": [
+   "catalog",
+   "video"
+  ],
+  "t": "Follow the Tokens: Finding the Real Cost of Your Foundry AI Models",
+  "u": "https://ignite.microsoft.com/en-US/sessions/THR979",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/04589485-2fd9-49a7-81e7-ee6de2253268",
+  "y": "Theater"
  }
 }
