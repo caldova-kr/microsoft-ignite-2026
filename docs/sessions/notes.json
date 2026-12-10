@@ -382,6 +382,35 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/a479496f-2a14-4c93-8b8a-492f1664e2a9",
   "y": "Breakout"
  },
+ "BRK277": {
+  "d": 45,
+  "ds": "Microsoft Copilot SDK 2.0에서 대화 세션, 파일·셸 도구, 독립 워커의 실행 위치를 나누는 배치 방식과 직원용 비서 데모를 정리합니다.",
+  "h": [
+   "앱 코드와 배치 구성의 분리"
+  ],
+  "im": "BRK277-hack-harness-copilot-sdk-agents-from-prototype-production/placement-matrix.jpg",
+  "k": "https://medius.microsoft.com/video/asset/PPT/6a20d667-bc1c-4d81-812a-6cd1df0a4fb3",
+  "l": 300,
+  "n": "BRK277-hack-harness-copilot-sdk-agents-from-prototype-production",
+  "p": [
+   "Agent Platform"
+  ],
+  "pr": "review",
+  "s": [
+   "Patrick Nikoletich",
+   "Steve Sanderson"
+  ],
+  "sb": [
+   "catalog",
+   "transcript",
+   "slides"
+  ],
+  "t": "Hack the harness: Copilot SDK agents from prototype to production",
+  "u": "https://ignite.microsoft.com/en-US/sessions/BRK277",
+  "up": "2026-12-10",
+  "v": "https://medius.microsoft.com/Embed/video-nc/6a20d667-bc1c-4d81-812a-6cd1df0a4fb3",
+  "y": "Breakout"
+ },
  "BRK278": {
   "d": 45,
   "ds": "Copilot code review 가 diff 밖 컨텍스트(연결 issue · skills · Dreaming · 다른 repo · MCP)를 읽고, 여러 에이전트로 리뷰한 뒤 verdict 와 승인까지 내는 방법.",

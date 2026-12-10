@@ -128,6 +128,7 @@ nav:
           - "BRK253 — Operate AI at enterprise scale with Microsoft Foundry": sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry.md
           - "BRK256 — Video AI at scale with Microsoft Foundry and fal": sessions/BRK256-video-ai-scale-microsoft-foundry-fal.md
           - "BRK263 — Master AI spend management with Agent 365: Govern your AI budget": sessions/BRK263-master-ai-spend-management-agent-365-govern-ai.md
+          - "BRK277 — Hack the harness: Copilot SDK agents from prototype to production": sessions/BRK277-hack-harness-copilot-sdk-agents-from-prototype-production.md
           - "BRK278 — Inside Copilot code review: From context to approval": sessions/BRK278-inside-copilot-code-review-from-context-approval.md
           - "BRK284 — Production-ready Microsoft Foundry agents with Azure AI Landing Zones": sessions/BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing.md
           - "BRK290 — Humans, agents, and a game plan: AI governance with GitHub Enterprise": sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise.md

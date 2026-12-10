@@ -6,7 +6,7 @@
 
 온라인으로 볼 수 있음 = 온라인 송출 · 온디맨드 영상 있음 · 녹화 예정 중 하나. 현장 전용이면서 녹화하지 않는 492개는 원문 자료가 없어 정리 대상이 아니므로 맨 아래에 접어 둡니다.
 
-진행: ✅ 완료 28 · 🔍 검토 중 2 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 899
+진행: ✅ 완료 28 · 🔍 검토 중 3 · ✍️ 작성 중 0 · ⏸️ 보류 0 · ➖ 제외 1 · · 미검토 898
 
 미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)
 
@@ -123,7 +123,7 @@
 | · | [BRK275](https://ignite.microsoft.com/en-US/sessions/BRK275) | What should you build when you can build anything? | Agent Platform | 300 | AI, Agents, Github Copilot, Windows … | [▶](https://medius.microsoft.com/Embed/video-nc/1a087bd1-365d-42d1-91f4-4c55ea5fbb4c) 📝 |
 | · | [BRK275O](https://ignite.microsoft.com/en-US/sessions/BRK275O) | What should you build when you can build anything? (Overflow Viewing) | Agent Platform | 300 | AI, Agents, Github Copilot, Windows … |  |
 | · | [BRK276](https://ignite.microsoft.com/en-US/sessions/BRK276) | Beyond coding: Build next-gen agents with the Microsoft Copilot SDK | Agent Platform | 200 | Github Copilot, Governance, GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/44f1e6ba-3118-4807-93a9-840a758a46ff) [🖼](https://medius.microsoft.com/video/asset/PPT/44f1e6ba-3118-4807-93a9-840a758a46ff) 📝 |
-| · | [BRK277](https://ignite.microsoft.com/en-US/sessions/BRK277) | Hack the harness: Copilot SDK agents from prototype to production | Agent Platform | 300 | Github Copilot, Microsoft Entra, GitHub, MCP … | [▶](https://medius.microsoft.com/Embed/video-nc/6a20d667-bc1c-4d81-812a-6cd1df0a4fb3) [🖼](https://medius.microsoft.com/video/asset/PPT/6a20d667-bc1c-4d81-812a-6cd1df0a4fb3) 📝 |
+| 🔍 | [BRK277](https://ignite.microsoft.com/en-US/sessions/BRK277) | [Hack the harness: Copilot SDK agents from prototype to production](../docs/sessions/BRK277-hack-harness-copilot-sdk-agents-from-prototype-production.md) | Agent Platform | 300 | Github Copilot, Microsoft Entra, GitHub, MCP … | [▶](https://medius.microsoft.com/Embed/video-nc/6a20d667-bc1c-4d81-812a-6cd1df0a4fb3) [🖼](https://medius.microsoft.com/video/asset/PPT/6a20d667-bc1c-4d81-812a-6cd1df0a4fb3) 📝 |
 | ✅ | [BRK278](https://ignite.microsoft.com/en-US/sessions/BRK278) | [Inside Copilot code review: From context to approval](../docs/sessions/BRK278-inside-copilot-code-review-from-context-approval.md) | Agent Platform | 300 | Github Copilot, GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/90d358f4-b26e-44cb-942b-36802a92d8ff) 📝 |
 | · | [BRK279](https://ignite.microsoft.com/en-US/sessions/BRK279) | Building a model for software development from the ground up | Agent Platform | 300 | Github Copilot, GitHub, Model customization, Observability and evaluation … | [▶](https://medius.microsoft.com/Embed/video-nc/b32bbb20-62f8-4955-87fd-5beeb3d4a697) [🖼](https://medius.microsoft.com/video/asset/PPT/b32bbb20-62f8-4955-87fd-5beeb3d4a697) 📝 |
 | · | [BRK280](https://ignite.microsoft.com/en-US/sessions/BRK280) | Designing an agent harness that orchestrates models | Agent Platform | 300 | GitHub, Developer Tools | [▶](https://medius.microsoft.com/Embed/video-nc/d5caddab-c598-40cc-96f2-6c990b9c5037) [🖼](https://medius.microsoft.com/video/asset/PPT/d5caddab-c598-40cc-96f2-6c990b9c5037) 📝 |
