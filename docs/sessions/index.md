@@ -75,6 +75,12 @@ hide:
 <a class="dg-note-card dg-note-card--done" href="BRK310-evaluation-loop-microsoft-iq/"><span class="dg-note-thumb"><img src="BRK310-evaluation-loop-microsoft-iq/retrieval-and-answer.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>BRK310</code><span>Breakout</span><span>45분</span></span><strong>The evaluation loop for Microsoft IQ</strong><span class="dg-note-excerpt">출장 예약 데모로 검색 품질과 근거 사용을 구분하고, 골든 데이터셋과 운영 트레이스로 Microsoft IQ 에이전트를 평가하는 방법을 정리합니다.</span><span class="dg-note-points"><span>출장 예약의 평가 기준</span><span>운영 트레이스에서 드러난 통화 환산 오류</span></span><span class="dg-note-foot"><span>Divya Chirasani, Ahmad Qardahji</span><span>Microsoft IQ</span></span></span></a>
 </div>
 
+## Security
+
+<div class="dg-note-list" markdown="0">
+<a class="dg-note-card dg-note-card--review" href="INV642-observability-every-layer-every-role/"><span class="dg-note-thumb"><img src="INV642-observability-every-layer-every-role/agent-inventory.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>INV642</code><span>Innovation Session</span><span>90분</span><span>🔍 검토 중</span></span><strong>Observability at every layer for every role</strong><span class="dg-note-excerpt">IT와 보안 관제가 Agent 365와 Microsoft Perception의 공통 에이전트 목록을 바탕으로 다른 조치를 취하고, 사업부는 Business Analytics로 예산을 판단한다.</span><span class="dg-note-points"><span>KPMG의 에이전트 활동 확인</span><span>Bank of England의 보안 판단</span></span><span class="dg-note-foot"><span>Hayete Gallot, Charles Lamanna</span><span>Security</span></span></span></a>
+</div>
+
 ## Windows
 
 <div class="dg-note-list" markdown="0">

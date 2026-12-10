@@ -983,6 +983,35 @@
   "v": "https://medius.microsoft.com/Embed/video-nc/9441dc33-9528-43bf-b7de-14356d5a0df1",
   "y": "Breakout"
  },
+ "INV642": {
+  "d": 90,
+  "ds": "IT와 보안 관제가 Agent 365와 Microsoft Perception의 공통 에이전트 목록을 바탕으로 다른 조치를 취하고, 사업부는 Business Analytics로 예산을 판단한다.",
+  "h": [
+   "KPMG의 에이전트 활동 확인",
+   "Bank of England의 보안 판단"
+  ],
+  "im": "INV642-observability-every-layer-every-role/agent-inventory.jpg",
+  "k": "",
+  "l": 200,
+  "n": "INV642-observability-every-layer-every-role",
+  "p": [
+   "Security"
+  ],
+  "pr": "review",
+  "s": [
+   "Hayete Gallot",
+   "Charles Lamanna"
+  ],
+  "sb": [
+   "catalog",
+   "video"
+  ],
+  "t": "Observability at every layer for every role",
+  "u": "https://ignite.microsoft.com/en-US/sessions/INV642",
+  "up": "2026-11-30",
+  "v": "https://medius.microsoft.com/Embed/video-nc/18fe69f8-172e-4866-b36c-a8074b08b92d",
+  "y": "Innovation Session"
+ },
  "INV643": {
   "d": 60,
   "ds": "Azure AI Core·Foundry-AKS·Azure Catalyst·Confidential/Sovereign Cloud·Azure Local 에어갭과 Windows MXC 에이전트 격리·하이브리드 컴퓨트·Windows Server 2028 을 정리합니다.",
