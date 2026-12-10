@@ -1,13 +1,13 @@
 {
   "event": "Microsoft Ignite 2026",
   "source": "https://ignite.microsoft.com/api/session/all/en-US",
-  "fetched_at": "2026-12-09T05:40:47Z",
+  "fetched_at": "2026-12-10T09:32:16Z",
   "raw_instances": 1584,
   "sessions": 1422,
   "online_sessions": 930,
   "supplemented": [],
   "with_video": 836,
   "with_slides": 320,
-  "with_transcript": 833,
-  "sha256": "fc5f2f7162b911f5b36ecb9c1fd047311c1c5801871914ce3dc75e7d7d2fbb03"
+  "with_transcript": 836,
+  "sha256": "d47dd7659e0e1ea813a8e8b44092320ac6eb1a0b72efca58397f5cfddaaa000f"
 }
