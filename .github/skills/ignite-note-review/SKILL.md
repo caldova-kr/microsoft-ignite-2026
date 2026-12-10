@@ -28,6 +28,7 @@ description: Reviews pull requests in the Ignite 2026 session-notes repository a
 - [ ] 8. 공개 범위: 고객은 세션이 공개 소개한 조직명만 썼는가                                           [high]
 - [ ] 9. 중복: 같은 사실을 여러 섹션에 반복하거나 그림을 글로 다시 설명하지 않았는가                     [low]
 - [ ] 10. 생성물: docs/llms*.txt · docs/sessions/index.md · notes.json 을 손으로 고치지 않고 재생성했는가 [medium]
+- [ ] 11. 고객 사례 노트(tags: customer-story): 노트의 중심이 그 고객 이야기인가. PoC 목표 · 시장 평균을 고객의 결과로 쓰지 않았는가 [medium]
 
 홈 변경 (docs/index.md 의 "세션에서 나온 이야기")
 - [ ] H. 이야기의 내용 · 수치가 연결한 노트에 그대로 있는가. 영역당 3~4개를 넘지 않는가 (넘으면 바꿔 넣기)      [medium]

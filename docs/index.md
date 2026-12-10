@@ -187,6 +187,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 - **repo 하나에 에이전트 약 5,000개** 에이전트 때문에 push · commit · PR 이 급격히 늘자 GitHub 은 Git 아키텍처부터 다시 짜고 있고, 테스트에서 초당 7,200 writes 를 유지했습니다. 현재 처리량의 180배입니다. [키노트 노트 →](sessions/KEY01-microsoft-ignite-opening-keynote.md#github-azure-agent-scale)
 - **샌드박스 10,000개를 한꺼번에 띄우면** 데모에서 P50 2초가 나왔고 Mark Russinovich 는 "not good enough" 라고 했습니다. 미리 계산해 둔 약 198,000 토큰의 컨텍스트를 RDMA 로 가져와 첫 토큰까지 약 4초에 끊는 데모도 같은 세션에 있습니다. [노트 읽기 →](sessions/BRK542-inside-azure-mark-russinovich.md)
 - **PostgreSQL 은 그대로, 구조는 클라우드에 맞게** Azure HorizonDB 는 같은 wire protocol · 확장을 쓰는 PostgreSQL 을 그대로 두고, compute 와 storage 를 완전히 나눈 구조로 다시 설계했습니다. 노드를 늘려도 데이터를 복사하지 않고, storage 는 데이터만큼 자동으로 커집니다. [노트 읽기 →](sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals.md#architecture)
+- **퍼블릭 Azure 연결을 끊어도 돌아가는 Foundry 에이전트** 데모에서 Azure Local 의 퍼블릭 클라우드 연결을 스크립트로 완전히 끊은 뒤에도, 온프레미스 Foundry Local 에이전트가 로컬 SharePoint · SQL 문서로 연구 브리프를 작성합니다. [노트 읽기 →](sessions/INV643-ai-infrastructure-from-cloud-edge.md#airgap-foundry-local)
 
 </div>
 
