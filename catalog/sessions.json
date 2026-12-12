@@ -30812,6 +30812,74 @@
   "online": false
  },
  {
+  "code": "LTG1228",
+  "title": "Find and Fix Vulnerabilities Faster with Codename MDASH",
+  "type": "Lightning Talk",
+  "topics": [
+   "Security"
+  ],
+  "tags": [
+   "AI",
+   "Security",
+   "Agents",
+   "MDASH",
+   "Defend with AI",
+   "Defend with agents"
+  ],
+  "level": 300,
+  "audiences": [
+   "Business Decision Maker",
+   "Technical Decision Maker",
+   "Technical Practitioner",
+   "Partner Business"
+  ],
+  "industries": [],
+  "delivery": [
+   "In-person"
+  ],
+  "speakers": [
+   "John Nix",
+   "Henrique Oliveira"
+  ],
+  "duration_min": 15,
+  "recorded": [
+   "Will not be recorded"
+  ],
+  "url": "https://ignite.microsoft.com/en-US/sessions/LTG1228",
+  "video": "",
+  "transcript": "",
+  "slides": "",
+  "resources": [
+   {
+    "label": "Microsoft Perception Site",
+    "link": "https://aka.ms/PerceptionWeb"
+   },
+   {
+    "label": "Microsoft Perception Blog",
+    "link": "https://aka.ms/PerceptionBlog"
+   },
+   {
+    "label": "See Codename MDASH in Action",
+    "link": "https://aka.ms/MDASHIgnite"
+   },
+   {
+    "label": "Getting Started with Codename MDASH",
+    "link": "https://learn.microsoft.com/en-us/security-exposure-management/ai-code-security-onboarding"
+   }
+  ],
+  "description": "Learn from experts on how codename MDASH orchestrates specialized AI agents and security-focused AI models to identify, validate, and prioritize vulnerabilities, helping teams understand risk and focus on the issues that matter most.",
+  "has_ai_summary": false,
+  "catalog_id": "1787856672054001EbJ8",
+  "slots": [
+   {
+    "start": "2026-11-20T00:15:00Z",
+    "end": "2026-11-20T00:30:00Z",
+    "location": "Moscone South | The Hub, Lightning Talk 7"
+   }
+  ],
+  "online": false
+ },
+ {
   "code": "LTG1229",
   "title": "Threat Intelligence reimagined: Expert Q&A and Deep Dive",
   "type": "Lightning Talk",
@@ -47794,7 +47862,7 @@
    "Will be recorded"
   ],
   "url": "https://ignite.microsoft.com/en-US/sessions/THR919",
-  "video": "",
+  "video": "https://medius.microsoft.com/Embed/video-nc/e2693c35-d180-4930-9a52-76647fb762cd",
   "transcript": "",
   "slides": "",
   "resources": [],
