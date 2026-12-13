@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/6a20d667-bc1c-4d81-812a-
 source_basis: ["catalog", "transcript", "slides"]
 description: "Microsoft Copilot SDK 2.0에서 대화 세션, 파일·셸 도구, 독립 워커의 실행 위치를 나누는 배치 방식과 직원용 비서 데모를 정리합니다."
 tags: []
-status: "review"
+status: "done"
 last_updated: 2026-12-10
 ---
 

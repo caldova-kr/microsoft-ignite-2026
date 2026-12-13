@@ -1016,7 +1016,7 @@ M365 Admin Center 접근 권한을 열지 않고도 사업부 리더가 자기 �
 
 - URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK277-hack-harness-copilot-sdk-agents-from-prototype-production/
 - Session: BRK277 · Breakout · Patrick Nikoletich, Steve Sanderson · https://ignite.microsoft.com/en-US/sessions/BRK277
-- Status: review · Sources: catalog, transcript, slides · Updated: 2026-12-10
+- Status: done · Sources: catalog, transcript, slides · Updated: 2026-12-10
 
 ## TL;DR
 
