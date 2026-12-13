@@ -2936,7 +2936,7 @@ GitHub Copilot 채팅만으로 인프라 코드를 매번 시행착오하며 생
 
 - URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK448-run-secure-agent-loops-production-isolated-sandboxes-scale/
 - Session: BRK448 · Breakout · Devanshi Joshi, Jan Kalis, Christian Flasshoff, Jeffrey Quesnelle · https://ignite.microsoft.com/en-US/sessions/BRK448
-- Status: review · Sources: catalog, transcript, slides · Updated: 2026-12-10
+- Status: done · Sources: catalog, transcript, slides · Updated: 2026-12-10
 
 ## TL;DR
 

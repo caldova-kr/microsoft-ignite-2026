@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/d8734a1a-bcf5-4871-ab79-
 source_basis: ["catalog", "transcript", "slides"]
 description: "Azure Container Apps Sandboxes에서 코드 실행을 격리하고, 스냅샷으로 작업을 재개하며, 샌드박스 밖에서 네트워크와 자격 증명을 제어하는 방식을 소개합니다."
 tags: []
-status: "review"
+status: "done"
 last_updated: 2026-12-10
 ---
 
