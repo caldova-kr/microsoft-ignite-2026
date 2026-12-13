@@ -27,7 +27,9 @@ last_updated: 2026-12-10
 > Azure Container Apps Sandboxes는 에이전트 코드 실행을 하드웨어 격리 microVM에 넣습니다. 운영 데모에서는 스냅샷에서 실행 중이던 작업을 이어 가고, 샌드박스 밖의 프록시에서 외부 연결과 인증 정보를 제어했습니다.
 
 <figure markdown="span">
+
   ![샌드박스 그룹의 실행 인스턴스와 공유 리소스, 샌드박스 밖의 인바운드·아웃바운드 프록시를 보여 줍니다.](BRK448-run-secure-agent-loops-production-isolated-sandboxes-scale/sandbox-network.jpg)
+
   <figcaption>슬라이드 #21 — Anatomy of a sandbox on Azure</figcaption>
 </figure>
 
