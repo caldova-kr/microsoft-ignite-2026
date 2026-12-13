@@ -2631,7 +2631,7 @@ Microsoft 내부의 동일 유형 인시던트 비교에서 완화 시간 중앙
 
 (이미지: 인시던트 스레드에 다른 팀 에이전트로 보낸 대기열 설정 확인 요청이 표시된다. — ▶ 영상 — Data Platform Agent에 요청한 교차 확인)
 
-**승인 후 실행과 복구 확인.** 운영자가 조사 근거를 확인하고 승인한 뒤 에이전트가 완화 조치를 실행했다. 포털의 Communication Hub에서 같은 스레드를 열어 실행 기록과 앱 설정 검증을 확인했다. Log Analytics 기반 **Waiting Room - Live** 리포트로 정체를 확인한 운영자는, 조치 후 예매 화면에서 순번이 앞으로 가는 것을 보고 **예매 대기 기능이 정상적으로 작동하는지** 확인했다.
+**승인 후 실행과 복구 확인.** 운영자가 조사 근거를 확인하고 승인한 뒤 에이전트가 완화 조치를 실행했다. 에이전트가 별도로 만든 수정 PR은 이후 검토하기로 했다. 포털의 Communication Hub에서 같은 스레드를 열었을 때는 명령이 이미 실행됐지만, 에이전트는 앱 재시작을 기다리며 설정을 검증하고 있었다. Log Analytics 기반 **Waiting Room - Live** 리포트로 정체를 확인한 운영자는, 조치 후 예매 화면에서 순번이 앞으로 가는 것을 보고 **예매 대기 기능이 정상적으로 작동하는지** 확인했다.
 
 (이미지: 예매 화면에 대기열이 다시 움직인다는 안내와 앞으로 이동한 순번이 표시된다. — ▶ 영상 — 예매 대기열 이동 재개)
 
@@ -3091,6 +3091,96 @@ Agent Grid
 - [What is Azure Agent Grid? (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/agent-grid/overview)
 - [Serverless sandboxes in Azure Container Instances (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-ai-sandboxes)
 - [DACS (GitHub)](https://github.com/Azure/dacs)
+
+---
+
+# [INV642] Observability at every layer for every role
+
+- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV642-observability-every-layer-every-role/
+- Session: INV642 · Innovation Session · Hayete Gallot, Charles Lamanna · https://ignite.microsoft.com/en-US/sessions/INV642
+- Status: review · Sources: catalog, video · Updated: 2026-11-30
+
+## TL;DR
+
+> IT와 보안 관제는 **같은 에이전트 인벤토리**를 보지만 조치는 다르다. IT는 소유자·도구·지출 정책을 관리하고, 보안 관제는 위험을 조사하고 접근을 제한한다. 사업부는 사용량과 비용을 보고 예산을 배분한다.
+
+(이미지: Perception 데모 화면에 클라우드·로컬 에이전트와 적용된 보호 조치가 표시된다. — ▶ 영상 — Perception 데모의 AI estate &amp; risk)
+
+## Why it matters
+
+에이전트가 여러 플랫폼에서 돌아가면 어떤 에이전트가 있는지 파악하는 것부터 어렵다. 목록을 만들어도 누가 운영을 맡고, 어디까지 접근을 허용하며, 어떤 업무에 예산을 더 쓸지는 따로 결정해야 한다.
+
+| 역할 | 운영 판단 |
+|---|---|
+| IT 관리자 | **Agent 365**에서 소유자가 없는 에이전트를 찾고, 어떤 도구를 쓰게 할지와 지출 한도를 정한다. Copilot Cowork는 지출 정책을 설정한 뒤 사용자에게 활성화한다. |
+| 보안 관제(SOC) | **Microsoft Perception**에서 같은 목록을 기준으로 위험한 활동을 조사한다. 필요하면 에이전트를 격리하고, IT 권한이 필요한 변경은 해당 팀에 넘긴다. |
+| 사업부 리더 | **Business Analytics**에서 Copilot Cowork·GitHub Copilot·에이전트의 사용량과 비용을 업무 가치와 비교한다. IT에서 위임받은 범위에서 예산 배분을 판단한다. |
+
+Agent 365와 Perception에는 양쪽에서 취한 조치가 서로 반영된다. 목록과 조치 결과는 함께 보되, 누가 변경을 승인하고 실행하는지는 기존 권한에 따른다.
+
+## Customer scenarios
+
+### KPMG의 에이전트 활동 확인
+
+**KPMG**는 Copilot 도입을 확대하면서 Agent 365로 에이전트 목록을 파악했다. 누가 어떤 목적으로 만들었는지와 실제 활동 기록을 함께 확인해, 처음 의도한 업무에 맞게 쓰이는지 살핀다.
+
+### Bank of England의 보안 판단
+
+Microsoft와 Perception 등을 함께 검토해 온 **Bank of England(영란은행)**는 보안 판단을 에이전트에 전부 맡기지 않는다. 여러 모델로 검토하더라도 최종 판단은 사람에게 돌려보낸다.
+
+## Key announcements
+
+| 항목 | 발표 당시 상태 | 설명 |
+|---|---|---|
+| Agent 365 Action Center | Preview · 유형 미언급 | Microsoft 365 admin center에서 권한·비용·소유자 등 조치할 항목을 모아 본다. (영상 09:24) |
+| Agent 365 Business Analytics, Users & groups 인사이트, Copilot Cowork MCP 연결 | Frontier Public Preview 배포 중 | 사용자·그룹별 사용량과 비용을 보고, Copilot Cowork에서 MCP로 분석 결과를 가져온다. (영상 32:32) |
+| Business Analytics의 business impact reports | 12월 예정 | 조직이 정한 성과 지표를 AI 사용량과 함께 본다. (영상 30:23, 32:42) |
+| Microsoft Perception · Defend with Agents | GA | 에이전트가 경보 분류·조사·탐지 규칙 작성을 맡는다. Perception의 세 시나리오 중 GA는 이 범위에 한정된다. (영상 1:00:03, 1:36:42) |
+| Microsoft Perception · Secure Agentic Insiders, Secure your Foundations | Preview · 유형 미언급 | 각각 에이전트의 활동과 접근 위험, 인프라 노출과 보안 설정을 다룬다. (영상 1:36:51) |
+
+## Architecture
+
+(이미지: 보안 구조의 세 층이 신호와 센서, 보안 컨텍스트, 에이전트와 모델로 나뉜다. — ▶ 영상 — The new cyber stack)
+
+- **조사에 쓰는 보안 그래프.** Defender·Entra·Purview·Intune·Sentinel과 외부 커넥터의 신호를 묶어 자산 간 관계와 위험을 파악한다. Perception의 Playbook은 이 정보를 바탕으로 조사나 보안 설정 개선에 필요한 작업을 연결한다.
+- **사용자와 에이전트의 권한 분리.** 에이전트에 별도 ID를 부여하고, 사용자 권한 전체가 아니라 작업에 필요한 권한만 준다. 디바이스에서는 Microsoft Execution Container(MXC)로 에이전트를 격리하고, 활동에서 파악한 위험도에 따라 조건부 액세스로 접근을 제한한다.
+
+## Demo highlights
+
+### IT와 사업부 · 소유권 정리와 모델 변경 판단
+
+IT 관리자는 Azure Databricks 연결 화면에서 수집 범위를 확인하고, 동기화할 워크스페이스를 골라 에이전트와 도구를 등록했습니다. 이후 자주 쓰는 MCP 서버는 통째로 차단하지 않고 도구별로 허용 여부를 정했습니다. Action Center에서는 소유자가 없는 에이전트를 이전 소유자의 상급자에게 재할당하고 알리도록 자동화를 켰습니다.
+
+Cowork 지출 알림은 비용 추정 결과를 보고 설정했고, 청구는 R&D 팀에 귀속시켰습니다. 규모를 파악하는 일과 지출을 어느 부서가 책임질지 정하는 일이 별도 단계였습니다.
+
+가상의 R&D 팀은 `Cost & forecast`에서 서비스 비용을 모델까지 따라가고, `Users & groups`에서 상위 5% 사용자가 전체 비용의 49%를 쓴다는 것을 확인했습니다. 다시 비용 전망으로 돌아와 더 저렴한 모델 조합을 비교했습니다. 모델은 바로 바꾸지 않고, 출력 품질과 업무 연속성을 파일럿에서 검증할 수 있도록 엔지니어링 책임자에게 전망을 공유했습니다.
+
+(이미지: 기존 비용 전망과 모델 조합을 바꾼 뒤의 월별 비용 전망을 나란히 표시한다. — ▶ 영상 — 모델 조합 변경 전후의 비용 전망)
+
+### 보안 관제 · 탐지 규칙 게시 승인
+
+가상의 계정 침해 데모에서는 기존 규칙이 이미 경보를 올렸습니다. Triage Agent가 경보를 분류하고 Attack Investigation Agent가 조사하자, 분석가는 조사 그래프에서 계정 침해 판단의 근거를 확인할 수 있었습니다. Detection Authoring Agent는 분류와 조사 결과를 받아 후속 탐지를 위한 규칙을 제안했습니다. 일정이나 경보로 조사를 시작할 수 있지만, Microsoft Defender XDR에 새 규칙을 게시하는 단계에는 분석가의 승인이 필요했습니다.
+
+(이미지: Microsoft Defender XDR에 새 탐지 규칙을 게시할지 분석가에게 묻는 승인 카드다. — ▶ 영상 — 탐지 규칙 게시 승인 요청)
+
+### 접근과 설정 변경 · 에이전트 차단과 팀 간 인계
+
+- **사용자 접근 유지.** Snowflake 데모에서 Microsoft Access Orchestrator는 `Allow always`를 선택해도 요청별로 필요한 권한만 줬다. Defender는 위험한 요청을, Purview는 민감 데이터 요청을 모델에 닿기 전에 차단했다. 위험도가 높아지자 에이전트의 Snowflake 접근만 막혔고 사용자는 기존 권한으로 직접 접근할 수 있었다.
+- **보고 전용 정책.** 보안 담당자가 관리자 계정의 패스키 등록 현황을 확인하고 Playbook의 작업 계획을 검토한 뒤 실행했습니다. Identity Risk Reduction Agent는 별도로 조건부 액세스 정책 변경 승인을 요청했습니다. 승인 대상은 강제 적용이 아닌 보고 전용 정책이었습니다.
+- **기존 역할 기반 액세스 제어(RBAC) 유지.** 보안 담당자는 인터넷에 노출된 서버 중 고객 주문 정보로 이어질 수 있는 웹 포털을 우선으로 골랐습니다. 보안 담당자의 권한만으로 조치할 수 없어 ServiceNow 티켓으로 IT에 넘겼고, IT가 승인한 뒤에야 에이전트가 해당 포털의 조치를 마쳤습니다.
+
+(이미지: 정책에 따라 에이전트 세션의 Snowflake 접근이 차단됐다는 알림이 표시된다. — ▶ 영상 — 에이전트 세션의 Snowflake 접근 차단)
+
+## Caveats & open questions
+
+- **등록과 제어 범위.** Azure Databricks 연결 화면에서 등록·활동 추적은 지원됐지만 에이전트 차단·소유자 지정·Purview 보호는 지원 항목이 아니었다. Agent 365는 여러 Entra 테넌트를 연결해 스캔할 수 있지만, 테넌트 간 정책 적용과 권한 위임 범위는 미언급이다.
+- **추정치와 실적.** Business Analytics에서 사업부가 자체 시간·비용을 넣어 계산한 업무 가치는 현금 절감액이 아닙니다. 모델 변경 비용도 실제 청구액이 아니라 전망치입니다. 사용량이 많은 팀의 성과가 더 좋게 나타난 보고서만으로 AI 사용이 성과 차이의 원인이라고 볼 수는 없습니다.
+- **데모 기능의 제공 범위.** `AI estate & risk` 화면에는 `Limited preview`로 표시됐다. Preview 기능의 GA 일정은 미언급이다.
+
+## Resources
+
+- [INV642 공식 세션 페이지](https://ignite.microsoft.com/en-US/sessions/INV642)
+- [온디맨드 영상 및 영어 자막](https://medius.microsoft.com/Embed/video-nc/18fe69f8-172e-4866-b36c-a8074b08b92d)
 
 ---
 
@@ -3974,3 +4064,75 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 - [ODSP2115 — AI-supported decision making in transport: Optimizing split orders](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/) — Albert Heijn 공급망의 주문 분할 AI 조언 에이전트 사례
 - [BRK409 — Modernize faster with AI-powered discovery, planning, and execution](https://ignite.microsoft.com/en-US/sessions/BRK409) — Levi Strauss 가 엔터프라이즈 시스템을 현대화하고 1000개 넘는 에이전트를 배포했다고 소개
 - [BRK413 — Govern, secure, and operate anywhere with Azure Arc](https://ignite.microsoft.com/en-US/sessions/BRK413) — Azure Arc 고객으로 Levi's 를 언급한 Arc 세션
+
+---
+
+# [THR979] Follow the Tokens: Finding the Real Cost of Your Foundry AI Models
+
+- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR979-follow-tokens-finding-real-cost-foundry-ai-models/
+- Session: THR979 · Theater · Toni Pohl · https://ignite.microsoft.com/en-US/sessions/THR979
+- Status: review · Sources: catalog, video · Updated: 2026-11-30
+
+## TL;DR
+
+> **Azure Monitor**에서 Foundry 모델 배포별 사용량을 확인하고, 개별 요청은 응답의 `usage`로 확인한다. 두 경우 모두 사용량에 단가를 적용해 비용을 추정하며, 실제 청구액과는 구분한다.
+
+(이미지: 캐시되지 않은 입력, 캐시된 입력, 출력과 도구 사용을 비용 항목으로 나눈다. — ▶ 영상 — The Token Cost Formula)
+
+## Why it matters
+
+한 Foundry 프로젝트에서 여러 모델을 운영할 때 비용이 늘면 어느 배포부터 살펴볼지 판단해야 한다. 프로젝트 청구 총액만으로는 사용량이 어느 배포에 몰렸는지 알기 어렵다. 반대로 부서에서 에이전트가 특정 작업에 쓴 비용을 묻는다면 배포 전체가 아니라 그 요청의 사용량이 필요하다.
+
+## Architecture
+
+### 요청·배포·청구의 구분
+
+| 확인할 것 | 데이터와 판단 기준 |
+|---|---|
+| 개별 요청이 쓴 토큰 | 응답의 `usage`에서 읽는다. 애플리케이션에 기록해 사용자에게 보여줄 수 있다. 필드 구조는 모델마다 다를 수 있으므로 캐시 사용량이나 도구 정보가 같은 형태로 반환된다고 가정하지 않는다. |
+| 일정 기간의 배포별 사용량 | Azure Monitor에서 요청 수와 입·출력 토큰을 모델 배포별로 확인한다. 비용을 추정하려면 집계와 별도로 단가가 필요하다. |
+| 실제 청구액 | Azure 청구 내역에서 확인한다. 프로젝트 단위 청구액을 배포별 비용으로 읽지 않는다. |
+
+### 단가 출처와 요청 비용 계산
+
+단가는 모델·리전·통화와 구매 경로에 맞춰 고릅니다. 공개 소매가는 Azure Retail API, CSP(Cloud Solution Provider) 가격은 해당 가격표에서 확인합니다. 데모의 소매가 조회에 Claude가 나오지 않은 것처럼, 모델이 조회 결과에 없다면 별도 가격표와 청구 경로를 확인합니다.
+
+(이미지: Azure Retail API의 조회 대상과 Claude의 Azure Marketplace 청구 경로를 비교한다. — ▶ 영상 — Azure Retail API와 Claude의 청구 경로)
+
+전체 입력에 캐시된 입력이 포함된 응답에서는 먼저 캐시된 몫을 뺍니다. 캐시되지 않은 입력, 캐시된 입력, 출력에 각각 해당 단가를 적용합니다. 단가가 토큰 100만 개 기준이면 각 사용량을 그 단위에 맞추고, 별도로 과금되는 도구를 썼다면 해당 비용을 더합니다. 아래 GPT-5 계산은 날씨 데모와 별개의 예시입니다.
+
+(이미지: southcentralus에서 도구를 쓰지 않은 GPT-5 요청의 비용을 캐시가 전혀 없다고 가정한 비용과 비교한다. — ▶ 영상 — GPT-5 단일 요청의 캐시 적용 비용 예시)
+
+같은 문서를 먼저 요약하고 다음 요청에서 위험 요소를 찾는다면, 공통 지시·도구 정의·문서는 앞에 고정하고 바뀌는 질문만 끝에 둔다. 도구가 많은 에이전트는 Foundry Toolbox로 필요한 도구 정의만 가져온다. RAG 검색 결과나 도구 응답에서 필요한 내용만 남기고, 길이나 형식을 지정해 불필요한 출력을 줄인다.
+
+## Demo highlights
+
+### 모델 배포별 30일 사용량 조회
+
+C# 데모는 앱 등록으로 인증해 토큰을 받은 뒤 Azure Monitor를 조회했습니다. 앱 인증과 메트릭 조회 권한은 별개라, 서비스 주체에 `Monitoring Reader` 역할이 필요했습니다. 콘솔에는 배포별로 최근 30일의 요청 수와 입·출력 토큰, 코드에 넣어 둔 예시 단가로 계산한 비용이 표시됐습니다. Power BI에서는 11월의 GPT-5.1 요청 수와 추정 비용을 확인했습니다. 매일 수집하는 Azure Functions 작업은 운영 제안이었고, 데모에서는 C# 콘솔을 직접 실행했습니다.
+
+(이미지: C# 콘솔에 gpt-5와 gpt-5.1 배포의 요청 수, 입·출력 토큰과 추정 비용이 표시된다. — ▶ 영상 — C# 데모의 모델 배포별 사용량과 예상 비용)
+
+**세션 외 보충 · 공식 공개 샘플 (확인 2026-11-30)**
+[데모의 C# 샘플](https://github.com/microsoft/ignite26-THR979-follow-the-tokens-finding-the-real-cost-of-your-foundry-ai-models/blob/main/src/dotnet/README.md)은 프로젝트 ID를 입력해도 상위 Foundry **계정**의 메트릭을 조회한다. 따라서 조회 결과는 프로젝트 전용이 아니며, `Monitoring Reader` 역할은 계정 범위(또는 상위 범위)에 필요하다.
+
+### 날씨 요청의 응답 JSON
+
+샌프란시스코 날씨를 묻는 테스트에서 Playground는 답변을 보여 줬고 YAML에는 설정과 버전이 있었지만, 비용은 표시하지 않았습니다. PowerShell에서는 같은 에이전트의 대화를 만든 뒤 질문을 보내고 응답 JSON을 저장했습니다. 첫 호출의 `usage`에는 캐시된 토큰이 없었고, `tools`에 표시된 Toolbox 정보는 도구 과금액이 아니었습니다.
+
+(이미지: 첫 날씨 요청의 응답 JSON에서 입력, 캐시, 출력 및 전체 토큰 수를 보여 준다. — ▶ 영상 — 날씨 요청 응답의 usage 필드)
+
+### 공개 소매가 조회
+
+PowerShell로 `westus2`의 USD 소매가를 조회해 CSV와 JSON으로 저장했습니다. 스크립트는 `NextPageLink`가 있으면 다음 페이지를 이어서 조회합니다. 저장한 JSON에서 같은 모델의 일반 입력·캐시 입력·출력 단가를 서로 다른 행으로 찾았습니다.
+
+## Caveats & open questions
+
+- C# 데모의 추정치는 **청구액과 대조한 결과가 아니다**. 실제 청구 내역과 비교하려면 계약 단가를 확인하고, 배포별 집계에서 캐시된 입력과 별도 도구 비용을 어떻게 반영할지 확인한다.
+- 배포별 집계만으로 어느 사용자나 부서가 비용을 만들었는지 나눌 수는 없습니다. 요청 단위로 비용을 귀속하려면 앱에서 응답의 사용량을 별도로 기록하고, 응답에 없는 항목을 사용량 `0`으로 처리하지 않습니다.
+
+## Resources
+
+- [공식 세션 페이지](https://ignite.microsoft.com/en-US/sessions/THR979)
+- [온디맨드 영상 · 영어 자막](https://medius.microsoft.com/Embed/video-nc/04589485-2fd9-49a7-81e7-ee6de2253268)
+- [발표 자료와 샘플 저장소](https://github.com/microsoft/ignite26-THR979-follow-the-tokens-finding-the-real-cost-of-your-foundry-ai-models)
