@@ -27,7 +27,9 @@ last_updated: 2026-12-10
 > 대화 이력을 유지하기 위해 파일 작업용 샌드박스까지 계속 켜 둘 필요는 없습니다. Microsoft Copilot SDK 2.0 데모에서는 세션 전체를 샌드박스로 옮기는 Promotable과 도구만 샌드박스에서 실행하는 Direct Drive를 비교했습니다.
 
 <figure markdown="span">
+
   ![여섯 가지 배치에서 에이전트 루프와 셸·파일 작업의 실행 위치를 비교합니다.](BRK277-hack-harness-copilot-sdk-agents-from-prototype-production/placement-matrix.jpg)
+
   <figcaption>슬라이드 #26 — Where each level thinks and where it acts</figcaption>
 </figure>
 
