@@ -61,7 +61,7 @@ hide:
 ## Copilot
 
 <div class="dg-note-list" markdown="0">
-<a class="dg-note-card dg-note-card--review" href="INV640-expanding-what-s-possible-how-ai-is-redesigning/"><span class="dg-note-thumb"><img src="INV640-expanding-what-s-possible-how-ai-is-redesigning/excel-cash-scenario.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>INV640</code><span>Innovation Session</span><span>60분</span><span>🔍 검토 중</span></span><strong>Expanding what’s possible: How AI is redesigning work</strong><span class="dg-note-excerpt">Copilot에서 질문을 분석과 앱 구축으로 이어가고, Teams의 에이전트 협업과 Dynamics 365 변경 승인, Agent 365 비용 통제를 시연합니다.</span><span class="dg-note-points"><span>Lilly의 연구 검토와 팀용 대시보드</span></span><span class="dg-note-foot"><span>Jacob Andreou, TiJuan Lumpkin</span><span>Copilot</span></span></span></a>
+<a class="dg-note-card dg-note-card--done" href="INV640-expanding-what-s-possible-how-ai-is-redesigning/"><span class="dg-note-thumb"><img src="INV640-expanding-what-s-possible-how-ai-is-redesigning/excel-cash-scenario.jpg" alt="" loading="lazy"></span><span class="dg-note-body"><span class="dg-note-meta"><code>INV640</code><span>Innovation Session</span><span>60분</span></span><strong>Expanding what’s possible: How AI is redesigning work</strong><span class="dg-note-excerpt">Copilot에서 질문을 분석과 앱 구축으로 이어가고, Teams의 에이전트 협업과 Dynamics 365 변경 승인, Agent 365 비용 통제를 시연합니다.</span><span class="dg-note-points"><span>Lilly의 연구 검토와 팀용 대시보드</span></span><span class="dg-note-foot"><span>Jacob Andreou, TiJuan Lumpkin</span><span>Copilot</span></span></span></a>
 </div>
 
 ## Data

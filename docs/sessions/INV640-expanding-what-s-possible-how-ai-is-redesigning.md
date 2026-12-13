@@ -11,7 +11,7 @@ video_url: "https://medius.microsoft.com/Embed/video-nc/09f0a37d-f037-4c76-b8f8-
 source_basis: ["catalog", "video", "transcript"]
 description: "Copilot에서 질문을 분석과 앱 구축으로 이어가고, Teams의 에이전트 협업과 Dynamics 365 변경 승인, Agent 365 비용 통제를 시연합니다."
 tags: ["microsoft-365-copilot", "copilot-cowork", "teams", "agent-365"]
-status: "review"
+status: "done"
 last_updated: 2026-12-10
 ---
 
