@@ -2,7 +2,7 @@
  {
   "code": "BRK101",
   "title": "Microsoft Ignite 101: Navigate, Connect & Maximize Your Experience",
-  "type": "Breakout",
+  "type": "Pre-recorded",
   "topics": [],
   "tags": [],
   "level": 100,
@@ -35,13 +35,13 @@
   "catalog_id": "1788461926909001vwSD",
   "slots": [
    {
-    "start": "2026-11-16T21:30:00Z",
-    "end": "2026-11-16T22:30:00Z",
+    "start": "2026-11-19T01:00:00Z",
+    "end": "2026-11-19T02:00:00Z",
     "location": "Moscone West | Level 2, Room 2006"
    },
    {
-    "start": "2026-11-16T23:00:00Z",
-    "end": "2026-11-17T00:00:00Z",
+    "start": "2026-11-19T02:00:00Z",
+    "end": "2026-11-19T03:00:00Z",
     "location": "Moscone West | Level 2, Room 2006"
    }
   ],
@@ -46305,7 +46305,7 @@
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/c43045ee-f382-49e7-8f57-2448115ae000",
   "slides": "",
   "resources": [],
-  "description": "Go beyond copilots and build agents that can act on real business processes. Take a technical deep dive into Dynamics 365 ERP MCP, ERP apps for Cowork, and Copilot Studio. Learn how to connect agents to finance and operations data, workflows, and actions while maintaining enterprise security and governance. Leave with practical architecture patterns and development techniques you can apply immediately.",
+  "description": "Go beyond copilots and build agents that can act on real business processes. Take a technical deep dive into Dynamics 365 ERP MCP, ERP apps for Cowork, and Copilot Studio. Learn how to connect agents to finance and operations data, workflows, and actions while maintaining enterprise security and governance. Leave with practical architecture patterns and development techniques you can apply immediately.\nDemonstrate how organizations create \"agent-specific\" security roles 00:07:12\nDemonstrate a cash flow analysis skill 00:22:48",
   "has_ai_summary": true,
   "catalog_id": "1787856580022001El3j",
   "slots": [
