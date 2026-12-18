@@ -21,6 +21,7 @@ validation:
 
 theme:
   name: material
+  custom_dir: overrides
   language: ko
   font:
     text: Noto Sans KR
