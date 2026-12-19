@@ -5022,7 +5022,7 @@
   "url": "https://ignite.microsoft.com/en-US/sessions/BRK295",
   "video": "https://medius.microsoft.com/Embed/video-nc/440e4e75-23bb-4309-9d9f-c3bbdfb2b5ba",
   "transcript": "https://medius.microsoft.com/video/asset/Transcript/440e4e75-23bb-4309-9d9f-c3bbdfb2b5ba",
-  "slides": "",
+  "slides": "https://medius.microsoft.com/video/asset/PPT/440e4e75-23bb-4309-9d9f-c3bbdfb2b5ba",
   "resources": [],
   "description": "Web search was designed for people: type, scroll, click. But agents need structured data and act in milliseconds. This session explores how modern search, designed for agents, drives business outcomes. Learn how Web IQ adds value to AI systems with fresh information and world context, including news, data feeds, images, videos, commerce and more. See why the agentic web demands a new retrieval architecture, and what you can build on Web IQ today.",
   "has_ai_summary": true,
